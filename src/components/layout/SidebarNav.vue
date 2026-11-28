@@ -124,14 +124,65 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
+import { useUIStore } from '@/stores/ui'
+import { useI18n } from '@/locales'
 import AnalyticsIcon from '@/components/icons/AnalyticsIcon.vue'
-import { useSidebarNav } from '@/composables/useSidebarNav'
+import DashboardIcon from '@/components/icons/DashboardIcon.vue'
+import TransactionsIcon from '@/components/icons/TransactionsIcon.vue'
+import CalendarIcon from '@/components/icons/CalendarIcon.vue'
+import AccountsIcon from '@/components/icons/AccountsIcon.vue'
+import CategoriesIcon from '@/components/icons/CategoriesIcon.vue'
+import LabelsIcon from '@/components/icons/LabelsIcon.vue'
+import ScheduledIcon from '@/components/icons/ScheduledIcon.vue'
+import ReportsIcon from '@/components/icons/ReportsIcon.vue'
+import BudgetIcon from '@/components/icons/BudgetIcon.vue'
+import GoalsIcon from '@/components/icons/GoalsIcon.vue'
+import { Wallet, Binoculars, TrendingUpDown, TrendingDown } from '@lucide/vue'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
 const props = defineProps<{ collapsed?: boolean }>()
 
-const subNavRef = ref<HTMLElement | null>(null)
+const uiStore = useUIStore()
+const { t } = useI18n()
 const route = useRoute()
+const isMobile = computed(() => window.innerWidth < 768)
+
+const mainNavItems = [
+  { path: '/', label: t('nav.dashboard'), icon: DashboardIcon, color: '#3b82f6' },
+  { path: '/accounts', label: t('nav.accounts'), icon: AccountsIcon, color: '#06b6d4' },
+  { path: '/transactions', label: t('nav.transactions'), icon: TransactionsIcon, color: '#10b981' }
+]
+
+const analyticsItems = [
+  { path: '/analytics/balance', label: t('nav.analyticsBalance'), icon: Wallet, color: '#6366f1' },
+  { path: '/analytics/outlook', label: t('nav.analyticsOutlook'), icon: Binoculars, color: '#8b5cf6' },
+  { path: '/analytics/cashflow', label: t('nav.analyticsCashflow'), icon: TrendingUpDown, color: '#ec4899' },
+  { path: '/analytics/spending', label: t('nav.analyticsSpending'), icon: TrendingDown, color: '#f43f5e' }
+]
+
+const goalsItems = [
+  { path: '/calendar', label: t('nav.calendar'), icon: CalendarIcon, color: '#f59e0b' },
+  { path: '/budgets', label: t('nav.budgets'), icon: BudgetIcon, color: '#14b8a6' },
+  { path: '/goals', label: t('nav.goals'), icon: GoalsIcon, color: '#eab308' }
+]
+
+const section3NavItems = [
+  { path: '/scheduled', label: t('nav.scheduled'), icon: ScheduledIcon, color: '#0ea5e9' },
+  { path: '/reports', label: t('nav.reports'), icon: ReportsIcon, color: '#a855f7' }
+]
+
+const section4NavItems = [
+  { path: '/categories', label: t('nav.categories'), icon: CategoriesIcon, color: '#84cc16' },
+  { path: '/labels', label: t('nav.labels'), icon: LabelsIcon, color: '#6366f1' }
+]
+
+const isActive = (path: string) => route.path.startsWith(path)
+
+const closeMobileSidebar = () => {
+  if (isMobile.value) uiStore.sidebarOpen = false
+}
+
+const subNavRef = ref<HTMLElement | null>(null)
 const isAnalyticsOpen = ref(false)
 const analyticsHeight = ref(0)
 const isAnalyticsActive = computed(() => route.path.startsWith('/analytics'))
@@ -168,11 +219,6 @@ onMounted(() => {
 const toggleAnalytics = () => {
   isAnalyticsOpen.value = !isAnalyticsOpen.value
 }
-
-const {
-  mainNavItems, analyticsItems, goalsItems, section3NavItems, section4NavItems,
-  isActive, closeMobileSidebar, t
-} = useSidebarNav()
 </script>
 
 <style scoped>
