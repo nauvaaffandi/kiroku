@@ -26,33 +26,24 @@
       <span :class="['status-badge', statusBadgeClass(transaction.status)]">{{ statusLabel(transaction.status) }}</span>
     </td>
     <td class="cell-actions">
-      <div class="action-buttons">
-        <button
-          @click="$emit('edit', transaction)"
-          class="btn-icon"
-          :aria-label="t('transactions.editTransaction')"
-        >
-          <Edit :size="18" stroke-width="1.75" />
-        </button>
-        <button
-          @click="$emit('delete', transaction.id)"
-          class="btn-delete"
-          :aria-label="t('transactions.deleteTransaction')"
-        >
-          <Trash2 :size="18" stroke-width="1.75" />
-        </button>
-      </div>
+      <CrudActions
+        :record="transaction"
+        :record-id="transaction.id"
+        :edit-label="t('transactions.editTransaction')"
+        :delete-label="t('transactions.deleteTransaction')"
+        @edit="$emit('edit', $event)"
+        @delete="$emit('delete', $event)"
+      />
     </td>
-  </tr>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { CrudActions } from '@/components/ui'
 import { categoryRepository, accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useAmount } from '@/composables'
 import { useCategoryName } from '@/utils/categoryName'
-import { Edit, Trash2 } from '@lucide/vue'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import type { Transaction } from '@/types'
@@ -222,33 +213,5 @@ const formatDate = (dateStr: string) => {
 
 .cell-actions {
   @apply whitespace-nowrap w-[60px];
-}
-
-.action-buttons {
-  @apply flex justify-end gap-1;
-}
-
-.btn-icon {
-  @apply flex items-center justify-center p-2.5 bg-transparent border-none cursor-pointer transition-colors duration-150 ease-in-out rounded-md;
-  color: var(--text-muted);
-  min-width: 44px;
-  min-height: 44px;
-}
-
-.btn-icon:hover {
-  @apply bg-[var(--bg-hover)];
-  color: var(--text-primary);
-}
-
-.btn-delete {
-  @apply flex items-center justify-center p-2.5 bg-transparent border-none cursor-pointer transition-colors duration-150 ease-in-out rounded-md;
-  color: var(--text-muted);
-  min-width: 44px;
-  min-height: 44px;
-}
-
-.btn-delete:hover {
-  @apply bg-[var(--error-light)];
-  color: var(--error);
 }
 </style>

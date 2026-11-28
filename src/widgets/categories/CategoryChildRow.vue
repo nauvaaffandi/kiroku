@@ -14,21 +14,21 @@
           <span class="meta-chip archived">{{ t('categories.labelArchived') }}</span>
         </div>
       </div>
-      <div class="child-actions">
-        <button type="button" class="action-btn" @click="emit('edit', category)" :aria-label="t('categories.edit')">
-          <Pencil :size="16" />
-        </button>
-        <button type="button" class="action-btn danger" @click="emit('delete', category.id)" :aria-label="t('categories.delete')">
-          <Trash2 :size="16" />
-        </button>
-      </div>
+      <CrudActions
+        :record="category"
+        :record-id="category.id"
+        :edit-label="t('categories.edit')"
+        :delete-label="t('categories.delete')"
+        @edit="$emit('edit', $event)"
+        @delete="$emit('delete', $event)"
+      />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, withDefaults } from 'vue'
-import { Pencil, Trash2, Tag } from '@lucide/vue'
+import { CrudActions } from '@/components/ui'
 import { useI18n } from '@/locales'
 import { useCategoryName } from '@/utils/categoryName'
 import type { Category } from '@/types'
@@ -102,36 +102,6 @@ const kindLabel = computed(() => {
 .meta-chip.archived {
   background-color: var(--warning-light);
   color: var(--warning);
-}
-
-.child-actions {
-  @apply flex-shrink-0 ml-2 flex items-center gap-1;
-}
-
-.action-btn {
-  @apply p-1.5 rounded-lg transition-colors flex items-center justify-center;
-  color: var(--text-muted);
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  min-width: 36px;
-  min-height: 36px;
-}
-
-.action-btn:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
-}
-
-.action-btn.danger:hover {
-  background-color: var(--error-light);
-  color: var(--error);
-}
-
-.action-btn:focus-visible {
-  @apply ring-2 ring-offset-2 rounded-lg;
-  ring-offset-color: var(--bg-primary);
-  ring-color: var(--accent);
 }
 
 .kind-badge {
