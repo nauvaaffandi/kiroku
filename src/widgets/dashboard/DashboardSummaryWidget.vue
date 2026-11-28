@@ -26,49 +26,34 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
+import { useAmount } from '@/composables'
 import { transactionRepository, accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import { getCurrencySymbol } from '@/utils/amountDisplay'
 
 const { t } = useI18n()
 const settingsStore = useSettingsStore()
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
+const { format } = useAmount()
 
-const isHideAmounts = computed(() => settingsStore.isHideAmounts)
 const baseCurrency = computed(() => settingsStore.baseCurrency)
-const numberFormat = computed(() => settingsStore.numberFormat)
-const currencySymbol = computed(() => getCurrencySymbol(baseCurrency.value))
-
-const formatNumber = (value: number) => new Intl.NumberFormat(numberFormat.value).format(Math.abs(value))
-const maskAmount = (sign: string) => `${sign}${currencySymbol.value}*****`
 
 const formatIncome = (value: number): string => {
-  if (isHideAmounts.value) return maskAmount('+')
-  return `+${currencySymbol.value}${formatNumber(value)}`
+  return format(value, { type: 'income', currency: baseCurrency.value })
 }
 
 const formatExpense = (value: number): string => {
-  if (isHideAmounts.value) return maskAmount('−')
-  return `−${currencySymbol.value}${formatNumber(value)}`
+  return format(value, { type: 'expense', currency: baseCurrency.value })
 }
 
 const formatNet = (value: number): string => {
-  if (isHideAmounts.value) {
-    const sign = value >= 0 ? '+' : '−'
-    return maskAmount(sign)
-  }
-  const sign = value >= 0 ? '+' : '−'
-  return `${sign}${currencySymbol.value}${formatNumber(value)}`
+  const sign = value >= 0 ? '+' : '-'
+  return format(Math.abs(value), { type: 'transfer', currency: baseCurrency.value, signOverride: sign })
 }
 
 const formatBalance = (value: number): string => {
-  if (isHideAmounts.value) {
-    const sign = value < 0 ? '−' : ''
-    return `${sign}${currencySymbol.value}*****`
-  }
-  const sign = value < 0 ? '−' : '+'
-  return `${sign}${currencySymbol.value}${formatNumber(value)}`
+  const sign = value < 0 ? '-' : '+'
+  return format(Math.abs(value), { type: 'transfer', currency: baseCurrency.value, signOverride: sign })
 }
 
 const transactions = ref<any[]>([])

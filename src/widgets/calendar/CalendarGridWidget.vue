@@ -46,18 +46,16 @@
 import type { DisplayDay } from '@/types'
 import { computed } from 'vue'
 import { useI18n } from '@/locales'
-import { useSettingsStore } from '@/stores/settings'
-import { formatAmountForDisplay } from '@/utils/amountDisplay'
+import { useAmount } from '@/composables'
 
 const { t } = useI18n()
+const { format } = useAmount()
 
 defineProps<{
   calendarDays: DisplayDay[]
 }>()
 
 defineEmits(['open-detail'])
-
-const settingsStore = useSettingsStore()
 
 const weekdays = computed(() => {
   return [
@@ -72,13 +70,7 @@ const weekdays = computed(() => {
 })
 
 function formatCurrency(val: number): string {
-  if (settingsStore.isHideAmounts) return formatAmountForDisplay(val, 'transfer')
-  return new Intl.NumberFormat('ja-JP', {
-    style: 'currency',
-    currency: 'JPY',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0
-  }).format(val)
+  return format(val)
 }
 </script>
 

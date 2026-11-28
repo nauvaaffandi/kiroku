@@ -45,7 +45,7 @@
 
 <script setup lang="ts">
 import { useI18n } from '@/locales'
-import { formatAmountForDisplay } from '@/utils/amountDisplay'
+import { useAmount } from '@/composables'
 
 interface BudgetRow {
   id: string
@@ -61,6 +61,7 @@ interface BudgetRow {
 }
 
 const { t } = useI18n()
+const { format } = useAmount()
 
 defineProps<{
   loading: boolean
@@ -78,7 +79,7 @@ function statusLabel(status: string): string {
 }
 
 function formatCurrency(val: number): string {
-  return formatAmountForDisplay(val, 'transfer')
+  return format(val)
 }
 </script>
 

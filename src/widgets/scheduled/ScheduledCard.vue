@@ -42,8 +42,7 @@
 <script setup lang="ts">
 import { BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
-import { formatAmountForDisplay } from '@/utils/amountDisplay'
-import { useSettingsStore } from '@/stores/settings'
+import { useAmount } from '@/composables'
 import type { ScheduledTransaction } from '@/types'
 
 defineProps<{
@@ -57,12 +56,10 @@ defineEmits<{
 }>()
 
 const { t } = useI18n()
-
-const settingsStore = useSettingsStore()
+const { format } = useAmount()
 
 const formatCurrency = (num: number) => {
-  if (settingsStore.isHideAmounts) return formatAmountForDisplay(num, 'transfer')
-  return new Intl.NumberFormat('ja-JP').format(num)
+  return format(num)
 }
 
 const formatDate = (dateStr: string) => {

@@ -50,7 +50,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { categoryRepository, accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import { formatAmountForDisplay } from '@/utils/amountDisplay'
+import { useAmount } from '@/composables'
 import { useCategoryName } from '@/utils/categoryName'
 import { Edit, Trash2 } from '@lucide/vue'
 import { useI18n } from '@/locales'
@@ -70,8 +70,9 @@ defineEmits<{
 
 const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
-const settingsStore = useSettingsStore()
+const { format } = useAmount()
 const { translate } = useCategoryName()
+const settingsStore = useSettingsStore()
 
 const { t } = useI18n()
 
@@ -118,7 +119,7 @@ const amountClass = computed(() => {
 
 const formatRowAmount = (amount: number, type: 'income' | 'expense' | 'transfer') => {
   if (import.meta.env.DEV) console.log('[TransactionRow] formatting amount', { amount, type })
-  return formatAmountForDisplay(amount, type)
+  return format(amount, { type })
 }
 
 const formatDate = (dateStr: string) => {

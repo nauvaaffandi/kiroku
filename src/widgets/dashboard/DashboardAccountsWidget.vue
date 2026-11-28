@@ -35,16 +35,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useI18n } from '@/locales'
-import { getCurrencySymbol } from '@/utils/amountDisplay'
+import { useAmount } from '@/composables'
 import { accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import { useSettingsStore } from '@/stores/settings'
 
 const { t } = useI18n()
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
-const settingsStore = useSettingsStore()
+const { format } = useAmount()
 
 const emit = defineEmits<{
   'view-accounts': []
@@ -58,19 +57,11 @@ onMounted(async () => {
   console.log('[DashboardAccounts] reading accounts from repo', { accountCount: accounts.value.length })
 })
 
-const isHideAmounts = computed(() => settingsStore.isHideAmounts)
-const numberFormat = computed(() => settingsStore.numberFormat)
 const formatAccountBalance = (balance: number, currency: string): string => {
-  const symbol = getCurrencySymbol(currency)
-  if (isHideAmounts.value) {
-    const sign = balance < 0 ? '−' : ''
-    if (import.meta.env.DEV) console.log('[DashboardAccounts] formatting balance (hidden)', { balance, currency, sign })
-    return `${sign}${symbol}••••`
-  }
-  const formatted = new Intl.NumberFormat(numberFormat.value).format(Math.abs(balance))
   const sign = balance < 0 ? '−' : ''
+  const formatted = format(Math.abs(balance), { currency })
   if (import.meta.env.DEV) console.log('[DashboardAccounts] formatting balance', { balance, currency, formatted, sign })
-  return `${sign}${symbol}${formatted}`
+  return `${sign}${formatted}`
 }
 
 const tAccountType = (type: string): string => {

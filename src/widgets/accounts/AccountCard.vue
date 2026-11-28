@@ -31,8 +31,7 @@
 import { computed } from 'vue'
 import { BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
-import { getCurrencySymbol } from '@/utils/amountDisplay'
-import { useSettingsStore } from '@/stores/settings'
+import { useAmount } from '@/composables'
 import type { Account } from '@/types'
 
 const props = defineProps<{
@@ -45,6 +44,7 @@ defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { format } = useAmount()
 
 const accountTypeLabel = computed(() => {
   const map: Record<string, string> = {
@@ -58,12 +58,8 @@ const accountTypeLabel = computed(() => {
   return map[props.account.type] || props.account.type
 })
 
-const settingsStore = useSettingsStore()
-
 const formatNumber = (num: number): string => {
-  if (settingsStore.isHideAmounts) return '*****'
-  const symbol = getCurrencySymbol(props.account.currency)
-  return `${symbol}${new Intl.NumberFormat(settingsStore.numberFormat).format(Math.abs(num))}`
+  return format(num, { currency: props.account.currency })
 }
 </script>
 
