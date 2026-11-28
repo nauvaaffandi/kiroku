@@ -21,8 +21,8 @@ export function useSecureStorage() {
   const setSecure = async (key: string, value: string): Promise<boolean> => {
     console.log('[SecureStorage] set')
     try {
-      const { SecureStorage } = await getSecureStorage()
-      await SecureStorage.set({ key, value })
+      const { SecureStoragePlugin } = await getSecureStorage()
+      await SecureStoragePlugin.set({ key, value })
       return true
     } catch {
       console.log('[SecureStorage] set failed')
@@ -33,8 +33,8 @@ export function useSecureStorage() {
   const getSecure = async (key: string): Promise<string | null> => {
     console.log('[SecureStorage] get')
     try {
-      const { SecureStorage } = await getSecureStorage()
-      const result = await SecureStorage.get({ key })
+      const { SecureStoragePlugin } = await getSecureStorage()
+      const result = await SecureStoragePlugin.get({ key })
       return result?.value ?? null
     } catch {
       return null
@@ -44,8 +44,8 @@ export function useSecureStorage() {
   const removeSecure = async (key: string): Promise<boolean> => {
     console.log('[SecureStorage] remove')
     try {
-      const { SecureStorage } = await getSecureStorage()
-      await SecureStorage.remove({ key })
+      const { SecureStoragePlugin } = await getSecureStorage()
+      await SecureStoragePlugin.remove({ key })
       return true
     } catch {
       console.log('[SecureStorage] remove failed')
@@ -56,9 +56,9 @@ export function useSecureStorage() {
   const hasSecure = async (key: string): Promise<boolean> => {
     console.log('[SecureStorage] hasSecure')
     try {
-      const { SecureStorage } = await getSecureStorage()
-      const { keys } = await SecureStorage.keys()
-      return keys.includes(key)
+      const { SecureStoragePlugin } = await getSecureStorage()
+      const { value } = await SecureStoragePlugin.keys()
+      return value.includes(key)
     } catch {
       return false
     }
