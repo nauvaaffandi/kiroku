@@ -122,10 +122,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import AnalyticsIcon from '@/components/icons/AnalyticsIcon.vue'
-import { useAnalyticsNavigation } from '@/composables/useAnalyticsNavigation'
 import { useSidebarNav } from '@/composables/useSidebarNav'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
@@ -133,9 +132,43 @@ const props = defineProps<{ collapsed?: boolean }>()
 
 const subNavRef = ref<HTMLElement | null>(null)
 const route = useRoute()
-const {
-  isAnalyticsOpen, analyticsHeight, isAnalyticsActive, toggleAnalytics
-} = useAnalyticsNavigation(subNavRef)
+const isAnalyticsOpen = ref(false)
+const analyticsHeight = ref(0)
+const isAnalyticsActive = computed(() => route.path.startsWith('/analytics'))
+
+isAnalyticsOpen.value = isAnalyticsActive.value
+
+const updateHeight = () => {
+  if (subNavRef.value) {
+    analyticsHeight.value = subNavRef.value.scrollHeight
+  }
+}
+
+watch(isAnalyticsActive, (val) => {
+  if (val) {
+    isAnalyticsOpen.value = true
+  }
+})
+
+watch(isAnalyticsOpen, () => {
+  nextTick(() => {
+    updateHeight()
+  })
+})
+
+onMounted(() => {
+  if (isAnalyticsActive.value) {
+    isAnalyticsOpen.value = true
+  }
+  nextTick(() => {
+    updateHeight()
+  })
+})
+
+const toggleAnalytics = () => {
+  isAnalyticsOpen.value = !isAnalyticsOpen.value
+}
+
 const {
   mainNavItems, analyticsItems, goalsItems, section3NavItems, section4NavItems,
   isActive, closeMobileSidebar, t
