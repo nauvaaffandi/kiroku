@@ -1,8 +1,9 @@
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
 import { useUIStore } from '@/stores/ui'
+import { currencyRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import type { Theme, WeekStart } from '@/types'
-import { useCurrencies } from '@/composables/useCurrencies'
 
 export function useSettingsPage() {
   const settingsStore = useSettingsStore()
@@ -25,8 +26,29 @@ export function useSettingsPage() {
     settingsStore.isTotpEnabled ? 'danger' : 'primary'
   )
 
-  const { currencies, addCurrency } = useCurrencies()
+  const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
+  const currencies = ref<string[]>([])
+
+  const fetchCurrencies = async () => {
+    currencies.value = (await currencyRepo.findPicked()).map((c) => c.code)
+  }
+
+  const addCurrency = async (code: string): Promise<boolean> => {
+    try {
+      await currencyRepo.pick(code)
+      await fetchCurrencies()
+      return true
+    } catch (e) {
+      console.error('[useSettingsPage] addCurrency error', { code, error: e })
+      return false
+    }
+  }
+
   const currencyOptions = computed(() => currencies.value.map(c => ({ value: c, label: c })))
+
+  onMounted(() => {
+    fetchCurrencies()
+  })
 
   const themeOptions = [
     { value: 'system', label: 'System' },

@@ -36,14 +36,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, onMounted } from 'vue'
 import { BaseInput, BaseSelect } from '@/components/ui'
 import { useI18n } from '@/locales'
+import { currencyRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import type { AccountFilters } from '@/types'
-import { useCurrencies } from '@/composables/useCurrencies'
 
-const { currencies } = useCurrencies()
+const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
+const currencies = ref<string[]>([])
 const { t } = useI18n()
+
+const fetchCurrencies = async () => {
+  currencies.value = (await currencyRepo.findPicked()).map((c) => c.code)
+}
+
+onMounted(() => {
+  fetchCurrencies()
+})
 
 const currencyOptions = computed(() => currencies.value.map(c => ({ value: c, label: c })))
 

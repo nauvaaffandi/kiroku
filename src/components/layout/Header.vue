@@ -49,8 +49,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useSettingsStore } from '@/stores/settings'
 import { useI18n } from '@/locales'
-import { useCurrencies } from '@/composables/useCurrencies'
-import { notificationRepository } from '@/repository'
+import { notificationRepository, currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { Bell } from '@lucide/vue'
 
@@ -58,13 +57,19 @@ const route = useRoute()
 const router = useRouter()
 const settingsStore = useSettingsStore()
 const { t } = useI18n()
-const { currencies } = useCurrencies()
 
 const showMoreMenu = ref(false)
 const notifRepo = useRepositoryProxy(notificationRepository, 'notification')
+const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
+const currencies = ref<string[]>([])
 const unreadCount = ref(0)
 
+const fetchCurrencies = async () => {
+  currencies.value = (await currencyRepo.findPicked()).map((c) => c.code)
+}
+
 onMounted(async () => {
+  await fetchCurrencies()
   const rows = await notifRepo.findAll()
   unreadCount.value = rows.filter((n) => !n.deleted_at && !n.read_at).length
 })
