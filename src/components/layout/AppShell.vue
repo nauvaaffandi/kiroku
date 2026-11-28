@@ -32,9 +32,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch, onBeforeUnmount } from 'vue'
 import { useUIStore } from '@/stores/ui'
-import { useSidebarRailGesture } from '@/composables/useSidebarRailGesture'
+import { attachHorizontalSwipe } from '@/utils/swipeGesture'
 
 import Sidebar from './Sidebar.vue'
 import Header from './Header.vue'
@@ -43,7 +43,25 @@ import ToastContainer from '@/components/common/ToastContainer.vue'
 const uiStore = useUIStore()
 const railEl = ref<HTMLElement | null>(null)
 const sidebarWidth = computed(() => (uiStore.sidebarOpen ? 280 : 64))
-useSidebarRailGesture(railEl)
+
+let unbindSwipe: (() => void) | null = null
+
+watch(railEl, (el) => {
+  if (unbindSwipe) unbindSwipe()
+  unbindSwipe = null
+  if (el) {
+    unbindSwipe = attachHorizontalSwipe(el, {
+      holdMs: 100,
+      distancePx: 48,
+      onSwipeLeft: () => { if (uiStore.sidebarOpen) uiStore.toggleSidebar() },
+      onSwipeRight: () => { if (!uiStore.sidebarOpen) uiStore.toggleSidebar() },
+    })
+  }
+}, { immediate: true })
+
+onBeforeUnmount(() => {
+  if (unbindSwipe) unbindSwipe()
+})
 </script>
 
 <style scoped>
