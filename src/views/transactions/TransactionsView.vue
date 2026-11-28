@@ -1,9 +1,10 @@
 <template>
   <div class="transactions-page">
+    <ExportActions ref="exportRef" />
     <TransactionsHeader
       :loading="loading"
-      @export-csv="exportCSV"
-      @export-excel="exportExcel"
+      @export-csv="handleExportCsv"
+      @export-excel="handleExportExcel"
       @scan-receipt="openScanReceipt"
       @create="openCreateModal"
     />
@@ -51,11 +52,12 @@
 
 <script setup lang="ts">
 import { useI18n } from '@/locales'
-import { TransactionTable, TransactionFormModal, TransactionFilters, TransactionsHeader, TransactionsPagination, useTransactionsView, useExport } from '@/widgets/transactions'
+import { ref } from 'vue'
+import { TransactionTable, TransactionFormModal, TransactionFilters, TransactionsHeader, TransactionsPagination, ExportActions, useTransactionsView } from '@/widgets/transactions'
 import { BaseButton, BaseModal } from '@/components/ui'
 
 const { t } = useI18n()
-const { exportCSV, exportExcel } = useExport()
+const exportRef = ref<any>(null)
 const {
   transactions, accounts, categories, currentPage, totalPages, loading,
   showFormModal, editingTransaction, showDeleteConfirm, initialDateTime, localFilters,
@@ -63,6 +65,14 @@ const {
   openCreateModal, openScanReceipt, closeDeleteConfirm, executeDelete,
   handleFormSubmit, prevPage, nextPage
 } = useTransactionsView()
+
+const handleExportCsv = async () => {
+  await exportRef.value!.exportCsv()
+}
+
+const handleExportExcel = async () => {
+  await exportRef.value!.exportExcel()
+}
 </script>
 
 <style scoped>
