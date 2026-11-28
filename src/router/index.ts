@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { titleMiddleware } from './middleware/title'
 import DashboardView from '@/views/misc/DashboardView.vue'
 import NotFoundView from '@/views/404.vue'
 import NotificationsView from '@/views/notifications/NotificationsView.vue'
@@ -26,7 +27,8 @@ const router = createRouter({
     {
       path: '/',
       name: 'Dashboard',
-      component: DashboardView
+      component: DashboardView,
+      meta: { title: 'dashboard.title' }
     },
     {
       path: '/dashboard',
@@ -35,99 +37,122 @@ const router = createRouter({
     {
       path: '/notifications',
       name: 'Notifications',
-      component: NotificationsView
+      component: NotificationsView,
+      meta: { title: 'notifications.title' }
     },
     {
       path: '/transactions',
       name: 'Transactions',
-      component: TransactionsView
+      component: TransactionsView,
+      meta: { title: 'transactions.title' }
     },
     {
       path: '/transactions/scan',
       name: 'ScanReceipt',
-      component: ScanReceiptView
+      component: ScanReceiptView,
+      meta: { title: 'nav.scanReceipt' }
     },
     {
       path: '/budgets',
       name: 'Budgets',
-      component: BudgetsView
+      component: BudgetsView,
+      meta: { title: 'budgets.title' }
     },
     {
       path: '/accounts',
       name: 'Accounts',
-      component: AccountsView
+      component: AccountsView,
+      meta: { title: 'accounts.title' }
     },
     {
       path: '/categories',
       name: 'Categories',
-      component: CategoriesView
+      component: CategoriesView,
+      meta: { title: 'categories.title' }
     },
     {
       path: '/categories/sub/:parentName',
       name: 'SubCategories',
-      component: SubCategoriesView
+      component: SubCategoriesView,
+      meta: { title: 'nav.subCategories' }
     },
     {
       path: '/scheduled',
       name: 'Scheduled',
-      component: ScheduledView
+      component: ScheduledView,
+      meta: { title: 'scheduled.title' }
     },
     {
       path: '/reports',
       name: 'Reports',
-      component: ReportsView
+      component: ReportsView,
+      meta: { title: 'reports.title' }
     },
     {
       path: '/settings',
       name: 'Settings',
-      component: SettingsView
+      component: SettingsView,
+      meta: { title: 'settings.title' }
     },
     {
       path: '/about',
       name: 'About',
-      component: AboutView
+      component: AboutView,
+      meta: { title: 'about.title' }
     },
     {
       path: '/labels',
       name: 'Labels',
-      component: LabelsView
+      component: LabelsView,
+      meta: { title: 'labels.title' }
     },
     {
       path: '/calendar',
       name: 'Calendar',
-      component: CalendarView
+      component: CalendarView,
+      meta: { title: 'nav.calendar' }
     },
     {
       path: '/analytics/balance',
       name: 'AnalyticsBalance',
-      component: AnalyticsBalance
+      component: AnalyticsBalance,
+      meta: { title: 'balanceAnalytics.title' }
     },
     {
       path: '/analytics/outlook',
       name: 'AnalyticsOutlook',
-      component: AnalyticsOutlook
+      component: AnalyticsOutlook,
+      meta: { title: 'outlook.title' }
     },
     {
       path: '/analytics/cashflow',
       name: 'AnalyticsCashflow',
-      component: AnalyticsCashflow
+      component: AnalyticsCashflow,
+      meta: { title: 'analytics.cashflow.title' }
     },
     {
       path: '/analytics/spending',
       name: 'AnalyticsSpending',
-      component: AnalyticsSpending
+      component: AnalyticsSpending,
+      meta: { title: 'analytics.spending.title' }
     },
     {
       path: '/goals',
       name: 'Goals',
-      component: GoalsView
+      component: GoalsView,
+      meta: { title: 'goals.title' }
     },
     {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
-      component: NotFoundView
+      component: NotFoundView,
+      meta: { title: 'notFound.title' }
     }
   ]
+})
+
+router.beforeEach((to) => {
+  titleMiddleware(to)
 })
 
 export default router
