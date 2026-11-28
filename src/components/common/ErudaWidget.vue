@@ -6,7 +6,7 @@
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  if (String(import.meta.env.VITE_USE_ERUDA).toLowerCase() === 'true') {
+  if (import.meta.env.VITE_DEV === 'true') {
     const script = document.createElement('script')
     script.src = 'https://cdn.jsdelivr.net/npm/eruda'
     script.onload = () => {
