@@ -1,6 +1,14 @@
 <template>
   <div class="table-container">
-    <table class="data-table">
+    <EmptyState
+      v-if="loading"
+      :message="t('common.loading')"
+    />
+    <EmptyState
+      v-else-if="transactions.length === 0"
+      :message="t('transactions.noTransactions')"
+    />
+    <table v-else class="data-table">
       <thead>
         <tr>
           <th class="cell-date-head">{{ t('transactions.columnDate') }}</th>
@@ -14,21 +22,13 @@
         </tr>
       </thead>
       <tbody>
-        <template v-if="transactions.length > 0">
-          <TransactionRow
-            v-for="tx in transactions"
-            :key="tx.id"
-            :transaction="tx"
-            @edit="$emit('edit', $event)"
-            @delete="$emit('delete', $event)"
-          />
-        </template>
-        <tr v-else-if="loading">
-          <td colspan="8" class="td-empty">{{ t('common.loading') }}</td>
-        </tr>
-        <tr v-else>
-          <td colspan="8" class="td-empty">{{ t('transactions.noTransactions') }}</td>
-        </tr>
+        <TransactionRow
+          v-for="tx in transactions"
+          :key="tx.id"
+          :transaction="tx"
+          @edit="$emit('edit', $event)"
+          @delete="$emit('delete', $event)"
+        />
       </tbody>
     </table>
   </div>
@@ -36,6 +36,7 @@
 
 <script setup lang="ts">
 import TransactionRow from './TransactionRow.vue'
+import { EmptyState } from '@/components/ui'
 import { useI18n } from '@/locales'
 import type { Transaction } from '@/types'
 
@@ -89,9 +90,5 @@ const { t } = useI18n()
 .cell-amount-head,
 .cell-actions-head {
   @apply text-right;
-}
-
-.td-empty {
-  @apply text-center py-8 text-[var(--text-muted)];
 }
 </style>

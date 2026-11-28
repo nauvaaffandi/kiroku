@@ -1,14 +1,17 @@
 <template>
   <div class="empty-state">
+    <slot name="icon" v-if="$slots.icon" class="empty-icon" />
     <p class="empty-state-message">{{ message }}</p>
-    <button
-      v-if="action"
-      type="button"
-      class="empty-state-action"
-      @click="$emit('action')"
-    >
-      {{ action }}
-    </button>
+    <slot name="action" v-if="$slots.action" class="empty-state-action-slot">
+      <button
+        v-else
+        type="button"
+        class="empty-state-action"
+        @click="$emit('action')"
+      >
+        {{ action }}
+      </button>
+    </slot>
   </div>
 </template>
 
@@ -48,6 +51,10 @@ defineEmits<{
 
 .empty-state-action:hover {
   background-color: var(--accent-hover);
+}
+
+.empty-icon {
+  @apply mb-4 opacity-50 mx-auto;
 }
 
 .empty-state-action:focus-visible {

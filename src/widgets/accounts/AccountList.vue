@@ -1,13 +1,18 @@
 <template>
   <div class="accounts-list">
-    <div v-if="accounts.length === 0" class="empty-state">
-      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
-        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-        <line x1="2" y1="10" x2="22" y2="10"></line>
-      </svg>
-      <p>{{ t('dashboard.noAccounts') }}</p>
-      <BaseButton @click="$emit('create')">{{ t('accounts.addAccount') }}</BaseButton>
-    </div>
+    <EmptyState
+      v-if="accounts.length === 0"
+      :message="t('dashboard.noAccounts')"
+      :action="t('accounts.addAccount')"
+      @action="$emit('create')"
+    >
+      <template #icon>
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+      </template>
+    </EmptyState>
 
     <div v-else class="accounts-grid">
       <AccountCard
@@ -22,8 +27,8 @@
 </template>
 
 <script setup lang="ts">
-import { BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
+import { EmptyState } from '@/components/ui'
 import AccountCard from './AccountCard.vue'
 import type { Account } from '@/types'
 
@@ -46,21 +51,5 @@ const { t } = useI18n()
 .accounts-grid {
   @apply grid gap-4;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-}
-
-.empty-state {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  color: var(--text-muted);
-  border-radius: var(--radius-lg);
-  @apply text-center py-12 px-6;
-}
-
-.empty-icon {
-  @apply mb-4 opacity-50;
-}
-
-.empty-state p {
-  @apply mb-4;
 }
 </style>

@@ -26,17 +26,22 @@
         </div>
       </div>
     </div>
-    <div v-else class="empty-state">
-      <p class="empty-title">{{ t('dashboard.noTransactions') }}</p>
-      <router-link to="/transactions?create=true" class="btn-add-transaction">
-        {{ t('common.addTransaction') }}
-      </router-link>
-    </div>
+    <EmptyState
+      v-else
+      :message="t('dashboard.noTransactions')"
+    >
+      <template #action>
+        <router-link to="/transactions?create=true" class="btn-add-transaction">
+          {{ t('common.addTransaction') }}
+        </router-link>
+      </template>
+    </EmptyState>
   </section>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from '@/locales'
+import { EmptyState } from '@/components/ui'
 import { useCategoryName } from '@/utils/categoryName'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
 import { useSettingsStore } from '@/stores/settings'
