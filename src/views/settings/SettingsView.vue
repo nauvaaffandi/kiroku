@@ -21,29 +21,102 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
-import { useSettingsPage } from '@/composables/useSettingsPage'
+import { useUIStore } from '@/stores/ui'
 import { useSettingsData } from '@/composables/useSettingsData'
-import type { WeekStart } from '@/types'
+import { currencyRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
+import type { Theme, WeekStart } from '@/types'
 import SettingsThemeSection from '@/views/settings/SettingsThemeSection.vue'
 import SettingsCurrencyLanguageSection from '@/views/settings/SettingsCurrencyLanguageSection.vue'
 import SettingsDataSection from '@/views/settings/SettingsDataSection.vue'
 import SettingsOCRAISection from '@/views/settings/SettingsOCRAISection.vue'
 
 const settingsStore = useSettingsStore()
+const uiStore = useUIStore()
 const { t } = useI18n()
-const {
-  theme, weekStartStr, newCurrencyCode, currencyOptions, themeOptions,
-  dateFormatOptions, numberFormatOptions, weekStartOptions, handleAddCurrency, onThemeChange,
-} = useSettingsPage()
-const { createBackup, confirmClearData } = useSettingsData()
+
+const theme = computed<Theme>({
+  get: () => settingsStore.theme,
+  set: (val: Theme) => settingsStore.setSetting('theme', val)
+})
 
 const settings = settingsStore.settings
 
+const weekStartStr = computed<string>({
+  get: () => String(settings.week_start ?? 1),
+  set: (val: string) => settingsStore.setSetting('week_start', parseInt(val, 10) as WeekStart)
+})
+
+const newCurrencyCode = ref('')
+
+const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
+const currencies = ref<string[]>([])
+
+const fetchCurrencies = async () => {
+  currencies.value = (await currencyRepo.findPicked()).map((c) => c.code)
+}
+
+const addCurrency = async (code: string): Promise<boolean> => {
+  try {
+    await currencyRepo.pick(code)
+    await fetchCurrencies()
+    return true
+  } catch (e) {
+    console.error('[SettingsView] addCurrency error', { code, error: e })
+    return false
+  }
+}
+
+const currencyOptions = computed(() => currencies.value.map(c => ({ value: c, label: c })))
+
+const themeOptions = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' }
+]
+
+const dateFormatOptions = [
+  { value: 'YYYY-MM-DD', label: 'YYYY-MM-DD' },
+  { value: 'DD/MM/YYYY', label: 'DD/MM/YYYY' },
+  { value: 'MM/DD/YYYY', label: 'MM/DD/YYYY' },
+  { value: 'YYYY年M月D日', label: 'YYYY年M月D日 (Japanese)' }
+]
+
+const numberFormatOptions = [
+  { value: 'ja-JP', label: 'Japanese (1,234,567)' },
+  { value: 'en-US', label: 'US English (1,234,567)' },
+  { value: 'en-GB', label: 'UK English (1,234,567)' },
+  { value: 'de-DE', label: 'German (1.234.567)' }
+]
+
+const weekStartOptions = [
+  { value: '0', label: 'Sunday' },
+  { value: '1', label: 'Monday' },
+  { value: '6', label: 'Saturday' }
+]
+
+const handleAddCurrency = async () => {
+  const code = newCurrencyCode.value.trim().toUpperCase()
+  if (!code) return
+  const success = await addCurrency(code)
+  if (success) {
+    uiStore.success(`Currency ${code} added`)
+    newCurrencyCode.value = ''
+  } else {
+    uiStore.error('Failed to add currency')
+  }
+}
+
+const onThemeChange = async (value: string) => settingsStore.setSetting('theme', value as Theme)
+
+const { createBackup, confirmClearData } = useSettingsData()
+
 onMounted(async () => {
   settingsStore.fetchSettings()
+  await fetchCurrencies()
 })
 </script>
 
