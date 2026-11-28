@@ -58,10 +58,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { computed } from 'vue'
 import { BaseModal, BaseInput, BaseButton } from '@/components/ui'
 import ColorPalette from '@/components/ui/ColorPalette.vue'
 import { useI18n } from '@/locales'
+import { useFormModal } from '@/composables'
 import type { Label, CreateLabelRequest } from '@/types'
 
 interface Props {
@@ -76,40 +77,18 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const isOpen = ref(props.modelValue)
 const isEditing = computed(() => !!props.label)
 
-const formData = ref({
-  name: '',
-  color: '#6366f1',
-  icon: '',
-  description: ''
-})
-
-watch(() => props.modelValue, (val) => {
-  isOpen.value = val
-  if (val) {
-    if (props.label) {
-      formData.value = {
-        name: props.label.name,
-        color: props.label.color || '#6366f1',
-        icon: props.label.icon || '',
-        description: props.label.description || ''
-      }
-    } else {
-      formData.value = {
-        name: '',
-        color: '#6366f1',
-        icon: '',
-        description: ''
-      }
-    }
-  }
-})
-
-watch(isOpen, (val) => {
-  emit('update:modelValue', val)
-})
+const { isOpen, formData } = useFormModal(
+  props.modelValue,
+  () => ({
+    name: props.label?.name ?? '',
+    color: props.label?.color ?? '#6366f1',
+    icon: props.label?.icon ?? '',
+    description: props.label?.description ?? ''
+  }),
+  emit
+)
 
 const handleSubmit = () => {
   if (!formData.value.name.trim()) return
@@ -117,39 +96,3 @@ const handleSubmit = () => {
   isOpen.value = false
 }
 </script>
-
-<style scoped>
-@reference "tailwindcss";
-
-.label-form {
-  @apply flex flex-col gap-4;
-}
-
-.form-group {
-  @apply flex flex-col gap-1.5;
-}
-
-.form-row {
-  @apply grid grid-cols-2 gap-4;
-}
-
-.form-label {
-  @apply text-sm font-medium;
-  color: var(--text-primary);
-}
-
-.color-picker-wrap {
-  @apply flex items-center gap-2;
-}
-
-.color-input {
-  @apply w-10 h-10 p-0 border rounded cursor-pointer;
-  border-color: var(--border-primary);
-  background-color: transparent;
-}
-
-.modal-actions {
-  @apply flex justify-end gap-3 mt-4 pt-4 border-t;
-  border-color: var(--border-primary);
-}
-</style>

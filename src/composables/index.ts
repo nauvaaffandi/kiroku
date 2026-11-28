@@ -1,3 +1,5 @@
 export { useSecureStorage } from './useSecureStorage'
 export { useRepositoryProxy } from './useRepositoryProxy'
 export { useAmount } from './useAmount'
+export { useFilters, type FilterField } from './useFilters'
+export { useFormModal } from './useFormModal'

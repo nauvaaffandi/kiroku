@@ -138,9 +138,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed, withDefaults } from 'vue'
+import { computed, withDefaults } from 'vue'
 import { BaseModal, BaseInput, BaseSelect, BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
+import { useFormModal } from '@/composables'
 import type { ScheduledTransaction, ScheduledType, ScheduledFrequency, Account, Category } from '@/types'
 
 interface Props {
@@ -164,7 +165,6 @@ const { t } = useI18n()
 const accounts = computed(() => props.accounts ?? [])
 const categories = computed(() => props.categories ?? [])
 
-const isOpen = ref(props.modelValue)
 const isEditing = computed(() => !!props.scheduled)
 
 interface FormData {
@@ -183,23 +183,44 @@ interface FormData {
   active: boolean
 }
 
-const defaultForm = (): FormData => ({
-  name: '',
-  type: 'expense',
-  frequency: 'monthly',
-  start_date: new Date().toISOString().split('T')[0],
-  end_date: '',
-  cron_expression: '',
-  amount: '0',
-  currency: 'JPY',
-  from_account_id: '',
-  to_account_id: '',
-  category_id: '',
-  description: '',
-  active: true
-})
-
-const formData = ref<FormData>(defaultForm())
+const { isOpen, formData } = useFormModal<FormData>(
+  props.modelValue,
+  () => {
+    if (props.scheduled) {
+      return {
+        name: props.scheduled.name,
+        type: props.scheduled.type,
+        frequency: props.scheduled.frequency,
+        start_date: props.scheduled.start_date,
+        end_date: props.scheduled.end_date || '',
+        cron_expression: props.scheduled.cron_expression || '',
+        amount: String(props.scheduled.amount),
+        currency: props.scheduled.currency,
+        from_account_id: props.scheduled.from_account_id || '',
+        to_account_id: props.scheduled.to_account_id || '',
+        category_id: props.scheduled.category_id || '',
+        description: props.scheduled.description || '',
+        active: props.scheduled.active
+      }
+    }
+    return {
+      name: '',
+      type: 'expense',
+      frequency: 'monthly',
+      start_date: new Date().toISOString().split('T')[0],
+      end_date: '',
+      cron_expression: '',
+      amount: '0',
+      currency: 'JPY',
+      from_account_id: '',
+      to_account_id: '',
+      category_id: '',
+      description: '',
+      active: true
+    }
+  },
+  emit
+)
 
 const typeOptions = [
   { value: 'income', label: 'Income' },
@@ -223,39 +244,6 @@ const categoryOptions = computed(() =>
   categories.value.map((c) => ({ value: c.id, label: c.name }))
 )
 
-watch(() => props.modelValue, (val) => {
-  isOpen.value = val
-  if (val && props.scheduled) {
-    formData.value = {
-      name: props.scheduled.name,
-      type: props.scheduled.type,
-      frequency: props.scheduled.frequency,
-      start_date: props.scheduled.start_date,
-      end_date: props.scheduled.end_date || '',
-      cron_expression: props.scheduled.cron_expression || '',
-      amount: String(props.scheduled.amount),
-      currency: props.scheduled.currency,
-      from_account_id: props.scheduled.from_account_id || '',
-      to_account_id: props.scheduled.to_account_id || '',
-      category_id: props.scheduled.category_id || '',
-      description: props.scheduled.description || '',
-      active: props.scheduled.active
-    }
-  } else if (val) {
-    formData.value = defaultForm()
-  }
-})
-
-watch(isOpen, (val) => {
-  emit('update:modelValue', val)
-})
-
-watch(() => formData.value.frequency, (newFreq) => {
-  if (newFreq !== 'custom') {
-    formData.value.cron_expression = ''
-  }
-})
-
 const handleSubmit = () => {
   emit('submit', {
     ...formData.value,
@@ -269,15 +257,3 @@ const handleSubmit = () => {
   isOpen.value = false
 }
 </script>
-
-<style scoped>
-@reference "tailwindcss";
-.scheduled-form { @apply flex flex-col gap-5; }
-.form-row { @apply grid grid-cols-2 gap-4; }
-.form-group { @apply flex flex-col gap-1.5; }
-.form-checkbox { @apply flex-row items-center; }
-.form-checkbox .form-label { @apply mb-0; }
-.form-checkbox-input { accent-color: var(--accent); @apply w-4 h-4; }
-.form-label { color: var(--text-primary); @apply text-[0.8125rem] font-medium; }
-.modal-actions { @apply flex justify-end gap-3 mt-4; }
-</style>

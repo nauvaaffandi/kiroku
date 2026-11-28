@@ -1,29 +1,21 @@
 <template>
-  <div class="filters-bar">
-    <div class="filter-group">
-      <BaseInput
-        v-model="localFilters.q"
-        type="search"
-        :placeholder="t('common.search')"
-        @input="emitSearch"
-      />
-    </div>
-    <div class="filter-group">
-      <BaseSelect
-        v-model="localFilters.archived"
-        :options="archivedOptions"
-        :placeholder="t('common.status')"
-        @change="emitChange"
-      />
-    </div>
-  </div>
+  <FilterBar
+    v-model="modelValue"
+    :fields="fields"
+    @update:modelValue="$emit('update:modelValue', $event)"
+    @change="$emit('change')"
+    @search="$emit('search', $event)"
+  />
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { BaseInput, BaseSelect } from '@/components/ui'
+import { computed } from 'vue'
+import { FilterBar } from '@/components/ui'
 import { useI18n } from '@/locales'
 import type { CategoryFilters } from '@/types'
+import type { FilterField } from '@/composables/useFilters'
+
+const { t } = useI18n()
 
 interface Props {
   modelValue: CategoryFilters
@@ -31,44 +23,24 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const emit = defineEmits<{
+
+defineEmits<{
   'update:modelValue': [value: CategoryFilters]
   change: []
   search: [value: string]
 }>()
 
-const { t } = useI18n()
-
-const localFilters = ref<CategoryFilters>({ ...props.modelValue })
-
-watch(() => props.modelValue, (newVal) => {
-  localFilters.value = { ...newVal }
-}, { deep: true })
-
-const archivedOptions = [
-  { value: '', label: t('common.all') },
-  { value: 'false', label: t('categories.filterActive') || 'Active' },
-  { value: 'true', label: t('categories.filterArchived') || 'Archived' }
-]
-
-const emitChange = () => {
-  emit('update:modelValue', { ...localFilters.value })
-  emit('change')
-}
-
-const emitSearch = (event: Event) => {
-  const target = event.target as HTMLInputElement
-  emit('search', target.value)
-}
+const fields = computed<FilterField[]>(() => [
+  { key: 'q', type: 'search', placeholder: t('common.search') },
+  {
+    key: 'archived',
+    type: 'select',
+    options: [
+      { value: '', label: t('common.all') },
+      { value: 'false', label: t('categories.filterActive') || 'Active' },
+      { value: 'true', label: t('categories.filterArchived') || 'Archived' }
+    ],
+    placeholder: t('common.status')
+  }
+])
 </script>
-
-<style scoped>
-@reference "tailwindcss";
-.filters-bar {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  @apply grid gap-4 mb-6 p-4 rounded-2xl;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-.filter-group { @apply flex flex-col; }
-</style>

@@ -80,10 +80,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { computed, withDefaults } from 'vue'
 import { BaseModal, BaseInput, BaseSelect, BaseButton } from '@/components/ui'
 import ColorPalette from '@/components/ui/ColorPalette.vue'
 import { useI18n } from '@/locales'
+import { useFormModal } from '@/composables'
 import type { Account, AccountType } from '@/types'
 
 interface Props {
@@ -91,15 +92,13 @@ interface Props {
   account?: Account | null
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {})
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
   submit: [data: Partial<Account>]
 }>()
 
 const { t } = useI18n()
-
-const isOpen = ref(props.modelValue)
 const isEditing = computed(() => !!props.account)
 
 interface FormData {
@@ -112,17 +111,32 @@ interface FormData {
   archived: boolean
 }
 
-const defaultForm = (): FormData => ({
-  name: '',
-  type: 'checking',
-  currency: 'JPY',
-  icon: '',
-  color: '#2563eb',
-  balance: '0',
-  archived: false
-})
-
-const formData = ref<FormData>(defaultForm())
+const { isOpen, formData } = useFormModal<FormData>(
+  props.modelValue,
+  () => {
+    if (props.account) {
+      return {
+        name: props.account.name,
+        type: props.account.type,
+        currency: props.account.currency,
+        icon: props.account.icon || '',
+        color: props.account.color || '#2563eb',
+        balance: String(props.account.balance || 0),
+        archived: props.account.archived || false
+      }
+    }
+    return {
+      name: '',
+      type: 'checking',
+      currency: 'JPY',
+      icon: '',
+      color: '#2563eb',
+      balance: '0',
+      archived: false
+    }
+  },
+  emit
+)
 
 const typeOptions = computed(() => [
   { value: 'cash', label: t('accounts.typeCash') },
@@ -132,27 +146,6 @@ const typeOptions = computed(() => [
   { value: 'investment', label: t('accounts.typeInvestment') },
   { value: 'other', label: t('accounts.typeOther') }
 ])
-
-watch(() => props.modelValue, (val) => {
-  isOpen.value = val
-  if (val && props.account) {
-    formData.value = {
-      name: props.account.name,
-      type: props.account.type,
-      currency: props.account.currency,
-      icon: props.account.icon || '',
-      color: props.account.color || '#2563eb',
-      balance: String(props.account.balance || 0),
-      archived: props.account.archived || false
-    }
-  } else if (val) {
-    formData.value = defaultForm()
-  }
-})
-
-watch(isOpen, (val) => {
-  emit('update:modelValue', val)
-})
 
 const handleSubmit = () => {
   emit('submit', {
@@ -167,52 +160,3 @@ const handleSubmit = () => {
   isOpen.value = false
 }
 </script>
-
-<style scoped>
-@reference "tailwindcss";
-.account-form {
-  @apply flex flex-col gap-5;
-}
-
-.form-row {
-  @apply grid grid-cols-2 gap-4;
-}
-
-.form-group {
-  @apply flex flex-col gap-1.5;
-}
-
-.form-checkbox {
-  @apply flex-row items-center;
-}
-
-.form-checkbox .form-label {
-  @apply mb-0;
-}
-
-.form-checkbox-input {
-  accent-color: var(--accent);
-  @apply w-4 h-4;
-}
-
-.form-input {
-  color: var(--text-primary);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  @apply px-3 py-2 text-sm font-sans rounded transition-[border-color,box-shadow] duration-150 ease-in-out;
-}
-
-.form-input:focus {
-  @apply outline-none;
-  border-color: var(--accent);
-}
-
-.color-native {
-  @apply w-8 h-8 p-0 border-none cursor-pointer rounded-full;
-  background-color: transparent;
-}
-
-.modal-actions {
-  @apply flex justify-end gap-3 mt-4;
-}
-</style>

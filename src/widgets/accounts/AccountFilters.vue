@@ -1,47 +1,21 @@
 <template>
-  <div class="filters-bar">
-    <div class="filter-group">
-      <BaseInput
-        v-model="localFilters.q"
-        type="search"
-        :placeholder="t('accounts.searchPlaceholder')"
-        @input="emitSearch"
-      />
-    </div>
-    <div class="filter-group">
-      <BaseSelect
-        v-model="localFilters.type"
-        :options="typeOptions"
-        :placeholder="t('accounts.allTypes')"
-        @change="emitChange"
-      />
-    </div>
-    <div class="filter-group">
-      <BaseSelect
-        v-model="localFilters.currency"
-        :options="currencyOptions"
-        :placeholder="t('accounts.allCurrencies')"
-        @change="emitChange"
-      />
-    </div>
-    <div class="filter-group">
-      <BaseSelect
-        v-model="localFilters.archived"
-        :options="archivedOptions"
-        :placeholder="t('accounts.allStatus')"
-        @change="emitChange"
-      />
-    </div>
-  </div>
+  <FilterBar
+    v-model="modelValue"
+    :fields="fields"
+    @update:modelValue="$emit('update:modelValue', $event)"
+    @change="$emit('change')"
+    @search="$emit('search', $event)"
+  />
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed, onMounted } from 'vue'
-import { BaseInput, BaseSelect } from '@/components/ui'
+import { ref, computed, onMounted } from 'vue'
+import { FilterBar } from '@/components/ui'
 import { useI18n } from '@/locales'
 import { currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import type { AccountFilters } from '@/types'
+import type { FilterField } from '@/composables/useFilters'
 
 const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
 const currencies = ref<string[]>([])
@@ -63,54 +37,43 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const emit = defineEmits<{
+
+defineEmits<{
   'update:modelValue': [value: AccountFilters]
   change: []
   search: [value: string]
 }>()
 
-const localFilters = ref<AccountFilters>({ ...props.modelValue })
-
-watch(() => props.modelValue, (newVal) => {
-  localFilters.value = { ...newVal }
-}, { deep: true })
-
-const typeOptions = computed(() => [
-  { value: 'cash', label: t('accounts.typeCash') },
-  { value: 'bank', label: t('accounts.typeBank') },
-  { value: 'credit_card', label: t('accounts.typeCreditCard') },
-  { value: 'investment', label: t('accounts.typeInvestment') },
-  { value: 'ewallet', label: t('accounts.typeEWallet') },
-  { value: 'other', label: t('accounts.typeOther') }
+const fields = computed<FilterField[]>(() => [
+  { key: 'q', type: 'search', placeholder: t('accounts.searchPlaceholder') },
+  {
+    key: 'type',
+    type: 'select',
+    options: [
+      { value: 'cash', label: t('accounts.typeCash') },
+      { value: 'bank', label: t('accounts.typeBank') },
+      { value: 'credit_card', label: t('accounts.typeCreditCard') },
+      { value: 'investment', label: t('accounts.typeInvestment') },
+      { value: 'ewallet', label: t('accounts.typeEWallet') },
+      { value: 'other', label: t('accounts.typeOther') }
+    ],
+    placeholder: t('accounts.allTypes')
+  },
+  {
+    key: 'currency',
+    type: 'select',
+    options: currencyOptions.value,
+    placeholder: t('accounts.allCurrencies')
+  },
+  {
+    key: 'archived',
+    type: 'select',
+    options: [
+      { value: '', label: t('accounts.filterAll') },
+      { value: 'false', label: t('categories.filterActive') },
+      { value: 'true', label: t('accounts.archived') }
+    ],
+    placeholder: t('accounts.allStatus')
+  }
 ])
-
-const archivedOptions = computed(() => [
-  { value: '', label: t('accounts.filterAll') },
-  { value: 'false', label: t('categories.filterActive') },
-  { value: 'true', label: t('accounts.archived') }
-])
-
-const emitChange = () => {
-  emit('update:modelValue', { ...localFilters.value })
-  emit('change')
-}
-
-const emitSearch = (event: Event) => {
-  const target = event.target as HTMLInputElement
-  emit('search', target.value)
-}
 </script>
-
-<style scoped>
-@reference "tailwindcss";
-.filters-bar {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  @apply grid gap-4 mb-6 p-4 rounded-2xl;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-
-.filter-group {
-  @apply flex flex-col;
-}
-</style>
