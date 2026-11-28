@@ -32,13 +32,16 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from '@/locales'
 import { transactionRepository, categoryRepository } from '@/repository'
-import { useCategoriesStore } from '@/stores/categories'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import DateFilterBar from '@/components/common/DateFilterBar.vue'
 import SpendingByCategoryWidget from '@/widgets/analytics/SpendingByCategoryWidget.vue'
 import SpendingByLabelWidget from '@/widgets/analytics/SpendingByLabelWidget.vue'
 import SpendingByNatureWidget from '@/widgets/analytics/SpendingByNatureWidget.vue'
 
 const { t } = useI18n()
+
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
 
 const dateFrom = ref('')
 const dateTo = ref('')
@@ -69,16 +72,14 @@ async function fetchAll() {
 async function fetchSpendingByCategory() {
   categoryLoading.value = true
   try {
-    const categoriesStore = useCategoriesStore()
-    await categoriesStore.fetchCategories()
-    const allTransactions = await transactionRepository.findAll()
+    const categoryList = await catRepo.findAll()
+    const allTransactions = await txRepo.findAll()
     const expenses = allTransactions.filter((t) => t.type === 'expense')
-    const cats: any[] = (categoriesStore.categories as any)?.value ?? []
     const byCategory = new Map<string, any>()
     let totalExpense = 0
     for (const t of expenses) {
       const catId = t.category_id ?? 'uncategorized'
-      const cat = (cats as any[]).find((c: any) => c.id === catId) ?? { name: 'Uncategorized', icon: '', color: '' }
+      const cat = (categoryList as any[]).find((c: any) => c.id === catId) ?? { name: 'Uncategorized', icon: '', color: '' }
       const entry = byCategory.get(catId) ?? {
         name: cat.name,
         icon: cat.icon,
@@ -116,7 +117,7 @@ async function fetchSpendingByCategory() {
 async function fetchSpendingByLabel() {
   labelLoading.value = true
   try {
-    const allTransactions = await transactionRepository.findAll()
+    const allTransactions = await txRepo.findAll()
     const labelsMap = new Map<string, any>()
     let totalExpense = 0
     for (const t of allTransactions) {
@@ -156,8 +157,8 @@ async function fetchSpendingByLabel() {
 async function fetchSpendingByNature() {
   natureLoading.value = true
   try {
-    const categories = await categoryRepository.findAll()
-    const allTransactions = await transactionRepository.findAll()
+    const categories = await catRepo.findAll()
+    const allTransactions = await txRepo.findAll()
     const nature: Record<string, { amount: number; count: number }> = {
       must: { amount: 0, count: 0 },
       have: { amount: 0, count: 0 },

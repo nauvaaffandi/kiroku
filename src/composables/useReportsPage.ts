@@ -1,6 +1,6 @@
 import { ref, onMounted, computed, type Ref } from 'vue'
-import { useReportsStore } from '@/stores/reports'
-import { useAccountsStore } from '@/stores/accounts'
+import { transactionRepository, categoryRepository, accountRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useUIStore } from '@/stores/ui'
 import { useSettingsStore } from '@/stores/settings'
 import { useCurrencies } from '@/composables/useCurrencies'
@@ -13,11 +13,14 @@ import { CanvasRenderer } from 'echarts/renderers'
 
 echarts.use([BarChart, LineChart, TitleComponent, TooltipComponent, GridComponent, LegendComponent, CanvasRenderer])
 
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
+
 export function useReportsPage() {
-  const reportsStore = useReportsStore()
-  const accountsStore = useAccountsStore()
   const uiStore = useUIStore()
   const settingsStore = useSettingsStore()
+  const loading = ref(false)
 
   const spendingChart = ref<HTMLElement | null>(null)
   const trendChart = ref<HTMLElement | null>(null)
@@ -33,6 +36,7 @@ export function useReportsPage() {
   const spendingReport = ref({ period: '', groups: [] as any[] })
   const trendReport = ref({ series: [] as any[] })
   const totalAmount = computed(() => (spendingReport.value.groups ?? []).reduce((sum, g) => sum + g.amount, 0))
+  const accounts = ref<any[]>([])
 
   const formatDisplayNumber = (num: number, type?: 'income' | 'expense' | 'transfer') => {
     if (settingsStore.isHideAmounts) {
@@ -41,6 +45,69 @@ export function useReportsPage() {
       return `${symbol}*****`
     }
     return formatBaseNumber(num)
+  }
+
+  const getSpending = async (params: Record<string, string>): Promise<any> => {
+    loading.value = true
+    try {
+      const all = await txRepo.findAll()
+      const categories = await catRepo.findAll()
+      const byCategory = new Map<string, { category_name: string; category_icon: string; category_color: string; amount: number; count: number }>()
+      let totalExpense = 0
+      let totalIncome = 0
+      for (const t of all) {
+        if (t.type === 'income') totalIncome += t.amount
+        if (t.type !== 'expense') continue
+        const catId = t.category_id ?? 'uncategorized'
+        const cat = categories.find((c) => c.id === catId)
+        const entry = byCategory.get(catId) ?? {
+          category_name: cat?.name ?? 'Uncategorized',
+          category_icon: cat?.icon ?? '',
+          category_color: cat?.color ?? '',
+          amount: 0, count: 0
+        }
+        entry.amount += t.amount
+        entry.count += 1
+        byCategory.set(catId, entry)
+        totalExpense += t.amount
+      }
+      const groups = [...byCategory.entries()].map(([category_id, entry]) => ({
+        category_id, ...entry,
+        percentage: totalExpense ? (entry.amount / totalExpense) * 100 : 0,
+        children: []
+      }))
+      return { period: params.period ?? '', groups, total_income: totalIncome, total_expense: totalExpense, net: totalIncome - totalExpense }
+    } catch (e) {
+      console.error('Failed to compute spending report:', e)
+      return { period: params.period, groups: [], total_income: 0, total_expense: 0, net: 0 }
+    } finally {
+      loading.value = false
+    }
+  }
+
+  const getTrend = async (params: { months: number; account_id?: string; category_id?: string }): Promise<any> => {
+    loading.value = true
+    try {
+      const all = await txRepo.findAll()
+      const now = new Date()
+      const months: string[] = []
+      for (let i = params.months - 1; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1)
+        months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+      }
+      const series = months.map((period) => {
+        const inMonth = all.filter((t) => t.date_time.slice(0, 7) === period)
+        const income = inMonth.filter((t) => t.type === 'income').reduce((s, t) => s + t.amount, 0)
+        const expense = inMonth.filter((t) => t.type === 'expense').reduce((s, t) => s + t.amount, 0)
+        return { period, income, expense, net: income - expense }
+      })
+      return { series }
+    } catch (e) {
+      console.error('Failed to compute trend report:', e)
+      return { series: [] }
+    } finally {
+      loading.value = false
+    }
   }
 
   const updateSpendingChart = () => {
@@ -79,12 +146,12 @@ export function useReportsPage() {
   }
 
   const fetchSpending = async () => {
-    spendingReport.value = await reportsStore.getSpending(spendingParams.value)
+    spendingReport.value = await getSpending(spendingParams.value)
     updateSpendingChart()
   }
 
   const fetchTrend = async () => {
-    trendReport.value = await reportsStore.getTrend({ months: parseInt(trendParams.value.months) })
+    trendReport.value = await getTrend({ months: parseInt(trendParams.value.months) })
     updateTrendChart()
   }
 
@@ -114,7 +181,7 @@ export function useReportsPage() {
   const exportExcel = async () => {
     try {
       const params = { ...spendingParams.value, currency: selectedCurrency.value }
-      const response = await reportsStore.getSpending(params)
+      const response = await getSpending(params)
       const groups = Array.isArray(response.groups) ? response.groups : []
       const headers = ['Category', 'Amount', 'Count', '%']
       const sum = groups.reduce((s: number, g: any) => s + (g.amount || 0), 0)
@@ -130,7 +197,7 @@ export function useReportsPage() {
   }
 
   onMounted(async () => {
-    await accountsStore.fetchAccounts()
+    accounts.value = await acctRepo.findAll()
     const now = new Date()
     spendingParams.value.date_to = now.toISOString().split('T')[0]
     const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)
@@ -143,7 +210,7 @@ export function useReportsPage() {
   })
 
   return {
-    spendingParams, trendParams, accountsStore, spendingReport, trendReport,
+    spendingParams, trendParams, accounts: accounts, spendingReport, trendReport,
     totalAmount, formatDisplayNumber, fetchSpending, fetchTrend, exportCSV, exportExcel,
     currencies, selectedCurrency, spendingChart, trendChart
   }

@@ -14,8 +14,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import { useI18n } from '@/locales'
-import { useCategoriesStore } from '@/stores/categories'
-import { useTransactionsStore } from '@/stores/transactions'
+import { transactionRepository, categoryRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useSettingsStore } from '@/stores/settings'
 import { useCategoryName } from '@/utils/categoryName'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
@@ -28,14 +28,17 @@ echarts.use([BarChart, LineChart, TitleComponent, TooltipComponent, GridComponen
 
 const { t } = useI18n()
 const { translate } = useCategoryName()
-const categoriesStore = useCategoriesStore()
-const transactionsStore = useTransactionsStore()
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const settingsStore = useSettingsStore()
 
 const spendingChart = ref<HTMLElement | null>(null)
 const trendChart = ref<HTMLElement | null>(null)
 let spendingChartInstance: echarts.ECharts | null = null
 let trendChartInstance: echarts.ECharts | null = null
+
+const categories = ref<any[]>([])
+const transactions = ref<any[]>([])
 
 const numberFormat = computed(() => settingsStore.numberFormat)
 const formatCurrency = (num: number) => {
@@ -49,17 +52,17 @@ const prefersReducedMotion = (): boolean => {
 
 const initCharts = () => {
   console.log('[DashboardCharts] initializing charts', {
-    categoryCount: categoriesStore.categories.length,
-    transactionCount: transactionsStore.transactions?.length
+    categoryCount: categories.value.length,
+    transactionCount: transactions.value?.length
   })
 
   const reducedMotion = prefersReducedMotion()
 
-  if (spendingChart.value && categoriesStore.categories.length > 0) {
+  if (spendingChart.value && categories.value.length > 0) {
     spendingChartInstance = echarts.init(spendingChart.value)
-    const expenseCats = categoriesStore.categories.slice(0, 8)
+    const expenseCats = categories.value.slice(0, 8)
     const data = expenseCats.map(c => {
-      const total = (transactionsStore.transactions || []).filter(t => t.category_id === c.id).reduce((sum, t) => sum + t.amount, 0)
+      const total = (transactions.value || []).filter(t => t.category_id === c.id).reduce((sum, t) => sum + t.amount, 0)
       return { name: translate(c), value: total, color: c.color || getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() }
     }).sort((a, b) => b.value - a.value)
 
@@ -117,7 +120,11 @@ const handleResize = () => {
   trendChartInstance?.resize()
 }
 
-onMounted(() => {
+onMounted(async () => {
+  [categories.value, transactions.value] = await Promise.all([
+    catRepo.findAll(),
+    txRepo.findAll()
+  ])
   initCharts()
   window.addEventListener('resize', handleResize)
 })

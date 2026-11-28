@@ -3,10 +3,10 @@
     <header class="page-header">
       <h1>{{ t('notifications.title') }}</h1>
       <div class="header-actions">
-        <button class="action-button" :disabled="store.unreadCount === 0" @click="store.markAllAsRead">
+        <button class="action-button" :disabled="unreadCount === 0" @click="markAllAsRead">
           {{ t('notifications.markAllRead') }}
         </button>
-        <button class="action-button" @click="store.clearRead">
+        <button class="action-button" @click="clearRead">
           {{ t('notifications.clearRead') }}
         </button>
       </div>
@@ -24,10 +24,10 @@
       <button class="filter-button" :class="{ active: unreadOnly }" @click="setFilter(true)">{{ t('notifications.unread') }}</button>
     </nav>
 
-    <div v-if="store.loading" class="empty-state">{{ t('common.loading') }}</div>
-    <div v-else-if="store.notifications.length === 0" class="empty-state">{{ t('notifications.empty') }}</div>
+    <div v-if="loading" class="empty-state">{{ t('common.loading') }}</div>
+    <div v-else-if="notifications.length === 0" class="empty-state">{{ t('notifications.empty') }}</div>
     <ul v-else class="notification-list">
-      <li v-for="item in store.notifications" :key="item.id" class="notification-row" :class="{ unread: !item.read_at }">
+      <li v-for="item in notifications" :key="item.id" class="notification-row" :class="{ unread: !item.read_at }">
         <button class="notification-main" @click="openNotification(item)">
           <component :is="iconFor(item.type)" class="type-icon" aria-hidden="true" />
           <span class="notification-content">
@@ -36,7 +36,7 @@
             <time class="notification-time" :datetime="item.created_at">{{ dayjs(item.created_at).fromNow() }}</time>
           </span>
         </button>
-        <button class="delete-button" :aria-label="t('notifications.delete')" @click="store.remove(item.id)">
+        <button class="delete-button" :aria-label="t('notifications.delete')" @click="remove(item.id)">
           <Trash2 :size="18" aria-hidden="true" />
         </button>
       </li>
@@ -48,8 +48,8 @@
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from '@/locales'
-import { useNotificationStore } from '@/stores/notifications'
-import { usePushStore } from '@/stores/push'
+import { notificationRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import type { NotificationItem } from '@/types'
 import { Bell, AlertCircle, Info, CheckCircle, Trash2 } from '@lucide/vue'
 import dayjs from 'dayjs'
@@ -57,15 +57,89 @@ import relativeTime from 'dayjs/plugin/relativeTime'
 
 dayjs.extend(relativeTime)
 
+// Push is a stub (offline-first, no server). All values default to unsupported/unsubscribed.
+const push = {
+  supported: false,
+  isSupported: false,
+  isSubscribed: false,
+  loading: false,
+  subscribe: async () => false,
+  unsubscribe: async () => false,
+  checkSupport: () => {},
+  initializePush: async () => {},
+  stopPolling: () => {}
+}
+
+const notifRepo = useRepositoryProxy(notificationRepository, 'notification')
 const { t } = useI18n()
 const router = useRouter()
-const store = useNotificationStore()
-const push = usePushStore()
+
+const notifications = ref<any[]>([])
+const unreadCount = ref(0)
+const loading = ref(false)
 const unreadOnly = ref(false)
+
+const loadNotifications = async (unreadOnlyFlag = false) => {
+  loading.value = true
+  try {
+    const rows = await notifRepo.findAll()
+    let list = rows.filter((n) => !n.deleted_at)
+    if (unreadOnlyFlag) list = list.filter((n) => !n.read_at)
+    notifications.value = list
+    unreadCount.value = list.filter((n) => !n.read_at).length
+  } finally {
+    loading.value = false
+  }
+}
+
+const loadUnreadCount = async () => {
+  try {
+    const rows = await notifRepo.findAll()
+    unreadCount.value = rows.filter((n) => !n.deleted_at && !n.read_at).length
+  } catch {
+    // Silently fail — badge is best-effort
+  }
+}
+
+const markAsRead = async (id: string) => {
+  const item = await notifRepo.findById(id)
+  if (item) {
+    const now = new Date().toISOString()
+    await notifRepo.update(id, { ...item, read_at: now, updated_at: now })
+  }
+  await loadNotifications()
+}
+
+const markAllAsRead = async () => {
+  const now = new Date().toISOString()
+  const rows = await notifRepo.findAll()
+  for (const n of rows) {
+    if (!n.read_at) {
+      await notifRepo.update(n.id, { ...n, read_at: now, updated_at: now })
+    }
+  }
+  await loadNotifications()
+}
+
+const remove = async (id: string) => {
+  const now = new Date().toISOString()
+  const item = await notifRepo.findById(id)
+  if (item) await notifRepo.update(id, { ...item, deleted_at: now, updated_at: now })
+  await loadNotifications()
+}
+
+const clearRead = async () => {
+  const now = new Date().toISOString()
+  const rows = await notifRepo.findAll()
+  for (const n of rows) {
+    if (n.read_at) await notifRepo.update(n.id, { ...n, deleted_at: now, updated_at: now })
+  }
+  await loadNotifications()
+}
 
 const setFilter = (value: boolean) => {
   unreadOnly.value = value
-  store.loadNotifications(value)
+  loadNotifications(value)
 }
 
 const togglePush = async () => {
@@ -81,17 +155,17 @@ const iconFor = (type: string) => {
 }
 
 const openNotification = async (item: NotificationItem) => {
-  if (!item.read_at) await store.markAsRead(item.id)
+  if (!item.read_at) await markAsRead(item.id)
   if (item.action_url) router.push(item.action_url)
 }
 
 onMounted(() => {
-  store.loadNotifications()
-  store.loadUnreadCount()
+  loadNotifications()
+  loadUnreadCount()
   push.checkSupport()
   push.initializePush()
 })
-onBeforeUnmount(() => store.stopPolling())
+onBeforeUnmount(() => push.stopPolling())
 </script>
 
 <style scoped>

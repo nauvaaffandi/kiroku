@@ -29,33 +29,40 @@
     <ScheduledFormModal
       v-model="showFormModal"
       :scheduled="editingScheduled"
-      :accounts="accountsStore.accounts"
-      :categories="categoriesStore.categories"
+      :accounts="accountList"
+      :categories="categoryList"
       @submit="handleFormSubmit"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
-import { useScheduledStore } from '@/stores/scheduled'
-import { useAccountsStore } from '@/stores/accounts'
-import { useCategoriesStore } from '@/stores/categories'
+import { ref, onMounted, watch } from 'vue'
+import { scheduledRepository, accountRepository, categoryRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { ScheduledTransaction, ScheduledFilters as ScheduledFiltersType } from '@/types'
 import { ScheduledList, ScheduledFormModal, ScheduledFilters } from '@/widgets/scheduled'
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
 
-const scheduledStore = useScheduledStore()
-const accountsStore = useAccountsStore()
-const categoriesStore = useCategoriesStore()
+const schedRepo = useRepositoryProxy(scheduledRepository, 'scheduled')
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const { t } = useI18n()
 
-const scheduled = computed(() => scheduledStore.scheduled)
+const scheduled = ref<any[]>([])
+const loading = ref(false)
+const pagination = ref({ page: 1, pageSize: 20, total: 0 })
+const filters = ref<ScheduledFiltersType>({
+  q: '', type: '', frequency: '', active: '', sort: 'next_run', order: 'ASC'
+})
 
 const showFormModal = ref(false)
 const editingScheduled = ref<ScheduledTransaction | null>(null)
+
+const accountList = ref<any[]>([])
+const categoryList = ref<any[]>([])
 
 const localFilters = ref<ScheduledFiltersType>({
   q: '',
@@ -68,26 +75,78 @@ const localFilters = ref<ScheduledFiltersType>({
 
 const searchQuery = ref('')
 
+const fetchScheduled = async (page = 1) => {
+  console.log('[ScheduledView] fetching scheduled', { page })
+  loading.value = true
+  try {
+    const rows = await schedRepo.findAll()
+    let list = [...rows]
+    if (filters.value.q) {
+      const q = filters.value.q.toLowerCase()
+      list = list.filter((s) => s.name.toLowerCase().includes(q))
+    }
+    if (filters.value.type) list = list.filter((s) => s.type === filters.value.type)
+    if (filters.value.frequency) list = list.filter((s) => s.frequency === filters.value.frequency)
+    if (filters.value.active === 'true') list = list.filter((s) => s.active)
+    list.sort((a, b) => {
+      const d = filters.value.order === 'DESC' ? -1 : 1
+      const key = filters.value.sort as keyof ScheduledTransaction
+      const av = String(a[key] ?? '')
+      const bv = String(b[key] ?? '')
+      return av < bv ? -d : av > bv ? d : 0
+    })
+    scheduled.value = list
+    pagination.value = { ...pagination.value, page, total: list.length }
+  } finally {
+    loading.value = false
+  }
+}
+
+const createScheduled = async (data: Partial<ScheduledTransaction>) => {
+  const id = crypto.randomUUID()
+  const now = new Date().toISOString()
+  const row: ScheduledTransaction = {
+    id, name: '', type: 'expense', frequency: 'monthly', start_date: now, end_date: null,
+    cron_expression: null, amount: 0, currency: '', from_account_id: null, to_account_id: null,
+    category_id: null, description: '', active: true, next_run: null, occurrences_done: 0,
+    created_at: now, updated_at: now, ...data
+  } as ScheduledTransaction
+  await schedRepo.create(row)
+  await fetchScheduled(pagination.value.page)
+  return id
+}
+
+const updateScheduled = async (id: string, data: Partial<ScheduledTransaction>) => {
+  const current = await schedRepo.findById(id)
+  if (!current) throw new Error('Scheduled transaction not found')
+  await schedRepo.update(id, { ...current, ...data, updated_at: new Date().toISOString() } as ScheduledTransaction)
+  await fetchScheduled(pagination.value.page)
+}
+
+const deleteScheduled = async (id: string) => {
+  await schedRepo.delete(id)
+  await fetchScheduled(pagination.value.page)
+}
+
+const toggleScheduled = async (id: string) => {
+  const current = await schedRepo.findById(id)
+  if (current) {
+    await schedRepo.update(id, { ...current, active: !current.active, updated_at: new Date().toISOString() } as ScheduledTransaction)
+  }
+  await fetchScheduled(pagination.value.page)
+}
+
 let searchTimeout: ReturnType<typeof setTimeout>
 watch(searchQuery, (value) => {
   clearTimeout(searchTimeout)
   searchTimeout = setTimeout(() => {
-    scheduledStore.filters.q = value
+    filters.value.q = value
     fetchScheduled(1)
   }, 300)
 })
 
-const fetchScheduled = async (page = 1) => {
-  console.log('[ScheduledView] fetching scheduled', { page })
-  await scheduledStore.fetchScheduled(page)
-}
-
-onMounted(() => {
-  fetchScheduled(1)
-})
-
 const handleFilterChange = () => {
-  scheduledStore.filters = { ...localFilters.value }
+  filters.value = { ...localFilters.value }
   fetchScheduled(1)
 }
 
@@ -101,13 +160,13 @@ const handleEdit = (s: ScheduledTransaction) => {
 }
 
 const handleToggle = (s: ScheduledTransaction) => {
-  scheduledStore.toggleScheduled(s.id)
+  toggleScheduled(s.id)
 }
 
 const handleDelete = (id: string) => {
   if (confirm(t('scheduled.deleteConfirm'))) {
     if (import.meta.env.DEV) console.log('[ScheduledView] deleting scheduled', { id })
-    scheduledStore.deleteScheduled(id)
+    deleteScheduled(id)
   }
 }
 
@@ -119,14 +178,18 @@ const openCreateModal = () => {
 const handleFormSubmit = async (data: Partial<ScheduledTransaction>) => {
   if (import.meta.env.DEV) console.log('[ScheduledView] saving scheduled', { id: editingScheduled.value?.id, data })
   if (editingScheduled.value) {
-    await scheduledStore.updateScheduled(editingScheduled.value.id, data)
+    await updateScheduled(editingScheduled.value.id, data)
   } else {
-    await scheduledStore.createScheduled(data)
+    await createScheduled(data)
   }
   showFormModal.value = false
   editingScheduled.value = null
   await fetchScheduled(1)
 }
+
+onMounted(async () => {
+  await Promise.all([fetchScheduled(1), acctRepo.findAll().then(rows => { accountList.value = rows }), catRepo.findAll().then(rows => { categoryList.value = rows })])
+})
 </script>
 
 <style scoped>

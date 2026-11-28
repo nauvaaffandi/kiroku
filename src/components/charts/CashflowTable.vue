@@ -90,7 +90,8 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
-import { useTransactionsStore } from '@/stores/transactions'
+import { transactionRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { formatAmountForDisplay, formatNumber as formatBaseNumber } from '@/utils/amountDisplay'
 
 interface PeriodData {
@@ -125,14 +126,13 @@ const tableData = ref<PeriodData[]>([])
 const totals = ref<Totals>({ income: 0, expense: 0, net: 0, total_txns: 0 })
 const expandedPeriods = ref<Set<string>>(new Set())
 const settingsStore = useSettingsStore()
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const { t } = useI18n()
 
 async function fetchData() {
   loading.value = true
   try {
-    const transactionsStore = useTransactionsStore()
-    await transactionsStore.fetchTransactions(1)
-    const list = transactionsStore.transactions
+    const list = await txRepo.findAll()
     const from = props.dateFrom
     const to = props.dateTo
     const filtered = list.filter((tx: any) => {

@@ -47,9 +47,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useCategoriesStore } from '@/stores/categories'
-import { useAccountsStore } from '@/stores/accounts'
+import { computed, onMounted, ref } from 'vue'
+import { categoryRepository, accountRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
 import { useCategoryName } from '@/utils/categoryName'
 import { Edit, Trash2 } from '@lucide/vue'
@@ -68,22 +68,31 @@ defineEmits<{
   delete: [id: string]
 }>()
 
-const categoriesStore = useCategoriesStore()
-const accountsStore = useAccountsStore()
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const settingsStore = useSettingsStore()
 const { translate } = useCategoryName()
 
 const { t } = useI18n()
 
-if (import.meta.env.DEV) console.log('[TransactionRow] rendering transaction', {
-  id: props.transaction.id,
-  type: props.transaction.type,
-  amount: props.transaction.amount
+const categories = ref<any[]>([])
+const accounts = ref<any[]>([])
+
+onMounted(async () => {
+  [categories.value, accounts.value] = await Promise.all([
+    catRepo.findAll(),
+    acctRepo.findAll()
+  ])
+  if (import.meta.env.DEV) console.log('[TransactionRow] rendering transaction', {
+    id: props.transaction.id,
+    type: props.transaction.type,
+    amount: props.transaction.amount
+  })
 })
 
-const category = computed(() => categoriesStore.categories.find(c => c.id === props.transaction.category_id))
-const fromAccount = computed(() => accountsStore.accounts.find(a => a.id === props.transaction.from_account_id))
-const toAccount = computed(() => accountsStore.accounts.find(a => a.id === props.transaction.to_account_id))
+const category = computed(() => categories.value.find(c => c.id === props.transaction.category_id))
+const fromAccount = computed(() => accounts.value.find(a => a.id === props.transaction.from_account_id))
+const toAccount = computed(() => accounts.value.find(a => a.id === props.transaction.to_account_id))
 
 const typeLabel = (type: string) => {
   return t(`transactions.type${type.charAt(0).toUpperCase() + type.slice(1)}`) || type

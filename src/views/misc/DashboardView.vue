@@ -9,36 +9,46 @@
       <DashboardChartsWidget />
       <RecentTransactionsWidget
         :recentTransactions="recentTransactions"
-        :categories="categoriesStore.categories"
-        :accounts="accountsStore.accounts"
+        :categories="categoryList"
+        :accounts="accountList"
       />
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useTransactionsStore } from '@/stores/transactions'
-import { useAccountsStore } from '@/stores/accounts'
-import { useCategoriesStore } from '@/stores/categories'
+import { transactionRepository, accountRepository, categoryRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import RecentTransactionsWidget from '@/widgets/dashboard/RecentTransactionsWidget.vue'
 import DashboardSummaryWidget from '@/widgets/dashboard/DashboardSummaryWidget.vue'
 import DashboardAccountsWidget from '@/widgets/dashboard/DashboardAccountsWidget.vue'
 import DashboardChartsWidget from '@/widgets/dashboard/DashboardChartsWidget.vue'
 
-const transactionsStore = useTransactionsStore()
-const accountsStore = useAccountsStore()
-const categoriesStore = useCategoriesStore()
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const router = useRouter()
 
-console.log('[DashboardView] reading store data', {
-  transactionCount: transactionsStore.transactions?.length,
-  accountCount: accountsStore.accounts?.length,
-  categoryCount: categoriesStore.categories?.length
+const transactions = ref<any[]>([])
+const accountList = ref<any[]>([])
+const categoryList = ref<any[]>([])
+
+onMounted(async () => {
+  [transactions.value, accountList.value, categoryList.value] = await Promise.all([
+    txRepo.findAll(),
+    acctRepo.findAll(),
+    catRepo.findAll()
+  ])
+  console.log('[DashboardView] reading store data', {
+    transactionCount: transactions.value.length,
+    accountCount: accountList.value.length,
+    categoryCount: categoryList.value.length
+  })
 })
 
-const recentTransactions = computed(() => (transactionsStore.transactions || []).slice(0, 5))
+const recentTransactions = computed(() => (transactions.value || []).slice(0, 5))
 </script>
 
 <style scoped>

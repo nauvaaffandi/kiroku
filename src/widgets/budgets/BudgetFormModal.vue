@@ -32,19 +32,19 @@
             <span class="form-label">{{ t('accounts.type') }}</span>
             <select v-model="form.account_id" class="form-input">
               <option value="" disabled>{{ t('reports.allAccounts') }}</option>
-              <option v-for="a in accountsStore.accounts" :key="a.id" :value="a.id">{{ a.name }} ({{ a.currency }})</option>
+              <option v-for="a in accountList" :key="a.id" :value="a.id">{{ a.name }} ({{ a.currency }})</option>
             </select>
           </div>
           <div class="form-row form-row--checkboxes">
             <span class="form-label">{{ t('categories.labelIcon') }}</span>
             <select v-model="form.category_ids" multiple class="form-input form-input--multi">
-              <option v-for="c in categoriesStore.categories" :key="c.id" :value="c.id">{{ c.name }}</option>
+              <option v-for="c in categoryList" :key="c.id" :value="c.id">{{ c.name }}</option>
             </select>
           </div>
           <div class="form-row form-row--checkboxes">
             <span class="form-label">{{ t('labels.name') }}</span>
             <select v-model="form.label_ids" multiple class="form-input form-input--multi">
-              <option v-for="l in labelsStore.labels" :key="l.id" :value="l.id">{{ l.name }}</option>
+              <option v-for="l in labelList" :key="l.id" :value="l.id">{{ l.name }}</option>
             </select>
           </div>
           <div class="form-row form-row--checkboxes">
@@ -75,11 +75,9 @@
 
 <script setup lang="ts">
 import { computed, ref, reactive, watch } from 'vue'
-import { budgetRepository } from '@/repository'
+import { budgetRepository, categoryRepository, accountRepository, labelRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
-import { useCategoriesStore } from '@/stores/categories'
-import { useAccountsStore } from '@/stores/accounts'
-import { useLabelsStore } from '@/stores/labels'
 
 interface FormState {
   id?: string
@@ -106,9 +104,12 @@ const emit = defineEmits<{
   save: [state: FormState]
 }>()
 
-const categoriesStore = useCategoriesStore()
-const accountsStore = useAccountsStore()
-const labelsStore = useLabelsStore()
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
+const labelRepo = useRepositoryProxy(labelRepository, 'label')
+const accountList = ref<any[]>([])
+const categoryList = ref<any[]>([])
+const labelList = ref<any[]>([])
 
 const { t } = useI18n()
 
@@ -129,7 +130,11 @@ watch(() => [props.open, props.id], async ([openVal]) => {
   form.id = props.id ?? undefined
   loading.value = true
   try {
-    await Promise.all([categoriesStore.fetchCategories(), accountsStore.fetchAccounts(), labelsStore.fetchLabels()])
+    await Promise.all([
+      catRepo.findAll().then((rows) => { categoryList.value = rows }),
+      acctRepo.findAll().then((rows) => { accountList.value = rows }),
+      labelRepo.findAll().then((rows) => { labelList.value = rows })
+    ])
   } catch (e) { /* stores surface their own errors */ }
   if (props.id) await fetchCurrent()
   loading.value = false

@@ -23,35 +23,44 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from '@/locales'
-import { useTransactionsStore } from '@/stores/transactions'
-import { useAccountsStore } from '@/stores/accounts'
+import { transactionRepository, accountRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useDashboardFormatting } from '@/widgets/dashboard/useDashboardFormatting'
 
 const { t } = useI18n()
-const transactionsStore = useTransactionsStore()
-const accountsStore = useAccountsStore()
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const { formatIncome, formatExpense, formatNet, formatBalance } = useDashboardFormatting()
 
-console.log('[DashboardSummary] reading transactions and accounts from stores', {
-  transactionCount: transactionsStore.transactions?.length,
-  accountCount: accountsStore.accounts?.length
+const transactions = ref<any[]>([])
+const accounts = ref<any[]>([])
+
+onMounted(async () => {
+  [transactions.value, accounts.value] = await Promise.all([
+    txRepo.findAll(),
+    acctRepo.findAll()
+  ])
+  console.log('[DashboardSummary] reading transactions and accounts from repo', {
+    transactionCount: transactions.value.length,
+    accountCount: accounts.value.length
+  })
 })
 
 const monthlyIncome = computed(() => {
   const now = new Date()
   const start = new Date(now.getFullYear(), now.getMonth(), 1)
-  return (transactionsStore.transactions || []).filter(t => t.type === 'income' && new Date(t.date_time) >= start).reduce((sum, t) => sum + t.amount, 0)
+    return (transactions.value || []).filter(t => t.type === 'income' && new Date(t.date_time) >= start).reduce((sum, t) => sum + t.amount, 0)
 })
 const monthlyExpense = computed(() => {
   const now = new Date()
   const start = new Date(now.getFullYear(), now.getMonth(), 1)
-  return (transactionsStore.transactions || []).filter(t => t.type === 'expense' && new Date(t.date_time) >= start).reduce((sum, t) => sum + t.amount, 0)
+    return (transactions.value || []).filter(t => t.type === 'expense' && new Date(t.date_time) >= start).reduce((sum, t) => sum + t.amount, 0)
 })
 const monthlyNet = computed(() => monthlyIncome.value - monthlyExpense.value)
 if (import.meta.env.DEV) console.log('[DashboardSummary] computed monthly summary', { monthlyIncome: monthlyIncome.value, monthlyExpense: monthlyExpense.value, monthlyNet: monthlyNet.value })
-const totalBalance = computed(() => (accountsStore.accounts || []).reduce((sum, account) => sum + account.balance, 0))
+const totalBalance = computed(() => (accounts.value || []).reduce((sum, account) => sum + account.balance, 0))
 if (import.meta.env.DEV) console.log('[DashboardSummary] computed total balance', { totalBalance: totalBalance.value })
 const netClass = computed(() => monthlyNet.value > 0 ? 'income' : monthlyNet.value < 0 ? 'expense' : 'neutral')
 </script>

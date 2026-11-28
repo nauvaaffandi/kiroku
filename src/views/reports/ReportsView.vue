@@ -21,7 +21,7 @@
       <ReportsSidebar
         :spending-params="spendingParams"
         :trend-params="trendParams"
-        :accounts="accountsStore.accounts"
+        :accounts="accounts"
         @spending="fetchSpending"
         @trend="fetchTrend"
       />
@@ -63,7 +63,7 @@ import { Download, FileText } from '@lucide/vue'
 const { t } = useI18n()
 const activeTab = ref('spending')
 const {
-  spendingParams, trendParams, accountsStore, spendingReport, trendReport, totalAmount,
+  spendingParams, trendParams, accounts, spendingReport, trendReport, totalAmount,
   formatDisplayNumber, fetchSpending, fetchTrend, exportCSV, exportExcel, currencies,
   selectedCurrency
 } = useReportsPage()

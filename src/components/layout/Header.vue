@@ -12,8 +12,8 @@
       </div>
       <button class="icon-btn notification-btn" :aria-label="t('nav.notifications')" @click="router.push('/notifications')">
         <Bell :size="20" aria-hidden="true" />
-        <span v-if="notificationStore.unreadCount > 0" class="notification-badge">
-          {{ notificationStore.unreadCount > 9 ? '9+' : notificationStore.unreadCount }}
+        <span v-if="unreadCount > 0" class="notification-badge">
+          {{ unreadCount > 9 ? '9+' : unreadCount }}
         </span>
       </button>
       
@@ -50,7 +50,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { useSettingsStore } from '@/stores/settings'
 import { useI18n } from '@/locales'
 import { useCurrencies } from '@/composables/useCurrencies'
-import { useNotificationStore } from '@/stores/notifications'
+import { notificationRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { Bell } from '@lucide/vue'
 
 const route = useRoute()
@@ -60,7 +61,13 @@ const { t } = useI18n()
 const { currencies } = useCurrencies()
 
 const showMoreMenu = ref(false)
-const notificationStore = useNotificationStore()
+const notifRepo = useRepositoryProxy(notificationRepository, 'notification')
+const unreadCount = ref(0)
+
+onMounted(async () => {
+  const rows = await notifRepo.findAll()
+  unreadCount.value = rows.filter((n) => !n.deleted_at && !n.read_at).length
+})
 
 const pageTitle = computed(() => {
   const name = route.name as string

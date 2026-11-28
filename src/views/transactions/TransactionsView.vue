@@ -1,7 +1,7 @@
 <template>
   <div class="transactions-page">
     <TransactionsHeader
-      :loading="transactionsStore.loading"
+      :loading="loading"
       @export-csv="exportCSV"
       @export-excel="exportExcel"
       @scan-receipt="openScanReceipt"
@@ -18,7 +18,7 @@
     <div class="table-wrap">
       <TransactionTable
         :transactions="transactions"
-        :loading="transactionsStore.loading"
+      :loading="loading"
         @edit="handleEdit"
         @delete="handleDelete"
       />
@@ -41,7 +41,7 @@
       <p>{{ t('transactions.deleteConfirm') }}</p>
       <template #actions>
         <BaseButton variant="secondary" @click="closeDeleteConfirm">{{ t('common.cancel') }}</BaseButton>
-        <BaseButton variant="danger" @click="executeDelete" :disabled="transactionsStore.loading">
+        <BaseButton variant="danger" @click="executeDelete" :disabled="loading">
           {{ t('common.delete') }}
         </BaseButton>
       </template>
@@ -57,7 +57,7 @@ import { BaseButton, BaseModal } from '@/components/ui'
 const { t } = useI18n()
 const { exportCSV, exportExcel } = useExport()
 const {
-  transactionsStore, transactions, accounts, categories, currentPage, totalPages,
+  transactions, accounts, categories, currentPage, totalPages, loading,
   showFormModal, editingTransaction, showDeleteConfirm, initialDateTime, localFilters,
   searchQuery, handleFilterChange, handleSearch, handleEdit, handleDelete,
   openCreateModal, openScanReceipt, closeDeleteConfirm, executeDelete,

@@ -14,7 +14,7 @@
       </BaseButton>
     </header>
 
-    <div v-if="labelsStore.loading" class="loading-state">
+    <div v-if="loading" class="loading-state">
       {{ t('common.loading') }}
     </div>
 
@@ -41,23 +41,30 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
-import { useLabelsStore } from '@/stores/labels'
+import { ref, onMounted } from 'vue'
+import { labelRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Label, CreateLabelRequest } from '@/types'
 import { LabelCard, LabelFormModal } from '@/widgets/labels'
 import { BaseButton } from '@/components/ui'
 
-const labelsStore = useLabelsStore()
+const lblRepo = useRepositoryProxy(labelRepository, 'label')
 const { t } = useI18n()
 
-const labels = computed(() => labelsStore.labels)
+const labels = ref<Label[]>([])
+const loading = ref(false)
 const showFormModal = ref(false)
 const editingLabel = ref<Label | null>(null)
 
 const fetchLabels = async () => {
   console.log('[LabelsView] fetching labels')
-  await labelsStore.fetchLabels()
+  loading.value = true
+  try {
+    labels.value = await lblRepo.findAll()
+  } finally {
+    loading.value = false
+  }
 }
 
 onMounted(() => {
@@ -78,16 +85,26 @@ const handleDelete = async (id: string) => {
   const label = labels.value.find(l => l.id === id)
   if (confirm(t('labels.deleteConfirm', { name: label?.name ?? '' }))) {
     if (import.meta.env.DEV) console.log('[LabelsView] deleting label', { id })
-    await labelsStore.deleteLabel(id)
+    await lblRepo.delete(id)
+    labels.value = labels.value.filter((l) => l.id !== id)
   }
 }
 
 const handleFormSubmit = async (data: CreateLabelRequest) => {
   console.log('[LabelsView] saving label', { id: editingLabel.value?.id, data })
   if (editingLabel.value) {
-    await labelsStore.updateLabel(editingLabel.value.id, data)
+    const current = await lblRepo.findById(editingLabel.value.id)
+    if (current) {
+      const updated: Label = { ...current, ...data } as Label
+      await lblRepo.update(editingLabel.value.id, updated)
+      const idx = labels.value.findIndex((l: Label) => l.id === editingLabel.value?.id)
+      if (idx >= 0) labels.value[idx] = updated
+    }
   } else {
-    await labelsStore.createLabel(data)
+    const id = crypto.randomUUID()
+    const label: Label = { id, ...data } as Label
+    await lblRepo.create(label)
+    labels.value.push(label)
   }
   showFormModal.value = false
   editingLabel.value = null

@@ -36,8 +36,8 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUIStore } from '@/stores/ui'
-import { useAccountsStore } from '@/stores/accounts'
-import { useCategoriesStore } from '@/stores/categories'
+import { accountRepository, categoryRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { BaseButton } from '@/components/ui'
 import type { ReceiptJobEvent, AINormalizationResult, Category, Account } from '@/types'
 import { useI18n } from '@/locales'
@@ -47,8 +47,8 @@ import ReceiptReviewCard from './components/ReceiptReviewCard.vue'
 
 const router = useRouter()
 const uiStore = useUIStore()
-const accountsStore = useAccountsStore()
-const categoriesStore = useCategoriesStore()
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const { t } = useI18n()
 
 const step = ref<'upload' | 'processing' | 'review'>('upload')
@@ -165,10 +165,10 @@ const resetScan = () => {
 
 onMounted(async () => {
   try {
-    await categoriesStore.fetchCategories()
-    await accountsStore.fetchAccounts()
-    categories.value = categoriesStore.categories
-    accounts.value = accountsStore.accounts
+    [categories.value, accounts.value] = await Promise.all([
+      catRepo.findAll(),
+      acctRepo.findAll()
+    ])
   } catch (e) {
     // ignore
   }

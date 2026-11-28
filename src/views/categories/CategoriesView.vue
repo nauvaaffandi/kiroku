@@ -49,18 +49,19 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { useCategoriesStore } from '@/stores/categories'
+import { categoryRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Category, CategoryFilters as CategoryFiltersType } from '@/types'
 import { CategoryParentRow, CategoryFormModal, CategoryFilters } from '@/widgets/categories'
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
 
-const categoriesStore = useCategoriesStore()
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const { t } = useI18n()
 const router = useRouter()
 
-const categories = computed(() => categoriesStore.categories)
+const categories = ref<any[]>([])
 
 const parents = computed(() => categories.value.filter(c => c.parent_id === null))
 
@@ -81,14 +82,24 @@ let searchTimeout: ReturnType<typeof setTimeout>
 watch(searchQuery, (value) => {
   clearTimeout(searchTimeout)
   searchTimeout = setTimeout(() => {
-    categoriesStore.filters.q = value
+    localFilters.value.q = value
     fetchCategories(1)
   }, 300)
 })
 
 const fetchCategories = async (page = 1) => {
   console.log('[CategoriesView] fetching categories', { page })
-  await categoriesStore.fetchCategories(page)
+  const rows = await catRepo.findAll()
+  let list = rows.filter((c) => !c.archived)
+  if (localFilters.value.q) {
+    const q = localFilters.value.q.toLowerCase()
+    list = list.filter((c) => c.name.toLowerCase().includes(q))
+  }
+  list.sort((a, b) => {
+    const d = localFilters.value.order === 'DESC' ? -1 : 1
+    return a.sort_order - b.sort_order === 0 ? 0 : (a.sort_order < b.sort_order ? -1 : 1) * d
+  })
+  categories.value = list
 }
 
 onMounted(() => {
@@ -96,7 +107,6 @@ onMounted(() => {
 })
 
 const handleFilterChange = () => {
-  categoriesStore.filters = { ...localFilters.value }
   fetchCategories(1)
 }
 
@@ -116,7 +126,13 @@ const openCreateModal = () => {
 
 const handleFormSubmit = async (data: Partial<Category>) => {
   console.log('[CategoriesView] saving category', { data })
-  await categoriesStore.createCategory(data)
+  const id = crypto.randomUUID()
+  const node: Category = {
+    id, parent_id: data.parent_id ?? null, parent_name: null, name: data.name ?? '',
+    icon: data.icon ?? '', color: data.color ?? '', sort_order: data.sort_order ?? 0,
+    depth: 0, path: '', children: [], archived: false, ...data
+  } as Category
+  await catRepo.create(node)
 
   showFormModal.value = false
   editingCategory.value = null

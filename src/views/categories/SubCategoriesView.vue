@@ -53,21 +53,23 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { useCategoriesStore } from '@/stores/categories'
+import { categoryRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Category } from '@/types'
 import { CategoryChildRow, CategoryFormModal } from '@/widgets/categories'
 import { BaseButton } from '@/components/ui'
 import { ChevronLeft, Plus, Pencil, Trash2 } from '@lucide/vue'
 
-const categoriesStore = useCategoriesStore()
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 
 const parentName = ref(decodeURIComponent(route.params.parentName as string))
 
-const categories = computed(() => categoriesStore.categories)
+const categories = ref<any[]>([])
+
 const parents = computed(() => categories.value.filter(c => c.parent_id === null))
 
 const parentCategory = computed(() => {
@@ -86,8 +88,9 @@ watch(() => route.params.parentName, (newName) => {
   parentName.value = decodeURIComponent(newName as string)
 })
 
-onMounted(() => {
+onMounted(async () => {
   parentName.value = decodeURIComponent(route.params.parentName as string)
+  categories.value = await catRepo.findAll()
 })
 
 const goBack = () => {
@@ -106,19 +109,28 @@ const handleEdit = (category: Category) => {
 
 const handleDelete = async (id: string) => {
   if (!confirm(t('common.confirm') + '?')) return
-  await categoriesStore.deleteCategory(id)
+  await catRepo.delete(id)
+  categories.value = categories.value.filter((c: Category) => c.id !== id)
 }
 
 const handleFormSubmit = async (data: Partial<Category>) => {
   console.log('[SubCategoriesView] saving category', { id: editingCategory.value?.id, data })
   if (editingCategory.value) {
-    await categoriesStore.updateCategory(editingCategory.value.id, data)
+    const current = await catRepo.findById(editingCategory.value.id)
+    if (current) await catRepo.update(editingCategory.value.id, { ...current, ...data } as Category)
   } else if (parentCategory.value) {
-    await categoriesStore.createCategory({ ...data, parent_id: parentCategory.value.id })
+    const id = crypto.randomUUID()
+    const node: Category = {
+      id, parent_id: parentCategory.value.id, parent_name: null, name: data.name ?? '',
+      icon: data.icon ?? '', color: data.color ?? '', sort_order: data.sort_order ?? 0,
+      depth: 0, path: '', children: [], archived: false, ...data
+    } as Category
+    await catRepo.create(node)
   }
 
   showFormModal.value = false
   editingCategory.value = null
+  categories.value = await catRepo.findAll()
 }
 </script>
 

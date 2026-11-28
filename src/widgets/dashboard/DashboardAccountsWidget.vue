@@ -35,14 +35,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from '@/locales'
 import { getCurrencySymbol } from '@/utils/amountDisplay'
-import { useAccountsStore } from '@/stores/accounts'
+import { accountRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useSettingsStore } from '@/stores/settings'
 
 const { t } = useI18n()
-const accountsStore = useAccountsStore()
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const settingsStore = useSettingsStore()
 
 const emit = defineEmits<{
@@ -50,9 +51,13 @@ const emit = defineEmits<{
   'add-account': []
 }>()
 
-console.log('[DashboardAccounts] reading accounts from store', { accountCount: accountsStore.accounts?.length })
+const accounts = ref<any[]>([])
 
-const accounts = computed(() => accountsStore.accounts)
+onMounted(async () => {
+  accounts.value = await acctRepo.findAll()
+  console.log('[DashboardAccounts] reading accounts from repo', { accountCount: accounts.value.length })
+})
+
 const isHideAmounts = computed(() => settingsStore.isHideAmounts)
 const numberFormat = computed(() => settingsStore.numberFormat)
 const formatAccountBalance = (balance: number, currency: string): string => {

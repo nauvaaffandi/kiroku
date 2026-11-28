@@ -32,16 +32,16 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAccountsStore } from '@/stores/accounts'
-import { useTransactionsStore } from '@/stores/transactions'
+import { accountRepository, transactionRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import CalendarHeaderWidget from '@/widgets/calendar/CalendarHeaderWidget.vue'
 import CalendarGridWidget from '@/widgets/calendar/CalendarGridWidget.vue'
 import DayDetailModalWidget from '@/widgets/calendar/DayDetailModalWidget.vue'
 import type { DisplayDay } from '@/types'
 
 const router = useRouter()
-const accountsStore = useAccountsStore()
-const transactionsStore = useTransactionsStore()
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 
 const loading = ref(true)
 const currentDate = ref(new Date())
@@ -51,7 +51,7 @@ const activeDay = ref<DisplayDay | null>(null)
 
 const year = computed(() => currentDate.value.getFullYear())
 const month = computed(() => currentDate.value.getMonth() + 1)
-const accounts = computed(() => accountsStore.accounts)
+const accounts = ref<any[]>([])
 
 const calendarDays = computed(() => {
   const y = year.value
@@ -130,14 +130,13 @@ function goToday() {
 async function fetchCalendar() {
   loading.value = true
   try {
-    await transactionsStore.fetchTransactions(1)
-    const list = transactionsStore.transactions
+    const list = await txRepo.findAll()
     const map = new Map<string, any>()
-    for (const tx of list) {
-      const d = String(tx.date_time ?? '').slice(0, 10)
+    for (const t of list) {
+      const d = String(t.date_time ?? '').slice(0, 10)
       if (!d) continue
       if (!map.has(d)) map.set(d, { transactions: [], scheduled: [], projected_balance: 0 })
-      map.get(d).transactions.push(tx)
+      map.get(d).transactions.push(t)
     }
     calendarData.value = map
   } catch (e) {
@@ -156,7 +155,7 @@ function openAddTransaction(date: string) {
 }
 
 onMounted(async () => {
-  await accountsStore.fetchAccounts()
+  accounts.value = await acctRepo.findAll()
   await fetchCalendar()
 })
 </script>
