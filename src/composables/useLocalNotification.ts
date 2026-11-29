@@ -16,7 +16,7 @@ async function getLocalNotifications() {
 }
 
 export function useLocalNotification() {
-  const schedule = async (payload: PushNotificationPayload & { id?: number }) => {
+  const schedule = async (payload: PushNotificationPayload & { id?: number; data?: Record<string, unknown> }) => {
     console.log('[LocalNotification] schedule', { payload })
     try {
       const { LocalNotifications } = await getLocalNotifications()
@@ -25,9 +25,8 @@ export function useLocalNotification() {
           {
             id: payload.id ?? Date.now(),
             title: payload.title,
-            body: payload.body,
-            data: payload.data ?? {},
-            sound: true
+            body: payload.body ?? '',
+            extra: payload.data ?? {}
           }
         ]
       })

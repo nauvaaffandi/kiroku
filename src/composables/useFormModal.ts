@@ -1,10 +1,10 @@
 import { ref, watch } from 'vue'
 
-export function useFormModal<T>(modelValue: boolean, getValue: () => T, emit: (...args: any[]) => void) {
-  const isOpen = ref(modelValue)
+export function useFormModal<T>(modelValue: () => boolean, getValue: () => T, emit: (...args: any[]) => void) {
+  const isOpen = ref(modelValue())
   const formData = ref<T>(getValue())
 
-  watch(() => modelValue, (val) => {
+  watch(modelValue, (val) => {
     isOpen.value = val
     if (val) {
       formData.value = getValue()

@@ -1,6 +1,22 @@
 import { useSettingsStore } from '@/stores/settings'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
+import { filesystem, type EntityKind } from '@/repository'
+import { cacheRegistry } from '@/repository'
+
+const ENTITY_KINDS: EntityKind[] = [
+  'account',
+  'category',
+  'currency',
+  'label',
+  'notification',
+  'transaction',
+  'template',
+  'scheduled',
+  'budget',
+  'goal',
+  'setting'
+]
 
 export function useSettingsData() {
   const settingsStore = useSettingsStore()
@@ -36,12 +52,39 @@ export function useSettingsData() {
 
   const confirmClearData = async () => {
     if (!confirm('This will delete ALL your data. Are you sure?')) return
-    if (!confirm('This action CANNOT be undone. Type "DELETE" to confirm.')) return
+    const typed = window.prompt('This action CANNOT be undone. Type "DELETE" to confirm.')
+    console.log('[SettingsData] clear confirm typed', { typed })
+    if (typed?.trim() !== 'DELETE') return
+
     try {
-      await settingsStore.clearAllData()
+      for (const kind of ENTITY_KINDS) {
+        const dir = `data/${kind}`
+        console.log('[SettingsData] clearing entity dir', { dir })
+        try {
+          const entries = await filesystem.readDir(dir)
+          for (const entry of entries) {
+            if (entry.type === 'file') {
+              await filesystem.deleteFile(entry.path)
+              console.log('[SettingsData] deleted file', { path: entry.path })
+            }
+          }
+        } catch (err) {
+          console.log('[SettingsData] dir not found or empty, skip', { dir, error: err })
+        }
+      }
+
+      // Clear in-memory cache
+      for (const kind of ENTITY_KINDS) {
+        cacheRegistry.clear(kind)
+        console.log('[SettingsData] cache cleared', { kind })
+      }
+
       uiStore.success('All data cleared. Reloading...')
       window.location.reload()
-    } catch (e) { uiStore.error('Failed to clear data') }
+    } catch (e) {
+      console.error('[SettingsData] Failed to clear data:', e)
+      uiStore.error('Failed to clear data')
+    }
   }
 
   return { createBackup, confirmClearData }
