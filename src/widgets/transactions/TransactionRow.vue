@@ -35,6 +35,7 @@
         @delete="$emit('delete', $event)"
       />
     </td>
+  </tr>
 </template>
 
 <script setup lang="ts">

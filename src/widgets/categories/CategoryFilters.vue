@@ -1,6 +1,6 @@
 <template>
   <FilterBar
-    v-model="modelValue"
+    :modelValue="modelValue"
     :fields="fields"
     @update:modelValue="$emit('update:modelValue', $event)"
     @change="$emit('change')"

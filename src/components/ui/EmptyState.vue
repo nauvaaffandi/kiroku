@@ -1,17 +1,20 @@
 <template>
   <div class="empty-state">
-    <slot name="icon" v-if="$slots.icon" class="empty-icon" />
+    <template v-if="$slots.icon">
+      <slot name="icon" class="empty-icon" />
+    </template>
     <p class="empty-state-message">{{ message }}</p>
-    <slot name="action" v-if="$slots.action" class="empty-state-action-slot">
-      <button
-        v-else
-        type="button"
-        class="empty-state-action"
-        @click="$emit('action')"
-      >
-        {{ action }}
-      </button>
-    </slot>
+    <template v-if="$slots.action">
+      <slot name="action" class="empty-state-action-slot" />
+    </template>
+    <button
+      v-else
+      type="button"
+      class="empty-state-action"
+      @click="$emit('action')"
+    >
+      {{ action }}
+    </button>
   </div>
 </template>
 
