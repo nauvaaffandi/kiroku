@@ -5,8 +5,11 @@ import NotFoundView from '@/views/404.vue'
 import NotificationsView from '@/views/notifications/NotificationsView.vue'
 import TransactionsView from '@/views/transactions/TransactionsView.vue'
 import ScanReceiptView from '@/views/transactions/ScanReceiptView.vue'
+import TransactionEditView from '@/views/transactions/TransactionEditView.vue'
 import BudgetsView from '@/views/budgets/BudgetsView.vue'
 import AccountsView from '@/views/accounts/AccountsView.vue'
+import AccountNewView from '@/views/accounts/AccountNewView.vue'
+import AccountShowView from '@/views/accounts/AccountShowView.vue'
 import CategoriesView from '@/views/categories/CategoriesView.vue'
 import SubCategoriesView from '@/views/categories/SubCategoriesView.vue'
 import ScheduledView from '@/views/scheduled/ScheduledView.vue'
@@ -15,6 +18,7 @@ import SettingsView from '@/views/settings/SettingsView.vue'
 import AboutView from '@/views/misc/AboutView.vue'
 import LabelsView from '@/views/labels/LabelsView.vue'
 import CalendarView from '@/views/misc/CalendarView.vue'
+import StorageView from '@/views/misc/StorageView.vue'
 import AnalyticsBalance from '@/views/analytics/AnalyticsBalance.vue'
 import AnalyticsOutlook from '@/views/analytics/AnalyticsOutlook.vue'
 import AnalyticsCashflow from '@/views/analytics/AnalyticsCashflow.vue'
@@ -53,6 +57,12 @@ const router = createRouter({
       meta: { title: 'nav.scanReceipt' }
     },
     {
+      path: '/transactions/:id/edit',
+      name: 'TransactionEdit',
+      component: TransactionEditView,
+      meta: { title: 'transactions.editTransaction' }
+    },
+    {
       path: '/budgets',
       name: 'Budgets',
       component: BudgetsView,
@@ -63,6 +73,18 @@ const router = createRouter({
       name: 'Accounts',
       component: AccountsView,
       meta: { title: 'accounts.title' }
+    },
+    {
+      path: '/accounts/new',
+      name: 'AccountNew',
+      component: AccountNewView,
+      meta: { title: 'accounts.formTitleCreate' }
+    },
+    {
+      path: '/accounts/details/:id',
+      name: 'AccountShow',
+      component: AccountShowView,
+      meta: { title: 'accounts.accountDetails' }
     },
     {
       path: '/categories',
@@ -111,6 +133,12 @@ const router = createRouter({
       name: 'Calendar',
       component: CalendarView,
       meta: { title: 'nav.calendar' }
+    },
+    {
+      path: '/storage',
+      name: 'Storage',
+      component: StorageView,
+      meta: { title: 'nav.storage' }
     },
     {
       path: '/analytics/balance',
