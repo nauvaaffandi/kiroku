@@ -224,6 +224,8 @@ export default {
     placeholderMaximumBalance: 'e.g. 10000',
     balanceAlertTitle: 'Balance Alert for {{name}}',
     balanceAlertBody: 'Your {{type}} balance has reached {{value}}',
+    balanceAlertMin: 'minimum',
+    balanceAlertMax: 'maximum',
     labelBalanceAlert: 'Balance Alert',
     labelNotifyMinimumBalance: 'Notify when balance reaches minimum',
     labelNotifyMaximumBalance: 'Notify when balance reaches maximum',

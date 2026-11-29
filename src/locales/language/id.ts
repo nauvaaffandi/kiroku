@@ -224,6 +224,8 @@ export default {
     placeholderMaximumBalance: 'contoh: 10000',
     balanceAlertTitle: 'Peringatan Saldo untuk {{name}}',
     balanceAlertBody: 'Saldo {{type}} Anda telah mencapai {{value}}',
+    balanceAlertMin: 'minimum',
+    balanceAlertMax: 'maksimum',
     labelBalanceAlert: 'Peringatan Saldo',
     labelNotifyMinimumBalance: 'Notifikasi saat saldo mencapai minimum',
     labelNotifyMaximumBalance: 'Notifikasi saat saldo mencapai maksimum',

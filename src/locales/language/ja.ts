@@ -224,6 +224,8 @@ export default {
     placeholderMaximumBalance: '例: 10000',
     balanceAlertTitle: '残高アラート: {{name}}',
     balanceAlertBody: '{{type}}残高が {{value}} に達しました',
+    balanceAlertMin: '最小',
+    balanceAlertMax: '最大',
     labelBalanceAlert: '残高アラート',
     labelNotifyMinimumBalance: '最小残高に達したときに通知',
     labelNotifyMaximumBalance: '最大残高に達したときに通知',
