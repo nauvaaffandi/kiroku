@@ -4,6 +4,7 @@ import router from './router'
 import App from './App.vue'
 import './assets/css/main.css'
 import { useI18nStore } from '@/locales'
+import { useBackgroundRunner } from '@/composables/useBackgroundRunner'
 import { cleanup, manifestManager, seed, checkAndProcessNewMonth } from '@/repository'
 
 async function init() {
@@ -27,6 +28,9 @@ async function init() {
 
   // Initialize i18n store (sets document lang from localStorage)
   useI18nStore()
+
+  // Register background runner for balance alerts (native only; no-op on web)
+  useBackgroundRunner().start()
 
   app.mount('#app')
 }

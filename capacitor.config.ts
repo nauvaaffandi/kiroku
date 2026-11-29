@@ -19,6 +19,14 @@ const config: CapacitorConfig = {
     LocalNotifications: {},
     Preferences: {},
     Toast: {},
+    BackgroundRunner: {
+      label: 'kiroku.balance-alert',
+      src: 'runners/balance-alert.js',
+      event: 'balance-alert',
+      repeat: true,
+      interval: 15,
+      autoStart: true
+    }
   },
   server: {
     url: 'http://localhost:5173',
