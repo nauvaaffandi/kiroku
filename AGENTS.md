@@ -9,10 +9,10 @@ Read this file fully before changing anything. For any UI work, also read [DESIG
 1. **Styling: Tailwind first, and only through the `<style>` tag.** Start every component style block with `@reference "tailwindcss";`, then write normal CSS rules whose declarations use `@apply`. See [section 3](#3-styling-rule-tailwind-via-style-tag).
 2. **UI follows DESIGN.md.** Do not invent colors, radii, spacing, shadows or CSS variable names. If DESIGN.md has no answer, pick the closest existing token and say so in your summary.
 3. **Never open `.env`.** Read `.env.example` only. Never print, log or commit secrets, tokens, PINs, `data/`, `*.db*` or tunnel URLs.
-4. **Keep diffs small.** Do the task asked. No drive-by refactors, renames or reformatting of files you were not asked to touch.
+4. **Keep diffs small.** Do the task asked. No unrelated refactors, renames, or reformatting. Reusable domain-agnostic logic/components may be extracted into shared layers (`src/components/ui/`, `src/composables/`, `src/utils/`) only when the same pattern already exists in **2+ consumers** or is clearly duplicated across features; never for single use or “for later”.
 5. **Every user-facing string goes through i18n** (`en`, `ja`, `id`). No hard-coded UI text.
 6. **Verify before claiming done** (see [section 6](#6-definition-of-done)).
-7. **Full modular & reusable.** Always keep code modular and reusable, at most 300 lines per file. If a file exceeds 350 lines, split it into small reusable functions or files used elsewhere. No abstractions for single use, no "for later" configuration.
+7. **YAGNI first, then domain-agnostic reuse.** Keep code modular, at most 400 lines per file; split files over 500 lines into small reusable functions/files used elsewhere. Extract logic or UI into shared layers only after it is duplicated in **2+ consumers** or spans multiple domains. No abstractions for single use, no “for later” configuration.
 
 ## 2. Project snapshot
 
