@@ -1,5 +1,7 @@
 // Account Types
-export type AccountType = 'checking' | 'savings' | 'credit' | 'cash' | 'investment' | 'other'
+export type AccountType = 'general' | 'cash' | 'checking-account' | 'credit-card' | 'saving-account' | 'bonus' | 'insurance' | 'investment' | 'loan' | 'mortgage' | 'account-with-overdraft'
+
+export type BalanceDisplayOption = 'available balance' | 'actual balance' | 'credit balance'
 
 export interface AccountFilters {
   q: string
@@ -20,6 +22,12 @@ export interface Account {
   color: string
   sort_order: number
   archived: boolean
+  accountNumber?: string
+  paymentDueDate?: number
+  balanceDisplayOption?: BalanceDisplayOption
+  creditLimit?: number
+  minimumBalance?: number | null
+  maximumBalance?: number | null
 }
 
 export interface CreateAccountRequest {
@@ -30,6 +38,12 @@ export interface CreateAccountRequest {
   icon?: string
   color?: string
   sort_order?: number
+  accountNumber?: string
+  paymentDueDate?: number
+  balanceDisplayOption?: BalanceDisplayOption
+  creditLimit?: number
+  minimumBalance?: number | null
+  maximumBalance?: number | null
 }
 
 export interface UpdateAccountRequest {
@@ -41,4 +55,10 @@ export interface UpdateAccountRequest {
   color?: string
   sort_order?: number
   archived?: boolean
+  accountNumber?: string
+  paymentDueDate?: number
+  balanceDisplayOption?: BalanceDisplayOption
+  creditLimit?: number
+  minimumBalance?: number | null
+  maximumBalance?: number | null
 }
