@@ -81,10 +81,9 @@ onBeforeUnmount(() => {
 }
 
 .sidebar-rail {
-  @apply flex-shrink-0 border-r min-w-0 border-[var(--border-primary)] bg-[var(--bg-card)];
+  @apply flex-shrink-0 border-r min-w-0 border-[var(--border-primary)] bg-[var(--bg-card)] h-full;
   position: sticky;
   top: 0;
-  height: 100svh;
   overflow-x: hidden;
   overflow-y: auto;
   touch-action: pan-y;

@@ -96,6 +96,19 @@
           <span v-if="!collapsed">{{ item.label }}</span>
         </router-link>
       </li>
+
+      <li v-if="isDev" class="nav-item" :key="'storage'">
+        <router-link
+          to="/storage"
+          :class="['nav-link', { active: isActive('/storage') }]"
+          :title="collapsed ? t('nav.storage') : undefined"
+          :aria-label="collapsed ? t('nav.storage') : undefined"
+          @click="closeMobileSidebar"
+        >
+          <Archive class="nav-icon" color="#84cc16" />
+          <span v-if="!collapsed">{{ t('nav.storage') }}</span>
+        </router-link>
+      </li>
       <li class="nav-divider" aria-hidden="true" />
 
       <li class="nav-group">
@@ -137,7 +150,7 @@ import ScheduledIcon from '@/components/icons/ScheduledIcon.vue'
 import ReportsIcon from '@/components/icons/ReportsIcon.vue'
 import BudgetIcon from '@/components/icons/BudgetIcon.vue'
 import GoalsIcon from '@/components/icons/GoalsIcon.vue'
-import { Wallet, Binoculars, TrendingUpDown, TrendingDown } from '@lucide/vue'
+import { Wallet, Binoculars, TrendingUpDown, TrendingDown, Archive } from '@lucide/vue'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
 const props = defineProps<{ collapsed?: boolean }>()
@@ -177,6 +190,8 @@ const section4NavItems = [
 ]
 
 const isActive = (path: string) => route.path.startsWith(path)
+
+const isDev = import.meta.env.VITE_DEV === 'true'
 
 const closeMobileSidebar = () => {
   if (isMobile.value) uiStore.sidebarOpen = false
