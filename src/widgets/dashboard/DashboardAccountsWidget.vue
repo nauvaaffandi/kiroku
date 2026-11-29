@@ -15,21 +15,16 @@
       <div
         v-for="account in accounts"
         :key="account.id"
-        class="account-row"
+        class="account-bar"
         :class="{ 'is-archived': account.archived }"
+        :style="accountBarStyle(account)"
+        @click="goToAccount(account.id)"
       >
-        <div class="account-info">
-          <div class="account-dot" v-if="account.color" :style="{ backgroundColor: account.color }"></div>
-          <div class="account-details">
-            <span class="account-name">{{ account.name }}</span>
-            <span class="account-type">{{ tAccountType(account.type) }}</span>
-            <span v-if="account.archived" class="account-archived">{{ t('categories.filterArchived') }}</span>
-          </div>
+        <div class="account-row">
+          <component :is="getAccountIcon(account.type as AccountType)" size="1rem" />
+          <p class="account-name">{{ account.name }}</p>
         </div>
-        <div class="account-balance">
-          <span class="account-amount">{{ formatAccountBalance(account.balance, account.currency) }}</span>
-          <span class="account-currency">{{ account.currency }}</span>
-        </div>
+        <p class="account-balance">{{ formatAccountBalance(account.balance, account.currency) }}</p>
       </div>
     </div>
   </div>
@@ -37,13 +32,17 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { useI18n } from '@/locales'
 import { useAmount } from '@/composables'
 import { SectionHeader } from '@/components/ui'
 import { accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
+import { getAccountIcon } from '@/icons/account'
+import type { AccountType } from '@/types/account'
 
 const { t } = useI18n()
+const router = useRouter()
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const { format } = useAmount()
 
@@ -59,24 +58,26 @@ onMounted(async () => {
   console.log('[DashboardAccounts] reading accounts from repo', { accountCount: accounts.value.length })
 })
 
+const goToAccount = (id: string) => {
+  router.push(`/accounts/details/${id}`)
+}
+
+const accountBarStyle = (account: any) => ({
+  backgroundColor: account.color,
+  color: accountTextColor(account.color)
+})
+
+const accountTextColor = (color: string): string => {
+  const c = color.replace('#', '')
+  const lum = (0.299 * parseInt(c.substring(0, 2), 16) + 0.587 * parseInt(c.substring(2, 4), 16) + 0.114 * parseInt(c.substring(4, 6), 16)) / 255
+  return lum > 0.5 ? '#000' : '#fff'
+}
+
 const formatAccountBalance = (balance: number, currency: string): string => {
   const sign = balance < 0 ? '−' : ''
   const formatted = format(Math.abs(balance), { currency })
   if (import.meta.env.DEV) console.log('[DashboardAccounts] formatting balance', { balance, currency, formatted, sign })
   return `${sign}${formatted}`
-}
-
-const tAccountType = (type: string): string => {
-  const keyMap: Record<string, string> = {
-    checking: 'accounts.typeChecking',
-    savings: 'accounts.typeSavings',
-    credit: 'accounts.typeCredit',
-    cash: 'accounts.typeCash',
-    investment: 'accounts.typeInvestment',
-    other: 'accounts.typeOther'
-  }
-  const key = keyMap[type]
-  return key ? t(key) : type
 }
 </script>
 
@@ -99,40 +100,22 @@ const tAccountType = (type: string): string => {
   @apply text-sm font-medium no-underline text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline;
 }
 .accounts-list {
-  @apply flex flex-col;
+  @apply grid grid-cols-2 gap-2;
 }
-.account-row {
-  @apply flex items-center py-3 gap-3 last:border-b-0;
-  border-bottom: 1px solid var(--border-primary);
+.account-bar {
+  @apply flex flex-col gap-0.5 py-1 px-2 rounded-[8px] cursor-pointer hover:bg-[var(--bg-hover)];
+  border-bottom: none;
 }
-.account-row.is-archived {
+.account-bar.is-archived {
   opacity: 0.6;
 }
-.account-info {
-  @apply flex items-center gap-2 flex-1 min-w-0;
-}
-.account-dot {
-  @apply w-2 h-2 rounded-full shrink-0;
-}
-.account-details {
-  @apply flex flex-col min-w-0;
+.account-row {
+  @apply flex items-center gap-1 min-w-0;
 }
 .account-name {
-  @apply text-sm font-medium truncate text-[var(--text-primary)];
-}
-.account-type {
-  @apply text-xs truncate text-[var(--text-muted)];
-}
-.account-archived {
-  @apply text-[10px] font-medium ml-1 text-[var(--text-muted)];
+  @apply text-xs font-semibold text-[currentColor] m-0 leading-tight truncate;
 }
 .account-balance {
-  @apply flex flex-col items-end shrink-0;
-}
-.account-amount {
-  @apply text-sm font-semibold tabular-nums text-right text-[var(--text-primary)];
-}
-.account-currency {
-  @apply text-xs text-[var(--text-muted)];
+  @apply text-sm font-bold tabular-nums text-[currentColor] shrink-0 whitespace-nowrap m-0 mt-0.5;
 }
 </style>
