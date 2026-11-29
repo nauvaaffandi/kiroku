@@ -122,19 +122,13 @@ onMounted(() => {
 @reference "tailwindcss";
 
 .widget-card {
-  @apply border rounded-xl overflow-hidden;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
-  box-shadow: var(--shadow);
+  @apply border rounded-xl overflow-hidden bg-[var(--bg-card)] border-[var(--border-primary)] shadow-[var(--shadow)];
 }
 .widget-header {
-  @apply flex items-center justify-between p-4 border-b;
-  background-color: var(--bg-secondary);
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between p-4 border-b bg-[var(--bg-secondary)] border-[var(--border-primary)];
 }
 .widget-header h2 {
-  @apply text-lg font-semibold;
-  color: var(--text-primary);
+  @apply text-lg font-semibold text-[var(--text-primary)];
 }
 .widget-content {
   @apply p-4;
@@ -147,21 +141,18 @@ onMounted(() => {
   @apply flex gap-4 mt-4 flex-wrap;
 }
 .delta-card {
-  @apply flex-1 min-w-[120px] py-3 px-4 rounded-sm text-center border-l-4;
-  background-color: var(--bg-secondary);
+  @apply flex-1 min-w-[120px] py-3 px-4 rounded-sm text-center border-l-4 bg-[var(--bg-secondary)];
 }
 .delta-card.positive {
-  border-color: var(--success);
+  @apply border-[var(--success)];
 }
 .delta-card.negative {
-  border-color: var(--error);
+  @apply border-[var(--error)];
 }
 .delta-label {
-  @apply block text-xs mb-1;
-  color: var(--text-muted);
+  @apply block text-xs mb-1 text-[var(--text-muted)];
 }
 .delta-value {
-  @apply block text-lg font-bold;
-  color: var(--text-primary);
+  @apply block text-lg font-bold text-[var(--text-primary)];
 }
 </style>

@@ -108,28 +108,19 @@ watch(() => [props.data, props.groupBy], () => {
 @reference "tailwindcss";
 
 .widget-card {
-  @apply border rounded-xl overflow-hidden;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
-  box-shadow: var(--shadow);
+  @apply border rounded-xl overflow-hidden bg-[var(--bg-card)] border-[var(--border-primary)] shadow-[var(--shadow)];
 }
 .widget-header {
-  @apply flex items-center justify-between p-4 border-b;
-  background-color: var(--bg-secondary);
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between p-4 border-b bg-[var(--bg-secondary)] border-[var(--border-primary)];
 }
 .widget-header h2 {
-  @apply text-lg font-semibold;
-  color: var(--text-primary);
+  @apply text-lg font-semibold text-[var(--text-primary)];
 }
 .widget-controls {
   @apply flex gap-2;
 }
 .interval-select {
-  @apply px-2 py-1 text-sm border rounded-sm;
-  border-color: var(--border-primary);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  @apply px-2 py-1 text-sm border rounded-sm border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 .widget-content {
   @apply p-4;
@@ -139,8 +130,7 @@ watch(() => [props.data, props.groupBy], () => {
   height: 300px;
 }
 .category-legend {
-  @apply flex flex-col gap-2 mt-4 pt-4 border-t;
-  border-color: var(--border-primary);
+  @apply flex flex-col gap-2 mt-4 pt-4 border-t border-[var(--border-primary)];
 }
 .legend-item {
   @apply flex items-center gap-2 text-sm;
@@ -149,11 +139,9 @@ watch(() => [props.data, props.groupBy], () => {
   @apply w-[12px] h-[12px] rounded-[2px] shrink-0;
 }
 .legend-name {
-  @apply flex-1 truncate;
-  color: var(--text-primary);
+  @apply flex-1 truncate text-[var(--text-primary)];
 }
 .legend-value {
-  @apply text-xs whitespace-nowrap;
-  color: var(--text-secondary);
+  @apply text-xs whitespace-nowrap text-[var(--text-secondary)];
 }
 </style>

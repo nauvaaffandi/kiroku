@@ -22,9 +22,7 @@ defineProps<{
 @reference "tailwindcss";
 
 .analytics-card {
-  @apply flex flex-col rounded-2xl p-5 gap-4;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
+  @apply flex flex-col rounded-2xl p-5 gap-4 bg-[var(--bg-card)] border border-[var(--border-primary)];
 }
 
 .card-header {
@@ -32,8 +30,7 @@ defineProps<{
 }
 
 .card-title {
-  @apply text-base font-semibold m-0;
-  color: var(--text-primary);
+  @apply text-base font-semibold m-0 text-[var(--text-primary)];
 }
 
 .card-body {

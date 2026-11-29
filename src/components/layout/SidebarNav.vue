@@ -235,18 +235,12 @@ const toggleAnalytics = () => {
 }
 
 .nav-link {
-  @apply flex items-center gap-3 px-4 py-3 rounded-sm no-underline mx-[0.125rem] my-[0.125rem] w-auto bg-transparent border-0 cursor-pointer text-left transition-colors;
+  @apply flex items-center gap-3 px-4 py-3 rounded-sm no-underline mx-[0.125rem] my-[0.125rem] w-auto bg-transparent border-0 cursor-pointer text-left transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)];
   @apply text-zinc-700 dark:text-white font-medium font-semibold;
 }
 
-.nav-link:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
-}
-
 .nav-link.active {
-  background-color: var(--accent-light);
-  color: var(--accent);
+  @apply bg-[var(--accent-light)] text-[var(--accent)];
   font-weight: 500;
 }
 
@@ -268,19 +262,12 @@ const toggleAnalytics = () => {
 }
 
 .sub-nav-link {
-  @apply flex items-center gap-2 px-3 py-2 rounded-sm text-sm transition-colors no-underline;
+  @apply flex items-center gap-2 px-3 py-2 rounded-sm text-sm transition-colors no-underline hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-secondary)];
   @apply text-zinc-600 dark:text-zinc-300 font-medium;
-  color: var(--text-secondary);
-}
-
-.sub-nav-link:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
 }
 
 .sub-nav-link.active {
-  background-color: var(--accent-light);
-  color: var(--accent);
+  @apply bg-[var(--accent-light)] text-[var(--accent)];
   font-weight: 600;
 }
 
@@ -292,11 +279,11 @@ const toggleAnalytics = () => {
 }
 
 .nav-icon-analytics {
-  color: var(--accent);
+  @apply text-[var(--accent)];
 }
 
 .nav-icon-settings {
-  color: var(--text-secondary);
+  @apply text-[var(--text-secondary)];
 }
 
 .sub-nav-icon {
@@ -308,8 +295,7 @@ const toggleAnalytics = () => {
 
 .nav-divider {
   height: 1px;
-  background-color: var(--border-primary);
-  @apply my-[1rem] mx-[0.5rem];
+  @apply my-[1rem] mx-[0.5rem] bg-[var(--border-primary)];
 }
 
 .nav-label {

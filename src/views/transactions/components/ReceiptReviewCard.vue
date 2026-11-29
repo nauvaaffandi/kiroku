@@ -102,7 +102,7 @@ const { t } = useI18n()
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 2rem;
-  box-shadow: var(--shadow);
+  @apply shadow-[var(--shadow)];
 }
 
 .transaction-form {
@@ -138,8 +138,7 @@ const { t } = useI18n()
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  @apply bg-[var(--color-surface)] text-[var(--color-text)];
   font-size: 0.875rem;
 }
 

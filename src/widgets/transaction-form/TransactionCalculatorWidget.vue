@@ -104,20 +104,15 @@ const calcEvaluate = () => {
 .calculator-modal { @apply max-w-[300px]; }
 .calc-body { @apply p-4; }
 .calc-display {
-  background-color: var(--bg-tertiary);
-  color: var(--text-primary);
+  @apply text-2xl font-semibold text-right p-3 mb-4 overflow-hidden tabular-nums bg-[var(--bg-tertiary)] text-[var(--text-primary)];
   border-radius: var(--radius-sm);
-  @apply text-2xl font-semibold text-right p-3 mb-4 overflow-hidden tabular-nums;
 }
 .calc-keypad { @apply grid grid-cols-4 gap-2; }
 .calc-key {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
+  @apply p-3 text-base font-semibold border-none cursor-pointer transition-colors duration-200 ease-in-out hover:bg-[var(--bg-hover)] bg-[var(--bg-secondary)] text-[var(--text-primary)];
   border-radius: var(--radius-sm);
-  @apply p-3 text-base font-semibold border-none cursor-pointer transition-colors duration-200 ease-in-out;
 }
-.calc-key:hover { background-color: var(--bg-hover); }
-.calc-key.op { background-color: var(--bg-tertiary); color: var(--accent); }
-.calc-key.eq { background-color: var(--accent); @apply text-white; }
+.calc-key.op { @apply bg-[var(--bg-tertiary)] text-[var(--accent)]; }
+.calc-key.eq { @apply bg-[var(--accent)] text-white; }
 .calc-key.span-2 { @apply col-span-2; }
 </style>

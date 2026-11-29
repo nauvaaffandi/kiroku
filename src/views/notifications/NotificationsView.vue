@@ -178,8 +178,7 @@ onBeforeUnmount(() => push.stopPolling())
   @apply flex flex-wrap items-center justify-between gap-3;
 }
 .page-header h1 {
-  @apply m-0 text-xl font-semibold;
-  color: var(--text-primary);
+  @apply m-0 text-xl font-semibold text-[var(--text-primary)];
 }
 .header-actions,
 .push-row,
@@ -187,39 +186,20 @@ onBeforeUnmount(() => push.stopPolling())
   @apply flex flex-wrap items-center gap-2;
 }
 .push-row {
-  @apply justify-between rounded-lg border px-4 py-3 text-sm;
-  border-color: var(--border-primary);
-  background-color: var(--bg-card);
-  color: var(--text-secondary);
+  @apply justify-between rounded-lg border px-4 py-3 text-sm border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-secondary)];
 }
 .action-button,
 .filter-button {
-  @apply min-h-11 rounded-lg border px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
-  border-color: var(--border-primary);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-}
-.action-button:hover,
-.filter-button:hover {
-  background-color: var(--bg-hover);
-}
-.action-button:focus-visible,
-.filter-button:focus-visible,
-.delete-button:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
+  @apply min-h-11 rounded-lg border px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 hover:bg-[var(--bg-hover)] focus-visible:outline-[2px] focus-visible:outline-[var(--border-focus)] focus-visible:outline-offset-[2px] border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 .filters {
-  @apply border-b;
-  border-color: var(--border-primary);
+  @apply border-b border-[var(--border-primary)];
 }
 .filter-button {
   @apply rounded-b-none border-0 bg-transparent;
 }
 .filter-button.active {
-  @apply border-b-2;
-  border-color: var(--accent);
-  color: var(--accent);
+  @apply border-b-2 border-[var(--accent)] text-[var(--accent)];
 }
 .notification-list {
   @apply m-0 list-none p-0;
@@ -234,38 +214,27 @@ onBeforeUnmount(() => push.stopPolling())
   @apply flex min-w-0 flex-1 items-start gap-3 border-0 bg-transparent p-0 text-left;
 }
 .type-icon {
-  @apply mt-1 h-5 w-5 shrink-0;
-  color: var(--text-secondary);
+  @apply mt-1 h-5 w-5 shrink-0 text-[var(--text-secondary)];
 }
 .notification-content {
   @apply flex min-w-0 flex-col gap-1;
 }
 .notification-title {
-  @apply flex items-center gap-2 font-medium;
-  color: var(--text-primary);
+  @apply flex items-center gap-2 font-medium text-[var(--text-primary)];
 }
 .notification-body {
-  @apply break-words text-sm;
-  color: var(--text-secondary);
+  @apply break-words text-sm text-[var(--text-secondary)];
 }
 .notification-time {
-  @apply text-xs;
-  color: var(--text-muted);
+  @apply text-xs text-[var(--text-muted)];
 }
 .unread-dot {
-  @apply h-2 w-2 shrink-0 rounded-full;
-  background-color: var(--accent);
+  @apply h-2 w-2 shrink-0 rounded-full bg-[var(--accent)];
 }
 .delete-button {
-  @apply flex min-h-11 min-w-11 items-center justify-center rounded-lg border-0 bg-transparent;
-  color: var(--text-muted);
-}
-.delete-button:hover {
-  background-color: var(--bg-hover);
-  color: var(--error);
+  @apply flex min-h-11 min-w-11 items-center justify-center rounded-lg border-0 bg-transparent focus-visible:outline-[2px] focus-visible:outline-[var(--border-focus)] focus-visible:outline-offset-[2px] hover:bg-[var(--bg-hover)] hover:text-[var(--error)] text-[var(--text-muted)];
 }
 .empty-state {
-  @apply py-12 text-center text-sm;
-  color: var(--text-muted);
+  @apply py-12 text-center text-sm text-[var(--text-muted)];
 }
 </style>

@@ -42,24 +42,15 @@ defineEmits(['prev', 'next', 'today', 'update:selectedAccount'])
 <style scoped>
 @reference "tailwindcss";
 .calendar-header {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  @apply flex flex-wrap justify-between items-center gap-4 p-4 rounded;
+  @apply flex flex-wrap justify-between items-center gap-4 p-4 rounded border border-[var(--border-primary)] bg-[var(--bg-card)];
 }
 .nav-controls { @apply flex flex-wrap items-center gap-3; }
 .nav-btn, .today-btn {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  color: var(--text-primary);
-  @apply px-3 py-1.5 text-sm font-medium cursor-pointer transition-colors duration-200 ease-in-out rounded-sm;
+  @apply px-3 py-1.5 text-sm font-medium cursor-pointer transition-colors duration-200 ease-in-out rounded-sm hover:bg-[var(--bg-hover)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
-.nav-btn:hover { background-color: var(--bg-hover); }
-.today-btn { background-color: var(--accent); color: white; border-color: var(--accent); }
-.month-title { color: var(--text-primary); @apply text-xl font-black; }
+.today-btn { @apply bg-[var(--accent)] text-white border border-[var(--accent)]; }
+.month-title { @apply text-xl font-black text-[var(--text-primary)]; }
 .filter-select {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  color: var(--text-primary);
-  @apply px-3 py-1.5 text-sm cursor-pointer rounded-sm;
+  @apply px-3 py-1.5 text-sm cursor-pointer rounded-sm border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 </style>

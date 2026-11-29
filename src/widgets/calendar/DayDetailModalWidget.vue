@@ -61,79 +61,57 @@ function formatCurrency(val: number): string {
   @apply fixed inset-0 flex items-center justify-center z-50 p-4;
 }
 .modal-content {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  box-shadow: var(--shadow-xl);
-  @apply rounded max-w-md w-full p-6 flex flex-col gap-4;
+  @apply rounded max-w-md w-full p-6 flex flex-col gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)] shadow-[var(--shadow-xl)];
 }
 .modal-content h3 {
-  color: var(--text-primary);
-  @apply text-lg font-semibold m-0;
+  @apply text-lg font-semibold m-0 text-[var(--text-primary)];
 }
 .detail-list {
   @apply flex flex-col gap-2 max-h-[300px] overflow-y-auto;
 }
 .detail-item {
-  background-color: var(--bg-secondary);
-  @apply flex items-center justify-between p-2 rounded-sm gap-3;
+  @apply flex items-center justify-between p-2 rounded-sm gap-3 bg-[var(--bg-secondary)];
 }
 .detail-info {
   @apply flex flex-col flex-1 min-w-0;
 }
 .detail-name {
-  color: var(--text-primary);
-  @apply text-sm font-medium;
+  @apply text-sm font-medium text-[var(--text-primary)];
 }
 .detail-cat {
-  color: var(--text-muted);
-  @apply text-xs;
+  @apply text-xs text-[var(--text-muted)];
 }
 .detail-amt {
   @apply text-sm font-bold;
 }
 .detail-amt.text-success {
-  color: var(--success);
+  @apply text-[var(--success)];
 }
 .detail-amt.text-danger {
-  color: var(--error);
+  @apply text-[var(--error)];
 }
 .badge {
   @apply px-2 py-0.5 text-xs rounded-full font-medium;
 }
 .badge-success {
-  background-color: var(--success-light);
-  color: var(--success);
+  @apply bg-[var(--success-light)] text-[var(--success)];
 }
 .badge-danger {
-  background-color: var(--error-light);
-  color: var(--error);
+  @apply bg-[var(--error-light)] text-[var(--error)];
 }
 .badge-warning {
-  background-color: var(--warning-light);
-  color: var(--warning);
+  @apply bg-[var(--warning-light)] text-[var(--warning)];
 }
 .empty-msg {
-  color: var(--text-muted);
-  @apply text-center p-4 text-sm;
+  @apply text-center p-4 text-sm text-[var(--text-muted)];
 }
 .modal-actions {
   @apply flex justify-end gap-2 mt-2;
 }
 .btn-primary {
-  background-color: var(--accent);
-  color: white;
-  @apply px-4 py-2 rounded-sm text-sm font-medium cursor-pointer;
-}
-.btn-primary:hover {
-  background-color: var(--accent-hover);
+  @apply px-4 py-2 rounded-sm text-sm font-medium cursor-pointer hover:bg-[var(--accent-hover)] bg-[var(--accent)] text-white;
 }
 .btn-secondary {
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-primary);
-  @apply px-4 py-2 rounded-sm text-sm font-medium cursor-pointer;
-}
-.btn-secondary:hover {
-  background-color: var(--bg-hover);
+  @apply px-4 py-2 rounded-sm text-sm font-medium cursor-pointer hover:bg-[var(--bg-hover)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 </style>

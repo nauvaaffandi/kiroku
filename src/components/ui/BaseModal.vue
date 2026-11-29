@@ -69,9 +69,7 @@ const handleOverlayClick = () => {
 }
 
 .modal {
-  background-color: var(--bg-card);
-  @apply rounded-lg flex flex-col w-full max-h-[90vh];
-  box-shadow: var(--shadow-xl);
+  @apply rounded-lg flex flex-col w-full max-h-[90vh] bg-[var(--bg-card)] shadow-[var(--shadow-xl)];
   animation: slideUp 0.2s ease;
 }
 
@@ -93,23 +91,16 @@ const handleOverlayClick = () => {
 .modal-full { @apply max-w-[95vw] max-h-[95vh]; }
 
 .modal-header {
-  @apply flex items-center justify-between px-5 py-4 border-b;
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between px-5 py-4 border-b border-[var(--border-primary)];
 }
 
 .modal-title {
-  @apply m-0 text-lg font-semibold;
-  color: var(--text-primary);
+  @apply m-0 text-lg font-semibold text-[var(--text-primary)];
 }
 
 .modal-close {
-  @apply flex items-center justify-center w-8 h-8 border-0 bg-transparent rounded cursor-pointer transition-colors;
-  color: var(--text-muted);
-}
-
-.modal-close:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
+  @apply flex items-center justify-center w-8 h-8 border-0 bg-transparent rounded cursor-pointer transition-colors
+    hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-muted)];
 }
 
 .modal-body {
@@ -117,9 +108,7 @@ const handleOverlayClick = () => {
 }
 
 .modal-actions {
-  @apply flex justify-end gap-3 px-5 py-4 border-t;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply flex justify-end gap-3 px-5 py-4 border-t bg-[var(--bg-card)] border-[var(--border-primary)];
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 </style>

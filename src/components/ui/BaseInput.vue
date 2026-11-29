@@ -78,8 +78,7 @@ const handleFocus = (event: FocusEvent) => {
 }
 
 .form-label {
-  @apply text-xs font-medium;
-  color: var(--text-primary);
+  @apply text-xs font-medium text-[var(--text-primary)];
 }
 
 .input-wrapper {
@@ -87,33 +86,18 @@ const handleFocus = (event: FocusEvent) => {
 }
 
 .form-input {
-  @apply w-full px-3 py-2 text-sm font-sans rounded border transition-colors;
-  color: var(--text-primary);
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply w-full px-3 py-2 text-sm font-sans rounded border transition-colors
+    focus-visible:border-[var(--accent)] focus-visible:outline-none
+    focus-visible:ring-[3px] focus-visible:ring-[var(--accent)]
+    disabled:bg-[var(--bg-hover)] disabled:text-[var(--text-muted)]
+    disabled:cursor-not-allowed placeholder-[var(--text-muted)]
+    text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-primary)];
   font-family: inherit;
-}
-
-.form-input:focus {
-  @apply outline-none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent);
-}
-
-.form-input:disabled {
-  @apply cursor-not-allowed;
-  background-color: var(--bg-hover);
-  color: var(--text-muted);
-}
-
-.form-input::placeholder {
-  color: var(--text-muted);
 }
 
 .input-prefix,
 .input-suffix {
-  @apply absolute flex items-center pointer-events-none text-[0.875rem];
-  color: var(--text-muted);
+  @apply absolute flex items-center pointer-events-none text-[0.875rem] text-[var(--text-muted)];
 }
 
 .input-prefix {
@@ -129,12 +113,10 @@ const handleFocus = (event: FocusEvent) => {
 }
 
 .form-error {
-  @apply m-0 text-[0.75rem];
-  color: var(--error);
+  @apply m-0 text-[0.75rem] text-[var(--error)];
 }
 
 .form-hint {
-  @apply m-0 text-[0.75rem];
-  color: var(--text-muted);
+  @apply m-0 text-[0.75rem] text-[var(--text-muted)];
 }
 </style>

@@ -142,38 +142,26 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .page-header {
-  @apply flex items-center justify-between mb-6 pb-3 border-b;
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between mb-6 pb-3 border-b border-[var(--border-primary)];
 }
 
 .back-button {
-  @apply w-[44px] h-[44px] rounded-[10px] flex items-center justify-center flex-shrink-0;
-  color: var(--text-muted);
+  @apply w-[44px] h-[44px] rounded-[10px] flex items-center justify-center flex-shrink-0 text-[var(--text-muted)]
+    hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]
+    focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px]
+    focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)];
   background-color: transparent;
   border: none;
   cursor: pointer;
 }
 
-.back-button:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
-}
-
-.back-button:focus-visible {
-  @apply ring-2 ring-offset-2 rounded-[10px];
-  ring-offset-color: var(--bg-primary);
-  ring-color: var(--accent);
-}
-
 .parent-action-bar {
-  @apply mb-4 p-4;
-  background-color: var(--bg-card);
+  @apply mb-4 p-4 bg-[var(--bg-card)];
   border-bottom: 1px solid var(--border-primary);
 }
 
 .parent-title {
-  @apply text-base font-semibold m-0 leading-snug text-left max-w-md;
-  color: var(--text-primary);
+  @apply text-base font-semibold m-0 leading-snug text-left max-w-md text-[var(--text-primary)];
   margin-bottom: 0.75rem;
 }
 
@@ -182,30 +170,17 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .action-btn {
-  @apply p-2 rounded-[10px] transition-colors duration-120 ease-out flex items-center justify-center bg-transparent border;
-  color: var(--text-muted);
-  background-color: var(--bg-hover);
-  border-color: var(--border-secondary);
+  @apply p-2 rounded-[10px] transition-colors duration-120 ease-out flex items-center justify-center bg-transparent border text-[var(--text-muted)] bg-[var(--bg-hover)] border-[var(--border-secondary)]
+    hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]
+    focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px]
+    focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)];
   cursor: pointer;
   min-width: 44px;
   min-height: 44px;
 }
 
-.action-btn:hover {
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-}
-
-.action-btn.danger:hover {
-  background-color: var(--error-light);
-  color: var(--error);
-  border-color: var(--error-light);
-}
-
-.action-btn:focus-visible {
-  @apply ring-2 ring-offset-2 rounded-[10px];
-  ring-offset-color: var(--bg-primary);
-  ring-color: var(--accent);
+.action-btn.danger {
+  @apply hover:bg-[var(--error-light)] hover:text-[var(--error)] hover:border-[var(--error-light)];
 }
 
 .sub-categories-list {
@@ -213,10 +188,8 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .empty-state {
-  background-color: var(--bg-card);
   border: 1px dashed var(--border-primary);
-  color: var(--text-muted);
-  @apply text-center py-12 px-6 rounded-[14px] mt-6;
+  @apply text-center py-12 px-6 rounded-[14px] mt-6 bg-[var(--bg-card)] text-[var(--text-muted)];
 }
 
 .empty-state p {
@@ -224,7 +197,6 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .empty-desc {
-  @apply text-sm;
-  color: var(--text-secondary);
+  @apply text-sm text-[var(--text-secondary)];
 }
 </style>

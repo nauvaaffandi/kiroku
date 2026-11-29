@@ -332,26 +332,11 @@ const handleSubmit = () => {
 }
 
 .form-label {
-  color: var(--text-primary);
-  @apply text-[0.8125rem] font-medium;
+  @apply text-[0.8125rem] font-medium text-[var(--text-primary)];
 }
 
 .form-textarea {
-  color: var(--text-primary);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  border-radius: var(--radius);
-  @apply w-full px-3 py-2 text-sm font-sans resize-y transition-[border-color,box-shadow] duration-150 ease-in-out;
-}
-
-.form-textarea:focus {
-  border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px var(--accent-light);
-  @apply outline-none;
-}
-
-.form-textarea::placeholder {
-  color: var(--text-muted);
+  @apply w-full px-3 py-2 text-sm font-sans resize-y transition-[border-color,box-shadow] duration-150 ease-in-out border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] focus-visible:border-[var(--border-focus)] focus-visible:ring-3 focus-visible:ring-[var(--accent-light)] focus-visible:outline-none placeholder-[var(--text-muted)]; border-radius: var(--radius);
 }
 
 .modal-actions {

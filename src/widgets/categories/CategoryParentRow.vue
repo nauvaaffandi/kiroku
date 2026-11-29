@@ -49,13 +49,8 @@ const kindLabel = computed(() => {
 @reference "tailwindcss";
 
 .category-parent-row {
-  @apply mb-2 border border-transparent rounded-xl;
+  @apply mb-2 border border-transparent rounded-xl hover:bg-[var(--bg-hover)] hover:border-[var(--border-secondary)];
   transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.category-parent-row:hover {
-  border-color: var(--border-secondary);
-  background-color: var(--bg-hover);
 }
 
 .parent-main {
@@ -69,8 +64,7 @@ const kindLabel = computed(() => {
 }
 
 .parent-icon {
-  @apply flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center text-white;
-  background-color: var(--accent);
+  @apply flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center text-white bg-[var(--accent)];
 }
 
 .parent-lead {
@@ -82,8 +76,7 @@ const kindLabel = computed(() => {
 }
 
 .parent-name {
-  @apply truncate text-base font-semibold leading-snug;
-  color: var(--text-primary);
+  @apply truncate text-base font-semibold leading-snug text-[var(--text-primary)];
 }
 
 .parent-meta {
@@ -91,29 +84,26 @@ const kindLabel = computed(() => {
 }
 
 .meta-chip {
-  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-medium leading-none;
-  color: var(--text-muted);
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-medium leading-none text-[var(--text-muted)];
 }
 
 .meta-chip.archived {
-  background-color: var(--warning-light);
-  color: var(--warning);
+  @apply bg-[var(--warning-light)] text-[var(--warning)];
 }
 
 .kind-badge {
-  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold leading-none uppercase tracking-tighter;
-  color: var(--text-primary);
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold leading-none uppercase tracking-tighter text-[var(--text-primary)];
 }
 
 .kind-badge.kind-must {
-  background-color: var(--error-light);
+  @apply bg-[var(--error-light)];
 }
 
 .kind-badge.kind-have {
-  background-color: var(--warning-light);
+  @apply bg-[var(--warning-light)];
 }
 
 .kind-badge.kind-want {
-  background-color: var(--info-light);
+  @apply bg-[var(--info-light)];
 }
 </style>

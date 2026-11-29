@@ -153,13 +153,11 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .page-header h1 {
-  @apply text-[20px] font-semibold m-0;
-  color: var(--text-primary);
+  @apply text-[20px] font-semibold m-0 text-[var(--text-primary)];
 }
 
 .page-subtitle {
-  @apply text-sm mt-1 mb-0;
-  color: var(--text-muted);
+  @apply text-sm mt-1 mb-0 text-[var(--text-muted)];
 }
 
 .parent-section {
@@ -167,20 +165,16 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .section-header {
-  @apply mb-4 pb-3 border-b;
-  border-color: var(--border-primary);
+  @apply mb-4 pb-3 border-b border-[var(--border-primary)];
 }
 
 .section-header h2 {
-  @apply text-[16px] font-semibold m-0;
-  color: var(--text-primary);
+  @apply text-[16px] font-semibold m-0 text-[var(--text-primary)];
 }
 
 .empty-state {
-  background-color: var(--bg-card);
   border: 1px dashed var(--border-primary);
-  color: var(--text-muted);
-  @apply text-center py-8 px-6 rounded-[14px];
+  @apply text-center py-8 px-6 rounded-[14px] bg-[var(--bg-card)] text-[var(--text-muted)];
 }
 
 .empty-state p {
@@ -188,7 +182,6 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .empty-desc {
-  @apply text-sm;
-  color: var(--text-secondary);
+  @apply text-sm text-[var(--text-secondary)];
 }
 </style>

@@ -87,10 +87,7 @@ const tAccountType = (type: string): string => {
   @apply rounded-[14px] border p-6 mb-6 bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)];
 }
 .view-all {
-  @apply text-xs font-medium no-underline text-[var(--accent)];
-}
-.view-all:hover {
-  @apply text-[var(--accent-hover)] underline;
+  @apply text-xs font-medium no-underline text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline;
 }
 .accounts-empty {
   @apply text-center py-8;
@@ -99,20 +96,14 @@ const tAccountType = (type: string): string => {
   @apply text-sm mb-4 m-0 text-[var(--text-muted)];
 }
 .accounts-empty-link {
-  @apply text-sm font-medium no-underline text-[var(--accent)];
-}
-.accounts-empty-link:hover {
-  @apply text-[var(--accent-hover)] underline;
+  @apply text-sm font-medium no-underline text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline;
 }
 .accounts-list {
   @apply flex flex-col;
 }
 .account-row {
-  @apply flex items-center py-3 gap-3;
+  @apply flex items-center py-3 gap-3 last:border-b-0;
   border-bottom: 1px solid var(--border-primary);
-}
-.account-row:last-child {
-  border-bottom: none;
 }
 .account-row.is-archived {
   opacity: 0.6;

@@ -122,41 +122,27 @@ defineEmits(['toggle-sidebar'])
   @apply flex items-center gap-3;
 }
 .menu-btn {
-  @apply flex items-center justify-center p-2 rounded border-0 bg-transparent cursor-pointer transition-colors;
-  color: var(--text-secondary);
+  @apply flex items-center justify-center p-2 rounded border-0 bg-transparent cursor-pointer transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-secondary)];
 }
-.menu-btn:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
-}
+
 .page-title {
-  @apply text-xl font-bold m-0;
-  color: var(--text-primary);
+  @apply text-xl font-bold m-0 text-[var(--text-primary)];
 }
 .header-right {
   @apply flex items-center gap-3;
 }
 .currency-selector select {
-  @apply px-3 py-1.5 rounded text-sm font-medium cursor-pointer border;
-  border-color: var(--border-primary);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  @apply px-3 py-1.5 rounded text-sm font-medium cursor-pointer border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 .notification-btn {
   position: relative;
 }
 .icon-btn {
-  @apply flex items-center justify-center w-10 h-10 rounded-full border-0 bg-transparent cursor-pointer transition-colors;
-  color: var(--text-secondary);
+  @apply flex items-center justify-center w-10 h-10 rounded-full border-0 bg-transparent cursor-pointer transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-secondary)];
 }
-.icon-btn:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
-}
+
 .notification-badge {
-  @apply absolute top-[2px] right-[2px] min-h-[14px] min-w-[14px] rounded-full border-0 px-[4px] text-[10px] font-medium leading-[14px];
-  background-color: var(--error);
-  color: var(--text-inverse);
+  @apply absolute top-[2px] right-[2px] min-h-[14px] min-w-[14px] rounded-full border-0 px-[4px] text-[10px] font-medium leading-[14px] bg-[var(--error)] text-[var(--text-inverse)];
 }
 .more-menu-container {
   position: relative;
@@ -166,29 +152,21 @@ defineEmits(['toggle-sidebar'])
   top: calc(100% + 0.5rem);
   right: 0;
   width: 14rem;
-  @apply rounded-lg py-2;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  box-shadow: var(--shadow-lg);
   z-index: 300;
+  @apply rounded-lg py-2 bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-[var(--shadow-lg)];
 }
 .dropdown-section {
   @apply py-1;
 }
 .dropdown-item {
-  @apply flex items-center gap-3 w-full px-4 py-2.5 text-left bg-transparent border-0 text-sm font-medium cursor-pointer transition-colors;
-  color: var(--text-secondary);
+  @apply flex items-center gap-3 w-full px-4 py-2.5 text-left bg-transparent border-0 text-sm font-medium cursor-pointer transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-secondary)];
 }
-.dropdown-item:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
-}
+
 .dropdown-item.danger {
-  color: var(--error);
+  @apply text-[var(--error)];
 }
 .dropdown-divider {
   height: 1px;
-  background-color: var(--border-primary);
-  @apply my-1;
+  @apply my-1 bg-[var(--border-primary)];
 }
 </style>

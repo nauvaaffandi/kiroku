@@ -44,16 +44,13 @@ defineEmits<{
 @reference "tailwindcss";
 
 .comparison-periods {
-  @apply flex flex-wrap gap-6 p-4 border rounded-xl;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply flex flex-wrap gap-6 p-4 border rounded-xl bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 .period-picker {
   @apply flex flex-col gap-2 min-w-[250px];
 }
 .period-picker label {
-  @apply text-sm font-medium;
-  color: var(--text-secondary);
+  @apply text-sm font-medium text-[var(--text-secondary)];
 }
 .period-inputs {
   @apply flex items-center gap-2;

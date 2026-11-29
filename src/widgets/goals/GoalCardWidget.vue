@@ -108,15 +108,8 @@ function strokeOffset(progressPct: number): number {
 @reference "tailwindcss";
 
 .goal-card {
-  @apply border rounded-xl p-[1.25rem] cursor-pointer;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply border rounded-xl p-[1.25rem] cursor-pointer hover:-translate-y-[2px] hover:border-[var(--accent)] bg-[var(--bg-card)] border-[var(--border-primary)] shadow-[var(--shadow-lg)];
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.goal-card:hover {
-  @apply -translate-y-[2px];
-  box-shadow: var(--shadow-lg);
-  border-color: var(--accent);
 }
 .goal-header {
   @apply flex items-center justify-between mb-3;
@@ -128,20 +121,16 @@ function strokeOffset(progressPct: number): number {
   @apply px-[0.625rem] py-[0.25rem] rounded-full text-[0.6875rem] font-semibold uppercase;
 }
 .goal-status.on_track {
-  background-color: var(--success-light);
-  color: var(--success);
+  @apply bg-[var(--success-light)] text-[var(--success)];
 }
 .goal-status.behind {
-  background-color: var(--warning-light);
-  color: var(--warning);
+  @apply bg-[var(--warning-light)] text-[var(--warning)];
 }
 .goal-status.achieved {
-  background-color: var(--accent-light);
-  color: var(--accent);
+  @apply bg-[var(--accent-light)] text-[var(--accent)];
 }
 .goal-name {
-  @apply text-base font-semibold mb-4;
-  color: var(--text-primary);
+  @apply text-base font-semibold mb-4 text-[var(--text-primary)];
 }
 .goal-progress-ring {
   @apply relative w-[100px] h-[100px] mx-auto mb-4;
@@ -157,25 +146,21 @@ function strokeOffset(progressPct: number): number {
   pointer-events: none;
 }
 .progress-pct {
-  @apply block text-xl font-bold;
-  color: var(--text-primary);
+  @apply block text-xl font-bold text-[var(--text-primary)];
 }
 .progress-amount {
-  @apply block text-[0.6875rem];
-  color: var(--text-secondary);
+  @apply block text-[0.6875rem] text-[var(--text-secondary)];
 }
 .goal-details {
-  @apply flex flex-col gap-[0.375rem] pt-3 border-t;
-  border-color: var(--border-primary);
+  @apply flex flex-col gap-[0.375rem] pt-3 border-t border-[var(--border-primary)];
 }
 .detail-row {
   @apply flex justify-between text-xs;
 }
 .detail-label {
-  color: var(--text-secondary);
+  @apply text-[var(--text-secondary)];
 }
 .detail-value {
-  @apply font-medium;
-  color: var(--text-primary);
+  @apply font-medium text-[var(--text-primary)];
 }
 </style>

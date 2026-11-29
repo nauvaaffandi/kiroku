@@ -46,23 +46,19 @@ defineProps<{
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 .summary-card {
-  @apply border rounded-xl p-4 flex flex-col gap-1;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply border rounded-xl p-4 flex flex-col gap-1 bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 .summary-label {
-  @apply text-xs uppercase tracking-wider;
-  color: var(--text-secondary);
+  @apply text-xs uppercase tracking-wider text-[var(--text-secondary)];
 }
 .summary-value {
-  @apply text-xl font-semibold;
-  color: var(--text-primary);
+  @apply text-xl font-semibold text-[var(--text-primary)];
 }
 .summary-value.positive {
-  color: var(--success);
+  @apply text-[var(--success)];
 }
 .summary-value.negative {
-  color: var(--error);
+  @apply text-[var(--error)];
 }
 
 .skeleton-total {

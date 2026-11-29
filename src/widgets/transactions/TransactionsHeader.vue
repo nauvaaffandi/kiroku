@@ -53,19 +53,15 @@ const { t } = useI18n()
 @reference "tailwindcss";
 
 .page-header {
-  @apply flex items-start justify-between p-4 flex-wrap gap-3;
-  background-color: var(--bg-card);
-  border-bottom: 1px solid var(--border-primary);
+  @apply flex items-start justify-between p-4 flex-wrap gap-3 border-b border-b-[var(--border-primary)] bg-[var(--bg-card)];
 }
 
 .page-header h1 {
-  @apply text-xl font-semibold;
-  color: var(--text-primary);
+  @apply text-xl font-semibold text-[var(--text-primary)];
 }
 
 .page-subtitle {
-  @apply text-sm mt-1;
-  color: var(--text-muted);
+  @apply text-sm mt-1 text-[var(--text-muted)];
 }
 
 .header-actions {

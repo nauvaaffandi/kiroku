@@ -36,62 +36,44 @@ defineEmits<{
 @reference "tailwindcss";
 
 .btn {
-  @apply inline-flex items-center justify-center gap-2 font-medium rounded-lg border-0 cursor-pointer transition-all font-sans whitespace-nowrap;
+  @apply inline-flex items-center justify-center gap-2 font-medium rounded-lg border-0 cursor-pointer transition-all font-sans whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)];
   font-family: inherit;
 }
 
-.btn:focus-visible {
-  @apply ring-2 ring-offset-2;
-  ring-offset-color: var(--bg-card);
-  ring-color: var(--accent);
-}
-
-.btn:disabled,
 .btn.loading {
   @apply opacity-60 cursor-not-allowed;
 }
 
 .btn-primary {
-  background-color: var(--text-primary);
-  color: var(--text-inverse);
-}
-
-.btn-primary:hover:not(:disabled):not(.loading) {
-  opacity: 0.9;
+  @apply hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed bg-[var(--text-primary)] text-[var(--text-inverse)];
 }
 
 .btn-secondary {
-  @apply border;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border-color: var(--border-primary);
+  @apply border bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-primary)];
 }
 
 .btn-secondary:hover:not(:disabled):not(.loading) {
-  background-color: var(--bg-hover);
+  @apply bg-[var(--bg-hover)];
 }
 
 .btn-danger {
-  background-color: var(--error);
-  color: var(--text-inverse);
+  @apply bg-[var(--error)] text-[var(--text-inverse)];
 }
 
 .btn-danger:hover:not(:disabled):not(.loading) {
-  background-color: var(--error);
+  @apply bg-[var(--error)];
 }
 
 .btn-ghost {
-  @apply bg-transparent;
-  color: var(--text-primary);
+  @apply bg-transparent text-[var(--text-primary)];
 }
 
 .btn-ghost:hover:not(:disabled):not(.loading) {
-  background-color: var(--bg-card);
+  @apply bg-[var(--bg-card)];
 }
 
 .btn-link {
-  @apply bg-transparent p-0;
-  color: var(--accent);
+  @apply bg-transparent p-0 text-[var(--accent)];
 }
 
 .btn-link:hover:not(:disabled):not(.loading) {

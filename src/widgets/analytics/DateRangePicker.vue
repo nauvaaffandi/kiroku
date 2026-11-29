@@ -120,8 +120,7 @@ const formatDate = (date: Date) => {
 }
 
 .picker-label {
-  @apply text-[0.8125rem] font-medium;
-  color: var(--text-primary);
+  @apply text-[0.8125rem] font-medium text-[var(--text-primary)];
 }
 
 .picker-presets {

@@ -114,25 +114,16 @@ onMounted(() => {
 @reference "tailwindcss";
 
 .widget-card {
-  @apply border rounded-xl overflow-hidden w-full max-w-full box-border;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
-  box-shadow: var(--shadow);
+  @apply border rounded-xl overflow-hidden w-full max-w-full box-border bg-[var(--bg-card)] border-[var(--border-primary)] shadow-[var(--shadow)];
 }
 .widget-header {
-  @apply flex items-center justify-between p-4 border-b flex-wrap gap-2;
-  background-color: var(--bg-secondary);
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between p-4 border-b flex-wrap gap-2 bg-[var(--bg-secondary)] border-[var(--border-primary)];
 }
 .widget-header h2 {
-  @apply text-lg font-semibold truncate;
-  color: var(--text-primary);
+  @apply text-lg font-semibold truncate text-[var(--text-primary)];
 }
 .interval-select {
-  @apply px-2 py-1 text-sm border rounded-sm;
-  border-color: var(--border-primary);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  @apply px-2 py-1 text-sm border rounded-sm border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 .widget-content {
   @apply p-4 overflow-hidden w-full max-w-full box-border;

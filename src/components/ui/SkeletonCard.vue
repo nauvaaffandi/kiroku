@@ -21,9 +21,7 @@ defineProps<Props>()
 <style scoped>
 @reference "tailwindcss";
 .skeleton-card {
-  @apply rounded border shadow-sm;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply rounded border shadow-sm bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 
 .skeleton-text-md { @apply w-[80%]; }

@@ -88,14 +88,10 @@ function formatCurrency(val: number): string {
 <style scoped>
 @reference "tailwindcss";
 .widget-card {
-  @apply border rounded-xl overflow-hidden;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply border rounded-xl overflow-hidden bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 .widget-card :deep(.section-header) {
-  @apply p-4 border-b mb-0;
-  background-color: var(--bg-secondary);
-  border-color: var(--border-primary);
+  @apply p-4 border-b mb-0 bg-[var(--bg-secondary)] border-[var(--border-primary)];
 }
 .widget-card :deep(.section-title) {
   @apply m-0;
@@ -111,51 +107,40 @@ function formatCurrency(val: number): string {
   font-size: 0.8125rem;
 }
 .budget-table th {
-  @apply text-left py-3 px-2 font-semibold border-b-2 whitespace-nowrap;
-  color: var(--text-secondary);
-  border-color: var(--border-primary);
+  @apply text-left py-3 px-2 font-semibold border-b-2 whitespace-nowrap text-[var(--text-secondary)] border-[var(--border-primary)];
 }
 .budget-table td {
-  @apply py-3 px-2 border-b whitespace-nowrap;
-  color: var(--text-primary);
-  border-color: var(--border-primary);
+  @apply py-3 px-2 border-b whitespace-nowrap text-[var(--text-primary)] border-[var(--border-primary)];
 }
 .budget-table td.text-right {
   @apply text-right font-mono text-xs;
 }
 .budget-table td.negative {
-  color: var(--error);
+  @apply text-[var(--error)];
 }
-.budget-table tbody tr:hover {
-  background-color: var(--bg-hover);
+.budget-table tbody tr {
+  @apply hover:bg-[var(--bg-hover)];
 }
 .period-badge {
   @apply inline-block px-2 py-[0.125rem] rounded-full text-[0.6875rem] font-medium uppercase;
 }
-.period-badge.weekly { background-color: var(--info-light); color: var(--info); }
-.period-badge.monthly { background-color: var(--accent-light); color: var(--accent); }
-.period-badge.yearly { background-color: var(--warning-light); color: var(--warning); }
-.period-badge.one_time { background-color: var(--text-muted); color: var(--text-secondary); }
+.period-badge.weekly { @apply bg-[var(--info-light)] text-[var(--info)]; }
+.period-badge.monthly { @apply bg-[var(--accent-light)] text-[var(--accent)]; }
+.period-badge.yearly { @apply bg-[var(--warning-light)] text-[var(--warning)]; }
+.period-badge.one_time { @apply bg-[var(--text-muted)] text-[var(--text-secondary)]; }
 .status-badge {
   @apply inline-block px-2 py-[0.125rem] rounded-full text-[0.6875rem] font-medium uppercase;
 }
-.status-badge.under { background-color: var(--success-light); color: var(--success); }
-.status-badge.over { background-color: var(--error-light); color: var(--error); }
+.status-badge.under { @apply bg-[var(--success-light)] text-[var(--success)]; }
+.status-badge.over { @apply bg-[var(--error-light)] text-[var(--error)]; }
 .icon-btn {
-  @apply inline-flex items-center justify-center px-2 py-1 rounded-sm border font-medium text-xs no-underline;
-  border-color: var(--border-primary);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  @apply inline-flex items-center justify-center px-2 py-1 rounded-sm border font-medium text-xs no-underline hover:bg-[var(--bg-hover)] border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
   margin-left: 0.25rem;
 }
-.icon-btn:hover { background-color: var(--bg-hover); }
-.icon-btn.edit { color: var(--accent); border-color: var(--accent-light); }
-.icon-btn.delete { color: var(--error); border-color: var(--error-light); }
+.icon-btn.edit { @apply text-[var(--accent)] border-[var(--accent-light)]; }
+.icon-btn.delete { @apply text-[var(--error)] border-[var(--error-light)]; }
 .btn-secondary {
-  @apply inline-flex items-center gap-[0.375rem] border rounded-sm font-medium text-sm;
-  border-color: var(--border-primary);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  @apply inline-flex items-center gap-[0.375rem] border rounded-sm font-medium text-sm border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 .skeleton-table-row { @apply h-10 animate-pulse bg-zinc-200 dark:bg-zinc-800 rounded; }
 </style>

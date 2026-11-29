@@ -18,10 +18,8 @@ defineProps<{
 <style scoped>
 @reference "tailwindcss";
 .setting-item {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
+  @apply flex justify-between items-center p-4 gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)];
   border-radius: var(--radius);
-  @apply flex justify-between items-center p-4 gap-4;
 }
 
 .setting-info {
@@ -29,13 +27,11 @@ defineProps<{
 }
 
 .setting-label {
-  color: var(--text-primary);
-  @apply block font-medium mb-1;
+  @apply block font-medium mb-1 text-[var(--text-primary)];
 }
 
 .setting-desc {
-  color: var(--text-muted);
-  @apply text-[0.8125rem];
+  @apply text-[0.8125rem] text-[var(--text-muted)];
 }
 
 @media (max-width: 600px) {

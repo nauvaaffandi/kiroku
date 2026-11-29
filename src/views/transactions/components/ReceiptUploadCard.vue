@@ -43,17 +43,7 @@ const handleFileSelect = (e: Event) => {
 }
 
 .dropzone {
-  @apply border-2 border-dashed border-[var(--border-primary)] rounded-[10px] p-8 text-center cursor-pointer transition-colors duration-120 ease-out flex flex-col items-center gap-4;
-}
-
-.dropzone:hover {
-  @apply border-[var(--accent)] bg-[var(--bg-tertiary)];
-}
-
-.dropzone:focus-visible {
-  @apply ring-2 ring-offset-2 rounded-[10px];
-  ring-offset-color: var(--bg-card);
-  ring-color: var(--accent);
+  @apply border-2 border-dashed border-[var(--border-primary)] rounded-[10px] p-8 text-center cursor-pointer transition-colors duration-120 ease-out flex flex-col items-center gap-4 hover:border-[var(--accent)] hover:bg-[var(--bg-tertiary)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px];
 }
 
 .hidden-input {

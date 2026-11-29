@@ -23,9 +23,7 @@ defineProps<Props>()
 <style scoped>
 @reference "tailwindcss";
 .skeleton-row {
-  @apply flex items-center gap-4 p-4 rounded border shadow-sm;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply flex items-center gap-4 p-4 rounded border shadow-sm bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 
 .skeleton-row-content {

@@ -137,19 +137,13 @@ onMounted(() => {
 @reference "tailwindcss";
 
 .widget-card {
-  @apply border rounded-xl overflow-hidden w-full max-w-full box-border;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
-  box-shadow: var(--shadow);
+  @apply border rounded-xl overflow-hidden w-full max-w-full box-border bg-[var(--bg-card)] border-[var(--border-primary)] shadow-[var(--shadow)];
 }
 .widget-header {
-  @apply flex items-center justify-between p-4 border-b;
-  background-color: var(--bg-secondary);
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between p-4 border-b bg-[var(--bg-secondary)] border-[var(--border-primary)];
 }
 .widget-header h2 {
-  @apply text-lg font-semibold truncate;
-  color: var(--text-primary);
+  @apply text-lg font-semibold truncate text-[var(--text-primary)];
 }
 .account-name {
   @apply truncate;
@@ -171,16 +165,13 @@ onMounted(() => {
   @apply w-full text-sm whitespace-nowrap;
 }
 .accounts-table th {
-  @apply text-left py-2 px-3 font-medium border-b;
-  color: var(--text-secondary);
-  border-color: var(--border-primary);
+  @apply text-left py-2 px-3 font-medium border-b text-[var(--text-secondary)] border-[var(--border-primary)];
 }
 .accounts-table td {
-  @apply py-2 px-3 border-b;
-  border-color: var(--border-primary);
+  @apply py-2 px-3 border-b border-[var(--border-primary)];
 }
 .accounts-table .total-row {
-  background-color: var(--bg-secondary);
+  @apply bg-[var(--bg-secondary)];
 }
 .accounts-table .text-right {
   @apply text-right;
@@ -192,9 +183,9 @@ onMounted(() => {
   @apply w-3 h-3 rounded-full shrink-0;
 }
 .text-success {
-  color: var(--success);
+  @apply text-[var(--success)];
 }
 .text-error {
-  color: var(--error);
+  @apply text-[var(--error)];
 }
 </style>

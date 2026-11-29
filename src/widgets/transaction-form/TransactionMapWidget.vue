@@ -93,5 +93,5 @@ const initMap = () => {
 .map-modal { @apply max-w-[600px] w-[90vw]; }
 .map-body { @apply p-4; }
 .map-container { border-radius: var(--radius-sm); @apply w-full h-[350px] relative z-[1]; }
-.map-hint { color: var(--text-muted); @apply text-xs mt-2 text-center; }
+.map-hint { @apply text-xs mt-2 text-center text-[var(--text-muted)]; }
 </style>

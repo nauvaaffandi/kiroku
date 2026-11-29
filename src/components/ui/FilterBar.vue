@@ -64,10 +64,8 @@ const onSearch = (event: Event) => {
 @reference "tailwindcss";
 
 .filters-bar {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
+  @apply grid gap-4 mb-6 p-4 border border-[var(--border-primary)] bg-[var(--bg-card)];
   border-radius: var(--radius-lg);
-  @apply grid gap-4 mb-6 p-4;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
 

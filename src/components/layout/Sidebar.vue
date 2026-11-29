@@ -84,19 +84,17 @@ const { t } = useI18n()
 }
 
 .sidebar-header {
-  @apply flex items-center gap-3 px-6 py-4 border-b;
-  border-color: var(--border-primary);
+  @apply flex items-center gap-3 px-6 py-4 border-b border-[var(--border-primary)];
 }
 
 .logo {
-  @apply flex items-center gap-3 font-bold text-lg no-underline;
-  color: var(--accent);
+  @apply flex items-center gap-3 font-bold text-lg no-underline text-[var(--accent)];
 }
 
 .app-icon-logo {
   width: 2rem;
   height: 2rem;
   flex-shrink: 0;
-  color: var(--accent);
+  @apply text-[var(--accent)];
 }
 </style>

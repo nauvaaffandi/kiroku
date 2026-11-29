@@ -48,13 +48,7 @@ defineEmits<{
 @reference "tailwindcss";
 
 .label-card {
-  @apply flex items-center justify-between p-4 rounded-lg border mb-3 transition-colors;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
-}
-
-.label-card:hover {
-  background-color: var(--bg-hover);
+  @apply flex items-center justify-between p-4 rounded-lg border mb-3 transition-colors hover:bg-[var(--bg-hover)] bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 
 .label-info {
@@ -74,12 +68,10 @@ defineEmits<{
 }
 
 .label-name {
-  @apply font-medium;
-  color: var(--text-primary);
+  @apply font-medium text-[var(--text-primary)];
 }
 
 .label-desc {
-  @apply text-xs;
-  color: var(--text-muted);
+  @apply text-xs text-[var(--text-muted)];
 }
 </style>

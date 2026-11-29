@@ -142,13 +142,11 @@ watchEffect(() => {
 }
 
 .header-left h1 {
-  @apply text-[20px] font-semibold;
-  color: var(--text-primary);
+  @apply text-[20px] font-semibold text-[var(--text-primary)];
 }
 
 .page-subtitle {
-  @apply text-[0.875rem] mt-1;
-  color: var(--text-secondary);
+  @apply text-[0.875rem] mt-1 text-[var(--text-secondary)];
 }
 
 .header-actions {

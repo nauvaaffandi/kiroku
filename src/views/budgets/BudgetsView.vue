@@ -150,7 +150,7 @@ onMounted(() => fetchData())
 @reference "tailwindcss";
 .budgets-view { @apply flex flex-col gap-4 p-4 w-full max-w-[480px] mx-auto; }
 .page-header { @apply pb-4 flex items-center justify-between gap-4 w-full; border-bottom: 1px solid var(--border-primary); }
-.page-header h1 { @apply text-[20px] font-semibold; color: var(--text-primary); }
-.page-subtitle { @apply text-[0.875rem] mt-1; color: var(--text-secondary); }
+.page-header h1 { @apply text-[20px] font-semibold text-[var(--text-primary)]; }
+.page-subtitle { @apply text-[0.875rem] mt-1 text-[var(--text-secondary)]; }
 .confirm-actions { @apply flex justify-end gap-2 mt-4; }
 </style>

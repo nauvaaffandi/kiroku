@@ -42,14 +42,7 @@ const toggleTheme = () => {
 @reference "tailwindcss";
 
 .theme-toggle {
-  @apply flex items-center justify-between gap-3 font-semibold px-3 py-2 cursor-pointer w-full select-none rounded-lg;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-primary);
-}
-
-.theme-toggle:hover {
-  background-color: var(--bg-hover);
+  @apply flex items-center justify-between gap-3 font-semibold px-3 py-2 cursor-pointer w-full select-none rounded-lg hover:bg-[var(--bg-hover)] bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-primary)];
 }
 
 .theme-toggle-label {
@@ -57,8 +50,7 @@ const toggleTheme = () => {
 }
 
 .theme-switch {
-  @apply relative inline-flex items-center h-6 w-11 shrink-0 rounded-full transition-colors duration-200 ease-in-out;
-  background-color: var(--border-primary);
+  @apply relative inline-flex items-center h-6 w-11 shrink-0 rounded-full transition-colors duration-200 ease-in-out bg-[var(--border-primary)];
 }
 
 .theme-switch-thumb {

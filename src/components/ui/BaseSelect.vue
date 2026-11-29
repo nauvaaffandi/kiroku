@@ -87,8 +87,7 @@ const handleFocus = (event: FocusEvent) => {
 }
 
 .form-label {
-  @apply text-xs font-medium;
-  color: var(--text-primary);
+  @apply text-xs font-medium text-[var(--text-primary)];
 }
 
 .select-wrapper {
@@ -96,38 +95,24 @@ const handleFocus = (event: FocusEvent) => {
 }
 
 .form-select {
-  @apply w-full px-3 py-2 text-sm pl-3 pr-10 font-sans rounded border appearance-none cursor-pointer transition-colors;
-  color: var(--text-primary);
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply w-full px-3 py-2 text-sm pl-3 pr-10 font-sans rounded border appearance-none cursor-pointer transition-colors
+    focus-visible:border-[var(--accent)] focus-visible:outline-none
+    focus-visible:ring-[3px] focus-visible:ring-[var(--accent)]
+    disabled:bg-[var(--bg-hover)] disabled:text-[var(--text-muted)]
+    disabled:cursor-not-allowed text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-primary)];
   font-family: inherit;
 }
 
-.form-select:focus {
-  @apply outline-none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent);
-}
-
-.form-select:disabled {
-  @apply cursor-not-allowed;
-  background-color: var(--bg-hover);
-  color: var(--text-muted);
-}
-
 .select-icon {
-  @apply absolute right-[0.75rem] top-[50%] w-[1rem] h-[1rem] pointer-events-none;
+  @apply absolute right-[0.75rem] top-[50%] w-[1rem] h-[1rem] pointer-events-none text-[var(--text-muted)];
   transform: translateY(-50%);
-  color: var(--text-muted);
 }
 
 .form-error {
-  @apply m-0 text-[0.75rem];
-  color: var(--error);
+  @apply m-0 text-[0.75rem] text-[var(--error)];
 }
 
 .form-hint {
-  @apply m-0 text-[0.75rem];
-  color: var(--text-muted);
+  @apply m-0 text-[0.75rem] text-[var(--text-muted)];
 }
 </style>

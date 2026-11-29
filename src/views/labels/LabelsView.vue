@@ -128,18 +128,15 @@ const handleFormSubmit = async (data: CreateLabelRequest) => {
 }
 
 .page-header h1 {
-  @apply text-[20px] font-semibold m-0;
-  color: var(--text-primary);
+  @apply text-[20px] font-semibold m-0 text-[var(--text-primary)];
 }
 
 .page-subtitle {
-  @apply text-sm mt-1 mb-0;
-  color: var(--text-muted);
+  @apply text-sm mt-1 mb-0 text-[var(--text-muted)];
 }
 
 .loading-state,
 .empty-state {
-  @apply text-center py-12;
-  color: var(--text-muted);
+  @apply text-center py-12 text-[var(--text-muted)];
 }
 </style>

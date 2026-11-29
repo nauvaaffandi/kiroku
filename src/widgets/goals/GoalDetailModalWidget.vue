@@ -169,27 +169,22 @@ onBeforeUnmount(() => {
   background-color: rgba(0, 0, 0, 0.5);
 }
 .modal-container {
-  @apply border rounded-xl w-full max-w-[500px] max-h-[90vh] overflow-hidden;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply border rounded-xl w-full max-w-[500px] max-h-[90vh] overflow-hidden bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 .modal-header {
-  @apply flex items-center justify-between py-4 px-6 border-b;
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between py-4 px-6 border-b border-[var(--border-primary)];
 }
 .modal-title {
   @apply flex items-center gap-3;
 }
 .modal-title h2 {
-  @apply text-lg font-semibold;
-  color: var(--text-primary);
+  @apply text-lg font-semibold text-[var(--text-primary)];
 }
 .goal-icon {
   @apply w-[2.5rem] h-[2.5rem] rounded-xl flex items-center justify-center text-xl;
 }
 .modal-close {
-  @apply p-2 rounded-sm bg-transparent border-none;
-  color: var(--text-secondary);
+  @apply p-2 rounded-sm bg-transparent border-none text-[var(--text-secondary)];
 }
 .modal-body {
   @apply p-6;
@@ -202,18 +197,16 @@ onBeforeUnmount(() => {
   @apply flex flex-col gap-1;
 }
 .summary-label {
-  @apply text-xs uppercase tracking-wider;
-  color: var(--text-secondary);
+  @apply text-xs uppercase tracking-wider text-[var(--text-secondary)];
 }
 .summary-value {
-  @apply text-base font-semibold;
-  color: var(--text-primary);
+  @apply text-base font-semibold text-[var(--text-primary)];
 }
 .summary-value.positive {
-  color: var(--success);
+  @apply text-[var(--success)];
 }
 .summary-value.negative {
-  color: var(--error);
+  @apply text-[var(--error)];
 }
 .projection-chart {
   @apply w-full h-[300px];

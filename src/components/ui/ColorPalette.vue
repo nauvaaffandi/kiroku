@@ -96,12 +96,9 @@ onBeforeUnmount(() => {
 }
 
 .color-trigger {
-  @apply inline-flex items-center justify-center rounded cursor-pointer w-[2.75rem] h-[2.75rem] bg-[var(--bg-card)] border-[1px] border-[var(--border-primary)];
-}
-
-.color-trigger:focus-visible {
-  @apply outline-none outline-2 outline-offset-2;
-  outline-color: var(--border-focus);
+  @apply inline-flex items-center justify-center rounded cursor-pointer w-[2.75rem] h-[2.75rem] bg-[var(--bg-card)] border-[1px] border-[var(--border-primary)]
+    focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2
+    focus-visible:outline-[var(--border-focus)];
 }
 
 .color-preview {
@@ -116,19 +113,13 @@ onBeforeUnmount(() => {
 }
 
 .color-popover .color-swatch {
-  @apply flex shrink-0 items-center justify-center cursor-pointer w-full h-[3rem] rounded-[var(--radius-sm)] border-[2px] border-transparent;
+  @apply flex shrink-0 items-center justify-center cursor-pointer w-full h-[3rem] rounded-[var(--radius-sm)] border-[2px] border-transparent
+    focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px]
+    focus-visible:outline-[var(--border-focus)]
+    disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .color-popover .color-swatch.active {
   @apply border-[var(--accent)];
-}
-
-.color-popover .color-swatch:focus-visible {
-  @apply outline-none outline-2 outline-offset-[-2px];
-  outline-color: var(--border-focus);
-}
-
-.color-popover .color-swatch:disabled {
-  @apply cursor-not-allowed opacity-50;
 }
 </style>

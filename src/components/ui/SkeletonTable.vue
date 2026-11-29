@@ -37,20 +37,15 @@ const rows = computed(() => props.rows || 5)
 <style scoped>
 @reference "tailwindcss";
 .skeleton-table {
-  @apply rounded border overflow-hidden shadow-sm;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply rounded border overflow-hidden shadow-sm bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 
 .skeleton-table-header {
-  @apply grid grid-cols-[2fr_1fr_1fr_1fr] gap-4 p-4 border-b;
-  background-color: var(--bg-secondary);
-  border-color: var(--border-primary);
+  @apply grid grid-cols-[2fr_1fr_1fr_1fr] gap-4 p-4 border-b bg-[var(--bg-secondary)] border-[var(--border-primary)];
 }
 
 .skeleton-table-row {
-  @apply grid grid-cols-[2fr_1fr_1fr_1fr] gap-4 p-4 border-b;
-  border-color: var(--border-primary);
+  @apply grid grid-cols-[2fr_1fr_1fr_1fr] gap-4 p-4 border-b border-[var(--border-primary)];
 }
 
 .skeleton-text-100px { @apply w-[100px]; }

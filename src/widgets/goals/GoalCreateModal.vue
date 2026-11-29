@@ -114,21 +114,16 @@ watch(() => props.visible, (val) => {
   background-color: rgba(0, 0, 0, 0.5);
 }
 .modal-container {
-  @apply border rounded-xl w-full max-w-[400px] max-h-[90vh] overflow-hidden;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply border rounded-xl w-full max-w-[400px] max-h-[90vh] overflow-hidden bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 .modal-header {
-  @apply flex items-center justify-between py-4 px-6 border-b;
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between py-4 px-6 border-b border-[var(--border-primary)];
 }
 .modal-title {
-  @apply text-lg font-semibold;
-  color: var(--text-primary);
+  @apply text-lg font-semibold text-[var(--text-primary)];
 }
 .modal-close {
-  @apply p-2 rounded-sm bg-transparent border-none;
-  color: var(--text-secondary);
+  @apply p-2 rounded-sm bg-transparent border-none text-[var(--text-secondary)];
 }
 .modal-body {
   @apply p-6;
@@ -137,14 +132,10 @@ watch(() => props.visible, (val) => {
   @apply mb-4;
 }
 .form-label {
-  @apply block text-xs uppercase tracking-wider mb-1.5;
-  color: var(--text-secondary);
+  @apply block text-xs uppercase tracking-wider mb-1.5 text-[var(--text-secondary)];
 }
 .form-input {
-  @apply w-full px-3 py-2 rounded-sm border;
-  border-color: var(--border-primary);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  @apply w-full px-3 py-2 rounded-sm border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 .form-color {
   @apply w-full h-8 rounded-sm border-0 cursor-pointer bg-transparent;
@@ -158,21 +149,13 @@ watch(() => props.visible, (val) => {
   @apply flex justify-end gap-2 mt-6;
 }
 .btn-primary {
-  @apply inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm no-underline;
-  background-color: var(--accent);
-  color: var(--text-inverse);
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm no-underline disabled:opacity-50 disabled:cursor-not-allowed bg-[var(--accent)] text-[var(--text-inverse)];
   border: none;
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
-.btn-primary:disabled {
-  @apply opacity-50 cursor-not-allowed;
-}
 .btn-secondary {
-  @apply inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm no-underline;
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
-  border: 1px solid var(--border-primary);
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm no-underline bg-[var(--bg-hover)] text-[var(--text-primary)] border border-[var(--border-primary)];
   cursor: pointer;
   transition: opacity 0.2s ease;
 }

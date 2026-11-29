@@ -78,25 +78,16 @@ defineEmits<{
 }
 
 .crud-action {
-  @apply flex items-center justify-center p-2.5 rounded-md bg-transparent border-none cursor-pointer transition-colors duration-150 ease-in-out;
-  color: var(--text-muted);
+  @apply flex items-center justify-center p-2.5 rounded-md bg-transparent border-none cursor-pointer transition-colors duration-150 ease-in-out
+    hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]
+    focus-visible:ring-2 focus-visible:ring-offset-2
+    focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)]
+    text-[var(--text-muted)];
   min-width: 44px;
   min-height: 44px;
 }
 
-.crud-action:hover {
-  @apply bg-[var(--bg-hover)];
-  color: var(--text-primary);
-}
-
-.crud-action--delete:hover {
-  @apply bg-[var(--error-light)];
-  color: var(--error);
-}
-
-.crud-action:focus-visible {
-  @apply ring-2 ring-offset-2 rounded-md;
-  ring-offset-color: var(--bg-card);
-  ring-color: var(--accent);
+.crud-action--delete {
+  @apply hover:bg-[var(--error-light)] hover:text-[var(--error)];
 }
 </style>

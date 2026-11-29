@@ -131,9 +131,7 @@ onMounted(() => {
 @reference "tailwindcss";
 
 .date-filter-bar {
-  @apply flex flex-wrap items-center justify-between gap-3 p-4 rounded;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
+  @apply flex flex-wrap items-center justify-between gap-3 p-4 rounded bg-[var(--bg-card)] border border-[var(--border-primary)];
 }
 
 .preset-buttons {
@@ -141,20 +139,11 @@ onMounted(() => {
 }
 
 .preset-btn {
-  @apply px-3 py-1.5 text-sm font-semibold rounded border whitespace-nowrap transition-colors;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border-color: var(--border-primary);
-}
-
-.preset-btn:hover {
-  background-color: var(--bg-hover);
+  @apply px-3 py-1.5 text-sm font-semibold rounded border whitespace-nowrap transition-colors hover:bg-[var(--bg-hover)] bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-primary)];
 }
 
 .preset-btn.active {
-  background-color: var(--accent);
-  color: var(--text-inverse);
-  border-color: var(--accent);
+  @apply bg-[var(--accent)] text-[var(--text-inverse)] border-[var(--accent)];
 }
 
 .custom-range {
@@ -166,14 +155,10 @@ onMounted(() => {
 }
 
 .date-input-group label {
-  @apply text-sm font-semibold whitespace-nowrap;
-  color: var(--text-secondary);
+  @apply text-sm font-semibold whitespace-nowrap text-[var(--text-secondary)];
 }
 
 .date-input {
-  @apply px-3 py-1.5 text-sm font-medium rounded border;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border-color: var(--border-primary);
+  @apply px-3 py-1.5 text-sm font-medium rounded border bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-primary)];
 }
 </style>

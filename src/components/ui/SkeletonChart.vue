@@ -16,8 +16,6 @@ defineProps<Props>()
 <style scoped>
 @reference "tailwindcss";
 .skeleton-chart {
-  @apply w-full rounded border;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply w-full rounded border bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 </style>

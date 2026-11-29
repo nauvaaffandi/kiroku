@@ -61,9 +61,7 @@ const { t } = useI18n()
 @reference "tailwindcss";
 
 .table-container {
-  @apply w-full overflow-x-auto;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
+  @apply w-full overflow-x-auto border border-[var(--border-primary)] bg-[var(--bg-card)];
   border-radius: var(--radius-lg);
 }
 
@@ -84,7 +82,7 @@ const { t } = useI18n()
 }
 
 .data-table tr:last-child td {
-  border-bottom: none;
+  @apply border-b-0;
 }
 
 .cell-amount-head,

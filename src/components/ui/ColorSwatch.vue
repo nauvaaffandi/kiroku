@@ -32,7 +32,10 @@ const { t } = useI18n()
 @reference "tailwindcss";
 
 .color-swatch {
-  @apply flex shrink-0 cursor-pointer;
+  @apply flex shrink-0 cursor-pointer
+    focus-visible:outline-2 focus-visible:outline-[var(--border-focus)]
+    focus-visible:outline-offset-[-2px]
+    disabled:cursor-not-allowed disabled:opacity-50;
   width: 100%;
   height: 3rem;
   border-radius: var(--radius-sm);
@@ -40,16 +43,6 @@ const { t } = useI18n()
 }
 
 .color-swatch.active {
-  border-color: var(--accent);
-}
-
-.color-swatch:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: -2px;
-}
-
-.color-swatch:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+  @apply border-[var(--accent)];
 }
 </style>

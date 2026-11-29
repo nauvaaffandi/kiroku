@@ -36,22 +36,14 @@ function changeLocale() {
 .language-label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  @apply text-[var(--text-secondary)];
 }
 
 .language-select {
+  @apply focus-visible:outline-none focus-visible:border-[var(--accent)] focus-visible:ring-[var(--accent-light)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border-primary);
   border-radius: var(--radius-sm);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
   font-size: 0.875rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.language-select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-light);
 }
 </style>

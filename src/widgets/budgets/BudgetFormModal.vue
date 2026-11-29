@@ -221,20 +221,13 @@ const title = computed(() => (form.id ? t('common.edit') : t('budgets.add')))
   background-color: rgba(0, 0, 0, 0.5);
 }
 .modal-container {
-  @apply border rounded-xl w-full max-w-[560px] max-h-[90vh] overflow-auto;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply border rounded-xl w-full max-w-[560px] max-h-[90vh] overflow-auto bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 .modal-header {
-  @apply flex items-center justify-between py-4 px-6 border-b;
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between py-4 px-6 border-b border-[var(--border-primary)];
 }
 .modal-close {
-  @apply p-2 rounded-sm bg-transparent border-none text-zinc-700 transition-colors;
-}
-.modal-close:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
+  @apply p-2 rounded-sm bg-transparent border-none text-zinc-700 transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)];
 }
 .modal-body {
   @apply p-6 pt-2 grid grid-cols-[1fr_repeat(2,minmax(0,1fr))] gap-4;
@@ -249,9 +242,7 @@ const title = computed(() => (form.id ? t('common.edit') : t('budgets.add')))
   @apply text-xs uppercase tracking-wider text-zinc-500;
 }
 .form-input {
-  @apply block w-full rounded-sm border bg-transparent px-3 py-2 text-sm;
-  border-color: var(--border-focus);
-  color: var(--text-primary);
+  @apply block w-full rounded-sm border bg-transparent px-3 py-2 text-sm border-[var(--border-focus)] text-[var(--text-primary)];
 }
 .form-input--multi {
   min-height: 96px;
@@ -260,24 +251,17 @@ const title = computed(() => (form.id ? t('common.edit') : t('budgets.add')))
   @apply flex flex-col gap-2;
 }
 .toggle {
-  @apply inline-flex items-center gap-2 cursor-pointer;
-  color: var(--text-secondary);
+  @apply inline-flex items-center gap-2 cursor-pointer text-[var(--text-secondary)];
 }
 .toggle input { width: 1rem; height: 1rem; }
 .modal-footer {
   @apply flex justify-end gap-2 mt-4;
 }
 .btn-cancel {
-  @apply px-4 py-2 rounded-sm font-medium text-sm border border-zinc-300 bg-white;
-  color: var(--text-secondary);
+  @apply px-4 py-2 rounded-sm font-medium text-sm border border-zinc-300 bg-white text-[var(--text-secondary)];
 }
 .btn-primary {
-  @apply inline-flex items-center justify-center px-4 py-2 rounded-sm font-medium text-sm no-underline;
-  background-color: var(--accent);
-  color: var(--text-inverse);
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-sm font-medium text-sm no-underline hover:opacity-90 bg-[var(--accent)] text-[var(--text-inverse)];
   transition: opacity 0.2s ease;
-}
-.btn-primary:hover {
-  @apply opacity-90;
 }
 </style>

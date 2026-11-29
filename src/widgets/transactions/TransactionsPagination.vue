@@ -26,13 +26,11 @@ const { t } = useI18n()
 @reference "tailwindcss";
 
 .pagination {
-  @apply flex items-center justify-center gap-4 p-4;
-  border-top: 1px solid var(--border-primary);
+  @apply flex items-center justify-center gap-4 p-4 border-t border-t-[var(--border-primary)];
 }
 
 .page-info {
-  @apply text-sm;
-  color: var(--text-secondary);
+  @apply text-sm text-[var(--text-secondary)];
 }
 
 @media (max-width: 768px) {

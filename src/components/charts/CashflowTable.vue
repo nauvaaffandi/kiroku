@@ -225,22 +225,22 @@ onMounted(fetchData)
 <style scoped>
 @reference "tailwindcss";
 .cashflow-table-widget { @apply flex flex-col gap-4; }
-.widget-header { @apply flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between border border-b-0; background-color: var(--bg-secondary); border-color: var(--border-primary); border-radius: var(--radius) var(--radius) 0 0; }
-.widget-header h2 { @apply text-base sm:text-lg font-semibold; color: var(--text-primary); }
+.widget-header { @apply flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between border border-b-0 bg-[var(--bg-secondary)] border-[var(--border-primary)]; border-radius: var(--radius) var(--radius) 0 0; }
+.widget-header h2 { @apply text-base sm:text-lg font-semibold text-[var(--text-primary)]; }
 .widget-controls { @apply flex w-full flex-wrap gap-2 sm:w-auto; }
-.interval-select { @apply flex-1 sm:flex-initial min-w-[120px] px-2.5 py-1.5 text-sm border rounded-sm; border-color: var(--border-primary); background-color: var(--bg-card); color: var(--text-primary); }
-.table-container { @apply w-full overflow-x-auto border; border-color: var(--border-primary); border-radius: 0 0 var(--radius) var(--radius); background-color: var(--bg-card); }
-.cashflow-table { @apply w-full border-collapse text-xs; }
-.cashflow-table th { @apply p-2 sm:p-3 text-left font-semibold whitespace-nowrap border-b-2; background-color: var(--bg-secondary); color: var(--text-secondary); border-color: var(--border-primary); }
+.interval-select { @apply flex-1 sm:flex-initial min-w-[120px] px-2.5 py-1.5 text-sm border rounded-sm border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)]; }
+.table-container { @apply w-full overflow-x-auto border border-[var(--border-primary)] bg-[var(--bg-card)]; border-radius: 0 0 var(--radius) var(--radius); }
+.cashflow-table { @apply w-full border-collapse text-xs hover:bg-[var(--bg-hover)]; }
+.cashflow-table th { @apply p-2 sm:p-3 text-left font-semibold whitespace-nowrap border-b-2 bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-primary)]; }
 .cashflow-table th.col-group { @apply text-center; }
-.cashflow-table td { @apply p-2 sm:p-3 border-b whitespace-nowrap; border-color: var(--border-primary); color: var(--text-primary); }
+.cashflow-table td { @apply p-2 sm:p-3 border-b whitespace-nowrap border-[var(--border-primary)] text-[var(--text-primary)]; }
 .cashflow-table td.number { @apply text-right font-mono text-xs; }
-.cashflow-table td.income { @apply font-semibold; color: var(--success); }
-.cashflow-table td.expense { @apply font-semibold; color: var(--error); }
-.cashflow-table tbody tr:hover { background-color: var(--bg-hover); }
+.cashflow-table td.income { @apply font-semibold text-[var(--success)]; }
+.cashflow-table td.expense { @apply font-semibold text-[var(--error)]; }
+
 .period-cell { @apply font-medium; }
-.total-row { @apply border-t-2; background-color: var(--bg-secondary); border-color: var(--border-primary); }
-.table-actions { @apply p-4 border-t flex justify-end; border-color: var(--border-primary); }
-.btn-secondary { @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border rounded-sm cursor-pointer transition-colors; border-color: var(--border-primary); background-color: var(--bg-card); color: var(--text-primary); }
-.btn-secondary:hover { background-color: var(--bg-hover); }
+.total-row { @apply border-t-2 bg-[var(--bg-secondary)] border-[var(--border-primary)]; }
+.table-actions { @apply p-4 border-t flex justify-end border-[var(--border-primary)]; }
+.btn-secondary { @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border rounded-sm cursor-pointer transition-colors hover:bg-[var(--bg-hover)] border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)]; }
+
 </style>

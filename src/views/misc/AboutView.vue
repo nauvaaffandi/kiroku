@@ -26,7 +26,7 @@
             href="https://github.com"
             target="_blank"
             rel="noopener"
-            class="link-card"
+            class="link-card group"
             :aria-label="t('about.githubRepo')"
           >
             <GitBranch :size="20" stroke-width="1.75" aria-hidden="true" />
@@ -36,7 +36,7 @@
             href="https://github.com/issues"
             target="_blank"
             rel="noopener"
-            class="link-card"
+            class="link-card group"
             :aria-label="t('about.reportIssues')"
           >
             <FileText :size="20" stroke-width="1.75" aria-hidden="true" />
@@ -46,7 +46,7 @@
             href="https://opensource.org/licenses/MIT"
             target="_blank"
             rel="noopener"
-            class="link-card"
+            class="link-card group"
             :aria-label="t('about.mitLicense')"
           >
             <Shield :size="20" stroke-width="1.75" aria-hidden="true" />
@@ -56,7 +56,7 @@
             href="#"
             target="_blank"
             rel="noopener"
-            class="link-card"
+            class="link-card group"
             :aria-label="t('about.privacyPolicy')"
           >
             <Lock :size="20" stroke-width="1.75" aria-hidden="true" />
@@ -155,14 +155,12 @@ onMounted(() => {
 }
 
 .page-header {
-  @apply px-6 py-6 flex items-center;
+  @apply px-6 py-6 flex items-center bg-[var(--bg-card)];
   border-bottom: 1px solid var(--border-primary);
-  background-color: var(--bg-card);
 }
 
 .page-header h1 {
-  @apply text-[20px] font-semibold m-0;
-  color: var(--text-primary);
+  @apply text-[20px] font-semibold m-0 text-[var(--text-primary)];
 }
 
 .about-content {
@@ -170,15 +168,11 @@ onMounted(() => {
 }
 
 .about-section {
-  @apply rounded-[14px] border p-6 flex flex-col gap-4;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
+  @apply rounded-[14px] border p-6 flex flex-col gap-4 bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 
 .about-section h3 {
-  @apply text-[16px] font-semibold mb-3 pb-3 border-b m-0;
-  border-color: var(--border-primary);
-  color: var(--text-primary);
+  @apply text-[16px] font-semibold mb-3 pb-3 border-b m-0 border-[var(--border-primary)] text-[var(--text-primary)];
 }
 
 .app-info {
@@ -190,23 +184,19 @@ onMounted(() => {
 }
 
 .app-details h2 {
-  @apply text-[20px] font-semibold m-[0_0_0.5rem_0];
-  color: var(--text-primary);
+  @apply text-[20px] font-semibold m-[0_0_0.5rem_0] text-[var(--text-primary)];
 }
 
 .app-version {
-  @apply text-[14px] m-[0_0_0.25rem_0];
-  color: var(--text-secondary);
+  @apply text-[14px] m-[0_0_0.25rem_0] text-[var(--text-secondary)];
 }
 
 .app-build {
-  @apply text-sm m-[0_0_0.5rem_0];
-  color: var(--text-muted);
+  @apply text-sm m-[0_0_0.5rem_0] text-[var(--text-muted)];
 }
 
 .app-desc {
-  @apply text-[14px] m-0;
-  color: var(--text-muted);
+  @apply text-[14px] m-0 text-[var(--text-muted)];
 }
 
 .links-grid {
@@ -214,31 +204,16 @@ onMounted(() => {
 }
 
 .link-card {
-  @apply flex flex-col items-center gap-2 px-4 py-3 rounded-[10px] border text-[14px] font-medium transition-colors duration-120 ease-out;
+  @apply flex flex-col items-center gap-2 px-4 py-3 rounded-[10px] border text-[14px] font-medium transition-colors duration-120 ease-out border-[var(--border-primary)] text-[var(--text-secondary)]
+    hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] hover:border-[var(--border-primary)]
+    focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px]
+    focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)];
   background-color: transparent;
-  border-color: var(--border-primary);
-  color: var(--text-secondary);
   text-decoration: none;
 }
 
-.link-card:hover {
-  @apply bg-[var(--bg-hover)];
-  color: var(--text-primary);
-  border-color: var(--border-primary);
-}
-
 .link-card svg {
-  color: var(--text-muted);
-}
-
-.link-card:hover svg {
-  color: var(--text-primary);
-}
-
-.link-card:focus-visible {
-  @apply ring-2 ring-offset-2 rounded-[10px];
-  ring-offset-color: var(--bg-card);
-  ring-color: var(--accent);
+  @apply text-[var(--text-muted)] group-hover:text-[var(--text-primary)];
 }
 
 .sys-info {
@@ -246,14 +221,11 @@ onMounted(() => {
 }
 
 .sys-item {
-  @apply flex flex-col gap-1 px-4 py-3 rounded-[6px] border;
-  background-color: var(--bg-hover);
-  border-color: var(--border-primary);
+  @apply flex flex-col gap-1 px-4 py-3 rounded-[6px] border bg-[var(--bg-hover)] border-[var(--border-primary)];
 }
 
 .sys-icon {
-  @apply mt-[0.1rem];
-  color: var(--text-muted);
+  @apply mt-[0.1rem] text-[var(--text-muted)];
 }
 
 .sys-label {

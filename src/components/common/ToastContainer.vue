@@ -55,10 +55,7 @@ const removeToast = (id: number) => {
 }
 
 .toast {
-  @apply relative flex items-center gap-3 py-3 px-4 pl-10 rounded-xl shadow-lg min-w-[18rem] max-w-[24rem] pointer-events-auto border animate-[slideIn_0.3s_ease];
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
-  border-color: var(--border-secondary);
+  @apply relative flex items-center gap-3 py-3 px-4 pl-10 rounded-xl shadow-lg min-w-[18rem] max-w-[24rem] pointer-events-auto border animate-[slideIn_0.3s_ease] bg-[var(--bg-hover)] text-[var(--text-primary)] border-[var(--border-secondary)];
 }
 
 .toast-accent {
@@ -67,19 +64,19 @@ const removeToast = (id: number) => {
 }
 
 .toast-accent-success {
-  background-color: var(--success);
+  @apply bg-[var(--success)];
 }
 
 .toast-accent-error {
-  background-color: var(--error);
+  @apply bg-[var(--error)];
 }
 
 .toast-accent-warning {
-  background-color: var(--warning);
+  @apply bg-[var(--warning)];
 }
 
 .toast-accent-info {
-  background-color: var(--info);
+  @apply bg-[var(--info)];
 }
 
 .toast-message {

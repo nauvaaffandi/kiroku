@@ -66,9 +66,7 @@ const formatNumber = (num: number): string => {
 <style scoped>
 @reference "tailwindcss";
 .account-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  @apply rounded-2xl p-5 flex flex-col gap-3;
+  @apply bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-2xl p-5 flex flex-col gap-3;
 }
 
 .account-header {
@@ -84,28 +82,23 @@ const formatNumber = (num: number): string => {
 }
 
 .account-type-badge {
-  background-color: var(--bg-primary);
-  color: var(--text-muted);
-  @apply text-xs px-2 py-0.5 rounded-full capitalize;
+  @apply bg-[var(--bg-primary)] text-[var(--text-muted)] text-xs px-2 py-0.5 rounded-full capitalize;
 }
 
 .account-type-badge.archived {
-  color: var(--error);
+  @apply text-[var(--error)];
 }
 
 .account-name {
-  color: var(--text-primary);
-  @apply text-base font-semibold m-0;
+  @apply text-[var(--text-primary)] text-base font-semibold m-0;
 }
 
 .account-balance {
-  color: var(--text-primary);
-  @apply text-[1.5rem] font-bold m-0;
+  @apply text-[var(--text-primary)] text-[1.5rem] font-bold m-0;
 }
 
 .account-currency {
-  color: var(--text-muted);
-  @apply text-[0.8125rem] m-0;
+  @apply text-[var(--text-muted)] text-[0.8125rem] m-0;
 }
 
 .account-actions {

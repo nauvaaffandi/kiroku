@@ -21,9 +21,7 @@ const ariaLabel = computed(() => `${props.label} (${variant.value})`)
 @reference "tailwindcss";
 
 .badge {
-  @apply inline-block px-2 py-0.5 text-[0.625rem] font-medium rounded-[6px] whitespace-nowrap;
-  background-color: var(--bg-tertiary);
-  color: var(--text-secondary);
+  @apply inline-block px-2 py-0.5 text-[0.625rem] font-medium rounded-[6px] whitespace-nowrap bg-[var(--bg-tertiary)] text-[var(--text-secondary)];
 }
 
 .badge.income {

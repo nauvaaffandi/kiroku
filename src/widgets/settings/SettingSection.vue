@@ -18,8 +18,6 @@ defineProps<{
 }
 
 .section-title {
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-primary);
-  @apply text-lg font-semibold pb-2 mb-4 mt-0;
+  @apply text-lg font-semibold pb-2 mb-4 mt-0 border-b border-b-[var(--border-primary)] text-[var(--text-primary)];
 }
 </style>

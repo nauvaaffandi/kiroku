@@ -280,7 +280,7 @@ onMounted(async () => {
 
 .reports-page { @apply min-h-screen flex flex-col pb-20 w-full; }
 
-.reports-header { @apply p-4 border-b; background-color: var(--bg-card); border-color: var(--border-primary); }
+.reports-header { @apply p-4 border-b bg-[var(--bg-card)] border-[var(--border-primary)]; }
 
 .reports-title { @apply text-[20px] font-semibold text-[var(--text-primary)]; }
 
@@ -291,12 +291,7 @@ onMounted(async () => {
 }
 
 .export-btn {
-  @apply flex items-center justify-center gap-2 px-4 py-2 bg-[var(--bg-tertiary)] border border-[var(--border-primary)] rounded-[10px] text-sm font-medium transition-colors duration-120 ease-out cursor-pointer border-none;
-  color: var(--text-primary);
-}
-
-.export-btn:hover {
-  @apply bg-[var(--bg-hover)];
+  @apply flex items-center justify-center gap-2 px-4 py-2 bg-[var(--bg-tertiary)] border border-[var(--border-primary)] rounded-[10px] text-sm font-medium transition-colors duration-120 ease-out cursor-pointer border-none hover:bg-[var(--bg-hover)] text-[var(--text-primary)];
 }
 
 .reports-body { @apply flex flex-col gap-4 p-4 flex-1; }
@@ -307,9 +302,9 @@ onMounted(async () => {
   @apply bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-[14px] overflow-hidden;
 }
 
-.tab-bar { @apply flex border-b overflow-x-auto; border-color: var(--border-primary); }
+.tab-bar { @apply flex border-b overflow-x-auto border-[var(--border-primary)]; }
 
-.tab-btn { @apply flex-1 px-4 py-3 text-[0.75rem] font-medium whitespace-nowrap transition-colors duration-120 ease-out cursor-pointer border-b-2 border-transparent; color: var(--text-secondary); }
+.tab-btn { @apply flex-1 px-4 py-3 text-[0.75rem] font-medium whitespace-nowrap transition-colors duration-120 ease-out cursor-pointer border-b-2 border-transparent text-[var(--text-secondary)]; }
 
 .tab-btn--active { @apply text-[var(--accent)] border-b-2 border-[var(--accent)] bg-[var(--accent-light)]; }
 

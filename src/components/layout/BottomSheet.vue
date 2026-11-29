@@ -80,14 +80,11 @@ const handleScrimClick = () => {
 }
 
 .bs-sheet {
-  @apply fixed left-0 right-0 bottom-0 z-[501] w-full max-h-[90vh] rounded-t-[14px] overflow-hidden flex flex-col;
-  background-color: var(--bg-card);
-  border-top: 1px solid var(--border-primary);
+  @apply fixed left-0 right-0 bottom-0 z-[501] w-full max-h-[90vh] rounded-t-[14px] overflow-hidden flex flex-col bg-[var(--bg-card)] border-t border-[var(--border-primary)];
 }
 
 .bs-header {
-  @apply flex items-center justify-between px-6 py-4 border-b;
-  border-color: var(--border-primary);
+  @apply flex items-center justify-between px-6 py-4 border-b border-[var(--border-primary)];
 }
 
 .bs-title {
@@ -95,22 +92,10 @@ const handleScrimClick = () => {
 }
 
 .bs-close {
-  @apply p-2.5 rounded-[10px] flex items-center justify-center min-w-[44px] min-h-[44px] transition-colors duration-120 ease-out;
-  color: var(--text-muted);
+  @apply p-2.5 rounded-[10px] flex items-center justify-center min-w-[44px] min-h-[44px] transition-colors duration-120 ease-out hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px] focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)] text-[var(--text-muted)];
   background: transparent;
   border: none;
   cursor: pointer;
-}
-
-.bs-close:hover {
-  @apply bg-[var(--bg-hover)];
-  color: var(--text-primary);
-}
-
-.bs-close:focus-visible {
-  @apply ring-2 ring-offset-2 rounded-[10px];
-  ring-offset-color: var(--bg-card);
-  ring-color: var(--accent);
 }
 
 .bs-body {
@@ -118,8 +103,7 @@ const handleScrimClick = () => {
 }
 
 .bs-footer {
-  @apply p-6 border-t;
-  border-color: var(--border-primary);
+  @apply p-6 border-t border-[var(--border-primary)];
 }
 
 .bs-enter-active,

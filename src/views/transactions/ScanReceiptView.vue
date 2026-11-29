@@ -192,18 +192,18 @@ onUnmounted(() => {
   align-items: flex-start;
   justify-content: space-between;
   padding: 1.5rem;
-  background-color: var(--color-neutral-100);
+  @apply bg-[var(--color-neutral-100)];
   border-bottom: 1px solid var(--color-neutral-200);
 }
 
 .page-header h1 {
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--color-neutral-900);
+  @apply text-[var(--color-neutral-900)];
 }
 
 .page-subtitle {
-  color: var(--color-neutral-500);
+  @apply text-[var(--color-neutral-500)];
   font-size: 0.875rem;
   margin-top: 0.25rem;
 }
@@ -220,6 +220,6 @@ onUnmounted(() => {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 2rem;
-  box-shadow: var(--shadow);
+  @apply shadow-[var(--shadow)];
 }
 </style>

@@ -78,10 +78,8 @@ const formatFrequency = (freq: string) => {
 <style scoped>
 @reference "tailwindcss";
 .scheduled-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
+  @apply p-5 flex flex-col gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)];
   border-radius: var(--radius-lg);
-  @apply p-5 flex flex-col gap-4;
 }
 
 .scheduled-header {
@@ -93,13 +91,11 @@ const formatFrequency = (freq: string) => {
 }
 
 .scheduled-name {
-  color: var(--text-primary);
-  @apply text-base font-semibold mb-1 mt-0;
+  @apply text-base font-semibold mb-1 mt-0 text-[var(--text-primary)];
 }
 
 .scheduled-description {
-  color: var(--text-muted);
-  @apply text-[0.8125rem] m-0;
+  @apply text-[0.8125rem] m-0 text-[var(--text-muted)];
 }
 
 .scheduled-badges {
@@ -107,9 +103,7 @@ const formatFrequency = (freq: string) => {
 }
 
 .scheduled-type-badge {
-  background-color: var(--bg-primary);
-  color: var(--text-muted);
-  @apply text-xs px-2 py-0.5 rounded-full capitalize;
+  @apply text-xs px-2 py-0.5 rounded-full capitalize bg-[var(--bg-primary)] text-[var(--text-muted)];
 }
 
 .scheduled-status-badge {
@@ -117,34 +111,30 @@ const formatFrequency = (freq: string) => {
 }
 
 .scheduled-status-badge.active {
-  background-color: var(--success-light);
-  color: var(--success);
+  @apply bg-[var(--success-light)] text-[var(--success)];
 }
 
 .scheduled-status-badge.inactive {
-  background-color: var(--warning-light);
-  color: var(--warning);
+  @apply bg-[var(--warning-light)] text-[var(--warning)];
 }
 
-.scheduled-details { border-top: 1px solid var(--border-primary); @apply flex gap-6 pt-3; }
+.scheduled-details { @apply border-t border-t-[var(--border-primary)] flex gap-6 pt-3; }
 
 .detail-item {
   @apply flex flex-col gap-1;
 }
 
 .detail-label {
-  color: var(--text-muted);
-  @apply text-xs uppercase tracking-wider;
+  @apply text-xs uppercase tracking-wider text-[var(--text-muted)];
 }
 
 .detail-value {
-  color: var(--text-primary);
-  @apply text-sm font-medium;
+  @apply text-sm font-medium text-[var(--text-primary)];
 }
 
 .detail-value.amount {
   @apply font-semibold text-base;
 }
 
-.scheduled-actions { border-top: 1px solid var(--border-primary); @apply flex gap-2 pt-3 mt-2; }
+.scheduled-actions { @apply border-t border-t-[var(--border-primary)] flex gap-2 pt-3 mt-2; }
 </style>

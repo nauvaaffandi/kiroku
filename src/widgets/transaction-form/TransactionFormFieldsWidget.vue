@@ -318,16 +318,15 @@ watch(() => props.initialData, (newData) => {
 .transaction-form { @apply flex flex-col gap-4; }
 .form-row { @apply grid grid-cols-2 gap-4; }
 .form-group { @apply flex flex-col gap-1.5; }
-.form-group label { color: var(--text-secondary); @apply text-sm font-medium; }
-.form-input { color: var(--text-primary); background-color: var(--bg-card); border: 1px solid var(--border-primary); border-radius: var(--radius-sm); @apply w-full px-3 py-2 text-sm; }
-.form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); @apply outline-none; }
+.form-group label { @apply text-sm font-medium text-[var(--text-secondary)]; }
+.form-input { @apply w-full px-3 py-2 text-sm border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none; border-radius: var(--radius-sm); }
 .amount-input-wrapper { @apply flex gap-2; }
-.calc-btn { background-color: var(--bg-secondary); color: var(--text-secondary); border-radius: var(--radius-sm); @apply px-3 py-2 flex items-center justify-center cursor-pointer transition-colors duration-200 ease-in-out; }
-.calc-btn:hover { background-color: var(--bg-hover); color: var(--text-primary); }
+.calc-btn { @apply px-3 py-2 flex items-center justify-center cursor-pointer transition-colors duration-200 ease-in-out bg-[var(--bg-secondary)] text-[var(--text-secondary)]; border-radius: var(--radius-sm); }
+.calc-btn:hover { @apply bg-[var(--bg-hover)] text-[var(--text-primary)]; }
 .place-input-wrapper { @apply flex gap-2; }
 .map-btn { @apply whitespace-nowrap; }
-.checkbox-label { color: var(--text-secondary); @apply flex items-center gap-2 text-sm font-medium cursor-pointer; }
+.checkbox-label { @apply flex items-center gap-2 text-sm font-medium cursor-pointer text-[var(--text-secondary)]; }
 .mt-2 { @apply mt-2; }
 .form-input-mt-2 { @apply mt-2; }
-.modal-actions { border-top: 1px solid var(--border-primary); @apply flex justify-end gap-3 pt-4; }
+.modal-actions { @apply border-t border-t-[var(--border-primary)] flex justify-end gap-3 pt-4; }
 </style>

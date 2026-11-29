@@ -78,16 +78,11 @@ function formatCurrency(val: number): string {
 @reference "tailwindcss";
 
 .calendar-grid-wrapper {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  @apply overflow-hidden rounded shadow;
+  @apply overflow-hidden rounded shadow border border-[var(--border-primary)] bg-[var(--bg-card)];
 }
 
 .weekdays-header {
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-primary);
-  color: var(--text-secondary);
-  @apply grid grid-cols-7 text-center font-semibold text-sm px-0 py-2;
+  @apply grid grid-cols-7 text-center font-semibold text-sm px-0 py-2 border-b border-b-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-secondary)];
 }
 
 .days-grid {
@@ -95,22 +90,15 @@ function formatCurrency(val: number): string {
 }
 
 .day-cell {
-  border-color: var(--border-primary);
-  @apply min-h-[110px] p-1.5 flex flex-col gap-1 cursor-pointer transition-colors duration-200 ease-in-out border-b border-r;
-}
-
-.day-cell:hover {
-  background-color: var(--bg-hover);
+  @apply min-h-[110px] p-1.5 flex flex-col gap-1 cursor-pointer transition-colors duration-200 ease-in-out border-b border-r border-[var(--border-primary)] hover:bg-[var(--bg-hover)];
 }
 
 .day-cell.other-month {
-  background-color: var(--bg-secondary);
-  @apply opacity-40;
+  @apply opacity-40 bg-[var(--bg-secondary)];
 }
 
 .day-cell.today {
-  border-color: var(--accent);
-  @apply border-2;
+  @apply border-2 border-[var(--accent)];
   background-color: rgba(74, 144, 217, 0.1);
 }
 
@@ -119,8 +107,7 @@ function formatCurrency(val: number): string {
 }
 
 .day-number {
-  color: var(--text-primary);
-  @apply font-bold;
+  @apply font-bold text-[var(--text-primary)];
 }
 
 .day-balance {
@@ -128,11 +115,11 @@ function formatCurrency(val: number): string {
 }
 
 .day-balance.text-success {
-  color: var(--success);
+  @apply text-[var(--success)];
 }
 
 .day-balance.text-danger {
-  color: var(--error);
+  @apply text-[var(--error)];
 }
 
 .day-content {
@@ -144,19 +131,15 @@ function formatCurrency(val: number): string {
 }
 
 .txn-pill.pill-income {
-  background-color: var(--success-light);
-  color: var(--success);
+  @apply bg-[var(--success-light)] text-[var(--success)];
 }
 
 .txn-pill.pill-expense {
-  background-color: var(--error-light);
-  color: var(--error);
+  @apply bg-[var(--error-light)] text-[var(--error)];
 }
 
 .txn-pill.pill-scheduled {
-  background-color: var(--warning-light);
-  color: var(--warning);
-  border: 1px dashed var(--warning);
+  @apply bg-[var(--warning-light)] text-[var(--warning)] border border-dashed border-[var(--warning)];
 }
 
 .txn-name {
@@ -168,7 +151,6 @@ function formatCurrency(val: number): string {
 }
 
 .more-indicator {
-  color: var(--text-muted);
-  @apply text-[0.625rem] font-medium text-center;
+  @apply text-[0.625rem] font-medium text-center text-[var(--text-muted)];
 }
 </style>

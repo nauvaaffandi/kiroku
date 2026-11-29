@@ -60,13 +60,8 @@ const kindLabel = computed(() => {
 @reference "tailwindcss";
 
 .category-child-row {
-  @apply border border-transparent rounded-xl mb-1.5;
+  @apply border border-transparent rounded-xl mb-1.5 hover:bg-[var(--bg-hover)] hover:border-[var(--border-secondary)];
   transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.category-child-row:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-secondary);
 }
 
 .child-main {
@@ -86,8 +81,7 @@ const kindLabel = computed(() => {
 }
 
 .child-name {
-  @apply truncate text-sm font-semibold leading-snug;
-  color: var(--text-primary);
+  @apply truncate text-sm font-semibold leading-snug text-[var(--text-primary)];
 }
 
 .child-meta {
@@ -95,29 +89,26 @@ const kindLabel = computed(() => {
 }
 
 .meta-chip {
-  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-medium leading-none;
-  color: var(--text-muted);
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-medium leading-none text-[var(--text-muted)];
 }
 
 .meta-chip.archived {
-  background-color: var(--warning-light);
-  color: var(--warning);
+  @apply bg-[var(--warning-light)] text-[var(--warning)];
 }
 
 .kind-badge {
-  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold leading-none uppercase tracking-tighter;
-  color: var(--text-primary);
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold leading-none uppercase tracking-tighter text-[var(--text-primary)];
 }
 
 .kind-badge.kind-must {
-  background-color: var(--error-light);
+  @apply bg-[var(--error-light)];
 }
 
 .kind-badge.kind-have {
-  background-color: var(--warning-light);
+  @apply bg-[var(--warning-light)];
 }
 
 .kind-badge.kind-want {
-  background-color: var(--info-light);
+  @apply bg-[var(--info-light)];
 }
 </style>

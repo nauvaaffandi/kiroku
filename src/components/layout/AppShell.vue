@@ -68,10 +68,9 @@ onBeforeUnmount(() => {
 @reference "tailwindcss";
 
 .app-shell {
-  @apply flex flex-col m-auto w-full max-w-[480px];
+  @apply flex flex-col m-auto w-full max-w-[480px] bg-[var(--bg-primary)];
   min-height: 100vh;
   position: relative;
-  background-color: var(--bg-primary);
   overflow-x: hidden;
 }
 
@@ -82,7 +81,7 @@ onBeforeUnmount(() => {
 }
 
 .sidebar-rail {
-  @apply flex-shrink-0 border-r min-w-0;
+  @apply flex-shrink-0 border-r min-w-0 border-[var(--border-primary)] bg-[var(--bg-card)];
   position: sticky;
   top: 0;
   height: 100svh;
@@ -90,8 +89,6 @@ onBeforeUnmount(() => {
   overflow-y: auto;
   touch-action: pan-y;
   transition: width 0.3s ease;
-  background-color: var(--bg-card);
-  border-color: var(--border-primary);
 }
 
 .sidebar-rail.sidebar-overlay {
@@ -118,8 +115,7 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bg-card);
-  border-bottom: 1px solid var(--border-primary);
+  @apply bg-[var(--bg-card)] border-b border-[var(--border-primary)];
 }
 
 .app-main {
