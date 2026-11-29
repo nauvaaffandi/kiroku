@@ -42,7 +42,7 @@
 <script setup lang="ts">
 import { BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
-import { useAmount } from '@/composables'
+import { useAmount, useDateFormat } from '@/composables'
 import type { ScheduledTransaction } from '@/types'
 
 defineProps<{
@@ -57,13 +57,10 @@ defineEmits<{
 
 const { t } = useI18n()
 const { format } = useAmount()
+const { formatDate } = useDateFormat()
 
 const formatCurrency = (num: number) => {
   return format(num)
-}
-
-const formatDate = (dateStr: string) => {
-  return new Date(dateStr).toLocaleDateString('ja-JP')
 }
 
 const formatFrequency = (freq: string) => {

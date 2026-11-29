@@ -46,9 +46,8 @@ import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useAmount } from '@/composables'
 import { useCategoryName } from '@/utils/categoryName'
 import { useI18n } from '@/locales'
-import { useSettingsStore } from '@/stores/settings'
+import { useDateFormat } from '@/composables'
 import type { Transaction } from '@/types'
-import dayjs from 'dayjs'
 
 interface Props {
   transaction: Transaction
@@ -64,7 +63,7 @@ const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const { format } = useAmount()
 const { translate } = useCategoryName()
-const settingsStore = useSettingsStore()
+const { formatDate } = useDateFormat()
 
 const { t } = useI18n()
 
@@ -112,11 +111,6 @@ const amountClass = computed(() => {
 const formatRowAmount = (amount: number, type: 'income' | 'expense' | 'transfer') => {
   if (import.meta.env.DEV) console.log('[TransactionRow] formatting amount', { amount, type })
   return format(amount, { type })
-}
-
-const formatDate = (dateStr: string) => {
-  const fmt = settingsStore.dateFormat || 'YYYY-MM-DD'
-  return dayjs(dateStr).format(fmt)
 }
 </script>
 

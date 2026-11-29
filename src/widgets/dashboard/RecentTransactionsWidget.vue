@@ -1,9 +1,10 @@
 <template>
   <section class="recent-card">
-    <div class="section-header">
-      <h2 class="section-title">{{ t('dashboard.recentTransactions') }}</h2>
-      <router-link to="/transactions" class="action-link">{{ t('dashboard.viewAll') }}</router-link>
-    </div>
+    <SectionHeader :title="t('dashboard.recentTransactions')">
+      <template #action>
+        <router-link to="/transactions" class="action-link">{{ t('dashboard.viewAll') }}</router-link>
+      </template>
+    </SectionHeader>
     <div v-if="recentTransactions.length > 0" class="transactions-list">
       <div v-for="tx in recentTransactions" :key="tx.id" class="transaction-row">
         <div class="category-dot-wrapper">
@@ -41,16 +42,15 @@
 
 <script setup lang="ts">
 import { useI18n } from '@/locales'
-import { EmptyState } from '@/components/ui'
+import { EmptyState, SectionHeader } from '@/components/ui'
 import { useCategoryName } from '@/utils/categoryName'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
-import { useSettingsStore } from '@/stores/settings'
+import { useDateFormat } from '@/composables'
 import type { Transaction, Category, Account } from '@/types'
-import dayjs from 'dayjs'
 
 const { t } = useI18n()
 const { translate, translateName } = useCategoryName()
-const settingsStore = useSettingsStore()
+const { formatDate } = useDateFormat()
 
 const props = defineProps<{
   recentTransactions: Transaction[]
@@ -90,10 +90,6 @@ const formatRowAmount = (amount: number, type: 'income' | 'expense' | 'transfer'
   return formatAmountForDisplay(amount, type)
 }
 
-const formatDate = (dateStr: string) => {
-  const fmt = settingsStore.dateFormat || 'YYYY-MM-DD'
-  return dayjs(dateStr).format(fmt)
-}
 </script>
 
 <style scoped>
@@ -101,14 +97,6 @@ const formatDate = (dateStr: string) => {
 
 .recent-card {
   @apply rounded-[14px] border p-4 mb-6 bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)];
-}
-
-.section-header {
-  @apply flex items-center justify-between mb-4;
-}
-
-.section-title {
-  @apply text-base font-semibold text-[var(--text-primary)];
 }
 
 .action-link {

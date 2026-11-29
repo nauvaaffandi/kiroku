@@ -1,9 +1,10 @@
 <template>
   <div class="dashboard-accounts" aria-labelledby="accounts-heading">
-    <div class="accounts-header">
-      <h2 id="accounts-heading" class="dashboard-heading">{{ t('dashboard.accounts') }}</h2>
-      <button class="view-all" @click="$emit('view-accounts')">{{ t('dashboard.viewAll') }}</button>
-    </div>
+    <SectionHeader :title="t('dashboard.accounts')">
+      <template #action>
+        <button class="view-all" @click="$emit('view-accounts')">{{ t('dashboard.viewAll') }}</button>
+      </template>
+    </SectionHeader>
 
     <div v-if="accounts.length === 0" class="accounts-empty">
       <p class="accounts-empty-text">{{ t('dashboard.noAccounts') }}</p>
@@ -38,6 +39,7 @@
 import { onMounted, ref } from 'vue'
 import { useI18n } from '@/locales'
 import { useAmount } from '@/composables'
+import { SectionHeader } from '@/components/ui'
 import { accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 
@@ -83,9 +85,6 @@ const tAccountType = (type: string): string => {
 
 .dashboard-accounts {
   @apply rounded-[14px] border p-6 mb-6 bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)];
-}
-.accounts-header {
-  @apply flex items-center justify-between mb-4;
 }
 .view-all {
   @apply text-xs font-medium no-underline text-[var(--accent)];

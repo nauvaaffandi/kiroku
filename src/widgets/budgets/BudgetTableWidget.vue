@@ -1,9 +1,10 @@
 <template>
   <div class="widget-card">
-    <div class="widget-header">
-      <h2>{{ t('budgets.table.title') }}</h2>
-      <button @click="$emit('export')" class="btn-secondary">CSV</button>
-    </div>
+    <SectionHeader :title="t('budgets.table.title')">
+      <template #action>
+        <button @click="$emit('export')" class="btn-secondary">CSV</button>
+      </template>
+    </SectionHeader>
     <div class="widget-content" v-if="!loading">
       <div class="budget-table-container">
         <table class="budget-table">
@@ -46,6 +47,7 @@
 <script setup lang="ts">
 import { useI18n } from '@/locales'
 import { useAmount } from '@/composables'
+import { SectionHeader } from '@/components/ui'
 
 interface BudgetRow {
   id: string
@@ -90,14 +92,13 @@ function formatCurrency(val: number): string {
   background-color: var(--bg-card);
   border-color: var(--border-primary);
 }
-.widget-header {
-  @apply flex items-center justify-between p-4 border-b;
+.widget-card :deep(.section-header) {
+  @apply p-4 border-b mb-0;
   background-color: var(--bg-secondary);
   border-color: var(--border-primary);
 }
-.widget-header h2 {
-  @apply text-base font-semibold;
-  color: var(--text-primary);
+.widget-card :deep(.section-title) {
+  @apply m-0;
 }
 .widget-content {
   @apply p-4;
