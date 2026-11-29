@@ -80,7 +80,7 @@ const { t } = useI18n()
 const isEditing = computed(() => !!props.label)
 
 const { isOpen, formData } = useFormModal(
-  props.modelValue,
+  () => props.modelValue,
   () => ({
     name: props.label?.name ?? '',
     color: props.label?.color ?? '#6366f1',

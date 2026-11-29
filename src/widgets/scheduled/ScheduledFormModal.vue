@@ -184,7 +184,7 @@ interface FormData {
 }
 
 const { isOpen, formData } = useFormModal<FormData>(
-  props.modelValue,
+  () => props.modelValue,
   () => {
     if (props.scheduled) {
       return {
