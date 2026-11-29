@@ -55,7 +55,7 @@ const fields = computed<FilterField[]>(() => [
       { value: 'credit_card', label: t('accounts.typeCreditCard') },
       { value: 'investment', label: t('accounts.typeInvestment') },
       { value: 'ewallet', label: t('accounts.typeEWallet') },
-      { value: 'other', label: t('accounts.typeOther') }
+      { value: 'account-with-overdraft', label: t('accounts.typeAccountWithOverdraft') }
     ],
     placeholder: t('accounts.allTypes')
   },

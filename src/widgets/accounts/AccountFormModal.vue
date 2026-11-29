@@ -112,7 +112,7 @@ interface FormData {
 }
 
 const { isOpen, formData } = useFormModal<FormData>(
-  props.modelValue,
+  () => props.modelValue,
   () => {
     if (props.account) {
       return {
@@ -127,7 +127,7 @@ const { isOpen, formData } = useFormModal<FormData>(
     }
     return {
       name: '',
-      type: 'checking',
+      type: 'general',
       currency: 'JPY',
       icon: '',
       color: '#2563eb',
@@ -139,12 +139,17 @@ const { isOpen, formData } = useFormModal<FormData>(
 )
 
 const typeOptions = computed(() => [
+  { value: 'general', label: t('accounts.typeGeneral') },
   { value: 'cash', label: t('accounts.typeCash') },
-  { value: 'checking', label: t('accounts.typeChecking') },
-  { value: 'savings', label: t('accounts.typeSavings') },
-  { value: 'credit', label: t('accounts.typeCredit') },
+  { value: 'checking-account', label: t('accounts.typeCheckingAccount') },
+  { value: 'credit-card', label: t('accounts.typeCreditCard') },
+  { value: 'saving-account', label: t('accounts.typeSavingAccount') },
+  { value: 'bonus', label: t('accounts.typeBonus') },
+  { value: 'insurance', label: t('accounts.typeInsurance') },
   { value: 'investment', label: t('accounts.typeInvestment') },
-  { value: 'other', label: t('accounts.typeOther') }
+  { value: 'loan', label: t('accounts.typeLoan') },
+  { value: 'mortgage', label: t('accounts.typeMortgage') },
+  { value: 'account-with-overdraft', label: t('accounts.typeAccountWithOverdraft') }
 ])
 
 const handleSubmit = () => {
