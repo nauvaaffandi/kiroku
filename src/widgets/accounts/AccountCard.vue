@@ -2,11 +2,7 @@
   <div class="account-card">
     <div class="account-header">
       <div class="account-icon" :style="{ backgroundColor: account.color }">
-        <span v-if="account.icon">{{ account.icon }}</span>
-        <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-          <line x1="2" y1="10" x2="22" y2="10"></line>
-        </svg>
+        <component :is="iconComponent" />
       </div>
       <div class="account-badges">
         <span v-if="account.archived" class="account-type-badge archived">{{ t('accounts.archived') }}</span>
@@ -32,6 +28,7 @@ import { computed } from 'vue'
 import { BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
 import { useAmount } from '@/composables'
+import { useAccountIcon } from '@/composables/useAccountIcon'
 import type { Account } from '@/types'
 
 const props = defineProps<{
@@ -45,15 +42,23 @@ defineEmits<{
 
 const { t } = useI18n()
 const { format } = useAmount()
+const { getIconComponent } = useAccountIcon()
+
+const iconComponent = computed(() => getIconComponent(props.account.type))
 
 const accountTypeLabel = computed(() => {
   const map: Record<string, string> = {
+    general: t('accounts.typeGeneral'),
     cash: t('accounts.typeCash'),
-    checking: t('accounts.typeChecking'),
-    savings: t('accounts.typeSavings'),
-    credit: t('accounts.typeCredit'),
+    'checking-account': t('accounts.typeCheckingAccount'),
+    'credit-card': t('accounts.typeCreditCard'),
+    'saving-account': t('accounts.typeSavingAccount'),
+    bonus: t('accounts.typeBonus'),
+    insurance: t('accounts.typeInsurance'),
     investment: t('accounts.typeInvestment'),
-    other: t('accounts.typeOther')
+    loan: t('accounts.typeLoan'),
+    mortgage: t('accounts.typeMortgage'),
+    'account-with-overdraft': t('accounts.typeAccountWithOverdraft')
   }
   return map[props.account.type] || props.account.type
 })
