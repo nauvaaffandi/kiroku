@@ -1,0 +1,43 @@
+let cachedClipboard:
+  | typeof import('@capacitor/clipboard')
+  | null = null
+
+// Lazy dynamic import is intentional: the Capacitor native plugin is unavailable
+// in web/dev/test and the package is not resolvable outside a native Android
+// build. import() defers resolution until first use, avoids module-load failure,
+// and keeps the module interceptable by vitest `vi.mock`.
+async function getClipboard() {
+  if (!cachedClipboard) {
+    cachedClipboard = await import('@capacitor/clipboard')
+  }
+  return cachedClipboard
+}
+
+export function useClipboard() {
+  const read = async () => {
+    console.log('[Clipboard] read')
+    try {
+      const { Clipboard } = await getClipboard()
+      const result = await Clipboard.read()
+      console.log('[Clipboard] read success', { value: result.value ? '<redacted>' : undefined })
+      return result
+    } catch (err) {
+      console.error('[Clipboard] read failed', err)
+      throw err
+    }
+  }
+
+  const write = async (text: string) => {
+    console.log('[Clipboard] write', { text: text ? '<redacted>' : undefined })
+    try {
+      const { Clipboard } = await getClipboard()
+      await Clipboard.write({ string: text })
+      console.log('[Clipboard] write success')
+    } catch (err) {
+      console.error('[Clipboard] write failed', err)
+      throw err
+    }
+  }
+
+  return { read, write }
+}
