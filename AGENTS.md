@@ -6,7 +6,7 @@ Read this file fully before changing anything. For any UI work, also read [DESIG
 
 ## 1. Non-negotiable rules
 
-1. **Styling: Tailwind first, and only through the `<style>` tag.** Start every component style block with `@reference "tailwindcss";`, then write normal CSS rules whose declarations use `@apply`. See [section 3](#3-styling-rule-tailwind-via-style-tag).
+1. **Styling: Tailwind first, and only through the `<style>` tag.** Start every component style block with `@reference "tailwindcss";`, then write normal CSS rules whose declarations use `@apply`. **Never write raw CSS pseudo-classes (`:hover`, `:focus`, `:focus-visible`, `:disabled`, `:active`, `:last-child`, `:first-child`, `:nth-child`, `:not()`, `::placeholder`, `::before`, `::after`, `::selection`, `::marker`, etc.) in plain CSS.** Always express state/positional styling through Tailwind variants via `@apply` (`hover:`, `focus-visible:`, `disabled:`, `last:`, `placeholder-...`, `group-hover:`, etc.). See [section 3](#3-styling-rule-tailwind-via-style-tag).
 2. **UI follows DESIGN.md.** Do not invent colors, radii, spacing, shadows or CSS variable names. If DESIGN.md has no answer, pick the closest existing token and say so in your summary.
 3. **Never open `.env`.** Read `.env.example` only. Never print, log or commit secrets, tokens, PINs, `data/`, `*.db*` or tunnel URLs.
 4. **Keep diffs small.** Do the task asked. No unrelated refactors, renames, or reformatting. Reusable domain-agnostic logic/components may be extracted into shared layers (`src/components/ui/`, `src/composables/`, `src/utils/`) only when the same pattern already exists in **2+ consumers** or is clearly duplicated across features; never for single use or “for later”.
@@ -62,11 +62,31 @@ Tailwind is used **only** from the component's `<style scoped>` block, through `
 
 - **Class names in the template are semantic** (`.hero`, `.stat`, `.row-amount`). Do not put utility classes (`flex`, `px-4`, `dark:bg-zinc-900`) in `class="..."`.
 - **Use `@apply` for anything Tailwind can express**: layout, flex/grid, spacing, sizing, typography, radius, borders, transitions, states (`hover:`, `focus-visible:`, `disabled:`), responsive prefixes (`md:`).
+- **Ban raw pseudo-classes.** `:hover`, `:focus`, `:focus-visible`, `:disabled`, `:active`, `:last-child`, `:first-child`, `:nth-child`, `:not()`, `::placeholder`, `::before`, `::after`, `::selection`, `::marker`, etc. are forbidden inside `<style scoped>`. Use the corresponding Tailwind variant through `@apply` instead (`hover:bg-[var(--bg-hover)]`, `focus-visible:ring-2`, `disabled:cursor-not-allowed`, `last:border-b-0`, `placeholder-[var(--text-muted)]`, etc.).
 - **Plain CSS is allowed only for what `@apply` cannot do**: `@keyframes`, `env(safe-area-inset-*)`, `clip-path`, complex selectors. Keep it in the same style block, next to the rule that needs it.
 - **Always `<style scoped>`.** Global styles belong in `src/assets/main.css` and need a reason.
 - **Never** write `@import "tailwindcss"` inside a component. `main.css` already does it once.
 - **State via semantic classes:** `:class="{ active: isActive }"` in the template, `.item.active { @apply ... }` in the style block.
 - **Arbitrary values are fine** when no utility exists: `@apply w-[7.5rem]`. Prefer scale values first.
+
+### Contoh konversi CSS polos → `@apply` (wajib)
+
+Dilarang menulis `color: var(--*)`, `background-color: var(--*)`, `border-color: var(--*)` secara langsung. Pakai arbitrary-value variant Tailwind:
+
+| CSS polos (DILARANG) | `@apply` (WAJIB) |
+|---|---|
+| `background-color: var(--bg-card);` | `@apply bg-[var(--bg-card)];` |
+| `color: var(--text-primary);` | `@apply text-[var(--text-primary)];` |
+| `border-color: var(--border-primary);` | `@apply border-[var(--border-primary)];` |
+| `background-color: var(--bg-hover);` + `:hover` | `@apply hover:bg-[var(--bg-hover)];` |
+| `color: var(--text-primary);` + `:hover` | `@apply hover:text-[var(--text-primary)];` |
+| `cursor: not-allowed;` + `:disabled` | `@apply disabled:cursor-not-allowed;` |
+| `border-bottom: none;` + `:last-child` | `@apply last:border-b-0;` |
+| `color: var(--text-muted);` + `::placeholder` | `@apply placeholder-[var(--text-muted)];` |
+| `ring-color: var(--accent);` + `:focus-visible` | `@apply focus-visible:ring-[var(--accent)];` |
+| `outline-color: var(--border-focus);` + `:focus` | `@apply focus-visible:outline-[var(--border-focus)];` |
+
+Varian Tailwind mendukung arbitrary-value langsung: `hover:bg-[var(--*)]`, `focus-visible:ring-[var(--*)]`, `disabled:bg-[var(--*)]`, `last:border-[var(--*)]`, `placeholder-text-[var(--*)]`, dst.
 
 ### Scope caveat: what `@reference "tailwindcss"` can see
 
