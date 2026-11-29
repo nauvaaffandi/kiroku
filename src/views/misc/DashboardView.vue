@@ -4,7 +4,7 @@
       <DashboardSummaryWidget />
       <DashboardAccountsWidget
         @view-accounts="router.push('/accounts')"
-        @add-account="router.push('/accounts')"
+        @add-account="router.push('/accounts/new')"
       />
       <DashboardChartsWidget />
       <RecentTransactionsWidget
