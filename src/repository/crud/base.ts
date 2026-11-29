@@ -117,17 +117,31 @@ export abstract class BaseRepository<T extends { id: string }> {
     const results: T[] = [];
 
     for (const entry of fileEntries) {
+      const id = entry.name.replace(/\.json$/, '');
+      const key = this.cacheKey(id);
+      const cached = cacheRegistry.get<T>(this.kind, key);
+
+      if (cached !== null) {
+        if (!(cached as unknown as { deleted?: boolean }).deleted &&
+          (!filters || this.matchesFilters(cached, filters))) {
+          results.push(cached);
+        }
+        continue;
+      }
+
       let raw: string;
       try {
         raw = await filesystem.readFile(entry.path);
-      } catch {
+      } catch (error) {
+        console.error(`[BaseRepository] findAll readFile error kind=${this.kind} path=${entry.path}`, error);
         continue;
       }
 
       let entity: T;
       try {
         entity = JSON.parse(raw) as T;
-      } catch {
+      } catch (error) {
+        console.error(`[BaseRepository] findAll invalid JSON kind=${this.kind} path=${entry.path}`, error);
         continue;
       }
 
@@ -139,7 +153,6 @@ export abstract class BaseRepository<T extends { id: string }> {
         continue;
       }
 
-      const key = this.cacheKey(entity.id);
       cacheRegistry.set(this.kind, key, entity);
       results.push(entity);
     }

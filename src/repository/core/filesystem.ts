@@ -1,4 +1,4 @@
-import { Filesystem, Directory } from '@capacitor/filesystem';
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import type { FileEntry } from '../types';
 
 const DATA_DIR = Directory.Documents;
@@ -17,12 +17,12 @@ export class FilesystemAdapter {
 
   async writeFile(path: string, data: string): Promise<void> {
     log('writeFile', path, { dataLength: data.length });
-    await Filesystem.writeFile({ path, data, directory: this.directory });
+    await Filesystem.writeFile({ path, data, directory: this.directory, encoding: Encoding.UTF8 });
   }
 
   async readFile(path: string): Promise<string> {
     log('readFile', path);
-    const result = await Filesystem.readFile({ path, directory: this.directory });
+    const result = await Filesystem.readFile({ path, directory: this.directory, encoding: Encoding.UTF8 });
     return result.data as string;
   }
 
