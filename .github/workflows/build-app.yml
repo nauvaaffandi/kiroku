@@ -22,6 +22,11 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
