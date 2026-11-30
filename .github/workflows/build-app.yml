@@ -60,3 +60,10 @@ jobs:
         with:
           name: kiroku
           path: kiroku.apk
+
+      - name: Notify Telegram build result
+        if: always()
+        run: node scripts/ci/build-success-notify.js --status ${{ job.status }} --run-id ${{ github.run_id }} --run-url ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} --branch ${{ github.ref_name }} --repo ${{ github.repository }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
