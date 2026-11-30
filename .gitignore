@@ -43,9 +43,6 @@ Thumbs.db
 # Graphify
 graphify-out/
 
-# Working
-scripts/
-!scripts/ci/build-success-notify.js
 **/node_modules
 **/tmp/
 .working/
