@@ -9,10 +9,11 @@ Read this file fully before changing anything. For any UI work, also read [DESIG
 1. **Styling: Tailwind first, and only through the `<style>` tag.** Start every component style block with `@reference "tailwindcss";`, then write normal CSS rules whose declarations use `@apply`. **Never write raw CSS pseudo-classes (`:hover`, `:focus`, `:focus-visible`, `:disabled`, `:active`, `:last-child`, `:first-child`, `:nth-child`, `:not()`, `::placeholder`, `::before`, `::after`, `::selection`, `::marker`, etc.) in plain CSS.** Always express state/positional styling through Tailwind variants via `@apply` (`hover:`, `focus-visible:`, `disabled:`, `last:`, `placeholder-...`, `group-hover:`, etc.). See [section 3](#3-styling-rule-tailwind-via-style-tag).
 2. **UI follows DESIGN.md.** Do not invent colors, radii, spacing, shadows or CSS variable names. If DESIGN.md has no answer, pick the closest existing token and say so in your summary.
 3. **Never open `.env`.** Read `.env.example` only. Never print, log or commit secrets, tokens, PINs, `data/`, `*.db*` or tunnel URLs.
-4. **Keep diffs small.** Do the task asked. No unrelated refactors, renames, or reformatting. Reusable domain-agnostic logic/components may be extracted into shared layers (`src/components/ui/`, `src/composables/`, `src/utils/`) only when the same pattern already exists in **2+ consumers** or is clearly duplicated across features; never for single use or “for later”.
-5. **Every user-facing string goes through i18n** (`en`, `ja`, `id`). No hard-coded UI text.
-6. **Verify before claiming done** (see [section 6](#6-definition-of-done)).
-7. **YAGNI first, then domain-agnostic reuse.** Keep code modular, at most 400 lines per file; split files over 500 lines into small reusable functions/files used elsewhere. Extract logic or UI into shared layers only after it is duplicated in **2+ consumers** or spans multiple domains. No abstractions for single use, no “for later” configuration.
+4. **Keep diffs small.** Do the task asked. No unrelated refactors, renames, or reformatting. Reusable domain-agnostic logic/components may be extracted into shared layers (`src/components/ui/`, `src/components/shared/`, `src/composables/`, `src/utils/`) only when the same pattern already exists in **2+ consumers** or is clearly duplicated across features; never for single use or “for later”.
+5. **Strict 4-tier UI Component Hierarchy.** Every AI agent MUST strictly follow the 4-tier UI hierarchy ([section 4](#strict-ui-component-hierarchy-4-tier-rule)): Level 1 `components/ui/` (primitives), Level 2 `components/shared/` (cross-domain), Level 3 `widgets/` (pure composite plug-and-play blocks), Level 4 `views/{domain}/components/` (feature-specific internals). Dumping domain-specific CRUD internals into `widgets/` or mixing primitives into feature views is strictly prohibited.
+6. **Every user-facing string goes through i18n** (`en`, `ja`, `id`). No hard-coded UI text.
+7. **Verify before claiming done** (see [section 6](#6-definition-of-done)).
+8. **YAGNI first, then domain-agnostic reuse.** Keep code modular, at most 400 lines per file; split files over 500 lines into small reusable functions/files used elsewhere. Extract logic or UI into shared layers only after it is duplicated in **2+ consumers** or spans multiple domains. No abstractions for single use, no “for later” configuration.
 
 ## 2. Project snapshot
 
@@ -114,21 +115,41 @@ Use Tailwind's built-in `dark:` variant for dark-mode styling. Apply it directly
 
 - **Component shape:** `<template>`, then `<script setup lang="ts">`, then `<style scoped>`. Use typed `defineProps` / `defineEmits`.
 - **Folders:**
-  - `views/` — route-level pages.
-  - `components/ui/` — base UI controls and primitives. Has `index.ts` barrel.
-  - `components/layout/` — layout-related components.
-  - `components/common/` — shared components that do not belong to a more specific category.
-  - `components/charts/` — chart components.
+  - `views/` — route-level pages. Feature-specific subcomponents belong in `views/{domain}/components/` (colocation).
+  - `components/ui/` — base UI controls and primitives (dumb, domain-agnostic). Has `index.ts` barrel.
+  - `components/shared/` — shared cross-domain components used across 2+ features with app context (e.g., AmountDisplay, DateFilterBar, ColorPalette, ExportActions).
+  - `components/layout/` — layout-related shell components (SidebarNav, AppHeader).
+  - `components/charts/` — reusable chart components.
   - `components/icons/` — icon components.
-  - `components/forms/` — form controls.
-  - `components/shared/` — shared access modals.
-  - `src/widgets/` — self-contained, reusable UI compositions (NOT `components/widgets/`). Each widget folder has an `index.ts` entry point. Barrel at `src/widgets/index.ts`. Widgets are **not** feature-based or domain-based containers.
+  - `components/forms/` — generic reusable form controls.
+  - `src/widgets/` — self-contained, standalone composite UI blocks (plug-and-play overview applets, e.g. Dashboard summary, recent transaction cards, budget progress). NEVER for domain CRUD internals or single-view subcomponents. Each widget folder has an `index.ts` entry point. Barrel at `src/widgets/index.ts`.
   - `src/stores/` — Pinia setup stores. Components call stores; stores call composables or `src/repository/`.
   - `src/repository/` — local JSON via Capacitor `@capacitor/filesystem`. `entities/` holds repository functions per entity kind; `core/` holds filesystem, cache, journal, atomic-write, manifest, schedule-month-dirs, cleanup, seed. Offline-first data layer.
   - `src/composables/` — reusable composables + `index.ts` barrel.
   - `src/types/` — TypeScript types + `index.ts`.
   - `src/utils/` — utility functions used across features.
   - `src/locales/` — `language/` folder with `en.ts`, `ja.ts`, `id.ts` + `index.ts` barrel (custom Pinia-based i18n store, `useI18n()`).
+
+### Strict UI Component Hierarchy (4-Tier Rule)
+
+All AI agents must strictly categorize every component into one of these 4 tiers. Violations (e.g. creating domain-specific CRUD components inside `widgets/` or dumping feature internals into global `components/`) are forbidden.
+
+| Level | Directory | Scope & Nature | Dependencies & Knowledge | Examples |
+|---|---|---|---|---|
+| **Level 1: Base Primitives** | `src/components/ui/` | 100% dumb, domain-agnostic UI controls. Zero knowledge of finance domain. | Generic props & standard events only. Never imports stores, domain composables, or entity types. | `BaseButton`, `BaseInput`, `BaseModal`, `Badge`, `SkeletonRow`, `FilterBar`. |
+| **Level 2: Shared Cross-Domain** | `src/components/shared/` | Reusable across 2+ distinct feature domains. Understands app context but independent of single entity. | Can format money, dates, or handle global app UI, but not bound to single CRUD domain. | `AmountDisplay`, `DateFilterBar`, `ThemeToggle`, `ColorPalette`, `ExportActions`. |
+| **Level 3: Pure Composite Widgets** | `src/widgets/` | Self-contained, standalone composite UI blocks/mini-applets. | Standalone compositions designed for Dashboard or overview surfaces. Assembles domain data into a high-level summary. | `DashboardSummaryWidget`, `RecentTransactionsWidget`, `DashboardChartsWidget`, `BudgetProgressWidget`. |
+| **Level 4: Feature-Specific Internals** | `src/views/{domain}/components/` | Tightly coupled to one domain/page. Private to that feature. | Uses domain repository, composables, or stores directly. | `TransactionTable`, `TransactionRow`, `AccountFormModal`, `ReceiptReviewCard`. |
+
+#### Component Placement Decision Tree (Evaluate in order):
+1. **Does this component have zero knowledge of finance or app business logic?**
+   - ➔ **Yes**: Put in `src/components/ui/`.
+2. **Is it used across 2+ domain features with app context?**
+   - ➔ **Yes**: Put in `src/components/shared/`.
+3. **Is it a standalone, plug-and-play composite block for Dashboard/Overview?**
+   - ➔ **Yes**: Put in `src/widgets/`.
+4. **Is it an internal subcomponent of a specific feature/page (tables, modals, rows, forms)?**
+   - ➔ **Yes**: Put in `src/views/{domain}/components/` (Colocation). **NEVER put single-domain CRUD tables, rows, or modals in `src/widgets/`.**
 - **Repository infrastructure (`src/repository/`):**
   - `index.ts` — barrel export (core, crud, entities, queue)
   - `types.ts` — `EntityKind`, `FileEntry`, `Filter`, `RepositoryConfig`, `WriteOperation`, `JournalEntry`, `CacheEntry`
