@@ -10,6 +10,11 @@
 		"LocalNotifications": {},
 		"Preferences": {},
 		"Toast": {},
+		"Dialog": {},
+		"Motion": {},
+		"AndroidBatteryOptimization": {},
+		"AppIcon": {},
+		"FileCompressor": {},
 		"BackgroundRunner": {
 			"label": "kiroku.balance-alert",
 			"src": "runners/balance-alert.js",

@@ -12,11 +12,15 @@ dependencies {
     implementation project(':capacitor-background-runner')
     implementation project(':capacitor-camera')
     implementation project(':capacitor-clipboard')
+    implementation project(':capacitor-dialog')
     implementation project(':capacitor-filesystem')
     implementation project(':capacitor-geolocation')
     implementation project(':capacitor-local-notifications')
     implementation project(':capacitor-preferences')
     implementation project(':capacitor-toast')
+    implementation project(':capawesome-team-capacitor-android-battery-optimization')
+    implementation project(':capawesome-capacitor-app-icon')
+    implementation project(':capgo-capacitor-file-compressor')
     implementation project(':capacitor-secure-storage-plugin')
 
 }

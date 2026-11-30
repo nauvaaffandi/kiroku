@@ -43,6 +43,9 @@ dependencies {
     implementation project(':capacitor-local-notifications')
     implementation project(':capacitor-preferences')
     implementation project(':capacitor-toast')
+    implementation project(':capacitor-dialog')
+    implementation project(':capawesome-team-capacitor-android-battery-optimization')
+    implementation project(':capawesome-capacitor-app-icon')
     implementation(name: 'android-js-engine-release', ext: 'aar')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
