@@ -1,4 +1,4 @@
-import DashboardView from '@/views/misc/DashboardView.vue'
+import DashboardView from '@/views/dashboard/DashboardView.vue'
 import NotFoundView from '@/views/404.vue'
 import NotificationsView from '@/views/notifications/NotificationsView.vue'
 import TransactionsView from '@/views/transactions/TransactionsView.vue'
@@ -13,10 +13,10 @@ import SubCategoriesView from '@/views/categories/SubCategoriesView.vue'
 import ScheduledView from '@/views/scheduled/ScheduledView.vue'
 import ReportsView from '@/views/reports/ReportsView.vue'
 import SettingsView from '@/views/settings/SettingsView.vue'
-import AboutView from '@/views/misc/AboutView.vue'
+import AboutView from '@/views/about/AboutView.vue'
 import LabelsView from '@/views/labels/LabelsView.vue'
-import CalendarView from '@/views/misc/CalendarView.vue'
-import StorageView from '@/views/misc/StorageView.vue'
+import CalendarView from '@/views/calendar/CalendarView.vue'
+import StorageView from '@/views/storage/StorageView.vue'
 import AnalyticsBalance from '@/views/analytics/AnalyticsBalance.vue'
 import AnalyticsOutlook from '@/views/analytics/AnalyticsOutlook.vue'
 import AnalyticsCashflow from '@/views/analytics/AnalyticsCashflow.vue'
@@ -29,10 +29,6 @@ export const routes = [
     name: 'Dashboard',
     component: DashboardView,
     meta: { title: 'dashboard.title' }
-  },
-  {
-    path: '/dashboard',
-    redirect: '/'
   },
   {
     path: '/notifications',

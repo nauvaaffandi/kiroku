@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { titleMiddleware } from './middleware/title'
-import { routes } from '@/routes/routes'
+import { routes } from './routes'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
