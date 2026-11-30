@@ -37,7 +37,7 @@ async function main() {
   const chatId = args.chatId || args['chat-id'] || process.env.TELEGRAM_CHAT_ID || '';
   const status = args.status || process.env.BUILD_STATUS || 'success';
   const runId = args.runId || process.env.GITHUB_RUN_ID || '-';
-  const runUrl = args.runUrl || process.env.GITHUB_RUN_URL || '-';
+  const runUrl = args['run-url'] || process.env.GITHUB_RUN_URL || '-';
   const branch = args.branch || process.env.GITHUB_REF_NAME || '-';
   const repo = args.repo || process.env.GITHUB_REPOSITORY || '-';
 
