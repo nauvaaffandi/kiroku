@@ -64,6 +64,19 @@ async function main() {
   const text = buildMessage({ status, repo, branch, runId, runUrl });
   const body = { chat_id: chatId, text };
 
+  if (runUrl && runUrl !== '-') {
+    body.reply_markup = {
+      inline_keyboard: [
+        [
+          {
+            text: 'Lihat Build',
+            url: runUrl,
+          },
+        ],
+      ],
+    };
+  }
+
   try {
     const res = await fetch(TELEGRAM_API(token), {
       method: 'POST',
