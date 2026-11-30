@@ -1,5 +1,9 @@
 [
 	{
+		"pkg": "@capacitor/background-runner",
+		"classpath": "io.ionic.backgroundrunner.plugin.BackgroundRunnerPlugin"
+	},
+	{
 		"pkg": "@capacitor/camera",
 		"classpath": "com.capacitorjs.plugins.camera.CameraPlugin"
 	},
@@ -30,9 +34,5 @@
 	{
 		"pkg": "capacitor-secure-storage-plugin",
 		"classpath": "com.whitestein.securestorage.SecureStoragePluginPlugin"
-	},
-	{
-		"pkg": "@capacitor/background-runner",
-		"classpath": "io.ionic.backgroundrunner.plugin.BackgroundRunnerPlugin"
 	}
 ]
