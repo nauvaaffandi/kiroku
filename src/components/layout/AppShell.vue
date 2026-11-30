@@ -69,13 +69,13 @@ onBeforeUnmount(() => {
 
 .app-shell {
   @apply flex flex-col m-auto w-full max-w-[480px] bg-[var(--bg-primary)];
-  min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   overflow-x: hidden;
 }
 
 .app-body {
-  @apply flex flex-1 min-h-[100vh] min-w-0;
+  @apply flex flex-1 min-h-[100dvh] min-w-0;
   position: relative;
   min-h: 0;
 }
@@ -83,11 +83,12 @@ onBeforeUnmount(() => {
 .sidebar-rail {
   @apply flex-shrink-0 border-r min-w-0 border-[var(--border-primary)] bg-[var(--bg-card)] h-full;
   position: sticky;
-  top: 0;
   overflow-x: hidden;
   overflow-y: auto;
   touch-action: pan-y;
   transition: width 0.3s ease;
+  top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .sidebar-rail.sidebar-overlay {
@@ -112,13 +113,14 @@ onBeforeUnmount(() => {
 
 .app-header {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top);
   z-index: 100;
   @apply bg-[var(--bg-card)] border-b border-[var(--border-primary)];
 }
 
 .app-main {
   @apply flex-1 p-4 w-full;
+  padding-top: env(safe-area-inset-top);
   padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
 }
 </style>
