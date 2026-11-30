@@ -36,6 +36,11 @@ const config: CapacitorConfig = {
       repeat: true,
       interval: 15,
       autoStart: true
+    },
+    SystemBars: {
+      insetsHandling: 'disable',
+      style: 'DARK',
+      hidden: false
     }
   },
   server: {

@@ -3,6 +3,7 @@ package app.kiroku.finance;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
+import androidx.activity.EdgeToEdge;
 import android.view.View;
 import android.view.Window;
 import androidx.core.view.WindowCompat;
@@ -23,11 +24,12 @@ public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    EdgeToEdge.enable(this);
 
     Window window = getWindow();
 
-    // Content does NOT extend behind system bars — web content stops at status/nav bar edges
-    WindowCompat.setDecorFitsSystemWindows(window, true);
+    // Content extends behind system bars — web content fills the entire physical screen
+    WindowCompat.setDecorFitsSystemWindows(window, false);
 
     // System bars transparent (top + bottom), not drawing any background
     window.setStatusBarColor(Color.TRANSPARENT);

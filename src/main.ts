@@ -6,6 +6,11 @@ import './assets/css/main.css'
 import { useI18nStore } from '@/locales'
 import { useBackgroundRunner } from '@/composables/useBackgroundRunner'
 import { cleanup, manifestManager, seed, checkAndProcessNewMonth } from '@/repository'
+import {
+  Capacitor,
+  SystemBars,
+  SystemBarsStyle
+} from '@capacitor/core'
 
 async function init() {
   // Initialize filesystem repository layer on app startup.
@@ -19,6 +24,15 @@ async function init() {
     await checkAndProcessNewMonth()
   } catch (e) {
     console.error('[Repository] startup init failed:', e)
+  }
+
+  // Configure system bars for edge-to-edge layout (native only).
+  if (Capacitor.isNativePlatform()) {
+    await SystemBars.setStyle({
+      style: SystemBarsStyle.Dark
+    })
+
+    await SystemBars.show()
   }
 
   const app = createApp(App)
