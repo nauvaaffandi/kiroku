@@ -19,7 +19,12 @@
 
         <main class="app-main">
           <router-view v-slot="{ Component }">
-            <transition name="page" mode="out-in">
+            <transition
+              mode="out-in"
+              appear
+              @leave="onPageLeave"
+              @enter="onPageEnter"
+            >
               <component :is="Component" />
             </transition>
           </router-view>
@@ -35,6 +40,7 @@
 import { computed, ref, watch, onBeforeUnmount } from 'vue'
 import { useUIStore } from '@/stores/ui'
 import { attachHorizontalSwipe } from '@/utils/swipeGesture'
+import { gsap } from 'gsap'
 
 import Sidebar from './Sidebar.vue'
 import Header from './Header.vue'
@@ -43,6 +49,34 @@ import ToastContainer from '@/components/common/ToastContainer.vue'
 const uiStore = useUIStore()
 const railEl = ref<HTMLElement | null>(null)
 const sidebarWidth = computed(() => (uiStore.sidebarOpen ? 280 : 64))
+
+const PAGE_DURATION = 0.4
+
+const onPageLeave = (el: Element, done: () => void) => {
+  gsap.to(el, {
+    x: '100%',
+    opacity: 0,
+    duration: PAGE_DURATION,
+    ease: 'power2.in',
+    clearProps: 'all',
+    onComplete: done,
+  })
+}
+
+const onPageEnter = (el: Element, done: () => void) => {
+  gsap.fromTo(
+    el,
+    { x: '100%', opacity: 0 },
+    {
+      x: 0,
+      opacity: 1,
+      duration: PAGE_DURATION,
+      ease: 'power2.out',
+      clearProps: 'all',
+      onComplete: done,
+    }
+  )
+}
 
 let unbindSwipe: (() => void) | null = null
 
@@ -93,7 +127,7 @@ onBeforeUnmount(() => {
 
 .sidebar-rail.sidebar-overlay {
   position: absolute;
-  top: 0;
+  top: env(safe-area-inset-top);
   left: 0;
   z-index: 40;
   height: 100%;
