@@ -16,12 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: bun.lock
-
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -38,7 +32,7 @@ jobs:
           packages: 'platform-tools'
 
       - name: Install dependencies
-        run: bun install --no-cache
+        run: bun install
 
       - name: Build Vue
         run: bun run build
@@ -63,7 +57,7 @@ jobs:
 
       - name: Notify Telegram build result
         if: always()
-        run: node scripts/ci/build-success-notify.js --status ${{ job.status }} --run-id ${{ github.run_id }} --run-url ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} --branch ${{ github.ref_name }} --repo ${{ github.repository }}
+        run: bun scripts/ci/build-success-notify.js --status ${{ job.status }} --run-id ${{ github.run_id }} --run-url ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} --branch ${{ github.ref_name }} --repo ${{ github.repository }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
