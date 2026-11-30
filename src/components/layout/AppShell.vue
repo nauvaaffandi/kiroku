@@ -50,13 +50,15 @@ const uiStore = useUIStore()
 const railEl = ref<HTMLElement | null>(null)
 const sidebarWidth = computed(() => (uiStore.sidebarOpen ? 280 : 64))
 
-const PAGE_DURATION = 0.4
+const LEAVE_DURATION = 0.15
+const ENTER_DURATION = 0.4
+const ENTER_DELAY = 0.12
 
 const onPageLeave = (el: Element, done: () => void) => {
   gsap.to(el, {
     x: '100%',
     opacity: 0,
-    duration: PAGE_DURATION,
+    duration: LEAVE_DURATION,
     ease: 'power2.in',
     clearProps: 'all',
     onComplete: done,
@@ -70,7 +72,8 @@ const onPageEnter = (el: Element, done: () => void) => {
     {
       x: 0,
       opacity: 1,
-      duration: PAGE_DURATION,
+      duration: ENTER_DURATION,
+      delay: ENTER_DELAY,
       ease: 'power2.out',
       clearProps: 'all',
       onComplete: done,
