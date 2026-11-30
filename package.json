@@ -11,7 +11,8 @@
     "preview": "bunx vite preview",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "tw:sync": "go run scripts/dev/tailwindcss-extract-docs.go"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",
