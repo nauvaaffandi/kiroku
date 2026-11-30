@@ -1,171 +1,146 @@
-import DashboardView from '@/views/dashboard/DashboardView.vue'
-import NotFoundView from '@/views/404.vue'
-import NotificationsView from '@/views/notifications/NotificationsView.vue'
-import TransactionsView from '@/views/transactions/TransactionsView.vue'
-import ScanReceiptView from '@/views/transactions/ScanReceiptView.vue'
-import TransactionEditView from '@/views/transactions/TransactionEditView.vue'
-import BudgetsView from '@/views/budgets/BudgetsView.vue'
-import AccountsView from '@/views/accounts/AccountsView.vue'
-import AccountNewView from '@/views/accounts/AccountNewView.vue'
-import AccountShowView from '@/views/accounts/AccountShowView.vue'
-import CategoriesView from '@/views/categories/CategoriesView.vue'
-import SubCategoriesView from '@/views/categories/SubCategoriesView.vue'
-import ScheduledView from '@/views/scheduled/ScheduledView.vue'
-import ReportsView from '@/views/reports/ReportsView.vue'
-import SettingsView from '@/views/settings/SettingsView.vue'
-import AboutView from '@/views/about/AboutView.vue'
-import LabelsView from '@/views/labels/LabelsView.vue'
-import CalendarView from '@/views/calendar/CalendarView.vue'
-import StorageView from '@/views/storage/StorageView.vue'
-import AnalyticsBalance from '@/views/analytics/AnalyticsBalance.vue'
-import AnalyticsOutlook from '@/views/analytics/AnalyticsOutlook.vue'
-import AnalyticsCashflow from '@/views/analytics/AnalyticsCashflow.vue'
-import AnalyticsSpending from '@/views/analytics/AnalyticsSpending.vue'
-import GoalsView from '@/views/goals/GoalsView.vue'
-
 export const routes = [
   {
     path: '/',
     name: 'Dashboard',
-    component: DashboardView,
+    component: () => import('@/views/dashboard/DashboardView.vue'),
     meta: { title: 'dashboard.title' }
   },
   {
     path: '/notifications',
     name: 'Notifications',
-    component: NotificationsView,
+    component: () => import('@/views/notifications/NotificationsView.vue'),
     meta: { title: 'notifications.title' }
   },
   {
     path: '/transactions',
     name: 'Transactions',
-    component: TransactionsView,
+    component: () => import('@/views/transactions/TransactionsView.vue'),
     meta: { title: 'transactions.title' }
   },
   {
     path: '/transactions/scan',
     name: 'ScanReceipt',
-    component: ScanReceiptView,
+    component: () => import('@/views/transactions/ScanReceiptView.vue'),
     meta: { title: 'nav.scanReceipt' }
   },
   {
     path: '/transactions/:id/edit',
     name: 'TransactionEdit',
-    component: TransactionEditView,
+    component: () => import('@/views/transactions/TransactionEditView.vue'),
     meta: { title: 'transactions.editTransaction' }
   },
   {
     path: '/budgets',
     name: 'Budgets',
-    component: BudgetsView,
+    component: () => import('@/views/budgets/BudgetsView.vue'),
     meta: { title: 'budgets.title' }
   },
   {
     path: '/accounts',
     name: 'Accounts',
-    component: AccountsView,
+    component: () => import('@/views/accounts/AccountsView.vue'),
     meta: { title: 'accounts.title' }
   },
   {
     path: '/accounts/new',
     name: 'AccountNew',
-    component: AccountNewView,
+    component: () => import('@/views/accounts/AccountNewView.vue'),
     meta: { title: 'accounts.formTitleCreate' }
   },
   {
     path: '/accounts/details/:id',
     name: 'AccountShow',
-    component: AccountShowView,
+    component: () => import('@/views/accounts/AccountShowView.vue'),
     meta: { title: 'accounts.accountDetails' }
   },
   {
     path: '/categories',
     name: 'Categories',
-    component: CategoriesView,
+    component: () => import('@/views/categories/CategoriesView.vue'),
     meta: { title: 'categories.title' }
   },
   {
     path: '/categories/sub/:parentName',
     name: 'SubCategories',
-    component: SubCategoriesView,
+    component: () => import('@/views/categories/SubCategoriesView.vue'),
     meta: { title: 'nav.subCategories' }
   },
   {
     path: '/scheduled',
     name: 'Scheduled',
-    component: ScheduledView,
+    component: () => import('@/views/scheduled/ScheduledView.vue'),
     meta: { title: 'scheduled.title' }
   },
   {
     path: '/reports',
     name: 'Reports',
-    component: ReportsView,
+    component: () => import('@/views/reports/ReportsView.vue'),
     meta: { title: 'reports.title' }
   },
   {
     path: '/settings',
     name: 'Settings',
-    component: SettingsView,
+    component: () => import('@/views/settings/SettingsView.vue'),
     meta: { title: 'settings.title' }
   },
   {
     path: '/about',
     name: 'About',
-    component: AboutView,
+    component: () => import('@/views/about/AboutView.vue'),
     meta: { title: 'about.title' }
   },
   {
     path: '/labels',
     name: 'Labels',
-    component: LabelsView,
+    component: () => import('@/views/labels/LabelsView.vue'),
     meta: { title: 'labels.title' }
   },
   {
     path: '/calendar',
     name: 'Calendar',
-    component: CalendarView,
+    component: () => import('@/views/calendar/CalendarView.vue'),
     meta: { title: 'nav.calendar' }
   },
   {
     path: '/storage',
     name: 'Storage',
-    component: StorageView,
+    component: () => import('@/views/storage/StorageView.vue'),
     meta: { title: 'nav.storage' }
   },
   {
     path: '/analytics/balance',
     name: 'AnalyticsBalance',
-    component: AnalyticsBalance,
+    component: () => import('@/views/analytics/AnalyticsBalance.vue'),
     meta: { title: 'balanceAnalytics.title' }
   },
   {
     path: '/analytics/outlook',
     name: 'AnalyticsOutlook',
-    component: AnalyticsOutlook,
+    component: () => import('@/views/analytics/AnalyticsOutlook.vue'),
     meta: { title: 'outlook.title' }
   },
   {
     path: '/analytics/cashflow',
     name: 'AnalyticsCashflow',
-    component: AnalyticsCashflow,
+    component: () => import('@/views/analytics/AnalyticsCashflow.vue'),
     meta: { title: 'analytics.cashflow.title' }
   },
   {
     path: '/analytics/spending',
     name: 'AnalyticsSpending',
-    component: AnalyticsSpending,
+    component: () => import('@/views/analytics/AnalyticsSpending.vue'),
     meta: { title: 'analytics.spending.title' }
   },
   {
     path: '/goals',
     name: 'Goals',
-    component: GoalsView,
+    component: () => import('@/views/goals/GoalsView.vue'),
     meta: { title: 'goals.title' }
   },
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
-    component: NotFoundView,
+    component: () => import('@/views/404.vue'),
     meta: { title: 'notFound.title' }
   }
 ]
