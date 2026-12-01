@@ -23,7 +23,7 @@
         <h3>{{ t('about.links') }}</h3>
         <div class="links-grid">
           <a
-            href="https://github.com"
+            href="https://github.com/nauvaaffandi/kiroku"
             target="_blank"
             rel="noopener"
             class="link-card group"
@@ -33,7 +33,7 @@
             <span>{{ t('about.githubRepo') }}</span>
           </a>
           <a
-            href="https://github.com/issues"
+            href="https://github.com/nauvaaffandi/kiroku/issues"
             target="_blank"
             rel="noopener"
             class="link-card group"
@@ -123,6 +123,7 @@
 import { onMounted } from 'vue'
 import { useI18n } from '@/locales'
 import AppIcon from '@/components/icons/AppIcon.vue'
+import pkg from '../../../package.json'
 import {
   GitBranch,
   FileText,
@@ -139,8 +140,8 @@ import {
 
 const { t } = useI18n()
 
-const appVersion = '1.0.0'
-const buildDate = '2026-10-14'
+const appVersion = pkg.version
+const buildDate = new Date().toISOString().slice(0, 10)
 
 onMounted(() => {
   console.log('[AboutView] mounted')
@@ -155,8 +156,7 @@ onMounted(() => {
 }
 
 .page-header {
-  @apply px-6 py-6 flex items-center bg-[var(--bg-card)];
-  border-bottom: 1px solid var(--border-primary);
+  @apply px-6 py-6 flex items-center bg-[var(--bg-card)] border-b border-[var(--border-primary)];
 }
 
 .page-header h1 {
@@ -204,12 +204,10 @@ onMounted(() => {
 }
 
 .link-card {
-  @apply flex flex-col items-center gap-2 px-4 py-3 rounded-[10px] border text-[14px] font-medium transition-colors duration-120 ease-out border-[var(--border-primary)] text-[var(--text-secondary)]
+  @apply flex flex-col items-center gap-2 px-4 py-3 rounded-[10px] border bg-transparent no-underline text-[14px] font-medium transition-colors duration-120 ease-out border-[var(--border-primary)] text-[var(--text-secondary)]
     hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] hover:border-[var(--border-primary)]
     focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px]
     focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)];
-  background-color: transparent;
-  text-decoration: none;
 }
 
 .link-card svg {

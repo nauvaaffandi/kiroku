@@ -27,7 +27,7 @@ Offline-first personal finance tracker. Single user, many accounts and currencie
 
 ## What is Kiroku?
 
-**Kiroku (記録 — "Record" or "Log" in Japanese)** is a privacy-first, offline-capable personal finance tracker. Your financial records never leave your device: data lives in a local SQLite database, not on a server.
+**Kiroku (記録 — "Record" or "Log" in Japanese)** is a privacy-first, offline-capable personal finance tracker. Your financial records never leave your device: data lives in local JSON files, not on a server.
 
 - Single user, many accounts and multiple currencies.
 - Mobile-first PWA / Capacitor Android app. App shell is a centered column (max 480px).
@@ -44,7 +44,7 @@ All commands run from the repo root (there is no `frontend/` or `backend/` direc
 | Layer | Technology |
 |---|---|
 | UI framework | Vue 3 (`<script setup lang="ts">`) |
-| State | Pinia stores (13 stores) |
+| State | Pinia stores (2 stores: settings, ui) |
 | Routing | Vue Router |
 | Styling | Tailwind CSS v4, consumed only via `<style scoped>` blocks with `@reference "tailwindcss";` and `@apply` |
 | Build / dev server | Vite |
@@ -79,7 +79,7 @@ State:
 Code conventions (from `AGENTS.md`):
 - UI strings go through i18n (`en`, `ja`, `id`); every new key added to all three locale files.
 - Tailwind only via `<style scoped>` `@reference "tailwindcss";` + `@apply`; semantic class names in templates.
-- Files at most 300 lines; split reusable functions/files when exceeding ~350 lines.
+- Files at most 400 lines; split files over 500 lines into small reusable functions/files.
 - Every `get` / `save` / `update` / `delete` logs via `console.log()` (input payload, response data, errors). Never log secrets, PINs, or raw auth tokens.
 - `.env` is never opened or committed; read `.env.example` only (see section 9).
 
@@ -132,7 +132,7 @@ Warning banner (`settings.aiLocalOnlyWarning`, key `aiLocalOnlyWarning`):
 
 > Stored locally only. No backend configured. OCR/AI calls not wired.
 
-All values are stored as JSON `payload` in local JSON via `src/repository/`; API key fields (`ocr_api_key`, `ai_api_key`) are routed to secure storage (section 6), so SQLite stores `''` for them after migration.
+All values are stored as JSON `payload` in local JSON via `src/repository/`; API key fields (`ocr_api_key`, `ai_api_key`) are routed to secure storage (section 6), so local JSON stores `''` for them after migration.
 
 Offline-only note: no network request is wired for OCR or AI calls. `ocr_api_key` and `ai_api_key` are stored locally only. Actual OCR/AI provider integration requires a backend/network layer that does not exist in this repository.
 
@@ -142,12 +142,12 @@ Offline-only note: no network request is wired for OCR or AI calls. `ocr_api_key
 
 `SECURE_KEYS = ['ocr_api_key', 'ai_api_key']` (`src/composables/useSecureStorage.ts`).
 
-- `ocr_api_key` and `ai_api_key` are stored via `capacitor-secure-storage-plugin` (Android EncryptedSharedPreferences / Keystore-backed), **not** plaintext in SQLite.
-- `migratePlaintextKeys()` moves any existing plaintext API keys from the SQLite `setting` payload into secure storage, then redacts them in SQLite to `''`. Keys whose secure write failed are intentionally left in SQLite plaintext so they are not lost.
-- On load, secure storage wins over the (possibly redacted/empty) SQLite value.
+- `ocr_api_key` and `ai_api_key` are stored via `capacitor-secure-storage-plugin` (Android EncryptedSharedPreferences / Keystore-backed), **not** plaintext in local JSON.
+- `migratePlaintextKeys()` moves any existing plaintext API keys from the local JSON `setting` payload into secure storage, then redacts them in local JSON to `''`. Keys whose secure write failed are intentionally left in local JSON plaintext so they are not lost.
+- On load, secure storage wins over the (possibly redacted/empty) local JSON value.
 - Backups (`createBackup()`) include every entity kind including `setting`, but **exclude API keys** — after a restore, the user must re-enter `ocr_api_key` and `ai_api_key`.
 
-**Production prerequisite:** `capacitor-secure-storage-plugin` is declared in `package.json` (`^0.10.0`) and IS installed in `node_modules` at `^0.10.0`.
+**Production prerequisite:** `capacitor-secure-storage-plugin` is declared in `package.json` (`^0.14.2`) and IS installed in `node_modules` at `^0.14.2`.
 
 - `vite.config.ts` aliases `capacitor-secure-storage-plugin` → `src/stubs/secure-storage-plugin.ts` only in non-production modes (dev / test / CI); production builds resolve the real package from `node_modules`.
 - The stub (`src/stubs/secure-storage-plugin.ts`) is an in-memory `Map`. It is **not at-rest encrypted** and is **dev/test/CI only**.
@@ -181,14 +181,14 @@ npm run test:run
 
 ## Android / Capacitor Build
 
-Native shell: Capacitor Android (`@capacitor/android` ^6.2.3).
+Native shell: Capacitor Android (`@capacitor/android` ^8.6.2).
 
 `capacitor.config.ts`:
 - `appId: 'app.kiroku.finance'`
 - `appName: 'Kiroku'`
 - `webDir: 'dist'`
 - `plugins: { SecureStoragePlugin: {} }`
-- `server.url: 'http://192.168.0.160:5173'`, `cleartext: true` — local Android testing only (cleartext dev server)
+- `server.url: 'http://localhost:5173'`, `cleartext: true` — local Android testing only (cleartext dev server)
 
 Build flow:
 
@@ -236,7 +236,7 @@ Runtime: No remote backend — data reads/writes go through composables → `src
 
 ## Known Gaps & Limitations
 
-- **Secure storage: real package installed, stub is dev/test/CI only.** `capacitor-secure-storage-plugin` is installed at `^0.10.0`. The vite alias resolves to the in-memory stub only in non-production modes (dev / test / CI); production builds resolve the real package from `node_modules`. Stub is not at-rest encrypted — never ship to production. Production Android at-rest encryption requires `npx cap sync android` + `./gradlew assembleDebug` (native rebuild).
+- **Secure storage: real package installed, stub is dev/test/CI only.** `capacitor-secure-storage-plugin` is installed at `^0.14.2`. The vite alias resolves to the in-memory stub only in non-production modes (dev / test / CI); production builds resolve the real package from `node_modules`. Stub is not at-rest encrypted — never ship to production. Production Android at-rest encryption requires `npx cap sync android` + `./gradlew assembleDebug` (native rebuild).
 - **Backups exclude API keys.** `createBackup()` zips all entity kinds including `setting`, but API keys live in secure storage and are not included; re-enter them after restore.
 - **Tests folder.** vitest is configured for `tests/**`; the folder exists with test suites under `components/`, `composables/`, `i18n/`, `settings/`, `shared-access/`, `stores/`. Run `npm run test:run` to execute.
 - **No `start.sh`.** Previously referenced PM2 + cloudflared wrapper; it does not exist. Do not reference it.
@@ -248,6 +248,6 @@ Runtime: No remote backend — data reads/writes go through composables → `src
 
 ## Contributing & License
 
-Contributions, bug reports, and pull requests are welcome. All changes must adhere to `AGENTS.md` (i18n `en`/`ja`/`id`, Tailwind via `<style scoped>` `@reference "tailwindcss";` + `@apply` semantic classes, offline-first SQLite only, no backend, `.env` never opened or committed, `console.log()` on data operations, max 300 lines per file, small diffs).
+Contributions, bug reports, and pull requests are welcome. All changes must adhere to `AGENTS.md` (i18n `en`/`ja`/`id`, Tailwind via `<style scoped>` `@reference "tailwindcss";` + `@apply` semantic classes, offline-first local JSON only, no backend, `.env` never opened or committed, `console.log()` on data operations, max 400 lines per file, small diffs).
 
 Distributed under the **MIT License**. See `LICENSE` for more information.

@@ -75,7 +75,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
     })
   })
 
-  describe('setSetting routes API keys to secure storage, not SQLite payload', () => {
+  describe('setSetting routes API keys to secure storage, not local JSON payload', () => {
     test('setSetting ocr_api_key writes to secure storage and keeps value in store state', async () => {
       const store = useSettingsStore()
       await store.setSetting('ocr_api_key', 'test-key-123')
@@ -90,7 +90,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
       expect(store.getSetting('ai_api_key')).toBe('test-key-456')
     })
 
-    test('setSetting ocr_api_key does not write the key into the SQLite payload', async () => {
+    test('setSetting ocr_api_key does not write the key into the local JSON payload', async () => {
       const store = useSettingsStore()
       await store.setSetting('ocr_api_key', 'test-key-123')
       mockPut.mock.calls.forEach((call) => {
@@ -99,7 +99,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
       })
     })
 
-    test('setSetting non-key field still writes to SQLite and does not touch secure storage', async () => {
+    test('setSetting non-key field still writes to local JSON and does not touch secure storage', async () => {
       const store = useSettingsStore()
       await store.setSetting('ocr_enabled', true)
       expect(mockPut).toHaveBeenCalledTimes(1)
@@ -111,8 +111,8 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
     })
   })
 
-  describe('updateSettings writes non-key fields to SQLite and API keys to secure storage', () => {
-    test('API keys are redacted in the SQLite payload and stored in secure storage', async () => {
+  describe('updateSettings writes non-key fields to local JSON and API keys to secure storage', () => {
+    test('API keys are redacted in the local JSON payload and stored in secure storage', async () => {
       const store = useSettingsStore()
       await store.updateSettings({ ocr_api_key: 'test-key-123', ai_api_key: 'test-key-456' })
       expect(setSecure).toHaveBeenCalledWith('ocr_api_key', 'test-key-123')
@@ -125,7 +125,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
       expect(store.settings.ai_api_key).toBe('test-key-456')
     })
 
-    test('non-key fields are written to the SQLite payload', async () => {
+    test('non-key fields are written to the local JSON payload', async () => {
       const store = useSettingsStore()
       await store.updateSettings({ ocr_enabled: true, base_currency: 'EUR', ai_provider_url: 'http://localhost:11434' })
       expect(mockPut).toHaveBeenCalledTimes(1)
@@ -138,7 +138,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
   })
 
   describe('store state returns decrypted API keys from secure storage', () => {
-    test('settings.ocr_api_key returns the value from secure storage when SQLite is empty', async () => {
+    test('settings.ocr_api_key returns the value from secure storage when local JSON is empty', async () => {
       secureValues.set('ocr_api_key', 'test-key-123')
       mockGet.mockResolvedValue(null)
       const store = useSettingsStore()
@@ -146,7 +146,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
       expect(store.settings.ocr_api_key).toBe('test-key-123')
     })
 
-    test('secure storage value takes precedence over an empty SQLite value', async () => {
+    test('secure storage value takes precedence over an empty local JSON value', async () => {
       secureValues.set('ai_api_key', 'test-key-456')
       mockGet.mockResolvedValue({ ocr_api_key: '', ai_api_key: '' } as Settings)
       const store = useSettingsStore()
@@ -166,7 +166,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
   })
 
   describe('migration is idempotent', () => {
-    test('fetchSettings runs migratePlaintextKeys on the SQLite row', async () => {
+    test('fetchSettings runs migratePlaintextKeys on the local JSON row', async () => {
       mockGet.mockResolvedValue({
         ocr_api_key: 'test-key-123',
         ai_api_key: '',

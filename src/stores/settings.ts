@@ -81,7 +81,7 @@ export const useSettingsStore = defineStore('settings', () => {
             payload[key as keyof Settings] = ''
           }
           await settingRepository.update(SETTINGS_ID, payload as Settings)
-          console.log('[Settings] redacted plaintext API keys from SQLite')
+          console.log('[Settings] redacted plaintext API keys from local JSON payload')
         }
         settings.value = { ...defaultSettings, ...stored } as Settings
       } else {
