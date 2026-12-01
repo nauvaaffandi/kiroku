@@ -24,6 +24,8 @@ export interface Settings {
   // Populated from secure storage (useSecureStorage), not the local JSON payload.
   // The local JSON payload stores '' for this field; the live value lives in encrypted at-rest storage.
   ai_api_key: string
+  // Base URL OCR (default OCR.space gratis). Tidak terhubung ke ai_provider_url.
+  ocr_provider_url: string
   [key: string]: string | boolean | number | undefined
 }
 

@@ -535,12 +535,14 @@ budgets: {
     ocrTitle: 'OCR & Receipt Scanning',
     ocrToggle: 'Enable OCR receipt scanning',
     ocrApiKey: 'OCR API key',
+    ocrProviderUrl: 'OCR provider URL',
+    ocrFreeServiceInfo: 'OCR uses the free OCR.space service (https://ocr.space/ocrapi). Not connected to AI provider.',
     aiTitle: 'AI Provider',
     aiToggle: 'Enable AI provider',
     aiProviderUrl: 'AI provider URL',
     aiModel: 'AI model',
     aiApiKey: 'AI API key',
-    aiLocalOnlyWarning: 'Stored locally only. No backend configured. OCR/AI calls not wired.'
+    aiLocalOnlyWarning: 'Stored locally only. No backend configured. AI calls not wired.'
   },
   notifications: {
     saved: 'Saved successfully',

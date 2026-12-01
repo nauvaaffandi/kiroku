@@ -1,5 +1,6 @@
 import type { WriteOperation } from '../types';
 import { filesystem } from '../core/filesystem';
+import { withFileLock } from '../core/file-lock';
 
 function log(action: string, target: string, detail?: unknown) {
   console.log(`[WriteQueue] ${action} target=${target}`, detail ?? '');
@@ -19,7 +20,6 @@ interface FileBatch {
 export class WriteQueue {
   private readonly queue: QueuedOperation[] = [];
   private processing = false;
-  private readonly fileLocks = new Map<string, Promise<void>>();
 
   enqueue(op: Omit<QueuedOperation, 'resolve' | 'reject'>): Promise<unknown> {
     return new Promise((resolve, reject) => {
@@ -46,7 +46,13 @@ export class WriteQueue {
       while (this.queue.length > 0) {
         const batches = this.groupByTarget();
         for (const batch of batches) {
-          await this.processBatch(batch);
+          try {
+            await this.processBatch(batch);
+          } catch (err) {
+            // Operasi dalam batch ini sudah ditolak di dalam processBatch.
+            // Tangkap agar batch berikutnya tidak hilang tanpa resolve/reject.
+            log('process', batch.target, { status: 'batch-failed', error: (err as Error).message });
+          }
         }
       }
     } finally {
@@ -68,10 +74,7 @@ export class WriteQueue {
   private async processBatch(batch: FileBatch): Promise<void> {
     const { target, ops } = batch;
 
-    const existing = this.fileLocks.get(target);
-    const promise = (async () => {
-      if (existing) await existing;
-
+    await withFileLock(target, async () => {
       let currentData: unknown = null;
       try {
         const exists = await filesystem.fileExists(target);
@@ -129,16 +132,7 @@ export class WriteQueue {
         entityIds: ops.map((o) => o.entityId),
         status: 'committed',
       });
-    })();
-
-    this.fileLocks.set(target, promise);
-    try {
-      await promise;
-    } finally {
-      if (this.fileLocks.get(target) === promise) {
-        this.fileLocks.delete(target);
-      }
-    }
+    });
   }
 }
 

@@ -3,9 +3,9 @@ import { useSettingsStore } from '@/stores/settings'
 import { useUIStore } from '@/stores/ui'
 import BASE_PROMPT from '@/prompts/ai-base-prompt.txt?raw'
 
-const MAX_ATTEMPTS = 10
+const MAX_ATTEMPTS = 3
 const BASE_DELAY_MS = 1000 // jeda awal 1 detik
-const MAX_DELAY_MS = 30000 // batas jeda 30 detik
+const MAX_DELAY_MS = 8000 // batas jeda 8 detik
 const ENDPOINT_PATH = '/ai/complete'
 
 interface AiState {

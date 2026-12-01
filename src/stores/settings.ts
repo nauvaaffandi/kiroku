@@ -42,6 +42,7 @@ const defaultSettings: Settings = {
   hide_amounts: false,
   ocr_enabled: false,
   ocr_api_key: '',
+  ocr_provider_url: 'https://api.ocr.space',
   ai_provider_enabled: false,
   ai_provider_url: '',
   ai_model: '',

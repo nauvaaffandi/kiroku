@@ -58,19 +58,9 @@ export class AtomicWrite {
 
     await journal.writeTemp(opId, payload);
 
-    try {
-      JSON.parse(payload);
-    } catch (error) {
-      await journal.updateState(opId, 'failed');
-      await journal.removeTemp(opId);
-      log('execute', opId, { target, status: 'validate-failed', error: (error as Error).message });
-      return { opId, target, success: false };
-    }
-
     await journal.updateState(opId, 'committing');
     try {
-      await filesystem.writeFile(target, payload);
-      await journal.removeTemp(opId);
+      await filesystem.rename(journal.tempPath(opId), target);
     } catch (error) {
       await journal.updateState(opId, 'failed');
       await journal.removeTemp(opId);
@@ -106,8 +96,7 @@ export class AtomicWrite {
         const tempData = await journal.readTemp(opId);
         if (tempData) {
           try {
-            await filesystem.writeFile(target, tempData);
-            await journal.removeTemp(opId);
+            await filesystem.rename(journal.tempPath(opId), target);
             await journal.updateState(opId, 'committed');
             log('recover', opId, { target, state, action: 're-applied-and-committed' });
           } catch {

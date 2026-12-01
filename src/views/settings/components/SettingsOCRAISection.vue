@@ -19,6 +19,17 @@
         id="ocr-api-key"
       />
     </SettingItem>
+    <SettingItem :label="t('settings.ocrProviderUrl')">
+      <BaseInput
+        v-model="ocrProviderUrl"
+        type="url"
+        :placeholder="t('settings.ocrProviderUrl')"
+        :disabled="!ocrEnabled"
+        :label="t('settings.ocrProviderUrl')"
+        id="ocr-provider-url"
+      />
+    </SettingItem>
+    <div class="ocr-free-info">{{ t('settings.ocrFreeServiceInfo') }}</div>
   </SettingSection>
 
   <SettingSection :title="t('settings.aiTitle')">
@@ -97,6 +108,14 @@ const ocrApiKey = computed({
   set: (value: string) => {
     console.log('[OCR] api key updated')
     store.setSetting('ocr_api_key', value)
+  }
+})
+
+const ocrProviderUrl = computed({
+  get: () => store.settings.ocr_provider_url ?? 'https://api.ocr.space',
+  set: (value: string) => {
+    console.log('[OCR] provider url updated')
+    store.setSetting('ocr_provider_url', value)
   }
 })
 

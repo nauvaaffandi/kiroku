@@ -1,21 +1,29 @@
 import { ref, computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
-import type { ReceiptJob, AINormalizationResult, CreateReceiptJobReq } from '@/types'
-
-const OCR_BASE_PATH = '/ocr'
+import type { AINormalizationResult } from '@/types'
 
 interface OcrScanResponse {
-  job_id: string
-  status: string
-  stage: string
+  ParsedResults?: Array<{
+    ParsedText?: string
+    ErrorMessage?: string
+    ErrorDetails?: string
+  }>
+  OCRExitCode?: number
+  IsErroredOnProcessing?: boolean
+  ErrorMessage?: string
 }
 
 interface OcrState {
   loading: boolean
   error: string | null
-  currentJobId: string | null
-  lastJob: ReceiptJob | null
+  lastJob: { parsedText: string; language: string } | null
   lastDraft: AINormalizationResult | null
+}
+
+const OCR_LANGUAGE_MAP: Record<string, string> = {
+  en: 'eng',
+  id: 'id',
+  ja: 'jpn',
 }
 
 export function useOcr() {
@@ -23,53 +31,36 @@ export function useOcr() {
   const state = ref<OcrState>({
     loading: false,
     error: null,
-    currentJobId: null,
     lastJob: null,
     lastDraft: null
   })
 
   const isEnabled = computed(() => settingsStore.isOcrEnabled)
   const apiKey = computed(() => settingsStore.settings.ocr_api_key)
-  const baseUrl = computed(() => settingsStore.settings.ai_provider_url)
+  const baseUrl = computed(() => settingsStore.settings.ocr_provider_url || 'https://api.ocr.space')
 
   const loading = computed(() => state.value.loading)
   const error = computed(() => state.value.error)
-  const currentJobId = computed(() => state.value.currentJobId)
   const lastJob = computed(() => state.value.lastJob)
   const lastDraft = computed(() => state.value.lastDraft)
 
-  function authHeaders() {
-    return {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey.value}`
-    }
-  }
-
   async function scan(
     imageBase64: string,
-    originalSize: number,
-    compressedSize: number
-  ): Promise<ReceiptJob> {
+    language?: string
+  ): Promise<{ parsedText: string }> {
     console.log('[OCR] scan input', {
-      originalSize,
-      compressedSize,
-      imageBase64Length: imageBase64.length
+      imageBase64Length: imageBase64.length,
+      language
     })
 
     if (!isEnabled.value) {
-      const err = 'OCR tidak diaktifkan. Aktifkan di pengaturan OCR & AI.'
+      const err = 'OCR tidak diaktifkan. Aktifkan di pengaturan OCR.'
       state.value.error = err
       console.log('[OCR] scan error', err)
       throw new Error(err)
     }
     if (!apiKey.value) {
-      const err = 'OCR API key belum diatur. Isi di pengaturan OCR & AI.'
-      state.value.error = err
-      console.log('[OCR] scan error', err)
-      throw new Error(err)
-    }
-    if (!baseUrl.value) {
-      const err = 'AI provider URL belum diatur. Isi di pengaturan AI Provider.'
+      const err = 'OCR API key belum diatur. Isi di pengaturan OCR.'
       state.value.error = err
       console.log('[OCR] scan error', err)
       throw new Error(err)
@@ -78,17 +69,20 @@ export function useOcr() {
     state.value.loading = true
     state.value.error = null
 
-    const payload: CreateReceiptJobReq = {
-      image_base64: imageBase64,
-      original_size: originalSize,
-      compressed_size: compressedSize
-    }
+    const ocrLanguage = language ?? OCR_LANGUAGE_MAP[settingsStore.settings.language as string] ?? 'eng'
+    const formData = new FormData()
+    formData.append('base64Image', imageBase64)
+    formData.append('language', ocrLanguage)
+    formData.append('OCREngine', '2')
+    formData.append('isOverlayRequired', 'false')
 
     try {
-      const res = await fetch(`${baseUrl.value}${OCR_BASE_PATH}/scan`, {
+      const res = await fetch(`${baseUrl.value}/parse/image`, {
         method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify(payload)
+        headers: {
+          apikey: apiKey.value
+        },
+        body: formData
       })
       console.log('[OCR] scan response status', res.status)
 
@@ -103,137 +97,33 @@ export function useOcr() {
       const data: OcrScanResponse = await res.json()
       console.log('[OCR] scan response data', data)
 
-      const job: ReceiptJob = {
-        id: data.job_id,
-        user_id: '',
-        status: data.status as ReceiptJob['status'],
-        stage: data.stage,
-        original_size: originalSize,
-        compressed_size: compressedSize,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
+      if (data.IsErroredOnProcessing || data.OCRExitCode !== 0) {
+        const err = data.ErrorMessage ?? 'OCR space memproses dengan kesalahan'
+        state.value.error = err
+        console.log('[OCR] scan error', err)
+        throw new Error(err)
       }
 
-      state.value.currentJobId = job.id
-      state.value.lastJob = job
+      const parsedText = data.ParsedResults?.[0]?.ParsedText ?? ''
+      if (!parsedText) {
+        const err = 'OCR tidak menemukan teks pada gambar'
+        state.value.error = err
+        console.log('[OCR] scan error', err)
+        throw new Error(err)
+      }
+
+      const draft = parseOcrText(parsedText)
+      state.value.lastJob = { parsedText, language: ocrLanguage }
+      state.value.lastDraft = draft as AINormalizationResult
       state.value.loading = false
 
-      return job
+      console.log('[OCR] scan success', { parsedTextLength: parsedText.length, draft })
+      return { parsedText }
     } catch (e: any) {
       const msg = e instanceof Error ? e.message : 'Unknown error'
       state.value.error = msg
       state.value.loading = false
       console.log('[OCR] scan exception', msg)
-      throw e
-    } finally {
-      state.value.loading = false
-    }
-  }
-
-  async function getStatus(jobId: string): Promise<ReceiptJob> {
-    console.log('[OCR] getStatus input', { jobId })
-
-    if (!baseUrl.value) {
-      const err = 'AI provider URL belum diatur.'
-      state.value.error = err
-      console.log('[OCR] getStatus error', err)
-      throw new Error(err)
-    }
-
-    try {
-      const res = await fetch(`${baseUrl.value}${OCR_BASE_PATH}/job/${jobId}`, {
-        method: 'GET',
-        headers: authHeaders()
-      })
-      console.log('[OCR] getStatus response status', res.status)
-
-      if (!res.ok) {
-        const errText = await res.text()
-        const err = `Gagal ambil status job (${res.status}): ${errText}`
-        state.value.error = err
-        console.log('[OCR] getStatus error', err)
-        throw new Error(err)
-      }
-
-      const data: ReceiptJob = await res.json()
-      console.log('[OCR] getStatus response data', data)
-
-      state.value.lastJob = data
-      if (data.status === 'draft_ready' || data.status === 'failed' || data.status === 'cancelled') {
-        state.value.currentJobId = null
-      }
-
-      return data
-    } catch (e: any) {
-      const msg = e instanceof Error ? e.message : 'Unknown error'
-      state.value.error = msg
-      state.value.loading = false
-      console.log('[OCR] getStatus exception', msg)
-      throw e
-    }
-  }
-
-  async function poll(
-    jobId: string,
-    onEvent?: (job: ReceiptJob) => void,
-    options?: { intervalMs?: number; maxAttempts?: number }
-  ): Promise<ReceiptJob> {
-    const intervalMs = options?.intervalMs ?? 2000
-    const maxAttempts = options?.maxAttempts ?? 30
-    let attempts = 0
-
-    console.log('[OCR] poll start', { jobId, intervalMs, maxAttempts })
-
-    while (attempts < maxAttempts) {
-      attempts += 1
-      const job = await getStatus(jobId)
-      onEvent?.(job)
-
-      if (job.status === 'draft_ready' || job.status === 'failed' || job.status === 'cancelled') {
-        console.log('[OCR] poll complete', { jobId, status: job.status, attempts })
-        return job
-      }
-
-      await new Promise(resolve => setTimeout(resolve, intervalMs))
-    }
-
-    const err = `OCR job melebihi batas polling (${maxAttempts} kali percobaan)`
-    state.value.error = err
-    console.log('[OCR] poll timeout', err)
-    throw new Error(err)
-  }
-
-  async function cancel(jobId: string): Promise<void> {
-    console.log('[OCR] cancel input', { jobId })
-
-    if (!baseUrl.value) {
-      const err = 'AI provider URL belum diatur.'
-      state.value.error = err
-      console.log('[OCR] cancel error', err)
-      throw new Error(err)
-    }
-
-    try {
-      const res = await fetch(`${baseUrl.value}${OCR_BASE_PATH}/job/${jobId}/cancel`, {
-        method: 'POST',
-        headers: authHeaders()
-      })
-      console.log('[OCR] cancel response status', res.status)
-
-      if (!res.ok) {
-        const errText = await res.text()
-        const err = `Gagal batalkan job (${res.status}): ${errText}`
-        state.value.error = err
-        console.log('[OCR] cancel error', err)
-        throw new Error(err)
-      }
-
-      state.value.currentJobId = null
-      console.log('[OCR] cancel success', { jobId })
-    } catch (e: any) {
-      const msg = e instanceof Error ? e.message : 'Unknown error'
-      state.value.error = msg
-      console.log('[OCR] cancel exception', msg)
       throw e
     }
   }
@@ -271,7 +161,6 @@ export function useOcr() {
   function reset(): void {
     state.value.loading = false
     state.value.error = null
-    state.value.currentJobId = null
     state.value.lastJob = null
     state.value.lastDraft = null
     console.log('[OCR] reset')
@@ -283,13 +172,9 @@ export function useOcr() {
     baseUrl,
     loading,
     error,
-    currentJobId,
     lastJob,
     lastDraft,
     scan,
-    getStatus,
-    poll,
-    cancel,
     parseOcrText,
     setDraft,
     reset

@@ -6,6 +6,7 @@ import type {
 } from '../types';
 import { filesystem } from '../core/filesystem';
 import { cacheRegistry } from '../core/cache';
+import { withFileLock } from '../core/file-lock';
 
 function log(action: string, kind: string, idOrPath: string, detail?: unknown) {
   console.log(`[BaseRepository] ${action} kind=${kind} target=${idOrPath}`, detail ?? '');
@@ -17,24 +18,6 @@ const DEFAULT_CONFIG: RepositoryConfig = {
   writeDebounceMs: 500,
   maxWriteRetries: 3,
 };
-
-const fileLocks = new Map<string, Promise<unknown>>();
-
-async function withFileLock<T>(path: string, fn: () => Promise<T>): Promise<T> {
-  const existing = fileLocks.get(path);
-  const promise = (async () => {
-    if (existing) await existing;
-    return fn();
-  })();
-  fileLocks.set(path, promise as unknown as Promise<unknown>);
-  try {
-    return await promise;
-  } finally {
-    if (fileLocks.get(path) === promise) {
-      fileLocks.delete(path);
-    }
-  }
-}
 
 export abstract class BaseRepository<T extends { id: string }> {
   protected readonly kind: EntityKind;
