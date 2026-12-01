@@ -34,6 +34,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '@/locales'
 import ColorSwatch from '@/components/ui/ColorSwatch.vue'
+import { HUE_BASED_COLOR_PALETTE } from '@/definitions/map/color-palette'
 
 const props = defineProps<{
   modelValue?: string
@@ -48,9 +49,7 @@ const { t } = useI18n()
 const root = ref<HTMLElement | null>(null)
 const isOpen = ref(false)
 const selectedColor = computed(() => props.modelValue || '#3b82f6')
-const hues = [0, 20, 40, 55, 75, 100, 125, 145, 165, 185, 200, 215, 235]
-const shades = [35, 45, 55, 65]
-const paletteColors = hues.flatMap(hue => shades.map(lightness => `hsl(${hue} 85% ${lightness}%)`))
+const paletteColors = HUE_BASED_COLOR_PALETTE
 
 function toggle() {
   if (props.disabled) return
