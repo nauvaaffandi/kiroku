@@ -28,7 +28,8 @@
 
 <script setup lang="ts">
 import { watch } from 'vue'
-import { BaseInput, BaseSelect } from '@/components/ui'
+import BaseInput from './BaseInput.vue'
+import BaseSelect from './BaseSelect.vue'
 import { useFilters, type FilterField } from '@/composables/useFilters'
 
 interface Props {
