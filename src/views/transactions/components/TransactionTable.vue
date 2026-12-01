@@ -69,6 +69,10 @@ const { t } = useI18n()
   @apply w-full border-collapse text-left text-sm;
 }
 
+.data-table tr {
+  @apply border-b border-b-[var(--border-primary)] last:border-b-0;
+}
+
 .data-table th {
   @apply bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-b-[var(--border-primary)] px-4 py-3 font-semibold whitespace-nowrap;
   border-bottom-width: 1px;
@@ -76,13 +80,7 @@ const { t } = useI18n()
 }
 
 .data-table td {
-  @apply border-b-[var(--border-primary)] px-4 py-3;
-  border-bottom-width: 1px;
-  border-bottom-style: solid;
-}
-
-.data-table tr:last-child td {
-  @apply border-b-0;
+  @apply px-4 py-3;
 }
 
 .cell-amount-head,

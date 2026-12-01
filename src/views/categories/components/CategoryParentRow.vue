@@ -54,13 +54,7 @@ const kindLabel = computed(() => {
 }
 
 .parent-main {
-  @apply flex items-center gap-3 min-h-[48px] w-full text-left bg-transparent border-none cursor-pointer outline-none px-3 py-2;
-}
-
-.parent-main:focus-visible {
-  @apply ring-2 ring-offset-2 rounded-lg;
-  ring-offset-color: var(--bg-primary);
-  ring-color: var(--accent);
+  @apply flex items-center gap-3 min-h-[48px] w-full text-left bg-transparent border-none cursor-pointer outline-none px-3 py-2 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-lg focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)];
 }
 
 .parent-icon {

@@ -12,8 +12,7 @@
 import { computed } from 'vue'
 import { FilterBar } from '@/components/ui'
 import { useI18n } from '@/locales'
-import type { TransactionFilters, Category, Account } from '@/types'
-import type { FilterField } from '@/composables/useFilters'
+import type { FilterField, TransactionFilters, Category, Account } from '@/types'
 
 const { t } = useI18n()
 

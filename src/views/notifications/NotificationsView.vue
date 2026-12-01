@@ -202,10 +202,7 @@ onBeforeUnmount(() => push.stopPolling())
   @apply border-b-2 border-[var(--accent)] text-[var(--accent)];
 }
 .notification-list {
-  @apply m-0 list-none p-0;
-}
-.notification-list > :not([hidden]) ~ :not([hidden]) {
-  border-top: 1px solid var(--border-primary);
+  @apply m-0 list-none p-0 divide-y divide-[var(--border-primary)];
 }
 .notification-row {
   @apply flex items-center gap-2 py-3;

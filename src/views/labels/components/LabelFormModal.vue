@@ -19,7 +19,7 @@
         <div class="form-group">
           <label class="form-label">{{ t('labels.color') }}</label>
           <div class="color-picker-wrap">
-            <ColorPalette v-model="formData.color" />
+            <ColorPicker v-model="formData.color" />
             <BaseInput
               v-model="formData.color"
               type="text"
@@ -60,7 +60,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { BaseModal, BaseInput, BaseButton } from '@/components/ui'
-import ColorPalette from '@/components/shared/ColorPalette.vue'
+import ColorPicker from '@/components/shared/ColorPicker.vue'
 import { useI18n } from '@/locales'
 import { useFormModal } from '@/composables'
 import type { Label, CreateLabelRequest } from '@/types'

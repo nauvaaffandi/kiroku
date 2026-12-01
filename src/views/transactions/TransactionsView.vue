@@ -1,6 +1,5 @@
 <template>
   <div class="transactions-page">
-    <ExportActions ref="exportRef" />
     <TransactionsHeader
       :loading="loading"
       @export-csv="handleExportCsv"
@@ -63,11 +62,10 @@ import { paginateArray } from '@/utils/pagination'
 import { generateId, nowISO } from '@/utils/id'
 import type { Transaction, TransactionFilters as ITransactionFilters } from '@/types'
 import { TransactionTable, TransactionFormModal, TransactionFilters, TransactionsHeader, TransactionsPagination } from '@/views/transactions/components'
-import { ExportActions } from '@/components/shared'
 import { BaseButton, BaseModal } from '@/components/ui'
+import { useTransactionExport } from '@/composables/useTransactionExport'
 
 const { t } = useI18n()
-const exportRef = ref<any>(null)
 
 const router = useRouter()
 const route = useRoute()
@@ -275,11 +273,13 @@ onMounted(async () => {
 })
 
 const handleExportCsv = async () => {
-  await exportRef.value!.exportCsv()
+  const { exportCsv } = useTransactionExport()
+  await exportCsv()
 }
 
 const handleExportExcel = async () => {
-  await exportRef.value!.exportExcel()
+  const { exportExcel } = useTransactionExport()
+  await exportExcel()
 }
 </script>
 

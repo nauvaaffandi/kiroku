@@ -30,7 +30,7 @@
           </div>
           <div class="form-field">
             <label class="form-label">{{ t('goals.colorTheme') }}</label>
-            <ColorPalette v-model="form.color_theme" />
+            <ColorPicker v-model="form.color_theme" />
           </div>
           <div class="form-actions">
             <button type="button" class="btn-secondary" @click="emit('close')">{{ t('goals.cancel') }}</button>
@@ -45,7 +45,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { goalRepository } from '@/repository'
-import ColorPalette from '@/components/shared/ColorPalette.vue'
+import ColorPicker from '@/components/shared/ColorPicker.vue'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
 import type { CreateGoalInput } from '@/types/goal'
