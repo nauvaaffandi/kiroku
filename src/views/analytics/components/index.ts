@@ -7,7 +7,6 @@ export { default as CashflowComparisonWidget } from './CashflowComparisonWidget.
 export { default as CashflowTrendWidget } from './CashflowTrendWidget.vue'
 export { default as CashflowWaterfallWidget } from './CashflowWaterfallWidget.vue'
 export { default as ComparisonPeriodPickerWidget } from './ComparisonPeriodPickerWidget.vue'
-export { default as DateRangePicker } from './DateRangePicker.vue'
 export { default as PlannedByCategoryWidget } from './PlannedByCategoryWidget.vue'
 export { default as PlannedByTimelineWidget } from './PlannedByTimelineWidget.vue'
 export { default as SpendingByCategoryWidget } from './SpendingByCategoryWidget.vue'
