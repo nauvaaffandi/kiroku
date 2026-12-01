@@ -123,6 +123,7 @@ Use Tailwind's built-in `dark:` variant for dark-mode styling. Apply it directly
   - `components/icons/` — icon components.
   - `components/forms/` — generic reusable form controls.
   - `src/widgets/` — self-contained, standalone composite UI blocks (plug-and-play overview applets, e.g. Dashboard summary, recent transaction cards, budget progress). NEVER for domain CRUD internals or single-view subcomponents. Each widget folder has an `index.ts` entry point. Barrel at `src/widgets/index.ts`.
+  - `src/definitions/` — static domain definitions that are **not** repository data: `map/` (account icon map, color palettes) and `data/` (master currency list). Read-only reference data used by components/composables.
   - `src/stores/` — Pinia setup stores. Components call stores; stores call composables or `src/repository/`.
   - `src/repository/` — local JSON via Capacitor `@capacitor/filesystem`. `entities/` holds repository functions per entity kind; `core/` holds filesystem, cache, journal, atomic-write, manifest, schedule-month-dirs, cleanup, seed. Offline-first data layer.
   - `src/composables/` — reusable composables + `index.ts` barrel.

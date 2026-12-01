@@ -58,6 +58,7 @@ All commands run from the repo root (there is no `frontend/` or `backend/` direc
 | Maps | `leaflet` |
 | Native shell | `@capacitor/android` (Capacitor Android app) |
 | i18n | Custom Pinia-based store (`src/locales/language/`, `useI18n()`), locales `en.ts`, `ja.ts`, `id.ts` |
+| Definitions | Static domain reference data (`src/definitions/map/`, `src/definitions/data/`): account icon map, color palettes, master currency list |
 
 See `package.json` for exact versions.
 
