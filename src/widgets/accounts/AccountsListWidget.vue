@@ -38,7 +38,7 @@ import { useAmount } from '@/composables'
 import { SectionHeader } from '@/components/ui'
 import { accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import { getAccountIcon } from '@/icons/account'
+import { getAccountIcon } from '@/definitions/map/account-icons'
 import type { AccountType } from '@/types/account'
 
 const { t } = useI18n()
