@@ -45,21 +45,11 @@ const { t } = useI18n()
 }
 
 .sidebar-toggle {
-  @apply flex items-center w-full px-4 py-3 rounded-sm border-0 bg-transparent cursor-pointer transition-colors text-left;
-  @apply justify-center;
-  @apply text-[var(--text-secondary)];
+  @apply flex items-center w-full px-4 py-3 rounded-sm border-0 bg-transparent cursor-pointer transition-colors text-left justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)];
 }
 
 .toggle-expanded {
   @apply justify-start;
-}
-
-.sidebar-toggle:hover {
-  @apply hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)];
-}
-
-.sidebar-toggle:focus-visible {
-  @apply outline-none ring-2 ring-[var(--accent)];
 }
 
 .toggle-badge {

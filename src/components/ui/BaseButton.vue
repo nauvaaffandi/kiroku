@@ -49,35 +49,19 @@ defineEmits<{
 }
 
 .btn-secondary {
-  @apply border bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-primary)];
-}
-
-.btn-secondary:hover:not(:disabled):not(.loading) {
-  @apply bg-[var(--bg-hover)];
+  @apply border bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-primary)] hover:bg-[var(--bg-hover)];
 }
 
 .btn-danger {
-  @apply bg-[var(--error)] text-[var(--text-inverse)];
-}
-
-.btn-danger:hover:not(:disabled):not(.loading) {
-  @apply bg-[var(--error)];
+  @apply bg-[var(--error)] text-[var(--text-inverse)] hover:bg-[var(--error)];
 }
 
 .btn-ghost {
-  @apply bg-transparent text-[var(--text-primary)];
-}
-
-.btn-ghost:hover:not(:disabled):not(.loading) {
-  @apply bg-[var(--bg-card)];
+  @apply bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-card)];
 }
 
 .btn-link {
-  @apply bg-transparent p-0 text-[var(--accent)];
-}
-
-.btn-link:hover:not(:disabled):not(.loading) {
-  @apply underline;
+  @apply bg-transparent p-0 text-[var(--accent)] hover:underline;
 }
 
 .btn-sm {

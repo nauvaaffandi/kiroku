@@ -6,26 +6,23 @@
     :class="{ active: colorActive }"
     @click="$emit('update:color', color)"
     :aria-pressed="colorActive"
-    :aria-label="t('colorPicker.select', { color })"
+    :aria-label="ariaLabel"
     :disabled="disabled"
   />
 </template>
 
 <script setup lang="ts">
-import { useI18n } from '@/locales'
-
 interface Props {
   color: string
   colorActive: boolean
   disabled?: boolean
+  ariaLabel?: string
 }
 
 defineProps<Props>()
 defineEmits<{
   'update:color': [value: string]
 }>()
-
-const { t } = useI18n()
 </script>
 
 <style scoped>

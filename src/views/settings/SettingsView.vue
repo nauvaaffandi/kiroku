@@ -29,10 +29,10 @@ import { useSettingsData } from '@/composables/useSettingsData'
 import { currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import type { Theme, WeekStart } from '@/types'
-import SettingsThemeSection from '@/views/settings/SettingsThemeSection.vue'
-import SettingsCurrencyLanguageSection from '@/views/settings/SettingsCurrencyLanguageSection.vue'
-import SettingsDataSection from '@/views/settings/SettingsDataSection.vue'
-import SettingsOCRAISection from '@/views/settings/SettingsOCRAISection.vue'
+import SettingsThemeSection from '@/views/settings/components/SettingsThemeSection.vue'
+import SettingsCurrencyLanguageSection from '@/views/settings/components/SettingsCurrencyLanguageSection.vue'
+import SettingsDataSection from '@/views/settings/components/SettingsDataSection.vue'
+import SettingsOCRAISection from '@/views/settings/components/SettingsOCRAISection.vue'
 
 const settingsStore = useSettingsStore()
 const uiStore = useUIStore()

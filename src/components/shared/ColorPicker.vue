@@ -24,6 +24,7 @@
         :key="color"
         :color="color"
         :color-active="selectedColor.toLowerCase() === color"
+        :aria-label="t('colorPicker.select', { color })"
         @update:color="selectColor"
       />
     </div>

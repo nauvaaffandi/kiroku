@@ -27,10 +27,10 @@
 </template>
 
 <script setup lang="ts">
-import { watch } from 'vue'
+import { ref, watch } from 'vue'
 import BaseInput from './BaseInput.vue'
 import BaseSelect from './BaseSelect.vue'
-import { useFilters, type FilterField } from '@/composables/useFilters'
+import type { FilterField } from '@/types'
 
 interface Props {
   modelValue: any
@@ -44,7 +44,11 @@ const emit = defineEmits<{
   search: [value: string]
 }>()
 
-const { localFilters, syncFromModel } = useFilters(props.modelValue)
+const localFilters = ref({ ...props.modelValue })
+
+const syncFromModel = (newVal: any) => {
+  localFilters.value = { ...newVal }
+}
 
 watch(() => props.modelValue, (newVal) => {
   syncFromModel(newVal)

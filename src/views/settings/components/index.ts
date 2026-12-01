@@ -1,2 +1,6 @@
 export { default as SettingItem } from './SettingItem.vue'
 export { default as SettingSection } from './SettingSection.vue'
+export { default as SettingsThemeSection } from './SettingsThemeSection.vue'
+export { default as SettingsCurrencyLanguageSection } from './SettingsCurrencyLanguageSection.vue'
+export { default as SettingsDataSection } from './SettingsDataSection.vue'
+export { default as SettingsOCRAISection } from './SettingsOCRAISection.vue'
