@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { titleMiddleware } from './middleware/title'
+import { ocrGuard } from './middleware/ocrGuard'
+import { aiGuard } from './middleware/aiGuard'
 import { routes } from './routes'
 
 const router = createRouter({
@@ -7,8 +9,8 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to) => {
-  titleMiddleware(to)
-})
+titleMiddleware(router)
+ocrGuard(router, ['/transactions/scan'])
+aiGuard(router, ['/transactions/scan'])
 
 export default router
