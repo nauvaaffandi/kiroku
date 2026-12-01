@@ -64,7 +64,7 @@ onMounted(async () => {
     txRepo.findAll(),
     acctRepo.findAll()
   ])
-  console.log('[DashboardSummary] reading transactions and accounts from repo', {
+  console.log('[SummaryWidget] reading transactions and accounts from repo', {
     transactionCount: transactions.value.length,
     accountCount: accounts.value.length
   })
@@ -81,9 +81,9 @@ const monthlyExpense = computed(() => {
     return (transactions.value || []).filter(t => t.type === 'expense' && new Date(t.date_time) >= start).reduce((sum, t) => sum + t.amount, 0)
 })
 const monthlyNet = computed(() => monthlyIncome.value - monthlyExpense.value)
-if (import.meta.env.DEV) console.log('[DashboardSummary] computed monthly summary', { monthlyIncome: monthlyIncome.value, monthlyExpense: monthlyExpense.value, monthlyNet: monthlyNet.value })
+if (import.meta.env.DEV) console.log('[SummaryWidget] computed monthly summary', { monthlyIncome: monthlyIncome.value, monthlyExpense: monthlyExpense.value, monthlyNet: monthlyNet.value })
 const totalBalance = computed(() => (accounts.value || []).reduce((sum, account) => sum + account.balance, 0))
-if (import.meta.env.DEV) console.log('[DashboardSummary] computed total balance', { totalBalance: totalBalance.value })
+if (import.meta.env.DEV) console.log('[SummaryWidget] computed total balance', { totalBalance: totalBalance.value })
 const netClass = computed(() => monthlyNet.value > 0 ? 'income' : monthlyNet.value < 0 ? 'expense' : 'neutral')
 </script>
 

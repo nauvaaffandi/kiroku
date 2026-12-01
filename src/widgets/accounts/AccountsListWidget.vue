@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard-accounts" aria-labelledby="accounts-heading">
+  <div class="accounts-widget" aria-labelledby="accounts-heading">
     <SectionHeader :title="t('dashboard.accounts')">
       <template #action>
         <button class="view-all" @click="$emit('view-accounts')">{{ t('dashboard.viewAll') }}</button>
@@ -55,7 +55,7 @@ const accounts = ref<any[]>([])
 
 onMounted(async () => {
   accounts.value = await acctRepo.findAll()
-  console.log('[DashboardAccounts] reading accounts from repo', { accountCount: accounts.value.length })
+  console.log('[AccountsListWidget] reading accounts from repo', { accountCount: accounts.value.length })
 })
 
 const goToAccount = (id: string) => {
@@ -76,7 +76,7 @@ const accountTextColor = (color: string): string => {
 const formatAccountBalance = (balance: number, currency: string): string => {
   const sign = balance < 0 ? '−' : ''
   const formatted = format(Math.abs(balance), { currency })
-  if (import.meta.env.DEV) console.log('[DashboardAccounts] formatting balance', { balance, currency, formatted, sign })
+  if (import.meta.env.DEV) console.log('[Accounts] formatting balance', { balance, currency, formatted, sign })
   return `${sign}${formatted}`
 }
 </script>
@@ -84,7 +84,7 @@ const formatAccountBalance = (balance: number, currency: string): string => {
 <style scoped>
 @reference "tailwindcss";
 
-.dashboard-accounts {
+.accounts-widget {
   @apply rounded-[14px] border p-6 mb-6 bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)];
 }
 .view-all {

@@ -2,7 +2,7 @@ import { describe, test, expect, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { mount } from '@vue/test-utils'
 import { useSettingsStore } from '@/stores/settings'
-import RecentTransactionsWidget from '@/widgets/dashboard/RecentTransactionsWidget.vue'
+import RecentTransactionsWidget from '@/widgets/transaction/RecentTransactionsWidget.vue'
 
 const routerLinkStub = {
   template: '<a><slot /></a>',

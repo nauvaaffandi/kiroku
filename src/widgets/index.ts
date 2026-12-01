@@ -1,12 +1,5 @@
-// Widgets barrel export
-export * from './transactions'
+// Widgets barrel export — Level 3 pure composite widgets, location-agnostic
 export * from './accounts'
-export * from './categories'
 export * from './analytics'
-export * from './dashboard'
-export * from './scheduled'
-export * from './settings'
-export * from './budgets'
-export * from './calendar'
-export * from './goals'
-export * from './reports'
+export * from './summary'
+export * from './transaction'

@@ -51,7 +51,7 @@ const prefersReducedMotion = (): boolean => {
 }
 
 const initCharts = () => {
-  console.log('[DashboardCharts] initializing charts', {
+  console.log('[SpendingTrendCharts] initializing charts', {
     categoryCount: categories.value.length,
     transactionCount: transactions.value?.length
   })

@@ -3,7 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { mount } from '@vue/test-utils'
 import { useSettingsStore } from '@/stores/settings'
 import { useAccountsStore } from '@/stores/accounts'
-import DashboardAccountsWidget from '@/widgets/dashboard/DashboardAccountsWidget.vue'
+import AccountsListWidget from '@/widgets/accounts/AccountsListWidget.vue'
 
 const BULLET_MASK = '••••'
 
@@ -33,11 +33,11 @@ describe('dashboard hidden amounts mask consistency (L1)', () => {
     settingsStore.settings.number_format = 'en-US'
   })
 
-  test('DashboardAccountsWidget masks account balance with ••••', () => {
+  test('AccountsListWidget masks account balance with ••••', () => {
     const accountsStore = useAccountsStore()
     accountsStore.accounts = [account]
 
-    const wrapper = mount(DashboardAccountsWidget, {
+    const wrapper = mount(AccountsListWidget, {
       global: { stubs: { 'router-link': routerLinkStub } }
     })
 
