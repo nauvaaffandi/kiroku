@@ -28,7 +28,7 @@ import { computed } from 'vue'
 import { BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
 import { useAmount } from '@/composables'
-import { useAccountIcon } from '@/composables/useAccountIcon'
+import { getAccountIcon } from '@/definitions/map/account-icons'
 import type { Account } from '@/types'
 
 const props = defineProps<{
@@ -42,9 +42,7 @@ defineEmits<{
 
 const { t } = useI18n()
 const { format } = useAmount()
-const { getIconComponent } = useAccountIcon()
-
-const iconComponent = computed(() => getIconComponent(props.account.type))
+const iconComponent = computed(() => getAccountIcon(props.account.type))
 
 const accountTypeLabel = computed(() => {
   const map: Record<string, string> = {

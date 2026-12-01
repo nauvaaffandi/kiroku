@@ -14,8 +14,7 @@ import { FilterBar } from '@/components/ui'
 import { useI18n } from '@/locales'
 import { currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import type { AccountFilters } from '@/types'
-import type { FilterField } from '@/composables/useFilters'
+import type { AccountFilters, FilterField } from '@/types'
 
 const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
 const currencies = ref<string[]>([])

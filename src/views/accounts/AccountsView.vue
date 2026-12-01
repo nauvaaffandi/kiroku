@@ -53,7 +53,7 @@ import { accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useAmount } from '@/composables/useAmount'
-import { useAccountIcon } from '@/composables/useAccountIcon'
+import { getAccountIcon } from '@/definitions/map/account-icons'
 import type { Account, AccountType } from '@/types'
 import { BaseButton, EmptyState } from '@/components/ui'
 import { Plus, ArrowRight } from '@lucide/vue'
@@ -61,12 +61,12 @@ import { Plus, ArrowRight } from '@lucide/vue'
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const { t } = useI18n()
 const { format } = useAmount()
-const { getIconComponent } = useAccountIcon()
+
 const router = useRouter()
 
 const accounts = ref<Account[]>([])
 
-const iconComponent = (type: AccountType) => getIconComponent(type)
+const iconComponent = (type: AccountType) => getAccountIcon(type)
 
 const typeLabel = (type: AccountType): string => {
   const map: Record<AccountType, string> = {

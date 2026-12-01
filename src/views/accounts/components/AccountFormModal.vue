@@ -47,7 +47,7 @@
         </div>
         <div class="form-group">
           <label class="form-label">{{ t('accounts.labelColor') }}</label>
-          <ColorPalette v-model="formData.color" />
+          <ColorPicker v-model="formData.color" />
         </div>
       </div>
       <div class="form-group">
@@ -82,7 +82,7 @@
 <script setup lang="ts">
 import { computed, withDefaults } from 'vue'
 import { BaseModal, BaseInput, BaseSelect, BaseButton } from '@/components/ui'
-import ColorPalette from '@/components/shared/ColorPalette.vue'
+import ColorPicker from '@/components/shared/ColorPicker.vue'
 import { useI18n } from '@/locales'
 import { useFormModal } from '@/composables'
 import type { Account, AccountType } from '@/types'

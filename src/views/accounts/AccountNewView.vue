@@ -1,173 +1,115 @@
 <template>
   <div class="account-new-page">
-    <header class="page-header">
-      <button type="button" class="back-btn" @click="goBack" :aria-label="t('common.back')">
-        <ChevronLeft class="back-icon" aria-hidden="true" />
-      </button>
-      <h1 class="page-title">{{ t('accounts.formTitleCreate') }}</h1>
-    </header>
+    <PageHeader :title="t('accounts.formTitleCreate')" @back="goBack" />
 
     <form @submit.prevent="handleSubmit" class="account-form">
       <div class="form-card">
-        <div class="form-group">
-          <label class="form-label">{{ t('accounts.labelName') }} *</label>
+        <FormField :label="t('accounts.labelName')" :error="nameError" required id="name">
           <BaseInput
             v-model="formData.name"
             type="text"
-            required
             :placeholder="t('accounts.placeholderName')"
-            id="name"
           />
-          <div v-if="nameError" class="form-error">{{ nameError }}</div>
-        </div>
+        </FormField>
 
-        <div class="form-group">
-          <label class="form-label">{{ t('accounts.labelType') }} *</label>
+        <FormField :label="t('accounts.labelType')" required id="type">
           <BaseSelect
             v-model="formData.type"
             :options="typeOptions"
             required
-            id="type"
           />
-        </div>
+        </FormField>
 
         <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">{{ t('accounts.labelCurrency') }} *</label>
+          <FormField :label="t('accounts.labelCurrency')" required id="currency">
             <BaseInput
               v-model="formData.currency"
               type="text"
-              required
               maxlength="3"
               :placeholder="t('accounts.placeholderCurrency')"
-              id="currency"
             />
-          </div>
+          </FormField>
         </div>
 
         <!-- Account number: shown for all types except cash in UI, still in system -->
-        <div v-if="formData.type !== 'cash'" class="form-group">
-          <label class="form-label">{{ t('accounts.labelAccountNumber') }}</label>
-          <BaseInput
-            v-model="formData.accountNumber"
-            type="text"
-            :placeholder="t('accounts.placeholderAccountNumber')"
-            id="accountNumber"
-          />
+        <div v-if="formData.type !== 'cash'">
+          <FormField :label="t('accounts.labelAccountNumber')" id="accountNumber">
+            <BaseInput
+              v-model="formData.accountNumber"
+              type="text"
+              :placeholder="t('accounts.placeholderAccountNumber')"
+            />
+          </FormField>
         </div>
 
         <!-- Credit-type-only fields -->
-        <div v-if="isCreditType" class="form-group">
-          <label class="form-label">{{ t('accounts.labelPaymentDueDate') }} *</label>
-          <BaseInput
-            v-model="formData.paymentDueDate"
-            type="number"
-            maxlength="2"
-            required
-            :placeholder="t('accounts.placeholderPaymentDueDate')"
-            id="paymentDueDate"
-          />
-        </div>
-
-        <div v-if="isCreditType" class="form-group">
-          <label class="form-label">{{ t('accounts.labelBalanceDisplayOption') }} *</label>
-          <BaseSelect
-            v-model="formData.balanceDisplayOption"
-            :options="balanceDisplayOptions"
-            required
-            id="balanceDisplayOption"
-          />
-        </div>
-
-        <div v-if="isCreditType" class="form-group">
-          <label class="form-label">{{ t('accounts.labelCreditLimit') }} *</label>
-          <div class="input-wrapper">
+        <div v-if="isCreditType">
+          <FormField :label="t('accounts.labelPaymentDueDate')" required id="paymentDueDate">
             <BaseInput
-              v-model="formData.creditLimit"
+              v-model="formData.paymentDueDate"
               type="number"
-              required
-              :placeholder="t('accounts.placeholderCreditLimit')"
-              id="creditLimit"
+              maxlength="2"
+              :placeholder="t('accounts.placeholderPaymentDueDate')"
             />
-          </div>
+          </FormField>
+        </div>
+
+        <div v-if="isCreditType">
+          <FormField :label="t('accounts.labelBalanceDisplayOption')" required id="balanceDisplayOption">
+            <BaseSelect
+              v-model="formData.balanceDisplayOption"
+              :options="balanceDisplayOptions"
+              required
+            />
+          </FormField>
+        </div>
+
+        <div v-if="isCreditType">
+          <FormField :label="t('accounts.labelCreditLimit')" required id="creditLimit">
+            <div class="input-wrapper">
+              <BaseInput
+                v-model="formData.creditLimit"
+                type="number"
+                :placeholder="t('accounts.placeholderCreditLimit')"
+              />
+            </div>
+          </FormField>
         </div>
 
         <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">{{ t('accounts.labelColor') }}</label>
-            <ColorPalette v-model="formData.color" />
-          </div>
+          <FormField :label="t('accounts.labelColor')">
+            <ColorPicker v-model="formData.color" />
+          </FormField>
           <div class="form-group flex flex-col justify-between">
             <label class="form-label">{{ t('accounts.labelIconPreview') }}</label>
             <div class="icon-preview">
               <component :is="pickedIconComponent" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="form-label">{{ t('accounts.labelInitialBalance') }}</label>
+          <FormField :label="t('accounts.labelInitialBalance')" id="balance">
             <div class="input-wrapper">
               <BaseInput
                 v-model="formData.balance"
                 type="number"
                 :placeholder="t('accounts.placeholderBalance')"
-                id="balance"
               />
             </div>
-          </div>
+          </FormField>
         </div>
 
-        <!-- Balance alert section: min/max balance with notification toggle -->
-        <div class="balance-alert-section">
-          <div class="section-label">{{ t('accounts.labelBalanceAlert') }}</div>
-
-          <div class="form-toggle-row">
-            <input
-              v-model="notifyMinimumBalance"
-              type="checkbox"
-              id="notifyMinimumBalance"
-              class="toggle-checkbox"
-            />
-            <label class="toggle-label" for="notifyMinimumBalance">
-              {{ t('accounts.labelNotifyMinimumBalance') }}
-            </label>
-          </div>
-
-          <div v-if="notifyMinimumBalance" class="form-group">
-            <label class="form-label">{{ t('accounts.labelMinimumBalance') }}</label>
-            <div class="input-wrapper">
-              <BaseInput
-                v-model="formData.minimumBalance"
-                type="number"
-                :placeholder="t('accounts.placeholderMinimumBalance')"
-                id="minimumBalance"
-              />
-            </div>
-          </div>
-
-          <div class="form-toggle-row">
-            <input
-              v-model="notifyMaximumBalance"
-              type="checkbox"
-              id="notifyMaximumBalance"
-              class="toggle-checkbox"
-            />
-            <label class="toggle-label" for="notifyMaximumBalance">
-              {{ t('accounts.labelNotifyMaximumBalance') }}
-            </label>
-          </div>
-
-          <div v-if="notifyMaximumBalance" class="form-group">
-            <label class="form-label">{{ t('accounts.labelMaximumBalance') }}</label>
-            <div class="input-wrapper">
-              <BaseInput
-                v-model="formData.maximumBalance"
-                type="number"
-                :placeholder="t('accounts.placeholderMaximumBalance')"
-                id="maximumBalance"
-              />
-            </div>
-          </div>
-        </div>
+        <BalanceAlertSection
+          :label-balance-alert="t('accounts.labelBalanceAlert')"
+          :label-notify-minimum-balance="t('accounts.labelNotifyMinimumBalance')"
+          :label-minimum-balance="t('accounts.labelMinimumBalance')"
+          :placeholder-minimum-balance="t('accounts.placeholderMinimumBalance')"
+          :label-notify-maximum-balance="t('accounts.labelNotifyMaximumBalance')"
+          :label-maximum-balance="t('accounts.labelMaximumBalance')"
+          :placeholder-maximum-balance="t('accounts.placeholderMaximumBalance')"
+          v-model:notify-minimum-balance="notifyMinimumBalance"
+          v-model:notify-maximum-balance="notifyMaximumBalance"
+          v-model:minimum-balance="formData.minimumBalance"
+          v-model:maximum-balance="formData.maximumBalance"
+        />
       </div>
 
       <div class="form-actions">
@@ -191,17 +133,16 @@ import { accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useLocalNotification } from '@/composables/useLocalNotification'
-import { useAccountIcon } from '@/composables/useAccountIcon'
+import { getAccountIcon } from '@/definitions/map/account-icons'
 import type { Account, AccountType, BalanceDisplayOption } from '@/types'
-import { BaseButton, BaseInput, BaseSelect } from '@/components/ui'
-import ColorPalette from '@/components/shared/ColorPalette.vue'
-import { ChevronLeft } from '@lucide/vue'
+import { BaseButton, BaseInput, BaseSelect, FormField, PageHeader } from '@/components/ui'
+import ColorPicker from '@/components/shared/ColorPicker.vue'
+import { BalanceAlertSection } from '@/views/accounts/components'
 
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const { t } = useI18n()
 const router = useRouter()
 const { schedule: scheduleNotification } = useLocalNotification()
-const { getIconName, getIconComponent } = useAccountIcon()
 
 const isSubmitting = ref(false)
 const notifyMinimumBalance = ref(false)
@@ -246,8 +187,8 @@ const typeOptions = computed(() => [
   { value: 'account-with-overdraft', label: t('accounts.typeAccountWithOverdraft') }
 ])
 
-const pickedIcon = computed(() => getIconName(formData.value.type))
-const pickedIconComponent = computed(() => getIconComponent(formData.value.type))
+const pickedIcon = computed(() => formData.value.type)
+const pickedIconComponent = computed(() => getAccountIcon(formData.value.type))
 
 const isCreditType = computed(() => {
   return formData.value.type === 'credit-card' || formData.value.type === 'account-with-overdraft'
@@ -391,22 +332,6 @@ const handleSubmit = async () => {
   @apply min-h-screen flex flex-col bg-[var(--bg-primary)];
 }
 
-.page-header {
-  @apply flex items-center gap-3 px-4 py-4 bg-[var(--bg-card)] border-b border-[var(--border-primary)];
-}
-
-.back-btn {
-  @apply flex items-center justify-center rounded-lg bg-[var(--bg-hover)] text-[var(--text-primary)] shrink-0;
-}
-
-.back-icon {
-  @apply w-5 h-5;
-}
-
-.page-title {
-  @apply text-base font-semibold m-0 text-[var(--text-primary)] flex-1;
-}
-
 .account-form {
   @apply flex-1 flex flex-col px-4 py-6 overflow-y-auto;
 }
@@ -417,18 +342,6 @@ const handleSubmit = async () => {
 
 .form-row {
   @apply grid grid-cols-2 gap-4;
-}
-
-.form-toggle-row {
-  @apply flex items-center gap-3;
-}
-
-.balance-alert-section {
-  @apply flex flex-col gap-3 pt-4 border-t border-[var(--border-primary)] mt-4;
-}
-
-.section-label {
-  @apply text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider;
 }
 
 .form-error {

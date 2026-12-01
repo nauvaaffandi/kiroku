@@ -76,7 +76,7 @@ import { accountRepository, transactionRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useAmount } from '@/composables/useAmount'
-import { useAccountIcon } from '@/composables/useAccountIcon'
+import { getAccountIcon } from '@/definitions/map/account-icons'
 import { useDateFormat } from '@/composables/useDateFormat'
 import type { Account, AccountType, Transaction } from '@/types'
 import { EmptyState } from '@/components/ui'
@@ -88,7 +88,7 @@ const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const { t } = useI18n()
 const { format } = useAmount()
 const { formatDate } = useDateFormat()
-const { getIconComponent } = useAccountIcon()
+
 const router = useRouter()
 const route = useRoute()
 
@@ -96,7 +96,7 @@ const account = ref<Account | null>(null)
 const transactions = ref<Transaction[]>([])
 
 const iconComponent = (type: AccountType | undefined) =>
-  type ? getIconComponent(type) : getIconComponent('general')
+  type ? getAccountIcon(type) : getAccountIcon('general')
 
 const typeLabel = (type: AccountType | undefined): string => {
   if (!type) return ''
