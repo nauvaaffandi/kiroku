@@ -17,9 +17,6 @@ interface LocaleMessages {
   reports: typeof en.reports
   settings: typeof en.settings
   notifications: typeof en.notifications
-  about: typeof en.about
-  auth: typeof en.auth
-  standardCategories: typeof en.standardCategories
   balanceAnalytics: typeof en.balanceAnalytics
   calendar: typeof en.calendar
   outlook: typeof en.outlook
@@ -48,48 +45,48 @@ function applyLocale(locale: Locale) {
   localStorage.setItem('locale', locale)
 }
 
-export const useI18nStore = defineStore('i18n', () => {
-  const currentLocale = ref<Locale>(getInitialLocale())
+export const currentLocale = ref<Locale>(getInitialLocale())
 
-  const t = (key: string, params?: Record<string, string | number>): string => {
-    const keys = key.split('.')
-    let result: unknown = locales[currentLocale.value]
+export function t(key: string, params?: Record<string, string | number>): string {
+  const keys = key.split('.')
+  let result: unknown = locales[currentLocale.value]
 
-    for (const k of keys) {
-      if (result && typeof result === 'object' && k in result) {
-        result = (result as Record<string, unknown>)[k]
-      } else {
-        let fallback: unknown = locales.en
-        for (const fk of keys) {
-          if (fallback && typeof fallback === 'object' && fk in fallback) {
-            fallback = (fallback as Record<string, unknown>)[fk]
-          } else {
-            console.warn(`[i18n] Missing translation key: ${key}`)
-            return key
-          }
+  for (const k of keys) {
+    if (result && typeof result === 'object' && k in result) {
+      result = (result as Record<string, unknown>)[k]
+    } else {
+      let fallback: unknown = locales.en
+      for (const fk of keys) {
+        if (fallback && typeof fallback === 'object' && fk in fallback) {
+          fallback = (fallback as Record<string, unknown>)[fk]
+        } else {
+          console.warn(`[i18n] Missing translation key: ${key}`)
+          return key
         }
-        result = fallback
-        break
       }
+      result = fallback
+      break
     }
-
-    if (typeof result !== 'string') {
-      console.warn(`[i18n] Translation key not a string: ${key}`)
-      return key
-    }
-
-    if (params) {
-      let str = result
-      // double-brace first: {{count}} -> value
-      str = str.replace(/\{\{(\w+)\}\}/g, (_, k) => String(params[k] ?? ''))
-      // single-brace backward compatibility: {month} -> value
-      str = str.replace(/\{(\w+)\}/g, (_, k) => String(params[k] ?? ''))
-      return str
-    }
-
-    return result
   }
 
+  if (typeof result !== 'string') {
+    console.warn(`[i18n] Translation key not a string: ${key}`)
+    return key
+  }
+
+  if (params) {
+    let str = result
+    // double-brace first: {{count}} -> value
+    str = str.replace(/\{\{(\w+)\}\}/g, (_, k) => String(params[k] ?? ''))
+    // single-brace backward compatibility: {month} -> value
+    str = str.replace(/\{(\w+)\}/g, (_, k) => String(params[k] ?? ''))
+    return str
+  }
+
+  return result
+}
+
+export const useI18nStore = defineStore('i18n', () => {
   function setLocale(locale: Locale) {
     if (!SUPPORTED_LOCALES.includes(locale)) {
       console.warn(`[i18n] Unsupported locale: ${locale}`)
@@ -115,6 +112,8 @@ export function useI18n() {
   const store = useI18nStore()
   return { t: store.t, locale: store.currentLocale, setLocale: store.setLocale }
 }
+
+applyLocale(currentLocale.value)
 
 export type { Locale }
 export { SUPPORTED_LOCALES }
