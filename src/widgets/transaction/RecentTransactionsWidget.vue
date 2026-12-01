@@ -41,55 +41,70 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref, computed } from 'vue'
 import { useI18n } from '@/locales'
 import { EmptyState, SectionHeader } from '@/components/ui'
 import { useCategoryName } from '@/utils/categoryName'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
 import { useDateFormat } from '@/composables'
+import { transactionRepository, categoryRepository, accountRepository } from '@/repository'
+import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import type { Transaction, Category, Account } from '@/types'
 
 const { t } = useI18n()
 const { translate, translateName } = useCategoryName()
 const { formatDate } = useDateFormat()
 
-const props = defineProps<{
-  recentTransactions: Transaction[]
-  categories: Category[]
-  accounts: Account[]
-}>()
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
+const catRepo = useRepositoryProxy(categoryRepository, 'category')
+const acctRepo = useRepositoryProxy(accountRepository, 'account')
 
-console.log('[RecentTransactionsWidget] rendered transactions', {
-  count: props.recentTransactions.length
+const transactions = ref<Transaction[]>([])
+const categories = ref<Category[]>([])
+const accounts = ref<Account[]>([])
+
+const recentTransactions = computed(() => (transactions.value || []).slice(0, 5))
+
+onMounted(async () => {
+  [transactions.value, categories.value, accounts.value] = await Promise.all([
+    txRepo.findAll(),
+    catRepo.findAll(),
+    acctRepo.findAll()
+  ])
+  console.log('[RecentTransactionsWidget] reading data from repo', {
+    transactionCount: transactions.value.length,
+    categoryCount: categories.value.length,
+    accountCount: accounts.value.length
+  })
 })
 
 const getCategoryName = (id: string | null) => {
   if (!id) return ''
-  const cat = props.categories.find(c => c.id === id)
+  const cat = categories.value.find(c => c.id === id)
   return cat ? translate(cat) : ''
 }
 
 const getCategoryIcon = (id: string | null) => {
   if (!id) return ''
-  const cat = props.categories.find(c => c.id === id)
+  const cat = categories.value.find(c => c.id === id)
   return cat?.icon || ''
 }
 
 const getCategoryColor = (id: string | null) => {
   if (!id) return 'var(--border-secondary)'
-  const cat = props.categories.find(c => c.id === id)
+  const cat = categories.value.find(c => c.id === id)
   return cat?.color || 'var(--border-secondary)'
 }
 
 const getAccountName = (id: string | null) => {
   if (!id) return ''
-  const acc = props.accounts.find(a => a.id === id)
+  const acc = accounts.value.find(a => a.id === id)
   return acc?.name || ''
 }
 
 const formatRowAmount = (amount: number, type: 'income' | 'expense' | 'transfer') => {
   return formatAmountForDisplay(amount, type)
 }
-
 </script>
 
 <style scoped>
