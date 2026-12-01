@@ -30,3 +30,11 @@ export interface ConfirmDialogState {
   onConfirm?: () => void | Promise<void>
   onCancel?: () => void
 }
+
+export interface FilterField {
+  key: string
+  type: 'search' | 'select' | 'text' | 'date'
+  label?: string
+  placeholder?: string
+  options?: { value: string; label: string }[]
+}
