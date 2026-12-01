@@ -33,7 +33,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '@/locales'
-import ColorSwatch from './ColorSwatch.vue'
+import ColorSwatch from '@/components/ui/ColorSwatch.vue'
 
 const props = defineProps<{
   modelValue?: string
