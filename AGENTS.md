@@ -117,7 +117,7 @@ Use Tailwind's built-in `dark:` variant for dark-mode styling. Apply it directly
 - **Folders:**
   - `views/` — route-level pages. Feature-specific subcomponents belong in `views/{domain}/components/` (colocation).
   - `components/ui/` — base UI controls and primitives (dumb, domain-agnostic). Has `index.ts` barrel.
-  - `components/shared/` — shared cross-domain components used across 2+ features with app context (e.g., AmountDisplay, DateFilterBar, ColorPalette, ExportActions).
+  - `components/shared/` — shared cross-domain components used across 2+ features with app context (e.g., AmountDisplay, DateFilterBar, ColorPicker).
   - `components/layout/` — layout-related shell components (SidebarNav, AppHeader).
   - `components/charts/` — reusable chart components.
   - `components/icons/` — icon components.
@@ -138,7 +138,7 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 | Level | Directory | Scope & Nature | Dependencies & Knowledge | Examples |
 |---|---|---|---|---|
 | **Level 1: Base Primitives** | `src/components/ui/` | 100% dumb, domain-agnostic UI controls. Zero knowledge of finance domain. | Generic props & standard events only. Never imports stores, domain composables, or entity types. | `BaseButton`, `BaseInput`, `BaseModal`, `Badge`, `SkeletonRow`, `FilterBar`. |
-| **Level 2: Shared Cross-Domain** | `src/components/shared/` | Reusable across 2+ distinct feature domains. Understands app context but independent of single entity. | Can format money, dates, or handle global app UI, but not bound to single CRUD domain. | `AmountDisplay`, `DateFilterBar`, `ThemeToggle`, `ColorPalette`, `ExportActions`. |
+| **Level 2: Shared Cross-Domain** | `src/components/shared/` | Reusable across 2+ distinct feature domains. Understands app context but independent of single entity. | Can format money, dates, or handle global app UI, but not bound to single CRUD domain. | `AmountDisplay`, `DateFilterBar`, `ThemeToggle`, `ColorPicker`. |
 | **Level 3: Pure Composite Widgets** | `src/widgets/` | Self-contained, standalone composite UI blocks/mini-applets. | Location-agnostic pure composites; plug-and-play blocks that can be placed anywhere. Assembles domain data into a high-level summary. | `SummaryWidget`, `RecentTransactionsWidget`, `SpendingTrendChartsWidget`, `BudgetProgressWidget`. |
 | **Level 4: Feature-Specific Internals** | `src/views/{domain}/components/` | Tightly coupled to one domain/page. Private to that feature. | Uses domain repository, composables, or stores directly. | `TransactionTable`, `TransactionRow`, `AccountFormModal`, `ReceiptReviewCard`. |
 
@@ -170,7 +170,7 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 - **Imports:** use the `@/` alias for `src/`.
 - **State:** Pinia stores in `src/stores/`. Components call stores; stores call composables or `src/repository/`. Components may also use `useRepositoryProxy` to access repository directly.
 - **i18n:** use `const { t } = useI18n()` from `@/locales`. Add every new translation key to all three locale files: `en.ts`, `ja.ts`, and `id.ts`. English (`en`) is the fallback.
-- **Icons:** use `@lucide/vue` first (already a dependency) for new icons. Do not introduce inline `<svg>` blocks. Emoji are reserved for user-selected category and account icons, never UI chrome.
+- **Icons:** use `@lucide/vue` first (already a dependency) for new icons. Custom icons are allowed in `src/components/icons/*.vue` and must accept props `color`, `size`, and `stroke`. Do not introduce inline `<svg>` blocks. Emoji are reserved for user-selected category and account icons, never UI chrome.
 - **Utilities:** prefer `@vueuse` (already a dependency) for reusable utility composition (debounce, pagination, throttling, etc.) before writing custom composables. Check `@vueuse/core` exports first; only add a custom composable when `@vueuse` cannot cover the need.
 - **Money:** format values with `Intl.NumberFormat` using the user's number-format settings. Route displayed amounts through `utils/amountDisplay` so the **hide amounts** setting remains effective. Right-align monetary values and use tabular numerals.
 - **Dates:** use `dayjs`. Respect the `date_format` and `week_start` settings.
@@ -186,3 +186,14 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 - New strings exist in `en`, `ja` and `id`.
 - Styling follows section 3 and uses only tokens from DESIGN.md.
 - Your summary lists what changed, what you could not verify, and any known gap you hit.
+
+## 7. Code formatting
+
+All JavaScript/TypeScript/Vue files follow these formatting rules:
+- **Tabs**, tab width 4 (no spaces for indentation).
+- **No semicolons** at end of statements.
+- **Single quotes** for strings.
+- **Quote props** use single quotes, JavaScript side only (`{ 'key': value }`).
+- **Trailing comma: yes** in multi-line objects, arrays, and function parameters.
+- **Bracket spacing: true** (`{ foo: bar }` with spaces inside braces).
+- Configure editor/prettier accordingly: `useTabs: true`, `tabWidth: 4`, `semi: false`, `singleQuote: true`, `quoteProps: 'consistent-as-needed'`, `trailingComma: 'all'`, `bracketSpacing: true`.

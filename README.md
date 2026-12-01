@@ -111,13 +111,13 @@ Store API: `fetchSettings()`, `updateSettings(Partial<Settings>)`, `getSetting(k
 
 Theme is applied via `data-theme` on `<html>` through `useSettingsStore` / `useUIStore`; never manipulate `data-theme` directly elsewhere. Amounts are routed through `src/utils/amountDisplay.ts` so the hide-amounts setting stays effective; dates use `dayjs` respecting `date_format` and `week_start`.
 
-Settings UI sections (`src/views/settings/`): `SettingsThemeSection`, `SettingsCurrencyLanguageSection`, `SettingsDataSection`, `SettingsOCRAISection`. Widgets at `src/widgets/settings` (`SettingSection`, `SettingItem`).
+Settings UI sections (`src/views/settings/components/`): `SettingsThemeSection`, `SettingsCurrencyLanguageSection`, `SettingsDataSection`, `SettingsOCRAISection`. Widgets at `src/widgets/settings` (`SettingSection`, `SettingItem`).
 
 ---
 
 ## OCR & AI Provider Settings
 
-Two setting groups rendered by `SettingsOCRAISection.vue` (`src/views/settings/SettingsOCRAISection.vue`), each with its own toggle:
+Two setting groups rendered by `SettingsOCRAISection.vue` (`src/views/settings/components/SettingsOCRAISection.vue`), each with its own toggle:
 
 **OCR & Receipt Scanning** (`settings.ocrTitle` / i18n keys `settings.ocr*`):
 1. `ocr_enabled` — toggle ("Enable OCR receipt scanning")
