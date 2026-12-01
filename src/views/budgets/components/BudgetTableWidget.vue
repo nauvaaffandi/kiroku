@@ -23,7 +23,7 @@
           <tbody>
             <tr v-for="budget in budgets" :key="budget.id">
               <td>{{ budget.name }}</td>
-              <td><span class="period-badge" :class="budget.period">{{ t(`budgets.period.${budget.period}`) }}</span></td>
+              <td><span class="period-badge" :class="budget.period">{{ BUDGET_PERIOD_LABELS[budget.period] ?? budget.period }}</span></td>
               <td class="text-right">{{ formatCurrency(budget.amount) }}</td>
                <td class="text-right">{{ formatCurrency(budget.spent) }}</td>
                <td class="text-right" :class="budget.remaining < 0 ? 'negative' : ''">{{ formatCurrency(budget.remaining) }}</td>
@@ -65,6 +65,17 @@ interface BudgetRow {
 const { t } = useI18n()
 const { format } = useAmount()
 
+const BUDGET_PERIOD_LABELS: Record<string, string> = {
+  weekly: t('budgets.period.weekly'),
+  monthly: t('budgets.period.monthly'),
+  yearly: t('budgets.period.yearly'),
+  oneTime: t('budgets.period.oneTime'),
+}
+const BUDGET_STATUS_LABELS: Record<string, string> = {
+  over: t('budgets.status.over'),
+  under: t('budgets.status.under'),
+}
+
 defineProps<{
   loading: boolean
   budgets: BudgetRow[]
@@ -77,7 +88,7 @@ defineEmits<{
 }>()
 
 function statusLabel(status: string): string {
-  return t(`budgets.status.${status}`)
+  return BUDGET_STATUS_LABELS[status] ?? status
 }
 
 function formatCurrency(val: number): string {

@@ -4,7 +4,7 @@
       <button class="nav-btn" @click="$emit('prev')" :aria-label="t('calendar.prevMonth')">
         {{ t('calendar.prevMonth') }}
       </button>
-      <h2 class="month-title">{{ t('calendar.monthTitle', { year, month: t(`months.${month}`) }) }}</h2>
+      <h2 class="month-title">{{ t('calendar.monthTitle', { year, month: MONTHS[month] }) }}</h2>
       <button class="nav-btn" @click="$emit('next')" :aria-label="t('calendar.nextMonth')">
         {{ t('calendar.nextMonth') }}
       </button>
@@ -28,6 +28,21 @@ import type { Account } from '@/types'
 import { useI18n } from '@/locales'
 
 const { t } = useI18n()
+
+const MONTHS: Record<number, string> = {
+  1: t('months.1'),
+  2: t('months.2'),
+  3: t('months.3'),
+  4: t('months.4'),
+  5: t('months.5'),
+  6: t('months.6'),
+  7: t('months.7'),
+  8: t('months.8'),
+  9: t('months.9'),
+  10: t('months.10'),
+  11: t('months.11'),
+  12: t('months.12'),
+}
 
 defineProps<{
   year: number

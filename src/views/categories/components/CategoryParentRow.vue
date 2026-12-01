@@ -38,10 +38,15 @@ const emit = defineEmits<Emits>()
 const { t } = useI18n()
 const { translate } = useCategoryName()
 
+const KIND_LABELS: Record<string, string> = {
+  must: t('categories.kindMust'),
+  have: t('categories.kindHave'),
+  want: t('categories.kindWant'),
+}
+
 const kindLabel = computed(() => {
   if (!props.category.kind) return ''
-  const key = props.category.kind.charAt(0).toUpperCase() + props.category.kind.slice(1)
-  return t(`categories.kind${key}`)
+  return KIND_LABELS[props.category.kind] ?? props.category.kind
 })
 </script>
 

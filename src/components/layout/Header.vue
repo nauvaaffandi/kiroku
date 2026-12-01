@@ -74,11 +74,36 @@ onMounted(async () => {
   unreadCount.value = rows.filter((n) => !n.deleted_at && !n.read_at).length
 })
 
+const PAGE_TITLES: Record<string, string> = {
+  Dashboard: 'nav.dashboard',
+  Transactions: 'nav.transactions',
+  ScanReceipt: 'nav.scanReceipt',
+  TransactionEdit: 'transactions.editTransaction',
+  Budgets: 'nav.budgets',
+  Accounts: 'nav.accounts',
+  AccountNew: 'accounts.formTitleCreate',
+  AccountShow: 'accounts.accountDetails',
+  Categories: 'nav.categories',
+  SubCategories: 'nav.subCategories',
+  Scheduled: 'nav.scheduled',
+  Reports: 'nav.reports',
+  Settings: 'nav.settings',
+  About: 'nav.about',
+  Labels: 'nav.labels',
+  Calendar: 'nav.calendar',
+  Storage: 'nav.storage',
+  AnalyticsBalance: 'balanceAnalytics.title',
+  AnalyticsOutlook: 'outlook.title',
+  AnalyticsCashflow: 'analytics.cashflow.title',
+  AnalyticsSpending: 'analytics.spending.title',
+  Goals: 'nav.goals',
+  NotFound: 'notFound.title',
+}
+
 const pageTitle = computed(() => {
   const name = route.name as string
   if (!name) return t('nav.dashboard')
-  const key = name.charAt(0).toLowerCase() + name.slice(1)
-  return t(`nav.${key}`) || name
+  return t(PAGE_TITLES[name] ?? '') || name
 })
 
 const changeCurrency = async (e: Event) => {

@@ -10,7 +10,7 @@
             :checked="selectedConfidence.includes(level)"
             @change="toggleConfidence(level)"
           />
-          <span :class="['confidence-badge', level]">{{ t('outlook.' + level) }}</span>
+          <span :class="['confidence-badge', level]">{{ confidenceLabel(level) }}</span>
         </label>
       </div>
     </div>
@@ -37,6 +37,15 @@ interface ForecastPoint {
 }
 
 const { t } = useI18n()
+
+const confidenceLabel = (level: string): string => {
+  const map: Record<string, string> = {
+    high: t('outlook.high'),
+    medium: t('outlook.medium'),
+    low: t('outlook.low'),
+  }
+  return map[level] ?? level
+}
 
 const settingsStore = useSettingsStore()
 

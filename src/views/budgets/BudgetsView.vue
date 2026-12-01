@@ -66,6 +66,17 @@ interface BudgetRowLocal {
 const { t } = useI18n()
 const uiStore = useUIStore()
 
+const BUDGET_PERIOD_LABELS: Record<string, string> = {
+  weekly: t('budgets.period.weekly'),
+  monthly: t('budgets.period.monthly'),
+  yearly: t('budgets.period.yearly'),
+  oneTime: t('budgets.period.oneTime'),
+}
+const BUDGET_STATUS_LABELS: Record<string, string> = {
+  over: t('budgets.status.over'),
+  under: t('budgets.status.under'),
+}
+
 const loading = ref(true)
 const rows = ref<BudgetRowLocal[]>([])
 const summary = ref({ totalBudgets: 0, overBudgets: 0, underBudgets: 0 })
@@ -134,7 +145,7 @@ async function doDelete() {
 function exportCSV() {
   console.log('[BudgetsView] exporting CSV')
   const headers = [t('budgets.table.name'), t('budgets.table.period'), t('budgets.table.budget'), t('budgets.table.spent'), t('budgets.table.remaining'), t('budgets.table.usage'), t('budgets.table.status')]
-  const body = rows.value.map(b => [b.name, t(`budgets.period.${b.period}`), b.amount + '', b.spent + '', b.remaining + '', b.percentageUsed + '%', t(`budgets.status.${b.status}`)])
+  const body = rows.value.map(b => [b.name, BUDGET_PERIOD_LABELS[b.period] ?? b.period, b.amount + '', b.spent + '', b.remaining + '', b.percentageUsed + '%', BUDGET_STATUS_LABELS[b.status] ?? b.status])
   const csv = [headers, ...body].map(r => r.map(v => `"${v}"`).join(',')).join('\n')
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
   const link = document.createElement('a')

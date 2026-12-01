@@ -67,6 +67,12 @@ const { formatDate } = useDateFormat()
 
 const { t } = useI18n()
 
+const TYPE_LABELS: Record<string, string> = {
+  income: t('transactions.typeIncome'),
+  expense: t('transactions.typeExpense'),
+  transfer: t('transactions.typeTransfer'),
+}
+
 const categories = ref<any[]>([])
 const accounts = ref<any[]>([])
 
@@ -87,7 +93,7 @@ const fromAccount = computed(() => accounts.value.find(a => a.id === props.trans
 const toAccount = computed(() => accounts.value.find(a => a.id === props.transaction.to_account_id))
 
 const typeLabel = (type: string) => {
-  return t(`transactions.type${type.charAt(0).toUpperCase() + type.slice(1)}`) || type
+  return TYPE_LABELS[type] ?? type
 }
 
 const typeBadgeClass = (type: string) => {
