@@ -57,8 +57,8 @@ export function useSecureStorage() {
     console.log('[SecureStorage] hasSecure')
     try {
       const { SecureStoragePlugin } = await getSecureStorage()
-      const { value } = await SecureStoragePlugin.keys()
-      return value.includes(key)
+      const { value: keys } = await SecureStoragePlugin.keys()
+      return keys.includes(key)
     } catch {
       return false
     }
