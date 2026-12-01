@@ -180,7 +180,7 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 
 ## 6. Definition of done
 
-- Frontend change: if the task has nothing to do with the changed files, skip verification. For simple one-off changes, run `npm run ts-check` (vue-tsc type-check only). For heavy or structural changes, run `npm run build` (vue-tsc + vite build) from repo root.
+- Frontend change: run `npm run ts-check` (vue-tsc type-check only) **only if** the change touches TypeScript types/interfaces. Plain UI-only changes (classes, layout, styling) with no type change may skip ts-check. For heavy or structural changes, run `npm run build` (vue-tsc + vite build) from repo root.
 - UI change: checked in **light and dark**, at 360px width, with long text (Japanese and Indonesian strings are longer or wider than English), and with the hide-amounts setting on.
 - New strings exist in `en`, `ja` and `id`.
 - Styling follows section 3 and uses only tokens from DESIGN.md.
