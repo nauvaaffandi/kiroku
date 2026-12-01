@@ -4,10 +4,10 @@ import type { Settings } from '@/types'
 const mockSet = vi.fn(async () => true)
 const mockGet = vi.fn(async () => null)
 const mockRemove = vi.fn(async () => true)
-const mockKeys = vi.fn(async () => ({ keys: [] }))
+const mockKeys = vi.fn(async () => ({ value: [] }))
 
 vi.mock('capacitor-secure-storage-plugin', () => ({
-  SecureStorage: {
+    SecureStoragePlugin: {
     set: mockSet,
     get: mockGet,
     remove: mockRemove,
@@ -78,14 +78,14 @@ describe('useSecureStorage — at-rest encryption wrapper for OCR/AI API keys (T
 
   describe('hasSecure', () => {
     test('returns true when the key is in the plugin keys list', async () => {
-      mockKeys.mockResolvedValue({ keys: ['ocr_api_key', 'ai_api_key'] })
+      mockKeys.mockResolvedValue({ value: ['ocr_api_key', 'ai_api_key'] })
       const { hasSecure } = useSecureStorage()
       expect(await hasSecure('ocr_api_key')).toBe(true)
       expect(mockKeys).toHaveBeenCalledTimes(1)
     })
 
     test('returns false when the key is not in the plugin keys list', async () => {
-      mockKeys.mockResolvedValue({ keys: ['ai_api_key'] })
+      mockKeys.mockResolvedValue({ value: ['ai_api_key'] })
       const { hasSecure } = useSecureStorage()
       expect(await hasSecure('ocr_api_key')).toBe(false)
     })

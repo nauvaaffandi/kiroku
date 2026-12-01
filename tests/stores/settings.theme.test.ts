@@ -2,13 +2,18 @@ import { describe, test, expect, beforeEach, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useSettingsStore } from '@/stores/settings'
 
-vi.mock('@/storage/repository', () => ({
-  localDb: {
-    put: vi.fn().mockResolvedValue(undefined),
-    get: vi.fn().mockResolvedValue(undefined),
-    list: vi.fn().mockResolvedValue([])
-  }
+const { mockFindById, mockUpdate } = vi.hoisted(() => ({
+  mockFindById: vi.fn().mockResolvedValue(null),
+  mockUpdate: vi.fn().mockResolvedValue(undefined)
 }))
+
+vi.mock('@/repository', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    settingRepository: { findById: mockFindById, update: mockUpdate }
+  }
+})
 
 describe('settings applyTheme (L3): no window.matchMedia call', () => {
   let matchMediaSpy: ReturnType<typeof vi.fn>

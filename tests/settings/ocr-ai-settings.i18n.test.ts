@@ -1,8 +1,8 @@
 import { describe, test, expect } from 'vitest'
 
-import en from '@/locales/en'
-import ja from '@/locales/ja'
-import id from '@/locales/id'
+import en from '@/locales/language/en'
+import ja from '@/locales/language/ja'
+import id from '@/locales/language/id'
 
 const NEW_KEYS = [
   'ocrTitle',

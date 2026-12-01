@@ -2,17 +2,22 @@ import { describe, test, expect, vi, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import type { Settings } from '@/types'
 
-const { mockPut, mockGet, persisted } = vi.hoisted(() => ({
-  mockPut: vi.fn(async (_kind: string, _id: string, payload: unknown) => {
-    persisted.set('settings', payload as Settings)
-  }),
-  mockGet: vi.fn(async (_kind: string, _id: string) => (persisted.get('settings') as Settings | undefined) ?? null),
-  persisted: new Map<string, Settings>()
-}))
+const { mockFindById, mockUpdate, persisted } = vi.hoisted(() => {
+  const persisted = new Map<string, Settings>()
+  return {
+    persisted,
+    mockFindById: vi.fn(async (_id: string) => persisted.get('settings') ?? null),
+    mockUpdate: vi.fn(async (_id: string, payload: Settings) => { persisted.set('settings', payload) })
+  }
+})
 
-vi.mock('@/storage/repository', () => ({
-  localDb: { put: mockPut, get: mockGet }
-}))
+vi.mock('@/repository', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    settingRepository: { findById: mockFindById, update: mockUpdate }
+  }
+})
 
 const { SECURE_KEYS, setSecure, getSecure, removeSecure, hasSecure, migratePlaintextKeys, secureValues } = vi.hoisted(() => ({
   SECURE_KEYS: ['ocr_api_key', 'ai_api_key'] as const,
@@ -93,8 +98,8 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
     test('setSetting ocr_api_key does not write the key into the local JSON payload', async () => {
       const store = useSettingsStore()
       await store.setSetting('ocr_api_key', 'test-key-123')
-      mockPut.mock.calls.forEach((call) => {
-        const payload = call[2] as Settings
+      mockUpdate.mock.calls.forEach((call) => {
+        const payload = call[1] as Settings
         expect(payload.ocr_api_key).not.toBe('test-key-123')
       })
     })
@@ -102,9 +107,8 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
     test('setSetting non-key field still writes to local JSON and does not touch secure storage', async () => {
       const store = useSettingsStore()
       await store.setSetting('ocr_enabled', true)
-      expect(mockPut).toHaveBeenCalledTimes(1)
-      const [kind, id, payload] = mockPut.mock.calls[0]
-      expect(kind).toBe('setting')
+      expect(mockUpdate).toHaveBeenCalledTimes(1)
+      const [id, payload] = mockUpdate.mock.calls[0]
       expect(id).toBe('settings')
       expect((payload as Record<string, unknown>).ocr_enabled).toBe(true)
       expect(setSecure).not.toHaveBeenCalled()
@@ -117,8 +121,8 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
       await store.updateSettings({ ocr_api_key: 'test-key-123', ai_api_key: 'test-key-456' })
       expect(setSecure).toHaveBeenCalledWith('ocr_api_key', 'test-key-123')
       expect(setSecure).toHaveBeenCalledWith('ai_api_key', 'test-key-456')
-      expect(mockPut).toHaveBeenCalledTimes(1)
-      const payload = mockPut.mock.calls[0][2] as Settings
+      expect(mockUpdate).toHaveBeenCalledTimes(1)
+      const payload = mockUpdate.mock.calls[0][1] as Settings
       expect(payload.ocr_api_key).toBe('')
       expect(payload.ai_api_key).toBe('')
       expect(store.settings.ocr_api_key).toBe('test-key-123')
@@ -128,8 +132,8 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
     test('non-key fields are written to the local JSON payload', async () => {
       const store = useSettingsStore()
       await store.updateSettings({ ocr_enabled: true, base_currency: 'EUR', ai_provider_url: 'http://localhost:11434' })
-      expect(mockPut).toHaveBeenCalledTimes(1)
-      const payload = mockPut.mock.calls[0][2] as Settings
+      expect(mockUpdate).toHaveBeenCalledTimes(1)
+      const payload = mockUpdate.mock.calls[0][1] as Settings
       expect(payload.ocr_enabled).toBe(true)
       expect(payload.base_currency).toBe('EUR')
       expect(payload.ai_provider_url).toBe('http://localhost:11434')
@@ -140,7 +144,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
   describe('store state returns decrypted API keys from secure storage', () => {
     test('settings.ocr_api_key returns the value from secure storage when local JSON is empty', async () => {
       secureValues.set('ocr_api_key', 'test-key-123')
-      mockGet.mockResolvedValue(null)
+      mockFindById.mockResolvedValueOnce(null)
       const store = useSettingsStore()
       await store.fetchSettings()
       expect(store.settings.ocr_api_key).toBe('test-key-123')
@@ -148,7 +152,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
 
     test('secure storage value takes precedence over an empty local JSON value', async () => {
       secureValues.set('ai_api_key', 'test-key-456')
-      mockGet.mockResolvedValue({ ocr_api_key: '', ai_api_key: '' } as Settings)
+      mockFindById.mockResolvedValueOnce({ ocr_api_key: '', ai_api_key: '' } as Settings)
       const store = useSettingsStore()
       await store.fetchSettings()
       expect(store.settings.ai_api_key).toBe('test-key-456')
@@ -167,7 +171,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
 
   describe('migration is idempotent', () => {
     test('fetchSettings runs migratePlaintextKeys on the local JSON row', async () => {
-      mockGet.mockResolvedValue({
+      mockFindById.mockResolvedValueOnce({
         ocr_api_key: 'test-key-123',
         ai_api_key: '',
         ocr_enabled: true,
@@ -180,7 +184,7 @@ describe('settings store — OCR/AI API keys at rest in secure storage (TDD red 
     })
 
     test('running fetchSettings on an already-redacted row does not re-migrate', async () => {
-      mockGet.mockResolvedValue({ ocr_api_key: '', ai_api_key: '' } as Settings)
+      mockFindById.mockResolvedValue({ ocr_api_key: '', ai_api_key: '' } as Settings)
       const store = useSettingsStore()
       await store.fetchSettings()
       await store.fetchSettings()

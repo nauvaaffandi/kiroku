@@ -1,14 +1,18 @@
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 
-const { mockPut, mockGet } = vi.hoisted(() => ({
-  mockPut: vi.fn().mockResolvedValue(undefined),
-  mockGet: vi.fn().mockResolvedValue(undefined)
+const { mockFindById, mockUpdate } = vi.hoisted(() => ({
+  mockFindById: vi.fn().mockResolvedValue(undefined),
+  mockUpdate: vi.fn().mockResolvedValue(undefined)
 }))
 
-vi.mock('@/storage/repository', () => ({
-  localDb: { put: mockPut, get: mockGet }
-}))
+vi.mock('@/repository', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    settingRepository: { findById: mockFindById, update: mockUpdate }
+  }
+})
 
 import { useSettingsStore } from '@/stores/settings'
 
@@ -16,7 +20,7 @@ describe('settings store theme unification', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     vi.clearAllMocks()
-    mockGet.mockResolvedValue(undefined)
+    mockFindById.mockResolvedValue(undefined)
     document.documentElement.removeAttribute('data-theme')
   })
 
@@ -83,6 +87,6 @@ describe('settings store theme unification', () => {
   test('persists theme via localDb.put on updateSettings', async () => {
     const store = useSettingsStore()
     await store.updateSettings({ theme: 'dark' })
-    expect(mockPut).toHaveBeenCalledWith('setting', 'settings', expect.objectContaining({ theme: 'dark' }))
+    expect(mockUpdate).toHaveBeenCalledWith('settings', expect.objectContaining({ theme: 'dark' }))
   })
 })

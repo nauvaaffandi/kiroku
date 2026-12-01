@@ -3,7 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { createRouter, createWebHistory } from 'vue-router'
 import { mount } from '@vue/test-utils'
 import SidebarNav from '@/components/layout/SidebarNav.vue'
-import ThemeToggle from '@/components/common/ThemeToggle.vue'
+import ThemeToggle from '@/components/shared/ThemeToggle.vue'
 
 const routes = [
   { path: '/', component: { template: '<div />' } },

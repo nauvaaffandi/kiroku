@@ -9,7 +9,7 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
       'capacitor-secure-storage-plugin': path.resolve(
         __dirname,
-        './src/stubs/secure-storage-plugin.ts'
+        './tests/stubs/secure-storage-plugin.ts'
       )
     }
   },

@@ -1,12 +1,21 @@
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 
-const { mockList } = vi.hoisted(() => ({
-  mockList: vi.fn().mockResolvedValue([])
+const { mockFindAll } = vi.hoisted(() => ({
+  mockFindAll: vi.fn().mockResolvedValue([])
 }))
 
-vi.mock('@/storage/repository', () => ({
-  localDb: { list: mockList, put: vi.fn(), get: vi.fn() }
+vi.mock('@/repository', () => ({
+  accountRepository: { findAll: mockFindAll },
+  categoryRepository: { findAll: mockFindAll },
+  labelRepository: { findAll: mockFindAll },
+  notificationRepository: { findAll: mockFindAll },
+  transactionRepository: { findAll: mockFindAll },
+  templateRepository: { findAll: mockFindAll },
+  scheduledRepository: { findAll: mockFindAll },
+  budgetRepository: { findAll: mockFindAll },
+  goalRepository: { findAll: mockFindAll },
+  settingRepository: { findAll: mockFindAll }
 }))
 vi.mock('@/stores/ui', () => ({
   useUIStore: vi.fn(() => ({ success: vi.fn(), error: vi.fn() }))
@@ -23,8 +32,8 @@ let originalRevokeObjectURL: typeof URL.revokeObjectURL
 
 beforeEach(() => {
   setActivePinia(createPinia())
-  vi.clearAllMocks()
-  mockList.mockResolvedValue([])
+    vi.clearAllMocks()
+    mockFindAll.mockResolvedValue([])
   logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   originalCreateObjectURL = globalThis.URL.createObjectURL
   originalRevokeObjectURL = globalThis.URL.revokeObjectURL
@@ -75,7 +84,7 @@ describe('useSettingsData console.log tracing (get/save/update/delete)', () => {
   })
 
   test('error path logs via console.error (not console.log) on failure', async () => {
-    mockList.mockRejectedValueOnce(new Error('db read failed'))
+    mockFindAll.mockRejectedValueOnce(new Error('db read failed'))
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     const { createBackup } = useSettingsData()
     await createBackup()

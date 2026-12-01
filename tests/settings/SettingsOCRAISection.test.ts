@@ -10,7 +10,7 @@ vi.mock('@/storage/repository', () => ({
 }))
 
 import { useSettingsStore } from '@/stores/settings'
-import SettingsOCRAISection from '@/components/settings/SettingsOCRAISection.vue'
+import SettingsOCRAISection from '@/views/settings/components/SettingsOCRAISection.vue'
 
 describe('SettingsOCRAISection component (TDD red phase)', () => {
   beforeEach(() => {

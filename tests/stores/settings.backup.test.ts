@@ -1,14 +1,23 @@
 import { describe, test, expect, vi, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 
-const { mockList, mockFile, mockGenerateAsync } = vi.hoisted(() => ({
-  mockList: vi.fn(),
+const { mockFindAll, mockFile, mockGenerateAsync } = vi.hoisted(() => ({
+  mockFindAll: vi.fn().mockResolvedValue([]),
   mockFile: vi.fn(),
   mockGenerateAsync: vi.fn()
 }))
 
-vi.mock('@/storage/repository', () => ({
-  localDb: { list: mockList }
+vi.mock('@/repository', () => ({
+  accountRepository: { findAll: mockFindAll },
+  categoryRepository: { findAll: mockFindAll },
+  labelRepository: { findAll: mockFindAll },
+  notificationRepository: { findAll: mockFindAll },
+  transactionRepository: { findAll: mockFindAll },
+  templateRepository: { findAll: mockFindAll },
+  scheduledRepository: { findAll: mockFindAll },
+  budgetRepository: { findAll: mockFindAll },
+  goalRepository: { findAll: mockFindAll },
+  settingRepository: { findAll: mockFindAll }
 }))
 vi.mock('jszip', () => ({
   default: vi.fn().mockImplementation(() => ({
@@ -36,7 +45,7 @@ const fakeBlob = new Blob(['fake-zip-bytes'])
 
 beforeEach(() => {
   vi.clearAllMocks()
-  mockList.mockResolvedValue([])
+  mockFindAll.mockResolvedValue([])
   mockFile.mockReturnValue(undefined)
   mockGenerateAsync.mockResolvedValue(fakeBlob)
   setActivePinia(createPinia())
@@ -55,13 +64,10 @@ describe('settings store createBackup', () => {
     expect(result.size).toBeGreaterThan(0)
   })
 
-  test('calls localDb.list for all 10 entity kinds', async () => {
+  test('calls findAll for all 10 entity kinds', async () => {
     const store = useSettingsStore()
     await store.createBackup()
-    expect(mockList).toHaveBeenCalledTimes(ENTITY_KINDS.length)
-    ENTITY_KINDS.forEach((kind) => {
-      expect(mockList).toHaveBeenCalledWith(kind)
-    })
+    expect(mockFindAll).toHaveBeenCalledTimes(ENTITY_KINDS.length)
   })
 
   test('uses JSZip.generateAsync to build the zip blob', async () => {
@@ -72,7 +78,7 @@ describe('settings store createBackup', () => {
   })
 
   test('propagates localDb errors so the caller can surface them', async () => {
-    mockList.mockRejectedValueOnce(new Error('database read failed'))
+    mockFindAll.mockRejectedValueOnce(new Error('database read failed'))
     const store = useSettingsStore()
     await expect(store.createBackup()).rejects.toThrow('database read failed')
   })

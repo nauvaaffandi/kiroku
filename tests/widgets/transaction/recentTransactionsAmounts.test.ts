@@ -1,7 +1,12 @@
-import { describe, test, expect, beforeEach } from 'vitest'
+import { describe, test, expect, beforeEach, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { mount } from '@vue/test-utils'
+import { mount, flushPromises } from '@vue/test-utils'
 import { useSettingsStore } from '@/stores/settings'
+import {
+  transactionRepository,
+  categoryRepository,
+  accountRepository
+} from '@/repository'
 import RecentTransactionsWidget from '@/widgets/transaction/RecentTransactionsWidget.vue'
 
 const routerLinkStub = {
@@ -56,6 +61,25 @@ const account = {
   archived: false
 }
 
+vi.mock('@/repository', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    transactionRepository: {
+      ...actual.transactionRepository,
+      findAll: vi.fn().mockResolvedValue([])
+    },
+    categoryRepository: {
+      ...actual.categoryRepository,
+      findAll: vi.fn().mockResolvedValue([])
+    },
+    accountRepository: {
+      ...actual.accountRepository,
+      findAll: vi.fn().mockResolvedValue([])
+    }
+  }
+})
+
 describe('RecentTransactionsWidget formatRowAmount (L10)', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
@@ -63,33 +87,33 @@ describe('RecentTransactionsWidget formatRowAmount (L10)', () => {
     settingsStore.settings.hide_amounts = false
     settingsStore.settings.base_currency = 'USD'
     settingsStore.settings.number_format = 'en-US'
+
+    vi.mocked(transactionRepository.findAll).mockResolvedValue([transaction])
+    vi.mocked(categoryRepository.findAll).mockResolvedValue([category])
+    vi.mocked(accountRepository.findAll).mockResolvedValue([account])
   })
 
-  test('visible income amount includes currency symbol via formatAmountForDisplay', () => {
+  test('visible income amount includes currency symbol via formatAmountForDisplay', async () => {
     const wrapper = mount(RecentTransactionsWidget, {
-      props: {
-        recentTransactions: [transaction],
-        categories: [category],
-        accounts: [account]
-      },
       global: { stubs: { 'router-link': routerLinkStub } }
     })
 
+    await flushPromises()
     const amountEl = wrapper.find('.row-amount')
     expect(amountEl.text()).toBe('+$1,500')
     expect(amountEl.text()).not.toBe('+1,500')
   })
 
-  test('visible expense amount includes currency symbol via formatAmountForDisplay', () => {
+  test('visible expense amount includes currency symbol via formatAmountForDisplay', async () => {
+    vi.mocked(transactionRepository.findAll).mockResolvedValue([
+      { ...transaction, type: 'expense' as const, amount: 750 }
+    ])
+
     const wrapper = mount(RecentTransactionsWidget, {
-      props: {
-        recentTransactions: [{ ...transaction, type: 'expense' as const, amount: 750 }],
-        categories: [category],
-        accounts: [account]
-      },
       global: { stubs: { 'router-link': routerLinkStub } }
     })
 
+    await flushPromises()
     const amountEl = wrapper.find('.row-amount')
     expect(amountEl.text()).toBe('−$750')
     expect(amountEl.text()).not.toBe('−750')
