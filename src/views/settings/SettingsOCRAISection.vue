@@ -71,7 +71,7 @@ import { computed } from 'vue'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import { BaseInput } from '@/components/ui'
-import { SettingItem, SettingSection } from '@/widgets/settings'
+import { SettingItem, SettingSection } from '@/views/settings/components'
 
 const store = useSettingsStore()
 const { t } = useI18n()

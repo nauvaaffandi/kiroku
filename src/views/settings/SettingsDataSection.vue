@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { useI18n } from '@/locales'
 import { BaseButton } from '@/components/ui'
-import { SettingItem, SettingSection } from '@/widgets/settings'
+import { SettingItem, SettingSection } from '@/views/settings/components'
 
 defineProps<{}>()
 const emit = defineEmits<{ downloadBackup: []; clearData: [] }>()

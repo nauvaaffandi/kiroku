@@ -32,10 +32,10 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from '@/locales'
 import { accountRepository, transactionRepository } from '@/repository'
-import DateFilterBar from '@/components/common/DateFilterBar.vue'
-import BalanceTrendWidget from '@/widgets/analytics/BalanceTrendWidget.vue'
-import BalanceByAccountsWidget from '@/widgets/analytics/BalanceByAccountsWidget.vue'
-import BalanceByCurrenciesWidget from '@/widgets/analytics/BalanceByCurrenciesWidget.vue'
+import DateFilterBar from '@/components/shared/DateFilterBar.vue'
+import BalanceTrendWidget from '@/views/analytics/components/BalanceTrendWidget.vue'
+import BalanceByAccountsWidget from '@/views/analytics/components/BalanceByAccountsWidget.vue'
+import BalanceByCurrenciesWidget from '@/views/analytics/components/BalanceByCurrenciesWidget.vue'
 import type { BalanceTrendPoint, AccountBalanceSummary, CurrencyBalanceSummary } from '@/types/report'
 
 const { t } = useI18n()

@@ -1,12 +1,12 @@
 <template>
   <div class="dashboard-page">
     <main class="dashboard-main">
-      <DashboardSummaryWidget />
-      <DashboardAccountsWidget
+      <SummaryWidget />
+      <AccountsListWidget
         @view-accounts="router.push('/accounts')"
         @add-account="router.push('/accounts/new')"
       />
-      <DashboardChartsWidget />
+      <SpendingTrendChartsWidget />
       <RecentTransactionsWidget
         :recentTransactions="recentTransactions"
         :categories="categoryList"
@@ -21,10 +21,10 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { transactionRepository, accountRepository, categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import RecentTransactionsWidget from '@/widgets/dashboard/RecentTransactionsWidget.vue'
-import DashboardSummaryWidget from '@/widgets/dashboard/DashboardSummaryWidget.vue'
-import DashboardAccountsWidget from '@/widgets/dashboard/DashboardAccountsWidget.vue'
-import DashboardChartsWidget from '@/widgets/dashboard/DashboardChartsWidget.vue'
+import RecentTransactionsWidget from '@/widgets/transaction/RecentTransactionsWidget.vue'
+import SummaryWidget from '@/widgets/summary/SummaryWidget.vue'
+import AccountsListWidget from '@/widgets/accounts/AccountsListWidget.vue'
+import SpendingTrendChartsWidget from '@/widgets/analytics/SpendingTrendChartsWidget.vue'
 
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')

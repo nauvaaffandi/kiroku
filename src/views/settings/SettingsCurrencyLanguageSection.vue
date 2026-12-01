@@ -28,7 +28,7 @@
 import { useI18n } from '@/locales'
 import { BaseSelect, BaseButton } from '@/components/ui'
 import LanguageSwitcher from '@/components/forms/LanguageSwitcher.vue'
-import { SettingItem, SettingSection } from '@/widgets/settings'
+import { SettingItem, SettingSection } from '@/views/settings/components'
 
 const props = defineProps<{
   settings: any

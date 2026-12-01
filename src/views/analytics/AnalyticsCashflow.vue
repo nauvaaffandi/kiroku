@@ -35,11 +35,11 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from '@/locales'
 import { transactionRepository } from '@/repository'
-import DateFilterBar from '@/components/common/DateFilterBar.vue'
-import CashflowWaterfallWidget from '@/widgets/analytics/CashflowWaterfallWidget.vue'
-import CashflowTrendWidget from '@/widgets/analytics/CashflowTrendWidget.vue'
-import CashflowComparisonWidget from '@/widgets/analytics/CashflowComparisonWidget.vue'
-import ComparisonPeriodPickerWidget from '@/widgets/analytics/ComparisonPeriodPickerWidget.vue'
+import DateFilterBar from '@/components/shared/DateFilterBar.vue'
+import CashflowWaterfallWidget from '@/views/analytics/components/CashflowWaterfallWidget.vue'
+import CashflowTrendWidget from '@/views/analytics/components/CashflowTrendWidget.vue'
+import CashflowComparisonWidget from '@/views/analytics/components/CashflowComparisonWidget.vue'
+import ComparisonPeriodPickerWidget from '@/views/analytics/components/ComparisonPeriodPickerWidget.vue'
 import type { Transaction } from '@/types'
 
 const { t } = useI18n()

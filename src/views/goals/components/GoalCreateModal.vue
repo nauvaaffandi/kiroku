@@ -45,7 +45,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { goalRepository } from '@/repository'
-import ColorPalette from '@/components/ui/ColorPalette.vue'
+import ColorPalette from '@/components/shared/ColorPalette.vue'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
 import type { CreateGoalInput } from '@/types/goal'

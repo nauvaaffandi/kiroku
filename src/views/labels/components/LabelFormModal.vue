@@ -60,7 +60,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { BaseModal, BaseInput, BaseButton } from '@/components/ui'
-import ColorPalette from '@/components/ui/ColorPalette.vue'
+import ColorPalette from '@/components/shared/ColorPalette.vue'
 import { useI18n } from '@/locales'
 import { useFormModal } from '@/composables'
 import type { Label, CreateLabelRequest } from '@/types'

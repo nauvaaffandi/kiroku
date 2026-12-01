@@ -65,7 +65,7 @@ import * as echarts from 'echarts/core'
 import { BarChart, LineChart } from 'echarts/charts'
 import { TitleComponent, TooltipComponent, GridComponent, LegendComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { ReportsSidebar, ReportsSpendingPanel, ReportsTrendPanel } from '@/widgets/reports'
+import { ReportsSidebar, ReportsSpendingPanel, ReportsTrendPanel } from '@/views/reports/components'
 import CashflowTable from '@/components/charts/CashflowTable.vue'
 import { Download, FileText } from '@lucide/vue'
 

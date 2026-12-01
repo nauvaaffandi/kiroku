@@ -57,7 +57,7 @@ import { categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Category } from '@/types'
-import { CategoryChildRow, CategoryFormModal } from '@/widgets/categories'
+import { CategoryChildRow, CategoryFormModal } from '@/views/categories/components'
 import { BaseButton } from '@/components/ui'
 import { ChevronLeft, Plus, Pencil, Trash2 } from '@lucide/vue'
 

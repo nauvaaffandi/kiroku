@@ -68,7 +68,7 @@
 <script setup lang="ts">
 import { computed, withDefaults } from 'vue'
 import { BaseModal, BaseInput, BaseSelect, BaseButton } from '@/components/ui'
-import ColorPalette from '@/components/ui/ColorPalette.vue'
+import ColorPalette from '@/components/shared/ColorPalette.vue'
 import { useI18n } from '@/locales'
 import { useFormModal } from '@/composables'
 import type { Category } from '@/types'

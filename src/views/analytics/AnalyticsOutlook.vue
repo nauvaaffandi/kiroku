@@ -34,10 +34,10 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from '@/locales'
 import { transactionRepository, categoryRepository } from '@/repository'
-import DateFilterBar from '@/components/common/DateFilterBar.vue'
-import PlannedByCategoryWidget from '@/widgets/analytics/PlannedByCategoryWidget.vue'
-import PlannedByTimelineWidget from '@/widgets/analytics/PlannedByTimelineWidget.vue'
-import BalanceForecastWidget from '@/widgets/analytics/BalanceForecastWidget.vue'
+import DateFilterBar from '@/components/shared/DateFilterBar.vue'
+import PlannedByCategoryWidget from '@/views/analytics/components/PlannedByCategoryWidget.vue'
+import PlannedByTimelineWidget from '@/views/analytics/components/PlannedByTimelineWidget.vue'
+import BalanceForecastWidget from '@/views/analytics/components/BalanceForecastWidget.vue'
 
 const { t } = useI18n()
 

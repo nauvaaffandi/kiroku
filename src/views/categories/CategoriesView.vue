@@ -53,7 +53,7 @@ import { categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Category, CategoryFilters as CategoryFiltersType } from '@/types'
-import { CategoryParentRow, CategoryFormModal, CategoryFilters } from '@/widgets/categories'
+import { CategoryParentRow, CategoryFormModal, CategoryFilters } from '@/views/categories/components'
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
 

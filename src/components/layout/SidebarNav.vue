@@ -151,7 +151,7 @@ import ReportsIcon from '@/components/icons/ReportsIcon.vue'
 import BudgetIcon from '@/components/icons/BudgetIcon.vue'
 import GoalsIcon from '@/components/icons/GoalsIcon.vue'
 import { Wallet, Binoculars, TrendingUpDown, TrendingDown, Archive } from '@lucide/vue'
-import ThemeToggle from '@/components/common/ThemeToggle.vue'
+import ThemeToggle from '@/components/shared/ThemeToggle.vue'
 
 const props = defineProps<{ collapsed?: boolean }>()
 

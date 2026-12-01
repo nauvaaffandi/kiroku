@@ -62,7 +62,8 @@ import { filterByPredicate } from '@/utils/arrayFilter'
 import { paginateArray } from '@/utils/pagination'
 import { generateId, nowISO } from '@/utils/id'
 import type { Transaction, TransactionFilters as ITransactionFilters } from '@/types'
-import { TransactionTable, TransactionFormModal, TransactionFilters, TransactionsHeader, TransactionsPagination, ExportActions } from '@/widgets/transactions'
+import { TransactionTable, TransactionFormModal, TransactionFilters, TransactionsHeader, TransactionsPagination } from '@/views/transactions/components'
+import { ExportActions } from '@/components/shared'
 import { BaseButton, BaseModal } from '@/components/ui'
 
 const { t } = useI18n()

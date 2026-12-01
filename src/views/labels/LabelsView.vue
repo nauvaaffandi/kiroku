@@ -46,7 +46,7 @@ import { labelRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Label, CreateLabelRequest } from '@/types'
-import { LabelCard, LabelFormModal } from '@/widgets/labels'
+import { LabelCard, LabelFormModal } from '@/views/labels/components'
 import { BaseButton } from '@/components/ui'
 
 const lblRepo = useRepositoryProxy(labelRepository, 'label')

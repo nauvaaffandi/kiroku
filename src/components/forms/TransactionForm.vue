@@ -28,9 +28,9 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import TransactionFormFieldsWidget from '@/widgets/transaction-form/TransactionFormFieldsWidget.vue'
-import TransactionCalculatorWidget from '@/widgets/transaction-form/TransactionCalculatorWidget.vue'
-import TransactionMapWidget from '@/widgets/transaction-form/TransactionMapWidget.vue'
+import TransactionFormFieldsWidget from '@/views/transactions/components/TransactionFormFieldsWidget.vue'
+import TransactionCalculatorWidget from '@/views/transactions/components/TransactionCalculatorWidget.vue'
+import TransactionMapWidget from '@/views/transactions/components/TransactionMapWidget.vue'
 import type { Category, Account } from '@/types'
 
 const props = defineProps<{

@@ -42,7 +42,7 @@ import { scheduledRepository, accountRepository, categoryRepository } from '@/re
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { ScheduledTransaction, ScheduledFilters as ScheduledFiltersType } from '@/types'
-import { ScheduledList, ScheduledFormModal, ScheduledFilters } from '@/widgets/scheduled'
+import { ScheduledList, ScheduledFormModal, ScheduledFilters } from '@/views/scheduled/components'
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
 

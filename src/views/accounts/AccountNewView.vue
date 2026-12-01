@@ -194,7 +194,7 @@ import { useLocalNotification } from '@/composables/useLocalNotification'
 import { useAccountIcon } from '@/composables/useAccountIcon'
 import type { Account, AccountType, BalanceDisplayOption } from '@/types'
 import { BaseButton, BaseInput, BaseSelect } from '@/components/ui'
-import ColorPalette from '@/components/ui/ColorPalette.vue'
+import ColorPalette from '@/components/shared/ColorPalette.vue'
 import { ChevronLeft } from '@lucide/vue'
 
 const acctRepo = useRepositoryProxy(accountRepository, 'account')

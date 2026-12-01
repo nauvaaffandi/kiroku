@@ -34,9 +34,9 @@ import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { accountRepository, transactionRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import CalendarHeaderWidget from '@/widgets/calendar/CalendarHeaderWidget.vue'
-import CalendarGridWidget from '@/widgets/calendar/CalendarGridWidget.vue'
-import DayDetailModalWidget from '@/widgets/calendar/DayDetailModalWidget.vue'
+import CalendarHeaderWidget from '@/views/calendar/components/CalendarHeaderWidget.vue'
+import CalendarGridWidget from '@/views/calendar/components/CalendarGridWidget.vue'
+import DayDetailModalWidget from '@/views/calendar/components/DayDetailModalWidget.vue'
 import type { DisplayDay } from '@/types'
 
 const router = useRouter()

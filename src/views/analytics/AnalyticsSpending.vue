@@ -33,10 +33,10 @@ import { ref, onMounted } from 'vue'
 import { useI18n } from '@/locales'
 import { transactionRepository, categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import DateFilterBar from '@/components/common/DateFilterBar.vue'
-import SpendingByCategoryWidget from '@/widgets/analytics/SpendingByCategoryWidget.vue'
-import SpendingByLabelWidget from '@/widgets/analytics/SpendingByLabelWidget.vue'
-import SpendingByNatureWidget from '@/widgets/analytics/SpendingByNatureWidget.vue'
+import DateFilterBar from '@/components/shared/DateFilterBar.vue'
+import SpendingByCategoryWidget from '@/views/analytics/components/SpendingByCategoryWidget.vue'
+import SpendingByLabelWidget from '@/views/analytics/components/SpendingByLabelWidget.vue'
+import SpendingByNatureWidget from '@/views/analytics/components/SpendingByNatureWidget.vue'
 
 const { t } = useI18n()
 
