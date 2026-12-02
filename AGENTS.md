@@ -196,4 +196,4 @@ All JavaScript/TypeScript/Vue files follow these formatting rules:
 - **Quote props** use single quotes, JavaScript side only (`{ 'key': value }`).
 - **Trailing comma: yes** in multi-line objects, arrays, and function parameters.
 - **Bracket spacing: true** (`{ foo: bar }` with spaces inside braces).
-- Configure editor/prettier accordingly: `useTabs: true`, `tabWidth: 4`, `semi: false`, `singleQuote: true`, `quoteProps: 'consistent-as-needed'`, `trailingComma: 'all'`, `bracketSpacing: true`.
+- Aturan mutlak output saya sendiri (bukan library/third-party formatting): `useTabs: true`, `tabWidth: 4`, `semi: false`, `singleQuote: true`, `quoteProps: 'consistent-as-needed'`, `trailingComma: 'all'`, `bracketSpacing: true`.
