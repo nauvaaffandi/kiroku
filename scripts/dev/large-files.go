@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -9,7 +10,13 @@ import (
 	"strings"
 )
 
-const maxLines = 400
+var maxLines = 400
+
+// excludePatterns is a list of glob patterns (relative to repo root) whose
+// matching files are skipped. Supports *, ?, and ** (any directories).
+var excludePatterns = []string{
+	"*/locales/**/*.ts",
+}
 
 var skipDirs = map[string]bool{
 	"node_modules": true,
@@ -20,24 +27,24 @@ var skipDirs = map[string]bool{
 }
 
 var skipExt = map[string]bool{
-	".db":   true,
+	".db":     true,
 	".sqlite": true,
-	".lock": true,
-	".sum":  true,
-	".png":  true,
-	".jpg":  true,
-	".jpeg": true,
-	".gif":  true,
-	".webp": true,
-	".svg":  true,
-	".ico":  true,
-	".ttf":  true,
-	".woff": true,
-	".woff2": true,
-	".eot":  true,
-	".zip":  true,
-	".tar":  true,
-	".gz":   true,
+	".lock":   true,
+	".sum":    true,
+	".png":    true,
+	".jpg":    true,
+	".jpeg":   true,
+	".gif":    true,
+	".webp":   true,
+	".svg":    true,
+	".ico":    true,
+	".ttf":    true,
+	".woff":   true,
+	".woff2":  true,
+	".eot":    true,
+	".zip":    true,
+	".tar":    true,
+	".gz":     true,
 }
 
 func countLines(path string) (int, error) {
@@ -59,7 +66,102 @@ func countLines(path string) (int, error) {
 	return n, nil
 }
 
+func matchString(pattern, s string) bool {
+	i, j := 0, 0
+	for i < len(pattern) {
+		if pattern[i] == '*' {
+			for i < len(pattern) && pattern[i] == '*' {
+				i++
+			}
+			if i == len(pattern) {
+				return true
+			}
+			for j <= len(s) {
+				if matchString(pattern[i:], s[j:]) {
+					return true
+				}
+				j++
+			}
+			return false
+		}
+		if j >= len(s) {
+			return false
+		}
+		if pattern[i] == '?' {
+			i++
+			j++
+			continue
+		}
+		if pattern[i] != s[j] {
+			return false
+		}
+		i++
+		j++
+	}
+	return j == len(s)
+}
+
+func matchSeg(pattern, seg string) bool {
+	return matchString(pattern, seg)
+}
+
+func matchSegs(pSegs, nSegs []string) bool {
+	if len(pSegs) == 0 {
+		return len(nSegs) == 0
+	}
+	p := pSegs[0]
+	if p == "**" {
+		for i := 0; i <= len(nSegs); i++ {
+			if matchSegs(pSegs[1:], nSegs[i:]) {
+				return true
+			}
+		}
+		return false
+	}
+	if len(nSegs) == 0 {
+		return false
+	}
+	if matchSeg(p, nSegs[0]) {
+		return matchSegs(pSegs[1:], nSegs[1:])
+	}
+	return false
+}
+
+func matchPattern(pattern, name string) bool {
+	return matchSegs(strings.Split(pattern, "/"), strings.Split(name, "/"))
+}
+
+func isExcluded(rel string) bool {
+	for _, pat := range excludePatterns {
+		if matchPattern(pat, rel) {
+			return true
+		}
+	}
+	return false
+}
+
 func main() {
+	flag.IntVar(&maxLines, "max-lines", 400, "minimum line count to report (files exceeding this are printed)")
+	flag.Parse()
+
+	fmt.Println("Usage:")
+	fmt.Println("  go run scripts/dev/large-files.go [-max-lines N]")
+	fmt.Println("")
+	fmt.Println("Description:")
+	fmt.Println("  Walks src/ recursively and prints every file whose line count exceeds N.")
+	fmt.Println("  Output: <path>\\t<lines>, sorted by line count descending.")
+	fmt.Println("")
+	fmt.Println("Flags:")
+	fmt.Println("  -max-lines N   threshold; default 400")
+	fmt.Println("")
+	fmt.Println("Exclusions (via var excludePatterns):")
+	for _, pat := range excludePatterns {
+		fmt.Printf("    - %s\n", pat)
+	}
+	fmt.Println("")
+	fmt.Println("Files over threshold:")
+	fmt.Println("-----------------------")
+
 	root, err := os.Getwd()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to get working directory: %v\n", err)
@@ -92,6 +194,14 @@ func main() {
 		if strings.HasPrefix(name, ".") {
 			return nil
 		}
+		rel, err := filepath.Rel(root, path)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "failed to rel %s: %v\n", path, err)
+			return nil
+		}
+		if isExcluded(filepath.ToSlash(rel)) {
+			return nil
+		}
 		lines, err := countLines(path)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "failed to count lines in %s: %v\n", path, err)
@@ -103,7 +213,7 @@ func main() {
 		return nil
 	})
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to walk root: %v\n", err)
+		fmt.Fprintf(os.Stderr, "failed to walk src: %v\n", err)
 		os.Exit(1)
 	}
 
