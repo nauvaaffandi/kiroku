@@ -3,6 +3,7 @@ import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
 import { filesystem, type EntityKind } from '@/repository'
 import { cacheRegistry } from '@/repository'
+import { useDialog } from '@/composables/useDialog'
 
 const ENTITY_KINDS: EntityKind[] = [
   'account',
@@ -51,10 +52,29 @@ export function useSettingsData() {
   }
 
   const confirmClearData = async () => {
-    if (!confirm('This will delete ALL your data. Are you sure?')) return
-    const typed = window.prompt('This action CANNOT be undone. Type "DELETE" to confirm.')
-    console.log('[SettingsData] clear confirm typed', { typed })
-    if (typed?.trim() !== 'DELETE') return
+    const { confirm, prompt } = useDialog()
+
+    const confirmed = await confirm({
+      title: t('settings.clearDataConfirmTitle'),
+      message: t('settings.clearDataConfirmMessage'),
+      okButtonTitle: t('settings.clearAllData'),
+      cancelButtonTitle: t('common.cancel')
+    })
+    console.log('[SettingsData] clear confirm', { confirmed: confirmed?.value })
+    if (!confirmed?.value) return
+
+    const result = await prompt({
+      title: t('settings.clearDataConfirmTitle'),
+      message: t('settings.clearDataPromptMessage'),
+      inputPlaceholder: t('settings.clearDataPromptPlaceholder'),
+      okButtonTitle: t('settings.clearAllData'),
+      cancelButtonTitle: t('common.cancel')
+    })
+    console.log('[SettingsData] clear prompt typed', {
+      typed: result?.value,
+      cancelled: result?.cancelled
+    })
+    if (result?.cancelled || result?.value?.trim() !== 'DELETE') return
 
     try {
       for (const kind of ENTITY_KINDS) {
