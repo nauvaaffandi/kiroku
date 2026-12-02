@@ -118,30 +118,19 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     return txn;
   }
 
-  async findAll(filters?: TransactionFindOptions): Promise<Transaction[]> {
+  private async scanMatching(filters: TransactionFindOptions, cb: (t: Transaction) => void): Promise<number> {
     const {
       dateFrom,
       dateTo,
-      limit,
-      offset,
       ...restFilters
     } = filters ?? {}
-
-    const cacheKey = `findAll:${dateFrom ?? ''}|${dateTo ?? ''}|${limit ?? ''}|${offset ?? ''}|${JSON.stringify(restFilters)}`
-
-    const cached = cacheRegistry.get<Transaction[]>('transaction', cacheKey)
-    if (cached !== null) {
-      this.findAllCacheKeys.add(cacheKey)
-      log('findAll', '*', { source: 'cache', count: cached.length })
-      return cached
-    }
 
     const dir = `${this.config.basePath}/${this.kind}`
     let years: { type: string; path: string; name: string }[]
     try {
       years = await filesystem.readDir(dir)
     } catch {
-      return []
+      return 0
     }
 
     const fromYear = dateFrom ? new Date(dateFrom).getFullYear() : null
@@ -149,8 +138,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     const toYear = dateTo ? new Date(dateTo).getFullYear() : null
     const toMonth = dateTo ? new Date(dateTo).getMonth() + 1 : null
 
-    const all: Transaction[] = []
-
+    let count = 0
     for (const y of years) {
       if (y.type !== 'directory') continue
       const year = parseInt(y.name, 10)
@@ -177,7 +165,8 @@ export class TransactionRepository extends BaseRepository<Transaction> {
               if (dateFrom && t.date_time < dateFrom) continue
               if (dateTo && t.date_time > dateTo) continue
               if (restFilters && !this.matchesFilters(t, restFilters)) continue
-              all.push(t as Transaction)
+              cb(t as Transaction)
+              count++
             }
           } catch {
             continue
@@ -185,6 +174,27 @@ export class TransactionRepository extends BaseRepository<Transaction> {
         }
       }
     }
+    return count
+  }
+
+  async findAll(filters?: TransactionFindOptions): Promise<Transaction[]> {
+    const {
+      limit,
+      offset,
+      ...rest
+    } = filters ?? {}
+
+    const cacheKey = `findAll:${rest.dateFrom ?? ''}|${rest.dateTo ?? ''}|${limit ?? ''}|${offset ?? ''}|${JSON.stringify(Object.fromEntries(Object.entries(rest).filter(([k]) => k !== 'dateFrom' && k !== 'dateTo')))}`
+
+    const cached = cacheRegistry.get<Transaction[]>('transaction', cacheKey)
+    if (cached !== null) {
+      this.findAllCacheKeys.add(cacheKey)
+      log('findAll', '*', { source: 'cache', count: cached.length })
+      return cached
+    }
+
+    const all: Transaction[] = []
+    await this.scanMatching(rest, (t) => all.push(t))
 
     let result = all
     if (offset && offset > 0) {
@@ -196,8 +206,15 @@ export class TransactionRepository extends BaseRepository<Transaction> {
 
     cacheRegistry.set('transaction', cacheKey, result)
     this.findAllCacheKeys.add(cacheKey)
-    log('findAll', dir, { count: result.length, total: all.length })
+    log('findAll', '*', { count: result.length, total: all.length })
     return result
+  }
+
+  override async count(filters?: TransactionFindOptions): Promise<number> {
+    const { limit, offset, ...rest } = filters ?? {}
+    const total = await this.scanMatching(rest, () => {})
+    log('count', '*', { total, limit, offset })
+    return total
   }
 
   override async create(data: Omit<Transaction, 'id'> & { id?: string }): Promise<string> {
