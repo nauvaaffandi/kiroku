@@ -2,6 +2,7 @@ import { BaseRepository } from '../crud/base';
 import type { EntityKind } from '../types';
 import { filesystem } from '../core/filesystem';
 import { cacheRegistry } from '../core/cache';
+import { withFileLock } from '../core/file-lock';
 import type { Transaction } from '@/types/transaction';
 
 function log(action: string, idOrPath: string, detail?: unknown) {
@@ -359,26 +360,28 @@ export class TransactionRepository extends BaseRepository<Transaction> {
   }
 
   private async readModifyWrite(path: string, mutate: (current: unknown) => unknown): Promise<void> {
-    const dir = path.substring(0, path.lastIndexOf('/'));
-    try {
-      await filesystem.ensureDir(dir);
-    } catch {
-      // directory may already exist
-    }
-
-    let currentData: unknown = null;
-    try {
-      const exists = await filesystem.fileExists(path);
-      if (exists) {
-        const raw = await filesystem.readFile(path);
-        currentData = JSON.parse(raw);
+    return withFileLock(path, async () => {
+      const dir = path.substring(0, path.lastIndexOf('/'));
+      try {
+        await filesystem.ensureDir(dir);
+      } catch {
+        // directory may already exist
       }
-    } catch {
-      currentData = null;
-    }
 
-    const newData = mutate(currentData);
-    await filesystem.writeFile(path, JSON.stringify(newData));
+      let currentData: unknown = null;
+      try {
+        const exists = await filesystem.fileExists(path);
+        if (exists) {
+          const raw = await filesystem.readFile(path);
+          currentData = JSON.parse(raw);
+        }
+      } catch {
+        currentData = null;
+      }
+
+      const newData = mutate(currentData);
+      await filesystem.writeFile(path, JSON.stringify(newData));
+    });
   }
 }
 
