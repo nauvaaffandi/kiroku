@@ -3,6 +3,7 @@ import type { EntityKind } from '../types';
 import { filesystem } from '../core/filesystem';
 import { cacheRegistry } from '../core/cache';
 import { withFileLock } from '../core/file-lock';
+import { RollupService } from '../core/rollup-service';
 import type { Transaction } from '@/types/transaction';
 
 function log(action: string, idOrPath: string, detail?: unknown) {
@@ -28,11 +29,36 @@ interface MonthlyRollup {
   totalNet: number
 }
 
+function aggregateMonthly(entities: Transaction[], key: string): MonthlyRollup {
+  const [y, m] = key.split('-').map(Number)
+  const year = Number.isFinite(y ?? 0) ? (y as number) : 0
+  const month = Number.isFinite(m ?? 0) ? (m as number) : 0
+  let count = 0
+  let totalIncome = 0
+  let totalExpense = 0
+  let totalNet = 0
+  for (const t of entities) {
+    if ((t as unknown as { deleted?: boolean }).deleted) continue
+    count++
+    if (t.type === 'income') {
+      totalIncome += t.amount
+      totalNet += t.amount
+    } else if (t.type === 'expense') {
+      totalExpense += t.amount
+      totalNet -= t.amount
+    }
+  }
+  return { year, month, count, totalIncome, totalExpense, totalNet }
+}
+
 export class TransactionRepository extends BaseRepository<Transaction> {
   private readonly index = new Map<string, string>();
   private indexBuilt = false;
   private readonly findAllCacheKeys = new Set<string>();
-  private readonly monthlyRollupCache = new Map<string, MonthlyRollup>();
+  private readonly rollup = new RollupService<Transaction, MonthlyRollup, string>({
+    namespace: 'transaction-rollup',
+    aggregate: aggregateMonthly,
+  });
 
   constructor() {
     super('transaction' as EntityKind);
@@ -92,12 +118,24 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     this.findAllCacheKeys.clear();
   }
 
-  private invalidateMonthlyRollups() {
-    this.monthlyRollupCache.clear();
+  private monthOf(dateTime: string | undefined): { year: number; month: number } | null {
+    if (!dateTime) return null
+    const d = new Date(dateTime)
+    if (Number.isNaN(d.getTime())) return null
+    return { year: d.getFullYear(), month: d.getMonth() + 1 }
   }
 
-  private monthKey(year: number, month: number): string {
+  private rollupKey(year: number, month: number): string {
     return `${year}-${String(month).padStart(2, '0')}`
+  }
+
+  private async recomputeMonth(year: number, month: number): Promise<void> {
+    const lastDay = new Date(year, month, 0).getDate()
+    const dateFrom = `${year}-${String(month).padStart(2, '0')}-01`
+    const dateTo = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`
+    const out: Transaction[] = []
+    await this.scanMatching({ dateFrom, dateTo }, (t) => out.push(t))
+    await this.rollup.recompute(this.rollupKey(year, month), out)
   }
 
   async findById(id: string): Promise<Transaction | null> {
@@ -238,38 +276,16 @@ export class TransactionRepository extends BaseRepository<Transaction> {
   }
 
   async getMonthlyRollup(year: number, month: number): Promise<MonthlyRollup> {
-    const key = this.monthKey(year, month)
-    const cached = this.monthlyRollupCache.get(key)
-    if (cached) {
-      log('getMonthlyRollup', key, { source: 'cache' })
-      return cached
-    }
-
+    const key = this.rollupKey(year, month)
     const lastDay = new Date(year, month, 0).getDate()
     const dateFrom = `${year}-${String(month).padStart(2, '0')}-01`
     const dateTo = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`
 
-    let count = 0
-    let totalIncome = 0
-    let totalExpense = 0
-    let totalNet = 0
-
-    await this.scanMatching({ dateFrom, dateTo }, (t) => {
-      count++
-      if (t.type === 'income') {
-        totalIncome += t.amount
-        totalNet += t.amount
-      } else if (t.type === 'expense') {
-        totalExpense += t.amount
-        totalNet -= t.amount
-      }
-      // transfer tidak menghitung ke income/expense total
+    return this.rollup.get(key, async () => {
+      const out: Transaction[] = []
+      await this.scanMatching({ dateFrom, dateTo }, (t) => out.push(t))
+      return out
     })
-
-    const rollup: MonthlyRollup = { year, month, count, totalIncome, totalExpense, totalNet }
-    this.monthlyRollupCache.set(key, rollup)
-    log('getMonthlyRollup', key, { source: 'compute', count })
-    return rollup
   }
 
   override async create(data: Omit<Transaction, 'id'> & { id?: string }): Promise<string> {
@@ -288,7 +304,12 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     this.index.set(id, path);
     this.invalidateIndex();
     this.invalidateFindAllCache();
-    this.invalidateMonthlyRollups();
+
+    const m = this.monthOf(entity.date_time)
+    if (m) {
+      await this.recomputeMonth(m.year, m.month)
+    }
+
     log('create', id, { path, status: 'committed' });
     return id;
   }
@@ -300,6 +321,13 @@ export class TransactionRepository extends BaseRepository<Transaction> {
       throw new Error(`Transaction not found: ${id}`);
     }
 
+    const oldTxn = await this.findById(id)
+    if (!oldTxn) {
+      throw new Error(`Transaction not found: ${id}`);
+    }
+
+    const oldMonth = this.monthOf(oldTxn.date_time)
+
     log('update', id, { path: filePath });
 
     await this.readModifyWrite(filePath, (current: unknown) => {
@@ -310,8 +338,11 @@ export class TransactionRepository extends BaseRepository<Transaction> {
       return arr;
     });
 
+    const merged = { ...oldTxn, ...data, id } as Transaction
+    const newMonth = this.monthOf(merged.date_time)
+
     if (data.date_time) {
-      const newPath = this.pathResolver(id, { ...data, id, date_time: data.date_time } as Transaction);
+      const newPath = this.pathResolver(id, merged);
       if (newPath !== filePath) {
         await this.readModifyWrite(filePath, (current: unknown) => {
           const arr = Array.isArray(current) ? current : [current];
@@ -319,8 +350,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
         });
         await this.readModifyWrite(newPath, (current: unknown) => {
           const arr = Array.isArray(current) ? current : [current];
-          const updated = { ...data, id, date_time: data.date_time } as Transaction;
-          arr.push(updated);
+          arr.push(merged);
           return arr;
         });
         this.index.set(id, newPath);
@@ -329,7 +359,15 @@ export class TransactionRepository extends BaseRepository<Transaction> {
 
     this.invalidateIndex();
     this.invalidateFindAllCache();
-    this.invalidateMonthlyRollups();
+
+    const months = new Set<string>()
+    if (oldMonth) months.add(`${oldMonth.year}-${String(oldMonth.month).padStart(2, '0')}`)
+    if (newMonth) months.add(`${newMonth.year}-${String(newMonth.month).padStart(2, '0')}`)
+    for (const mkey of months) {
+      const [y, mo] = mkey.split('-').map(Number)
+      await this.recomputeMonth(y, mo)
+    }
+
     log('update', id, { path: filePath, status: 'committed' });
   }
 
@@ -341,6 +379,8 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     }
 
     log('delete', id, { path: filePath });
+
+    const oldTxn = await this.findById(id)
 
     await this.readModifyWrite(filePath, (current: unknown) => {
       const arr = Array.isArray(current) ? current : [current];
@@ -355,7 +395,14 @@ export class TransactionRepository extends BaseRepository<Transaction> {
 
     this.index.delete(id);
     this.invalidateFindAllCache();
-    this.invalidateMonthlyRollups();
+
+    if (oldTxn) {
+      const oldMonth = this.monthOf(oldTxn.date_time)
+      if (oldMonth) {
+        await this.recomputeMonth(oldMonth.year, oldMonth.month)
+      }
+    }
+
     log('delete', id, { path: filePath, status: 'committed' });
   }
 
