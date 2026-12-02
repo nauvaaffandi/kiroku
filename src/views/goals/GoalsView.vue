@@ -34,7 +34,7 @@
       <div class="skeleton skeleton-card" v-for="i in 4" :key="i"></div>
     </div>
 
-    <GoalDetailModalWidget
+    <GoalDetailModal
       :goal="selectedGoal"
       @close="closeDetail"
     />
@@ -53,7 +53,7 @@ import { goalRepository } from '@/repository'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
 import GoalCardWidget from '@/views/goals/components/GoalCardWidget.vue'
-import GoalDetailModalWidget from '@/views/goals/components/GoalDetailModalWidget.vue'
+import GoalDetailModal from '@/views/goals/components/GoalDetailModal.vue'
 import GoalCreateModal from '@/views/goals/components/GoalCreateModal.vue'
 import { EmptyState } from '@/components/ui'
 import { Plus } from '@lucide/vue'
