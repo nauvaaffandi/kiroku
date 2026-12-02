@@ -18,10 +18,20 @@ function parseArgs(argv) {
   return args;
 }
 
-function buildMessage({ status, repo, branch, runId, runUrl }) {
-  const emoji = status === 'success' ? '✅' : '❌';
+function statusEmoji(status) {
+  return status === 'success' ? '✅' : '❌';
+}
+
+function statusText(status) {
+  return status === 'success' ? 'berhasil' : 'gagal';
+}
+
+function buildMessage({ workflow, job, status, repo, branch, runId, runUrl }) {
+  const emoji = statusEmoji(status);
   const lines = [
-    `${emoji} Build APK Android ${status === 'success' ? 'berhasil' : 'gagal'}`,
+    `🔔 Kiroku CI — ${workflow}`,
+    `Status: ${emoji} ${statusText(status)}`,
+    `Job: ${job}`,
     `Repo: ${repo}`,
     `Branch: ${branch}`,
     `Run ID: ${runId}`,
@@ -30,20 +40,50 @@ function buildMessage({ status, repo, branch, runId, runUrl }) {
   return lines.join('\n');
 }
 
+async function sendTelegram(token, chatId, text, runUrl) {
+  const body = { chat_id: chatId, text };
+
+  if (runUrl && runUrl !== '-') {
+    body.reply_markup = {
+      inline_keyboard: [
+        [
+          {
+            text: 'Lihat Run',
+            url: runUrl,
+          },
+        ],
+      ],
+    };
+  }
+
+  const res = await fetch(TELEGRAM_API(token), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok && data.ok, status: res.status, data };
+}
+
 async function main() {
   const args = parseArgs(process.argv);
 
   const token = args.token || process.env.TELEGRAM_BOT_TOKEN || '';
   const chatId = args.chatId || args['chat-id'] || process.env.TELEGRAM_CHAT_ID || '';
-  const status = args.status || process.env.BUILD_STATUS || 'success';
+  const workflow = args.workflow || process.env.WORKFLOW || 'CI';
+  const job = args.job || process.env.JOB || 'ci';
+  const status = args.status || process.env.JOB_STATUS || 'success';
   const runId = args.runId || process.env.GITHUB_RUN_ID || '-';
   const runUrl = args['run-url'] || process.env.GITHUB_RUN_URL || '-';
   const branch = args.branch || process.env.GITHUB_REF_NAME || '-';
   const repo = args.repo || process.env.GITHUB_REPOSITORY || '-';
 
-  console.log('[build-success-notify] input:', {
+  console.log('[ci-notify] input:', {
     token: maskToken(token),
-    chatId: chatId ? `<set>` : '<empty>',
+    chatId: chatId ? '<set>' : '<empty>',
+    workflow,
+    job,
     status,
     runId,
     runUrl,
@@ -52,59 +92,39 @@ async function main() {
   });
 
   if (!token) {
-    console.log('[build-success-notify] error: TELEGRAM_BOT_TOKEN kosong');
+    console.log('[ci-notify] error: TELEGRAM_BOT_TOKEN kosong');
     process.exit(1);
   }
 
   if (!chatId) {
-    console.log('[build-success-notify] error: TELEGRAM_CHAT_ID kosong');
+    console.log('[ci-notify] error: TELEGRAM_CHAT_ID kosong');
     process.exit(1);
   }
 
-  const text = buildMessage({ status, repo, branch, runId, runUrl });
-  const body = { chat_id: chatId, text };
-
-  if (runUrl && runUrl !== '-') {
-    body.reply_markup = {
-      inline_keyboard: [
-        [
-          {
-            text: 'Lihat Build',
-            url: runUrl,
-          },
-        ],
-      ],
-    };
-  }
+  const text = buildMessage({ workflow, job, status, repo, branch, runId, runUrl });
 
   try {
-    const res = await fetch(TELEGRAM_API(token), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+    const result = await sendTelegram(token, chatId, text, runUrl);
+
+    console.log('[ci-notify] response:', {
+      status: result.status,
+      ok: result.ok,
+      data: result.data,
     });
 
-    const data = await res.json().catch(() => ({}));
-
-    console.log('[build-success-notify] response:', {
-      status: res.status,
-      ok: res.ok,
-      data,
-    });
-
-    if (!res.ok || !data.ok) {
-      console.log('[build-success-notify] error: gagal kirim notifikasi ke Telegram');
+    if (!result.ok) {
+      console.log('[ci-notify] error: gagal kirim notifikasi ke Telegram');
       process.exit(1);
     }
 
-    console.log('[build-success-notify] notifikasi terkirim ke Telegram');
+    console.log('[ci-notify] notifikasi terkirim ke Telegram');
   } catch (err) {
-    console.log('[build-success-notify] error:', err.message);
+    console.log('[ci-notify] error:', err.message);
     process.exit(1);
   }
 }
 
 main().catch((err) => {
-  console.log('[build-success-notify] fatal:', err.message);
+  console.log('[ci-notify] fatal:', err.message);
   process.exit(1);
 });
