@@ -8,7 +8,7 @@
 import { VueLenis } from 'lenis/vue'
 
 import AppShell from '@/components/layout/AppShell.vue'
-import ErudaWidget from '@/widgets/devtools'
+import { ErudaWidget } from '@/widgets/devtools'
 
 const lenisOptions = {
   autoRaf: true,
