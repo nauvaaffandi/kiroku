@@ -58,6 +58,9 @@ import GoalCreateModal from '@/views/goals/components/GoalCreateModal.vue'
 import { EmptyState } from '@/components/ui'
 import { Plus } from '@lucide/vue'
 import type { Goal } from '@/types/goal'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 interface GoalItem extends Goal {
   status: 'on_track' | 'behind' | 'achieved'
@@ -75,7 +78,7 @@ const goals = ref<GoalItem[]>([])
 
 async function fetchData() {
   loading.value = true
-  console.log('[GoalsView] fetching goals')
+  logger.info('[GoalsView] fetching goals')
   try {
     const rows = await goalRepository.findAll()
     goals.value = rows.map((g: any) => {

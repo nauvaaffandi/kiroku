@@ -57,6 +57,9 @@ import { getAccountIcon } from '@/definitions/map/account-icons'
 import type { Account, AccountType } from '@/types'
 import { BaseButton, EmptyState } from '@/components/ui'
 import { Plus, ArrowRight } from '@lucide/vue'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const { t } = useI18n()
@@ -98,7 +101,7 @@ const goToDetail = (id: string) => {
 }
 
 const fetchAccounts = async () => {
-  console.log('[AccountsView] fetching accounts')
+  logger.info('[AccountsView] fetching accounts')
   const rows = await acctRepo.findAll()
   accounts.value = rows.filter((a) => !a.archived)
 }

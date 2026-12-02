@@ -48,6 +48,9 @@ import { useI18n } from '@/locales'
 import type { Label, CreateLabelRequest } from '@/types'
 import { LabelCard, LabelFormModal } from '@/views/labels/components'
 import { BaseButton } from '@/components/ui'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const lblRepo = useRepositoryProxy(labelRepository, 'label')
 const { t } = useI18n()
@@ -58,7 +61,7 @@ const showFormModal = ref(false)
 const editingLabel = ref<Label | null>(null)
 
 const fetchLabels = async () => {
-  console.log('[LabelsView] fetching labels')
+  logger.info('[LabelsView] fetching labels')
   loading.value = true
   try {
     labels.value = await lblRepo.findAll()
@@ -84,14 +87,14 @@ const handleEdit = (label: Label) => {
 const handleDelete = async (id: string) => {
   const label = labels.value.find(l => l.id === id)
   if (confirm(t('labels.deleteConfirm', { name: label?.name ?? '' }))) {
-    if (import.meta.env.DEV) console.log('[LabelsView] deleting label', { id })
+    if (import.meta.env.DEV) logger.warn('[LabelsView] deleting label', { id })
     await lblRepo.delete(id)
     labels.value = labels.value.filter((l) => l.id !== id)
   }
 }
 
 const handleFormSubmit = async (data: CreateLabelRequest) => {
-  console.log('[LabelsView] saving label', { id: editingLabel.value?.id, data })
+  logger.info('[LabelsView] saving label', { id: editingLabel.value?.id, data })
   if (editingLabel.value) {
     const current = await lblRepo.findById(editingLabel.value.id)
     if (current) {

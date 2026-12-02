@@ -1,3 +1,7 @@
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
+
 let cachedPreferences:
   | typeof import('@capacitor/preferences')
   | null = null
@@ -17,11 +21,11 @@ export function usePreferences() {
   const configure = async (
     options: import('@capacitor/preferences').ConfigureOptions
   ) => {
-    console.log('[Preferences] configure', { options })
+    logger.info('[Preferences] configure', { options })
     try {
       const { Preferences } = await getPreferences()
       await Preferences.configure(options)
-      console.log('[Preferences] configure success')
+      logger.info('[Preferences] configure success')
     } catch (err) {
       console.error('[Preferences] configure failed', err)
       throw err
@@ -31,11 +35,11 @@ export function usePreferences() {
   const get = async (
     options: import('@capacitor/preferences').GetOptions
   ) => {
-    console.log('[Preferences] get', { key: options.key })
+    logger.info('[Preferences] get', { key: options.key })
     try {
       const { Preferences } = await getPreferences()
       const result = await Preferences.get(options)
-      console.log('[Preferences] get success', { key: options.key, hasValue: result.value !== null })
+      logger.info('[Preferences] get success', { key: options.key, hasValue: result.value !== null })
       return result
     } catch (err) {
       console.error('[Preferences] get failed', err)
@@ -46,11 +50,11 @@ export function usePreferences() {
   const set = async (
     options: import('@capacitor/preferences').SetOptions
   ) => {
-    console.log('[Preferences] set', { key: options.key })
+    logger.info('[Preferences] set', { key: options.key })
     try {
       const { Preferences } = await getPreferences()
       await Preferences.set(options)
-      console.log('[Preferences] set success', { key: options.key })
+      logger.info('[Preferences] set success', { key: options.key })
     } catch (err) {
       console.error('[Preferences] set failed', err)
       throw err
@@ -60,11 +64,11 @@ export function usePreferences() {
   const remove = async (
     options: import('@capacitor/preferences').RemoveOptions
   ) => {
-    console.log('[Preferences] remove', { key: options.key })
+    logger.info('[Preferences] remove', { key: options.key })
     try {
       const { Preferences } = await getPreferences()
       await Preferences.remove(options)
-      console.log('[Preferences] remove success', { key: options.key })
+      logger.info('[Preferences] remove success', { key: options.key })
     } catch (err) {
       console.error('[Preferences] remove failed', err)
       throw err
@@ -72,11 +76,11 @@ export function usePreferences() {
   }
 
   const clear = async () => {
-    console.log('[Preferences] clear')
+    logger.info('[Preferences] clear')
     try {
       const { Preferences } = await getPreferences()
       await Preferences.clear()
-      console.log('[Preferences] clear success')
+      logger.info('[Preferences] clear success')
     } catch (err) {
       console.error('[Preferences] clear failed', err)
       throw err
@@ -84,11 +88,11 @@ export function usePreferences() {
   }
 
   const keys = async () => {
-    console.log('[Preferences] keys')
+    logger.info('[Preferences] keys')
     try {
       const { Preferences } = await getPreferences()
       const result = await Preferences.keys()
-      console.log('[Preferences] keys success', { count: result.keys.length })
+      logger.info('[Preferences] keys success', { count: result.keys.length })
       return result
     } catch (err) {
       console.error('[Preferences] keys failed', err)
@@ -97,11 +101,11 @@ export function usePreferences() {
   }
 
   const migrate = async () => {
-    console.log('[Preferences] migrate')
+    logger.info('[Preferences] migrate')
     try {
       const { Preferences } = await getPreferences()
       const result = await Preferences.migrate()
-      console.log('[Preferences] migrate success', result)
+      logger.info('[Preferences] migrate success', result)
       return result
     } catch (err) {
       console.error('[Preferences] migrate failed', err)
@@ -110,11 +114,11 @@ export function usePreferences() {
   }
 
   const removeOld = async () => {
-    console.log('[Preferences] removeOld')
+    logger.info('[Preferences] removeOld')
     try {
       const { Preferences } = await getPreferences()
       await Preferences.removeOld()
-      console.log('[Preferences] removeOld success')
+      logger.info('[Preferences] removeOld success')
     } catch (err) {
       console.error('[Preferences] removeOld failed', err)
       throw err

@@ -33,6 +33,9 @@
 import { withDefaults } from 'vue'
 import { X } from '@lucide/vue'
 import { useI18n } from '@/locales'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 interface Props {
   modelValue: boolean
@@ -51,16 +54,16 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-console.log('[BottomSheet] initialized', { title: props.title, dirty: props.dirty })
+logger.info('[BottomSheet] initialized', { title: props.title, dirty: props.dirty })
 
 const close = () => {
-  console.log('[BottomSheet] closing')
+  logger.info('[BottomSheet] closing')
   emit('update:modelValue', false)
 }
 
 const handleScrimClick = () => {
   if (props.dirty) {
-    console.log('[BottomSheet] scrim tap ignored (dirty)')
+    logger.debug('[BottomSheet] scrim tap ignored (dirty)')
     return
   }
   close()

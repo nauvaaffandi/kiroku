@@ -1,7 +1,10 @@
 import type { CacheEntry } from '../types';
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 function log(action: string, kind: string, key: string, detail?: unknown) {
-  console.log(`[MemoryCache] ${action} kind=${kind} key=${key}`, detail ?? '');
+  logger.debug(`[MemoryCache] ${action} kind=${kind} key=${key}`, detail ?? '');
 }
 
 export class MemoryCache<T> {

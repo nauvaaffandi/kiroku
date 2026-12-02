@@ -83,6 +83,9 @@ import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import { BaseInput } from '@/components/ui'
 import { SettingItem, SettingSection } from '@/views/settings/components'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const store = useSettingsStore()
 const { t } = useI18n()
@@ -90,7 +93,7 @@ const { t } = useI18n()
 const ocrEnabled = computed({
   get: () => store.isOcrEnabled,
   set: (value: boolean) => {
-    console.log('[OCR] toggle changed')
+    logger.info('[OCR] toggle changed')
     store.setSetting('ocr_enabled', value)
   }
 })
@@ -98,7 +101,7 @@ const ocrEnabled = computed({
 const aiProviderEnabled = computed({
   get: () => store.isAiProviderEnabled,
   set: (value: boolean) => {
-    console.log('[AI] toggle changed')
+    logger.info('[AI] toggle changed')
     store.setSetting('ai_provider_enabled', value)
   }
 })
@@ -106,7 +109,7 @@ const aiProviderEnabled = computed({
 const ocrApiKey = computed({
   get: () => store.settings.ocr_api_key ?? '',
   set: (value: string) => {
-    console.log('[OCR] api key updated')
+    logger.info('[OCR] api key updated')
     store.setSetting('ocr_api_key', value)
   }
 })
@@ -114,7 +117,7 @@ const ocrApiKey = computed({
 const ocrProviderUrl = computed({
   get: () => store.settings.ocr_provider_url ?? 'https://api.ocr.space',
   set: (value: string) => {
-    console.log('[OCR] provider url updated')
+    logger.info('[OCR] provider url updated')
     store.setSetting('ocr_provider_url', value)
   }
 })
@@ -122,7 +125,7 @@ const ocrProviderUrl = computed({
 const aiProviderUrl = computed({
   get: () => store.settings.ai_provider_url ?? '',
   set: (value: string) => {
-    console.log('[AI] provider url updated')
+    logger.info('[AI] provider url updated')
     store.setSetting('ai_provider_url', value)
   }
 })
@@ -130,7 +133,7 @@ const aiProviderUrl = computed({
 const aiModel = computed({
   get: () => store.settings.ai_model ?? '',
   set: (value: string) => {
-    console.log('[AI] model updated')
+    logger.info('[AI] model updated')
     store.setSetting('ai_model', value)
   }
 })
@@ -138,7 +141,7 @@ const aiModel = computed({
 const aiApiKey = computed({
   get: () => store.settings.ai_api_key ?? '',
   set: (value: string) => {
-    console.log('[AI] api key updated')
+    logger.info('[AI] api key updated')
     store.setSetting('ai_api_key', value)
   }
 })

@@ -1,4 +1,7 @@
 import type { Settings } from '@/types'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 export const SECURE_KEYS: readonly (keyof Settings)[] = ['ocr_api_key', 'ai_api_key']
 
@@ -19,19 +22,19 @@ async function getSecureStorage() {
 
 export function useSecureStorage() {
   const setSecure = async (key: string, value: string): Promise<boolean> => {
-    console.log('[SecureStorage] set')
+    logger.info('[SecureStorage] set')
     try {
       const { SecureStoragePlugin } = await getSecureStorage()
       await SecureStoragePlugin.set({ key, value })
       return true
     } catch {
-      console.log('[SecureStorage] set failed')
+      logger.error('[SecureStorage] set failed')
       return false
     }
   }
 
   const getSecure = async (key: string): Promise<string | null> => {
-    console.log('[SecureStorage] get')
+    logger.info('[SecureStorage] get')
     try {
       const { SecureStoragePlugin } = await getSecureStorage()
       const result = await SecureStoragePlugin.get({ key })
@@ -42,19 +45,19 @@ export function useSecureStorage() {
   }
 
   const removeSecure = async (key: string): Promise<boolean> => {
-    console.log('[SecureStorage] remove')
+    logger.info('[SecureStorage] remove')
     try {
       const { SecureStoragePlugin } = await getSecureStorage()
       await SecureStoragePlugin.remove({ key })
       return true
     } catch {
-      console.log('[SecureStorage] remove failed')
+      logger.error('[SecureStorage] remove failed')
       return false
     }
   }
 
   const hasSecure = async (key: string): Promise<boolean> => {
-    console.log('[SecureStorage] hasSecure')
+    logger.info('[SecureStorage] hasSecure')
     try {
       const { SecureStoragePlugin } = await getSecureStorage()
       const { value: keys } = await SecureStoragePlugin.keys()

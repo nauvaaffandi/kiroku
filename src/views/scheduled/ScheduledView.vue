@@ -45,6 +45,9 @@ import type { ScheduledTransaction, ScheduledFilters as ScheduledFiltersType } f
 import { ScheduledList, ScheduledFormModal, ScheduledFilters } from '@/views/scheduled/components'
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const schedRepo = useRepositoryProxy(scheduledRepository, 'scheduled')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
@@ -76,7 +79,7 @@ const localFilters = ref<ScheduledFiltersType>({
 const searchQuery = ref('')
 
 const fetchScheduled = async (page = 1) => {
-  console.log('[ScheduledView] fetching scheduled', { page })
+  logger.info('[ScheduledView] fetching scheduled', { page })
   loading.value = true
   try {
     const rows = await schedRepo.findAll()
@@ -165,7 +168,7 @@ const handleToggle = (s: ScheduledTransaction) => {
 
 const handleDelete = (id: string) => {
   if (confirm(t('scheduled.deleteConfirm'))) {
-    if (import.meta.env.DEV) console.log('[ScheduledView] deleting scheduled', { id })
+    if (import.meta.env.DEV) logger.warn('[ScheduledView] deleting scheduled', { id })
     deleteScheduled(id)
   }
 }
@@ -176,7 +179,7 @@ const openCreateModal = () => {
 }
 
 const handleFormSubmit = async (data: Partial<ScheduledTransaction>) => {
-  if (import.meta.env.DEV) console.log('[ScheduledView] saving scheduled', { id: editingScheduled.value?.id, data })
+  if (import.meta.env.DEV) logger.info('[ScheduledView] saving scheduled', { id: editingScheduled.value?.id, data })
   if (editingScheduled.value) {
     await updateScheduled(editingScheduled.value.id, data)
   } else {

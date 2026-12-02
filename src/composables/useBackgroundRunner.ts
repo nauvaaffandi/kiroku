@@ -1,4 +1,7 @@
 import { BackgroundRunner } from '@capacitor/background-runner'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const RUNNER_LABEL = 'kiroku.balance-alert'
 const RUNNER_EVENT = 'balance-alert'
@@ -12,7 +15,7 @@ export function useBackgroundRunner() {
       // Background task is auto-registered via capacitor.config.ts (autoStart: true).
       // Here we just verify the plugin is available and request permissions.
       const status = await BackgroundRunner.checkPermissions()
-      console.log('[BackgroundRunner] permissions', status)
+      logger.debug('[BackgroundRunner] permissions', status)
       started = true
     } catch (err) {
       console.warn('[BackgroundRunner] not available on this platform', err)
@@ -26,7 +29,7 @@ export function useBackgroundRunner() {
         event: RUNNER_EVENT,
         details: details ?? {}
       })
-      console.log('[BackgroundRunner] event dispatched', { label: RUNNER_LABEL, event: RUNNER_EVENT })
+      logger.info('[BackgroundRunner] event dispatched', { label: RUNNER_LABEL, event: RUNNER_EVENT })
     } catch (err) {
       console.error('[BackgroundRunner] dispatch failed', err)
     }
@@ -45,7 +48,7 @@ export function useBackgroundRunner() {
   const requestPermissions = async (): Promise<void> => {
     try {
       await BackgroundRunner.requestPermissions({ apis: ['notifications'] })
-      console.log('[BackgroundRunner] permissions granted')
+      logger.info('[BackgroundRunner] permissions granted')
     } catch (err) {
       console.error('[BackgroundRunner] requestPermissions failed', err)
     }

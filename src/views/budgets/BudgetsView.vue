@@ -49,6 +49,9 @@ import BudgetFormModal from '@/views/budgets/components/BudgetFormModal.vue'
 import BottomSheet from '@/components/layout/BottomSheet.vue'
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 interface BudgetRowLocal {
   id: string
@@ -90,7 +93,7 @@ const deletingName = ref('')
 
 async function fetchData() {
   loading.value = true
-  console.log('[BudgetsView] fetching budgets and transactions')
+  logger.info('[BudgetsView] fetching budgets and transactions')
   try {
     const budgets = await budgetRepository.findAll()
     const transactions = await transactionRepository.findAll()
@@ -132,7 +135,7 @@ function cancelDelete() { deleteConfirm.value = false; deletingId.value = null; 
 async function doDelete() {
   if (!deletingId.value) return
   try {
-    console.log('[BudgetsView] deleting budget', { id: deletingId.value })
+    logger.warn('[BudgetsView] deleting budget', { id: deletingId.value })
     await budgetRepository.delete(deletingId.value)
     cancelDelete()
     await fetchData()
@@ -143,7 +146,7 @@ async function doDelete() {
 }
 
 function exportCSV() {
-  console.log('[BudgetsView] exporting CSV')
+  logger.info('[BudgetsView] exporting CSV')
   const headers = [t('budgets.table.name'), t('budgets.table.period'), t('budgets.table.budget'), t('budgets.table.spent'), t('budgets.table.remaining'), t('budgets.table.usage'), t('budgets.table.status')]
   const body = rows.value.map(b => [b.name, BUDGET_PERIOD_LABELS[b.period] ?? b.period, b.amount + '', b.spent + '', b.remaining + '', b.percentageUsed + '%', BUDGET_STATUS_LABELS[b.status] ?? b.status])
   const csv = [headers, ...body].map(r => r.map(v => `"${v}"`).join(',')).join('\n')

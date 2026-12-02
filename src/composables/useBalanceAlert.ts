@@ -4,6 +4,9 @@ import { useLocalNotification } from '@/composables/useLocalNotification'
 import { useI18n } from '@/locales'
 import { useAmount } from '@/composables'
 import { Preferences } from '@capacitor/preferences'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const QUEUE_KEY = 'balance-alert:queue'
 
@@ -31,7 +34,7 @@ export function useBalanceAlert() {
     for (const n of queue) {
       try {
         await schedule({ id: n.id, title: n.title, body: n.body })
-        console.log('[BalanceAlert] drained notification', { id: n.id, title: n.title })
+        logger.info('[BalanceAlert] drained notification', { id: n.id, title: n.title })
       } catch (err) {
         console.error('[BalanceAlert] drain failed', { id: n.id }, err)
       }
@@ -70,7 +73,7 @@ export function useBalanceAlert() {
               value: formatted
             })
           })
-          console.log('[BalanceAlert] min alert queued', { accountId: account.id, balance: account.balance })
+          logger.info('[BalanceAlert] min alert queued', { accountId: account.id, balance: account.balance })
         } catch (err) {
           console.error('[BalanceAlert] min queue failed', err)
         }
@@ -91,7 +94,7 @@ export function useBalanceAlert() {
               value: formatted
             })
           })
-          console.log('[BalanceAlert] max alert queued', { accountId: account.id, balance: account.balance })
+          logger.info('[BalanceAlert] max alert queued', { accountId: account.id, balance: account.balance })
         } catch (err) {
           console.error('[BalanceAlert] max queue failed', err)
         }

@@ -1,6 +1,9 @@
 import { ref, computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
 import type { AINormalizationResult } from '@/types'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 interface OcrScanResponse {
   ParsedResults?: Array<{
@@ -48,7 +51,7 @@ export function useOcr() {
     imageBase64: string,
     language?: string
   ): Promise<{ parsedText: string }> {
-    console.log('[OCR] scan input', {
+    logger.debug('[OCR] scan input', {
       imageBase64Length: imageBase64.length,
       language
     })
@@ -56,13 +59,13 @@ export function useOcr() {
     if (!isEnabled.value) {
       const err = 'OCR tidak diaktifkan. Aktifkan di pengaturan OCR.'
       state.value.error = err
-      console.log('[OCR] scan error', err)
+      logger.error('[OCR] scan error', err)
       throw new Error(err)
     }
     if (!apiKey.value) {
       const err = 'OCR API key belum diatur. Isi di pengaturan OCR.'
       state.value.error = err
-      console.log('[OCR] scan error', err)
+      logger.error('[OCR] scan error', err)
       throw new Error(err)
     }
 
@@ -84,23 +87,23 @@ export function useOcr() {
         },
         body: formData
       })
-      console.log('[OCR] scan response status', res.status)
+      logger.debug('[OCR] scan response status', res.status)
 
       if (!res.ok) {
         const errText = await res.text()
         const err = `OCR scan gagal (${res.status}): ${errText}`
         state.value.error = err
-        console.log('[OCR] scan error', err)
+        logger.error('[OCR] scan error', err)
         throw new Error(err)
       }
 
       const data: OcrScanResponse = await res.json()
-      console.log('[OCR] scan response data', data)
+      logger.debug('[OCR] scan response data', data)
 
       if (data.IsErroredOnProcessing || data.OCRExitCode !== 0) {
         const err = data.ErrorMessage ?? 'OCR space memproses dengan kesalahan'
         state.value.error = err
-        console.log('[OCR] scan error', err)
+        logger.error('[OCR] scan error', err)
         throw new Error(err)
       }
 
@@ -108,7 +111,7 @@ export function useOcr() {
       if (!parsedText) {
         const err = 'OCR tidak menemukan teks pada gambar'
         state.value.error = err
-        console.log('[OCR] scan error', err)
+        logger.error('[OCR] scan error', err)
         throw new Error(err)
       }
 
@@ -117,19 +120,19 @@ export function useOcr() {
       state.value.lastDraft = draft as AINormalizationResult
       state.value.loading = false
 
-      console.log('[OCR] scan success', { parsedTextLength: parsedText.length, draft })
+      logger.info('[OCR] scan success', { parsedTextLength: parsedText.length, draft })
       return { parsedText }
     } catch (e: any) {
       const msg = e instanceof Error ? e.message : 'Unknown error'
       state.value.error = msg
       state.value.loading = false
-      console.log('[OCR] scan exception', msg)
+      logger.error('[OCR] scan exception', msg)
       throw e
     }
   }
 
   function parseOcrText(ocrText: string): Partial<AINormalizationResult> {
-    console.log('[OCR] parseOcrText input', { ocrTextLength: ocrText.length })
+    logger.debug('[OCR] parseOcrText input', { ocrTextLength: ocrText.length })
 
     const draft: Partial<AINormalizationResult> = {}
 
@@ -149,13 +152,13 @@ export function useOcr() {
     const lines = ocrText.split('\n').map(l => l.trim()).filter(l => l.length > 0)
     if (lines.length > 0) draft.payee_payer = lines[0]
 
-    console.log('[OCR] parseOcrText result', draft)
+    logger.debug('[OCR] parseOcrText result', draft)
     return draft
   }
 
   function setDraft(draft: Partial<AINormalizationResult>): void {
     state.value.lastDraft = draft as AINormalizationResult
-    console.log('[OCR] setDraft', draft)
+    logger.debug('[OCR] setDraft', draft)
   }
 
   function reset(): void {
@@ -163,7 +166,7 @@ export function useOcr() {
     state.value.error = null
     state.value.lastJob = null
     state.value.lastDraft = null
-    console.log('[OCR] reset')
+    logger.debug('[OCR] reset')
   }
 
   return {

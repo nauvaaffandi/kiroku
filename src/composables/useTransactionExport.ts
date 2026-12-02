@@ -4,6 +4,9 @@ import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { transactionRepository } from '@/repository'
 import { buildCsvContent, buildExcelRows, makeExportFilename, downloadBlob } from '@/utils/export'
 import { exportToExcel } from '@/utils/exportExcel'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 export function useTransactionExport() {
   const { t } = useI18n()
@@ -11,20 +14,20 @@ export function useTransactionExport() {
   const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 
   const exportCsv = async () => {
-    console.log('[TransactionExport] exportCsv')
+    logger.info('[TransactionExport] exportCsv')
     try {
       const transactions = await txRepo.findAll()
       const csv = buildCsvContent(transactions)
       downloadBlob(csv, `${makeExportFilename('transactions')}.csv`, 'text/csv')
       uiStore.success(t('transactions.csvExported'))
     } catch (e) {
-      console.log('[TransactionExport] exportCsv failed', e)
+      logger.error('[TransactionExport] exportCsv failed', e)
       uiStore.error(t('transactions.csvExportFailed'))
     }
   }
 
   const exportExcel = async () => {
-    console.log('[TransactionExport] exportExcel')
+    logger.info('[TransactionExport] exportExcel')
     try {
       const transactions = await txRepo.findAll()
       const headers = ['Date', 'Type', 'Amount', 'Category', 'Account', 'Note', 'Status']
@@ -32,7 +35,7 @@ export function useTransactionExport() {
       exportToExcel(headers, rows, makeExportFilename('transactions'))
       uiStore.success(t('transactions.excelExported'))
     } catch (e) {
-      console.log('[TransactionExport] exportExcel failed', e)
+      logger.error('[TransactionExport] exportExcel failed', e)
       uiStore.error(t('transactions.excelExportFailed'))
     }
   }

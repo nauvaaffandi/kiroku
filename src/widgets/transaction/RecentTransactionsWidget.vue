@@ -50,6 +50,9 @@ import { useDateFormat } from '@/composables'
 import { transactionRepository, categoryRepository, accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import type { Transaction, Category, Account } from '@/types'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const { t } = useI18n()
 const { translate, translateName } = useCategoryName()
@@ -71,7 +74,7 @@ onMounted(async () => {
     catRepo.findAll(),
     acctRepo.findAll()
   ])
-  console.log('[RecentTransactionsWidget] reading data from repo', {
+  logger.info('[RecentTransactionsWidget] reading data from repo', {
     transactionCount: transactions.value.length,
     categoryCount: categories.value.length,
     accountCount: accounts.value.length

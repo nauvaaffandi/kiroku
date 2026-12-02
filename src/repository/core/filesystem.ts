@@ -1,10 +1,13 @@
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import type { FileEntry } from '../types';
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const DATA_DIR = Directory.Documents;
 
 function log(action: string, path: string, detail?: unknown) {
-  console.log(`[FilesystemAdapter] ${action} path=${path}`, detail ?? '');
+  logger.debug(`[FilesystemAdapter] ${action} path=${path}`, detail ?? '');
 }
 
 export class FilesystemAdapter {
@@ -56,7 +59,7 @@ export class FilesystemAdapter {
     } catch (err: any) {
       const msg = err?.message ?? '';
       if (/directory does not exist|not found|ENOENT/i.test(msg)) {
-        console.log(`[FilesystemAdapter] readDir: dir tidak ada, otomatis buat path=${path}`, { error: msg });
+        logger.debug(`[FilesystemAdapter] readDir: dir tidak ada, otomatis buat path=${path}`, { error: msg });
         await Filesystem.mkdir({ path, directory: this.directory, recursive: true });
         return [];
       }

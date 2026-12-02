@@ -1,3 +1,7 @@
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
+
 let cachedCamera:
   | typeof import('@capacitor/camera')
   | null = null
@@ -15,11 +19,11 @@ async function getCamera() {
 
 export function useCamera() {
   const checkPermissions = async () => {
-    console.log('[Camera] checkPermissions')
+    logger.info('[Camera] checkPermissions')
     try {
       const { Camera } = await getCamera()
       const result = await Camera.checkPermissions()
-      console.log('[Camera] checkPermissions success', result)
+      logger.info('[Camera] checkPermissions success', result)
       return result
     } catch (err) {
       console.error('[Camera] checkPermissions failed', err)
@@ -28,11 +32,11 @@ export function useCamera() {
   }
 
   const requestPermissions = async () => {
-    console.log('[Camera] requestPermissions')
+    logger.info('[Camera] requestPermissions')
     try {
       const { Camera } = await getCamera()
       const result = await Camera.requestPermissions()
-      console.log('[Camera] requestPermissions success', result)
+      logger.info('[Camera] requestPermissions success', result)
       return result
     } catch (err) {
       console.error('[Camera] requestPermissions failed', err)
@@ -41,14 +45,14 @@ export function useCamera() {
   }
 
   const getPhoto = async (options?: import('@capacitor/camera').ImageOptions) => {
-    console.log('[Camera] getPhoto', { options })
+    logger.info('[Camera] getPhoto', { options })
     try {
       const { Camera, CameraResultType } = await getCamera()
       const result = await Camera.getPhoto({
         resultType: CameraResultType.Uri,
         ...options
       })
-      console.log('[Camera] getPhoto success', { ...result, base64String: result.base64String ? '<redacted>' : undefined })
+      logger.info('[Camera] getPhoto success', { ...result, base64String: result.base64String ? '<redacted>' : undefined })
       return result
     } catch (err) {
       console.error('[Camera] getPhoto failed', err)
@@ -57,7 +61,7 @@ export function useCamera() {
   }
 
   const takePhoto = async (options?: import('@capacitor/camera').ImageOptions) => {
-    console.log('[Camera] takePhoto', { options })
+    logger.info('[Camera] takePhoto', { options })
     try {
       const { Camera, CameraResultType, CameraSource } = await getCamera()
       const result = await Camera.getPhoto({
@@ -65,7 +69,7 @@ export function useCamera() {
         source: CameraSource.Camera,
         ...options
       })
-      console.log('[Camera] takePhoto success', { ...result, base64String: result.base64String ? '<redacted>' : undefined })
+      logger.info('[Camera] takePhoto success', { ...result, base64String: result.base64String ? '<redacted>' : undefined })
       return result
     } catch (err) {
       console.error('[Camera] takePhoto failed', err)

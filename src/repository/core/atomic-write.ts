@@ -1,9 +1,12 @@
 import type { JournalEntry } from '../types';
 import { filesystem } from './filesystem';
 import { journal } from './journal';
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 function log(action: string, opId: string, detail?: unknown) {
-  console.log(`[AtomicWrite] ${action} opId=${opId}`, detail ?? '');
+  logger.debug(`[AtomicWrite] ${action} opId=${opId}`, detail ?? '');
 }
 
 export interface AtomicWriteResult {

@@ -56,6 +56,9 @@ import type { Category, CategoryFilters as CategoryFiltersType } from '@/types'
 import { CategoryParentRow, CategoryFormModal, CategoryFilters } from '@/views/categories/components'
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const { t } = useI18n()
@@ -88,7 +91,7 @@ watch(searchQuery, (value) => {
 })
 
 const fetchCategories = async (page = 1) => {
-  console.log('[CategoriesView] fetching categories', { page })
+  logger.info('[CategoriesView] fetching categories', { page })
   const rows = await catRepo.findAll()
   let list = rows.filter((c) => !c.archived)
   if (localFilters.value.q) {
@@ -125,7 +128,7 @@ const openCreateModal = () => {
 }
 
 const handleFormSubmit = async (data: Partial<Category>) => {
-  console.log('[CategoriesView] saving category', { data })
+  logger.debug('[CategoriesView] saving category', { data })
   const id = crypto.randomUUID()
   const node: Category = {
     id, parent_id: data.parent_id ?? null, parent_name: null, name: data.name ?? '',

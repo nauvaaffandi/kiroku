@@ -7,9 +7,12 @@ import type {
 import { filesystem } from '../core/filesystem';
 import { cacheRegistry } from '../core/cache';
 import { withFileLock } from '../core/file-lock';
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 function log(action: string, kind: string, idOrPath: string, detail?: unknown) {
-  console.log(`[BaseRepository] ${action} kind=${kind} target=${idOrPath}`, detail ?? '');
+  logger.debug(`[BaseRepository] ${action} kind=${kind} target=${idOrPath}`, detail ?? '');
 }
 
 const DEFAULT_CONFIG: RepositoryConfig = {

@@ -138,6 +138,9 @@ import type { Account, AccountType, BalanceDisplayOption } from '@/types'
 import { BaseButton, BaseInput, BaseSelect, FormField, PageHeader } from '@/components/ui'
 import ColorPicker from '@/components/shared/ColorPicker.vue'
 import { BalanceAlertSection } from '@/views/accounts/components'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const { t } = useI18n()
@@ -212,11 +215,11 @@ const goBack = () => {
 }
 
 const fetchExistingAccounts = async () => {
-  console.log('[AccountNewView] fetching existing accounts for name validation')
+  logger.info('[AccountNewView] fetching existing accounts for name validation')
   try {
     const accounts = await acctRepo.findAll()
     existingAccounts.value = accounts.filter((a) => !a.archived)
-    console.log('[AccountNewView] existing accounts fetched', { count: existingAccounts.value.length })
+    logger.info('[AccountNewView] existing accounts fetched', { count: existingAccounts.value.length })
   } catch (err) {
     console.error('[AccountNewView] fetch existing accounts failed', err)
   }
@@ -225,9 +228,9 @@ const fetchExistingAccounts = async () => {
 const checkNameExists = (name: string): boolean => {
   const trimmed = name.trim().toLowerCase()
   const existingNames = existingAccounts.value.map((a) => (a.name ?? '').trim().toLowerCase())
-  console.log('[AccountNewView] name check', { name: trimmed, existingNames })
+  logger.debug('[AccountNewView] name check', { name: trimmed, existingNames })
   const exists = existingAccounts.value.some((a) => (a.name ?? '').trim().toLowerCase() === trimmed)
-  console.log('[AccountNewView] name check result', { name: trimmed, exists })
+  logger.debug('[AccountNewView] name check result', { name: trimmed, exists })
   return exists
 }
 
@@ -256,14 +259,14 @@ const handleSubmit = async () => {
   // Validate duplicate name
   if (checkNameExists(formData.value.name)) {
     nameError.value = t('accounts.errorNameExists')
-    console.log('[AccountNewView] duplicate name blocked', { name: formData.value.name })
+    logger.warn('[AccountNewView] duplicate name blocked', { name: formData.value.name })
     return
   }
   nameError.value = ''
 
   isSubmitting.value = true
 
-  console.log('[AccountNewView] creating account', { data: formData.value })
+  logger.info('[AccountNewView] creating account', { data: formData.value })
 
   try {
     const id = crypto.randomUUID()
@@ -293,7 +296,7 @@ const handleSubmit = async () => {
       archived: formData.value.archived
     } as Account)
 
-    console.log('[AccountNewView] account created', { id })
+    logger.info('[AccountNewView] account created', { id })
 
     // Step 5: trigger local notification if balance touches min/max threshold
     const balanceNum = Number(formData.value.balance)
@@ -315,7 +318,7 @@ const handleSubmit = async () => {
       })
     }
 
-    console.log('[AccountNewView] navigating back')
+    logger.info('[AccountNewView] navigating back')
     router.back()
   } catch (err) {
     console.error('[AccountNewView] create failed', err)

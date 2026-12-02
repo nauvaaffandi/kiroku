@@ -2,6 +2,9 @@ import { ref, computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
 import { useUIStore } from '@/stores/ui'
 import BASE_PROMPT from '@/prompts/ai-base-prompt.txt?raw'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const MAX_ATTEMPTS = 3
 const BASE_DELAY_MS = 1000 // jeda awal 1 detik
@@ -101,7 +104,7 @@ export function useAi() {
     userPrompt: string,
     options?: CompleteOptions
   ): Promise<unknown> {
-    console.log('[AI] complete input', {
+    logger.debug('[AI] complete input', {
       promptLength: userPrompt.length,
       endpoint: options?.endpointPath ?? ENDPOINT_PATH,
       variables: options?.variables ? Object.keys(options.variables) : []
@@ -111,21 +114,21 @@ export function useAi() {
       const err = 'AI provider tidak diaktifkan. Aktifkan di pengaturan AI.'
       state.value.error = err
       state.value.lastAttempt = 0
-      console.log('[AI] complete error', err)
+      logger.error('[AI] complete error', err)
       throw new Error(err)
     }
     if (!apiKey.value) {
       const err = 'AI API key belum diatur. Isi di pengaturan AI Provider.'
       state.value.error = err
       state.value.lastAttempt = 0
-      console.log('[AI] complete error', err)
+      logger.error('[AI] complete error', err)
       throw new Error(err)
     }
     if (!baseUrl.value) {
       const err = 'AI provider URL belum diatur. Isi di pengaturan AI Provider.'
       state.value.error = err
       state.value.lastAttempt = 0
-      console.log('[AI] complete error', err)
+      logger.error('[AI] complete error', err)
       throw new Error(err)
     }
 
@@ -152,7 +155,7 @@ export function useAi() {
       state.value.lastAttempt = attempt
       options?.onAttempt?.(attempt)
 
-      console.log(`[AI] attempt ${attempt}/${MAX_ATTEMPTS}`)
+      logger.trace(`[AI] attempt ${attempt}/${MAX_ATTEMPTS}`)
 
       try {
         const res = await fetch(`${baseUrl.value}${endpointPath}`, {
@@ -160,14 +163,14 @@ export function useAi() {
           headers: buildHeaders(),
           body: JSON.stringify(body)
         })
-        console.log(`[AI] attempt ${attempt} response status`, res.status)
+        logger.debug(`[AI] attempt ${attempt} response status`, res.status)
 
         if (!res.ok) {
           const errText = await res.text()
           const err = `AI provider merespons ${res.status}: ${errText}`
           lastError = new Error(err)
           state.value.error = err
-          console.log(`[AI] attempt ${attempt} error`, err)
+          logger.error(`[AI] attempt ${attempt} error`, err)
           uiStore.error(`AI gagal (attempt ${attempt}/${MAX_ATTEMPTS}): ${err}`)
           if (attempt < MAX_ATTEMPTS) {
             await sleep(delayForAttempt(attempt))
@@ -177,7 +180,7 @@ export function useAi() {
         }
 
         const data = await res.json()
-        console.log(`[AI] attempt ${attempt} response data`, data)
+        logger.debug(`[AI] attempt ${attempt} response data`, data)
 
         // Ambil konten teks dari respons OpenAI-compatible
         let content = ''
@@ -196,13 +199,13 @@ export function useAi() {
         state.value.loading = false
         state.value.error = null
         state.value.lastAttempt = 0
-        console.log('[AI] complete success', parsed)
+        logger.info('[AI] complete success', parsed)
         return parsed
       } catch (e: any) {
         const msg = e instanceof Error ? e.message : 'Unknown error'
         lastError = e
         state.value.error = msg
-        console.log(`[AI] attempt ${attempt} exception`, msg)
+        logger.error(`[AI] attempt ${attempt} exception`, msg)
         uiStore.error(`AI gagal (attempt ${attempt}/${MAX_ATTEMPTS}): ${msg}`)
         if (attempt < MAX_ATTEMPTS) {
           await sleep(delayForAttempt(attempt))
@@ -219,7 +222,7 @@ export function useAi() {
     state.value.loading = false
     state.value.lastAttempt = 0
     const finalMsg = lastError instanceof Error ? lastError.message : 'AI gagal setelah semua percobaan'
-    console.log('[AI] complete failed all attempts', finalMsg)
+    logger.error('[AI] complete failed all attempts', finalMsg)
     throw new Error(finalMsg)
   }
 
@@ -239,7 +242,7 @@ export function useAi() {
     state.value.error = null
     state.value.lastAttempt = 0
     state.value.lastResponse = null
-    console.log('[AI] reset')
+    logger.info('[AI] reset')
   }
 
   return {

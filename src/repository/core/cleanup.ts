@@ -1,12 +1,15 @@
 import { filesystem } from './filesystem';
 import { journal } from './journal';
 import { atomicWrite } from './atomic-write';
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const RETENTION_MS_FAILED = 24 * 60 * 60 * 1000;
 const TMP_DIRS = ['tmp/writes', 'tmp/recovery', 'tmp/orphan'];
 
 function log(action: string, detail?: unknown) {
-  console.log(`[Cleanup] ${action}`, detail ?? '');
+  logger.debug(`[Cleanup] ${action}`, detail ?? '');
 }
 
 export class Cleanup {

@@ -15,6 +15,9 @@ import {
 } from '@/repository'
 import { useSecureStorage, SECURE_KEYS } from '@/composables/useSecureStorage'
 import type { Settings, Theme, Language, DateFormat, NumberFormat, WeekStart } from '@/types'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const BACKUP_REPOS: Record<string, { findAll: () => Promise<unknown[]> }> = {
   account: accountRepository,
@@ -69,11 +72,11 @@ export const useSettingsStore = defineStore('settings', () => {
   const isAiProviderEnabled = computed(() => settings.value.ai_provider_enabled === true)
 
   const fetchSettings = async () => {
-    console.log('[Settings] fetchSettings')
+    logger.info('[Settings] fetchSettings')
     loading.value = true
     try {
       const stored = await settingRepository.findById(SETTINGS_ID)
-      console.log('[Settings] settings loaded', stored ? 'found' : 'empty')
+      logger.info('[Settings] settings loaded', stored ? 'found' : 'empty')
       if (stored) {
         const { migrated, redactedKeys } = await secure.migratePlaintextKeys(stored as Settings)
         if (migrated) {
@@ -82,7 +85,7 @@ export const useSettingsStore = defineStore('settings', () => {
             payload[key as keyof Settings] = ''
           }
           await settingRepository.update(SETTINGS_ID, payload as Settings)
-          console.log('[Settings] redacted plaintext API keys from local JSON payload')
+          logger.info('[Settings] redacted plaintext API keys from local JSON payload')
         }
         settings.value = { ...defaultSettings, ...stored } as Settings
       } else {
@@ -101,7 +104,7 @@ export const useSettingsStore = defineStore('settings', () => {
   }
 
   const updateSettings = async (newSettings: Partial<Settings>) => {
-    console.log('[Settings] updateSettings')
+    logger.info('[Settings] updateSettings')
     try {
       const next = { ...settings.value, ...newSettings } as Settings
       const payload = { ...next }
@@ -113,14 +116,14 @@ export const useSettingsStore = defineStore('settings', () => {
           if (ok) {
             payload[key] = ''
           } else {
-            console.log('[Settings] setSecure failed')
+            logger.warn('[Settings] setSecure failed')
             payload[key] = value
           }
         }
       }
       settings.value = next
       await settingRepository.update(SETTINGS_ID, payload as Settings)
-      console.log('[Settings] settings updated')
+      logger.info('[Settings] settings updated')
       if (newSettings.theme) applyTheme(newSettings.theme)
       return true
     } catch (e) {
@@ -135,14 +138,14 @@ export const useSettingsStore = defineStore('settings', () => {
   }
 
   const createBackup = async (): Promise<Blob> => {
-    console.log('[Backup] Starting backup creation')
+    logger.info('[Backup] Starting backup creation')
     const zip = new JSZip()
     const payload: Record<string, unknown[]> = {}
 
     for (const [kind, repo] of Object.entries(BACKUP_REPOS)) {
-      console.log(`[Backup] Fetching data for kind: ${kind}`)
+      logger.debug(`[Backup] Fetching data for kind: ${kind}`)
       const items = await repo.findAll()
-      console.log(`[Backup] Retrieved ${items.length} records for kind: ${kind}`)
+      logger.debug(`[Backup] Retrieved ${items.length} records for kind: ${kind}`)
       payload[kind] = items
       zip.file(`${kind}.json`, JSON.stringify(items, null, 2))
     }
@@ -152,11 +155,11 @@ export const useSettingsStore = defineStore('settings', () => {
       exported_at: new Date().toISOString(),
       counts: Object.fromEntries(Object.entries(payload).map(([k, v]) => [k, v.length]))
     }
-    console.log('[Backup] Manifest generated:', manifest)
+    logger.debug('[Backup] Manifest generated:', manifest)
     zip.file('manifest.json', JSON.stringify(manifest, null, 2))
 
     const blob = await zip.generateAsync({ type: 'blob' })
-    console.log(`[Backup] ZIP created successfully, size: ${blob.size} bytes`)
+    logger.info(`[Backup] ZIP created successfully, size: ${blob.size} bytes`)
     return blob
   }
 

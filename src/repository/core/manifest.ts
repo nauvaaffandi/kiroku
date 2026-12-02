@@ -1,4 +1,7 @@
 import { filesystem } from './filesystem';
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const MANIFEST_PATH = 'manifest.json';
 
@@ -19,7 +22,7 @@ const DEFAULT_MANIFEST: Manifest = {
 };
 
 function log(action: string, detail?: unknown) {
-  console.log(`[Manifest] ${action}`, detail ?? '');
+  logger.debug(`[Manifest] ${action}`, detail ?? '');
 }
 
 export class ManifestManager {

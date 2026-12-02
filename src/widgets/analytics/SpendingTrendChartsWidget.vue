@@ -23,6 +23,9 @@ import * as echarts from 'echarts/core'
 import { BarChart, LineChart } from 'echarts/charts'
 import { TitleComponent, TooltipComponent, GridComponent, LegendComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 echarts.use([BarChart, LineChart, TitleComponent, TooltipComponent, GridComponent, LegendComponent, CanvasRenderer])
 
@@ -51,7 +54,7 @@ const prefersReducedMotion = (): boolean => {
 }
 
 const initCharts = () => {
-  console.log('[SpendingTrendCharts] initializing charts', {
+  logger.info('[SpendingTrendCharts] initializing charts', {
     categoryCount: categories.value.length,
     transactionCount: transactions.value?.length
   })

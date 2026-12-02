@@ -82,6 +82,9 @@ import type { Account, AccountType, Transaction } from '@/types'
 import { EmptyState } from '@/components/ui'
 import BalanceChart from '@/components/charts/BalanceChart.vue'
 import { ArrowLeft, ArrowRight } from '@lucide/vue'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
@@ -167,13 +170,13 @@ const goToEdit = (id: string) => {
 
 const loadAccount = async () => {
   const id = route.params.id as string
-  console.log('[AccountShowView] loading account', { id })
+  logger.info('[AccountShowView] loading account', { id })
   const acct = await acctRepo.findById(id)
   account.value = acct ?? null
 }
 
 const loadTransactions = async () => {
-  console.log('[AccountShowView] loading transactions')
+  logger.info('[AccountShowView] loading transactions')
   const all = await txRepo.findAll()
   const acctId = account.value?.id
   if (!acctId) {

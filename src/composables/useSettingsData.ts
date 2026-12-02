@@ -4,6 +4,9 @@ import { useI18n } from '@/locales'
 import { filesystem, type EntityKind } from '@/repository'
 import { cacheRegistry } from '@/repository'
 import { useDialog } from '@/composables/useDialog'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const ENTITY_KINDS: EntityKind[] = [
   'account',
@@ -26,7 +29,7 @@ export function useSettingsData() {
 
   const createBackup = async () => {
     try {
-      console.log('[SettingsData] Initiating backup download')
+      logger.info('[SettingsData] Initiating backup download')
       const blob = await settingsStore.createBackup()
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
       const filename = `kiroku-backup-${timestamp}.zip`
@@ -43,7 +46,7 @@ export function useSettingsData() {
         URL.revokeObjectURL(url)
       }
 
-      console.log(`[SettingsData] Backup downloaded as ${filename}`)
+      logger.info(`[SettingsData] Backup downloaded as ${filename}`)
       uiStore.success(t('settings.backupDownloaded'))
     } catch (e) {
       console.error('[SettingsData] Failed to create backup:', e)
@@ -60,7 +63,7 @@ export function useSettingsData() {
       okButtonTitle: t('settings.clearAllData'),
       cancelButtonTitle: t('common.cancel')
     })
-    console.log('[SettingsData] clear confirm', { confirmed: confirmed?.value })
+    logger.debug('[SettingsData] clear confirm', { confirmed: confirmed?.value })
     if (!confirmed?.value) return
 
     const result = await prompt({
@@ -70,7 +73,7 @@ export function useSettingsData() {
       okButtonTitle: t('settings.clearAllData'),
       cancelButtonTitle: t('common.cancel')
     })
-    console.log('[SettingsData] clear prompt typed', {
+    logger.debug('[SettingsData] clear prompt typed', {
       typed: result?.value,
       cancelled: result?.cancelled
     })
@@ -79,24 +82,24 @@ export function useSettingsData() {
     try {
       for (const kind of ENTITY_KINDS) {
         const dir = `data/${kind}`
-        console.log('[SettingsData] clearing entity dir', { dir })
+        logger.info('[SettingsData] clearing entity dir', { dir })
         try {
           const entries = await filesystem.readDir(dir)
           for (const entry of entries) {
             if (entry.type === 'file') {
               await filesystem.deleteFile(entry.path)
-              console.log('[SettingsData] deleted file', { path: entry.path })
+              logger.debug('[SettingsData] deleted file', { path: entry.path })
             }
           }
         } catch (err) {
-          console.log('[SettingsData] dir not found or empty, skip', { dir, error: err })
+          logger.warn('[SettingsData] dir not found or empty, skip', { dir, error: err })
         }
       }
 
       // Clear in-memory cache
       for (const kind of ENTITY_KINDS) {
         cacheRegistry.clear(kind)
-        console.log('[SettingsData] cache cleared', { kind })
+        logger.info('[SettingsData] cache cleared', { kind })
       }
 
       uiStore.success('All data cleared. Reloading...')

@@ -5,9 +5,12 @@ import { cacheRegistry } from '../core/cache'
 import { withFileLock } from '../core/file-lock'
 import { RollupService } from '../core/rollup-service'
 import type { Transaction } from '@/types/transaction'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 function log(action: string, idOrPath: string, detail?: unknown) {
-  console.log(`[TransactionRepository] ${action} target=${idOrPath}`, detail ?? '')
+  logger.debug(`[TransactionRepository] ${action} target=${idOrPath}`, detail ?? '')
 }
 
 interface TransactionFindOptions {

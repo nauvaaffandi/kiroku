@@ -189,6 +189,9 @@ import type {
 } from '@/types'
 import { BaseButton, BaseInput, BaseSelect } from '@/components/ui'
 import { ArrowLeft } from '@lucide/vue'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
@@ -275,7 +278,7 @@ const goBack = () => {
 
 const loadTransaction = async () => {
   const id = route.params.id as string
-  console.log('[TransactionEditView] loading transaction', { id })
+  logger.info('[TransactionEditView] loading transaction', { id })
   const tx = await txRepo.findById(id)
   if (!tx) return
   transaction.value = tx
@@ -316,7 +319,7 @@ const handleSubmit = async () => {
   if (!transaction.value) return
   isSubmitting.value = true
   try {
-    console.log('[TransactionEditView] updating transaction', {
+    logger.info('[TransactionEditView] updating transaction', {
       id: transaction.value.id,
       data: form.value
     })
@@ -329,7 +332,7 @@ const handleSubmit = async () => {
       warranty_until: form.value.warranty_until || null,
       updated_at: new Date().toISOString()
     } as Transaction)
-    console.log('[TransactionEditView] transaction updated')
+    logger.info('[TransactionEditView] transaction updated')
     goBack()
   } catch (err) {
     console.error('[TransactionEditView] update failed', err)

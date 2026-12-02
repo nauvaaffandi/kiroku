@@ -1,3 +1,7 @@
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
+
 let cachedClipboard:
   | typeof import('@capacitor/clipboard')
   | null = null
@@ -15,11 +19,11 @@ async function getClipboard() {
 
 export function useClipboard() {
   const read = async () => {
-    console.log('[Clipboard] read')
+    logger.info('[Clipboard] read')
     try {
       const { Clipboard } = await getClipboard()
       const result = await Clipboard.read()
-      console.log('[Clipboard] read success', { value: result.value ? '<redacted>' : undefined })
+      logger.info('[Clipboard] read success', { value: result.value ? '<redacted>' : undefined })
       return result
     } catch (err) {
       console.error('[Clipboard] read failed', err)
@@ -28,11 +32,11 @@ export function useClipboard() {
   }
 
   const write = async (text: string) => {
-    console.log('[Clipboard] write', { text: text ? '<redacted>' : undefined })
+    logger.info('[Clipboard] write', { text: text ? '<redacted>' : undefined })
     try {
       const { Clipboard } = await getClipboard()
       await Clipboard.write({ string: text })
-      console.log('[Clipboard] write success')
+      logger.info('[Clipboard] write success')
     } catch (err) {
       console.error('[Clipboard] write failed', err)
       throw err

@@ -60,6 +60,9 @@ import type { Category } from '@/types'
 import { CategoryChildRow, CategoryFormModal } from '@/views/categories/components'
 import { BaseButton } from '@/components/ui'
 import { ChevronLeft, Plus, Pencil, Trash2 } from '@lucide/vue'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const { t } = useI18n()
@@ -114,7 +117,7 @@ const handleDelete = async (id: string) => {
 }
 
 const handleFormSubmit = async (data: Partial<Category>) => {
-  console.log('[SubCategoriesView] saving category', { id: editingCategory.value?.id, data })
+  logger.info('[SubCategoriesView] saving category', { id: editingCategory.value?.id, data })
   if (editingCategory.value) {
     const current = await catRepo.findById(editingCategory.value.id)
     if (current) await catRepo.update(editingCategory.value.id, { ...current, ...data } as Category)

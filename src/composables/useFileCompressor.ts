@@ -1,3 +1,7 @@
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
+
 let cachedFileCompressor:
   | typeof import('@capgo/capacitor-file-compressor')
   | null = null
@@ -17,11 +21,11 @@ export function useFileCompressor() {
   const compressImage = async (
     options: import('@capgo/capacitor-file-compressor').CompressImageOptions
   ) => {
-    console.log('[FileCompressor] compressImage', { options })
+    logger.info('[FileCompressor] compressImage', { options })
     try {
       const { FileCompressor } = await getFileCompressor()
       const result = await FileCompressor.compressImage(options)
-      console.log('[FileCompressor] compressImage success', result)
+      logger.info('[FileCompressor] compressImage success', result)
       return result
     } catch (err) {
       console.error('[FileCompressor] compressImage failed', err)
@@ -30,11 +34,11 @@ export function useFileCompressor() {
   }
 
   const getPluginVersion = async () => {
-    console.log('[FileCompressor] getPluginVersion')
+    logger.info('[FileCompressor] getPluginVersion')
     try {
       const { FileCompressor } = await getFileCompressor()
       const result = await FileCompressor.getPluginVersion()
-      console.log('[FileCompressor] getPluginVersion success', result)
+      logger.info('[FileCompressor] getPluginVersion success', result)
       return result
     } catch (err) {
       console.error('[FileCompressor] getPluginVersion failed', err)

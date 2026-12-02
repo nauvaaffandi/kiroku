@@ -1,3 +1,7 @@
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
+
 let cachedDialog:
   | typeof import('@capacitor/dialog')
   | null = null
@@ -17,11 +21,11 @@ export function useDialog() {
   const alert = async (
     options: import('@capacitor/dialog').AlertOptions
   ) => {
-    console.log('[Dialog] alert', { options })
+    logger.info('[Dialog] alert', { options })
     try {
       const { Dialog } = await getDialog()
       await Dialog.alert(options)
-      console.log('[Dialog] alert success')
+      logger.info('[Dialog] alert success')
     } catch (err) {
       console.error('[Dialog] alert failed', err)
       throw err
@@ -31,11 +35,11 @@ export function useDialog() {
   const prompt = async (
     options: import('@capacitor/dialog').PromptOptions
   ) => {
-    console.log('[Dialog] prompt', { options })
+    logger.info('[Dialog] prompt', { options })
     try {
       const { Dialog } = await getDialog()
       const result = await Dialog.prompt(options)
-      console.log('[Dialog] prompt success', result)
+      logger.info('[Dialog] prompt success', result)
       return result
     } catch (err) {
       console.error('[Dialog] prompt failed', err)
@@ -46,11 +50,11 @@ export function useDialog() {
   const confirm = async (
     options: import('@capacitor/dialog').ConfirmOptions
   ) => {
-    console.log('[Dialog] confirm', { options })
+    logger.info('[Dialog] confirm', { options })
     try {
       const { Dialog } = await getDialog()
       const result = await Dialog.confirm(options)
-      console.log('[Dialog] confirm success', result)
+      logger.info('[Dialog] confirm success', result)
       return result
     } catch (err) {
       console.error('[Dialog] confirm failed', err)

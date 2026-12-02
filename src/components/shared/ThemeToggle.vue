@@ -20,6 +20,9 @@
 import { computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
 import { useI18n } from '@/locales'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const settingsStore = useSettingsStore()
 const { t } = useI18n()
@@ -33,7 +36,7 @@ const isDark = computed(() => {
 
 const toggleTheme = () => {
   const newTheme = isDark.value ? 'light' : 'dark'
-  console.log('[ThemeToggle] toggling theme', { from: settingsStore.theme, to: newTheme })
+  logger.info('[ThemeToggle] toggling theme', { from: settingsStore.theme, to: newTheme })
   settingsStore.updateSettings({ theme: newTheme })
 }
 </script>

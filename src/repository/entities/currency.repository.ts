@@ -1,5 +1,8 @@
 import { BaseRepository } from '../crud/base'
 import type { Currency } from '@/types/currency'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 export class CurrencyRepository extends BaseRepository<Currency> {
 	constructor() {
@@ -11,7 +14,7 @@ export class CurrencyRepository extends BaseRepository<Currency> {
 		const exists = await this.findById(normalized)
 		if (exists) {
 			await this.update(normalized, { enabled: true })
-			console.log('[CurrencyRepository] pick', normalized, {
+			logger.info('[CurrencyRepository] pick', normalized, {
 				status: 'already-existed',
 				enabled: true,
 			})
@@ -24,7 +27,7 @@ export class CurrencyRepository extends BaseRepository<Currency> {
 			symbol: normalized,
 			enabled: true,
 		})
-		console.log('[CurrencyRepository] pick', normalized, {
+		logger.debug('[CurrencyRepository] pick', normalized, {
 			status: 'created',
 			enabled: true,
 		})
@@ -34,13 +37,13 @@ export class CurrencyRepository extends BaseRepository<Currency> {
 		const normalized = code.toUpperCase()
 		const exists = await this.findById(normalized)
 		if (!exists) {
-			console.log('[CurrencyRepository] unpick', normalized, {
+			logger.warn('[CurrencyRepository] unpick', normalized, {
 				status: 'not-found',
 			})
 			return
 		}
 		await this.update(normalized, { enabled: false })
-		console.log('[CurrencyRepository] unpick', normalized, {
+		logger.info('[CurrencyRepository] unpick', normalized, {
 			status: 'disabled',
 		})
 	}
@@ -48,7 +51,7 @@ export class CurrencyRepository extends BaseRepository<Currency> {
 	async findPicked(): Promise<Currency[]> {
 		const all = await this.findAll()
 		const picked = all.filter((c) => c.enabled !== false)
-		console.log('[CurrencyRepository] findPicked', {
+		logger.debug('[CurrencyRepository] findPicked', {
 			total: all.length,
 			picked: picked.length,
 		})

@@ -1,9 +1,12 @@
 import type { WriteOperation } from '../types';
 import { filesystem } from '../core/filesystem';
 import { withFileLock } from '../core/file-lock';
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 function log(action: string, target: string, detail?: unknown) {
-  console.log(`[WriteQueue] ${action} target=${target}`, detail ?? '');
+  logger.debug(`[WriteQueue] ${action} target=${target}`, detail ?? '');
 }
 
 export interface QueuedOperation extends WriteOperation {

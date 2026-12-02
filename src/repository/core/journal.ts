@@ -1,11 +1,14 @@
 import type { JournalEntry } from '../types';
 import { filesystem } from './filesystem';
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const RECOVERY_DIR = 'tmp/recovery';
 const WRITES_DIR = 'tmp/writes';
 
 function log(action: string, opId: string, detail?: unknown) {
-  console.log(`[Journal] ${action} opId=${opId}`, detail ?? '');
+  logger.debug(`[Journal] ${action} opId=${opId}`, detail ?? '');
 }
 
 export class Journal {

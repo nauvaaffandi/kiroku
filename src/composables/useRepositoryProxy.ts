@@ -1,5 +1,8 @@
 import { useI18n } from '@/locales'
 import { useUIStore } from '@/stores/ui'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 export function useRepositoryProxy<T extends object>(repo: T, entity: string): T {
   const { t } = useI18n()
@@ -14,12 +17,12 @@ export function useRepositoryProxy<T extends object>(repo: T, entity: string): T
           const method = String(prop)
           const targetId = args[0] ?? '*'
 
-          console.log(`[${entity}Repository] ${method} start target=${targetId}`, args)
+          logger.debug(`[${entity}Repository] ${method} start target=${targetId}`, args)
 
           try {
             const result = await value.apply(target, args)
 
-            console.log(`[${entity}Repository] ${method} success target=${targetId}`, {
+            logger.debug(`[${entity}Repository] ${method} success target=${targetId}`, {
               result: result ?? null,
             })
             return result

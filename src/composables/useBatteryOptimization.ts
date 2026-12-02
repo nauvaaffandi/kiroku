@@ -1,3 +1,7 @@
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
+
 let cachedBatteryOptimization:
   | typeof import('@capawesome-team/capacitor-android-battery-optimization')
   | null = null
@@ -15,11 +19,11 @@ async function getBatteryOptimization() {
 
 export function useBatteryOptimization() {
   const isBatteryOptimizationEnabled = async () => {
-    console.log('[BatteryOptimization] isBatteryOptimizationEnabled')
+    logger.info('[BatteryOptimization] isBatteryOptimizationEnabled')
     try {
       const { BatteryOptimization } = await getBatteryOptimization()
       const result = await BatteryOptimization.isBatteryOptimizationEnabled()
-      console.log('[BatteryOptimization] isBatteryOptimizationEnabled success', result)
+      logger.info('[BatteryOptimization] isBatteryOptimizationEnabled success', result)
       return result
     } catch (err) {
       console.error('[BatteryOptimization] isBatteryOptimizationEnabled failed', err)
@@ -28,11 +32,11 @@ export function useBatteryOptimization() {
   }
 
   const openBatteryOptimizationSettings = async () => {
-    console.log('[BatteryOptimization] openBatteryOptimizationSettings')
+    logger.info('[BatteryOptimization] openBatteryOptimizationSettings')
     try {
       const { BatteryOptimization } = await getBatteryOptimization()
       await BatteryOptimization.openBatteryOptimizationSettings()
-      console.log('[BatteryOptimization] openBatteryOptimizationSettings success')
+      logger.info('[BatteryOptimization] openBatteryOptimizationSettings success')
     } catch (err) {
       console.error('[BatteryOptimization] openBatteryOptimizationSettings failed', err)
       throw err
@@ -40,11 +44,11 @@ export function useBatteryOptimization() {
   }
 
   const requestIgnoreBatteryOptimization = async () => {
-    console.log('[BatteryOptimization] requestIgnoreBatteryOptimization')
+    logger.info('[BatteryOptimization] requestIgnoreBatteryOptimization')
     try {
       const { BatteryOptimization } = await getBatteryOptimization()
       await BatteryOptimization.requestIgnoreBatteryOptimization()
-      console.log('[BatteryOptimization] requestIgnoreBatteryOptimization success')
+      logger.info('[BatteryOptimization] requestIgnoreBatteryOptimization success')
     } catch (err) {
       console.error('[BatteryOptimization] requestIgnoreBatteryOptimization failed', err)
       throw err

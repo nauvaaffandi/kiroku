@@ -1,11 +1,14 @@
 import dayjs from 'dayjs'
 import { filesystem } from './filesystem'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const TRANSACTION_BASE = 'transaction'
 const MARKER_PATH = '.monthly-dirs-marker.json'
 
 function log(action: string, detail?: unknown) {
-  console.log(`[ScheduleMonthDirs] ${action}`, detail ?? '')
+  logger.debug(`[ScheduleMonthDirs] ${action}`, detail ?? '')
 }
 
 export interface MonthDirsResult {

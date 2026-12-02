@@ -1,4 +1,7 @@
 import type { PushNotificationPayload } from '@/types'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 let cachedLocalNotifications:
   | typeof import('@capacitor/local-notifications')
@@ -17,7 +20,7 @@ async function getLocalNotifications() {
 
 export function useLocalNotification() {
   const schedule = async (payload: PushNotificationPayload & { id?: number; data?: Record<string, unknown> }) => {
-    console.log('[LocalNotification] schedule', { payload })
+    logger.info('[LocalNotification] schedule', { payload })
     try {
       const { LocalNotifications } = await getLocalNotifications()
       await LocalNotifications.schedule({
@@ -30,7 +33,7 @@ export function useLocalNotification() {
           }
         ]
       })
-      console.log('[LocalNotification] scheduled')
+      logger.info('[LocalNotification] scheduled')
     } catch (err) {
       console.error('[LocalNotification] schedule failed', err)
       throw err

@@ -137,6 +137,9 @@ import {
   HardDrive,
   Layers
 } from '@lucide/vue'
+import { useLogger } from '@/composables'
+
+const logger = useLogger()
 
 const { t } = useI18n()
 
@@ -144,7 +147,7 @@ const appVersion = pkg.version
 const buildDate = new Date().toISOString().slice(0, 10)
 
 onMounted(() => {
-  console.log('[AboutView] mounted')
+  logger.info('[AboutView] mounted')
 })
 </script>
 
