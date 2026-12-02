@@ -18,10 +18,20 @@ interface TransactionFindOptions {
   offset?: number
 }
 
+interface MonthlyRollup {
+  year: number
+  month: number
+  count: number
+  totalIncome: number
+  totalExpense: number
+  totalNet: number
+}
+
 export class TransactionRepository extends BaseRepository<Transaction> {
   private readonly index = new Map<string, string>();
   private indexBuilt = false;
   private readonly findAllCacheKeys = new Set<string>();
+  private readonly monthlyRollupCache = new Map<string, MonthlyRollup>();
 
   constructor() {
     super('transaction' as EntityKind);
@@ -79,6 +89,14 @@ export class TransactionRepository extends BaseRepository<Transaction> {
       cacheRegistry.delete('transaction', key);
     }
     this.findAllCacheKeys.clear();
+  }
+
+  private invalidateMonthlyRollups() {
+    this.monthlyRollupCache.clear();
+  }
+
+  private monthKey(year: number, month: number): string {
+    return `${year}-${String(month).padStart(2, '0')}`
   }
 
   async findById(id: string): Promise<Transaction | null> {
@@ -162,8 +180,9 @@ export class TransactionRepository extends BaseRepository<Transaction> {
             const txns = JSON.parse(raw) as TransactionEntity[]
             for (const t of txns) {
               if ((t as unknown as { deleted?: boolean }).deleted) continue
-              if (dateFrom && t.date_time < dateFrom) continue
-              if (dateTo && t.date_time > dateTo) continue
+              const tDate = t.date_time.slice(0, 10)
+              if (dateFrom && tDate < dateFrom) continue
+              if (dateTo && tDate > dateTo) continue
               if (restFilters && !this.matchesFilters(t, restFilters)) continue
               cb(t as Transaction)
               count++
@@ -217,6 +236,41 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     return total
   }
 
+  async getMonthlyRollup(year: number, month: number): Promise<MonthlyRollup> {
+    const key = this.monthKey(year, month)
+    const cached = this.monthlyRollupCache.get(key)
+    if (cached) {
+      log('getMonthlyRollup', key, { source: 'cache' })
+      return cached
+    }
+
+    const lastDay = new Date(year, month, 0).getDate()
+    const dateFrom = `${year}-${String(month).padStart(2, '0')}-01`
+    const dateTo = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`
+
+    let count = 0
+    let totalIncome = 0
+    let totalExpense = 0
+    let totalNet = 0
+
+    await this.scanMatching({ dateFrom, dateTo }, (t) => {
+      count++
+      if (t.type === 'income') {
+        totalIncome += t.amount
+        totalNet += t.amount
+      } else if (t.type === 'expense') {
+        totalExpense += t.amount
+        totalNet -= t.amount
+      }
+      // transfer tidak menghitung ke income/expense total
+    })
+
+    const rollup: MonthlyRollup = { year, month, count, totalIncome, totalExpense, totalNet }
+    this.monthlyRollupCache.set(key, rollup)
+    log('getMonthlyRollup', key, { source: 'compute', count })
+    return rollup
+  }
+
   override async create(data: Omit<Transaction, 'id'> & { id?: string }): Promise<string> {
     const id = data.id ?? crypto.randomUUID();
     const entity = { id, ...data } as Transaction;
@@ -233,6 +287,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     this.index.set(id, path);
     this.invalidateIndex();
     this.invalidateFindAllCache();
+    this.invalidateMonthlyRollups();
     log('create', id, { path, status: 'committed' });
     return id;
   }
@@ -273,6 +328,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
 
     this.invalidateIndex();
     this.invalidateFindAllCache();
+    this.invalidateMonthlyRollups();
     log('update', id, { path: filePath, status: 'committed' });
   }
 
@@ -298,6 +354,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
 
     this.index.delete(id);
     this.invalidateFindAllCache();
+    this.invalidateMonthlyRollups();
     log('delete', id, { path: filePath, status: 'committed' });
   }
 
