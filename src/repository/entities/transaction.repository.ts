@@ -10,9 +10,18 @@ function log(action: string, idOrPath: string, detail?: unknown) {
 
 type TransactionEntity = Transaction;
 
+interface TransactionFindOptions {
+  [key: string]: unknown
+  dateFrom?: string
+  dateTo?: string
+  limit?: number
+  offset?: number
+}
+
 export class TransactionRepository extends BaseRepository<Transaction> {
   private readonly index = new Map<string, string>();
   private indexBuilt = false;
+  private readonly findAllCacheKeys = new Set<string>();
 
   constructor() {
     super('transaction' as EntityKind);
@@ -65,6 +74,13 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     this.indexBuilt = false;
   }
 
+  private invalidateFindAllCache() {
+    for (const key of this.findAllCacheKeys) {
+      cacheRegistry.delete('transaction', key);
+    }
+    this.findAllCacheKeys.clear();
+  }
+
   async findById(id: string): Promise<Transaction | null> {
     const cacheKey = `transaction:${id}`;
     const cached = cacheRegistry.get<Transaction>('transaction', cacheKey);
@@ -102,44 +118,86 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     return txn;
   }
 
-  async findAll(filters?: { [key: string]: unknown }): Promise<Transaction[]> {
-    await this.buildIndex();
+  async findAll(filters?: TransactionFindOptions): Promise<Transaction[]> {
+    const {
+      dateFrom,
+      dateTo,
+      limit,
+      offset,
+      ...restFilters
+    } = filters ?? {}
 
-    const dir = `${this.config.basePath}/${this.kind}`;
-    let years: { type: string; path: string; name: string }[];
-    try {
-      years = await filesystem.readDir(dir);
-    } catch {
-      return [];
+    const cacheKey = `findAll:${dateFrom ?? ''}|${dateTo ?? ''}|${limit ?? ''}|${offset ?? ''}|${JSON.stringify(restFilters)}`
+
+    const cached = cacheRegistry.get<Transaction[]>('transaction', cacheKey)
+    if (cached !== null) {
+      this.findAllCacheKeys.add(cacheKey)
+      log('findAll', '*', { source: 'cache', count: cached.length })
+      return cached
     }
 
-    const all: Transaction[] = [];
+    const dir = `${this.config.basePath}/${this.kind}`
+    let years: { type: string; path: string; name: string }[]
+    try {
+      years = await filesystem.readDir(dir)
+    } catch {
+      return []
+    }
+
+    const fromYear = dateFrom ? new Date(dateFrom).getFullYear() : null
+    const fromMonth = dateFrom ? new Date(dateFrom).getMonth() + 1 : null
+    const toYear = dateTo ? new Date(dateTo).getFullYear() : null
+    const toMonth = dateTo ? new Date(dateTo).getMonth() + 1 : null
+
+    const all: Transaction[] = []
 
     for (const y of years) {
-      if (y.type !== 'directory') continue;
-      const months = await filesystem.readDir(y.path);
+      if (y.type !== 'directory') continue
+      const year = parseInt(y.name, 10)
+      if (Number.isNaN(year)) continue
+      if (fromYear !== null && year < fromYear) continue
+      if (toYear !== null && year > toYear) continue
+
+      const months = await filesystem.readDir(y.path)
       for (const m of months) {
-        if (m.type !== 'directory') continue;
-        const days = await filesystem.readDir(m.path);
+        if (m.type !== 'directory') continue
+        const month = parseInt(m.name, 10)
+        if (Number.isNaN(month)) continue
+        if (fromYear !== null && year === fromYear && fromMonth !== null && month < fromMonth) continue
+        if (toYear !== null && year === toYear && toMonth !== null && month > toMonth) continue
+
+        const days = await filesystem.readDir(m.path)
         for (const dayFile of days) {
-          if (dayFile.type !== 'file') continue;
+          if (dayFile.type !== 'file') continue
           try {
-            const raw = await filesystem.readFile(dayFile.path);
-            const txns = JSON.parse(raw) as TransactionEntity[];
+            const raw = await filesystem.readFile(dayFile.path)
+            const txns = JSON.parse(raw) as TransactionEntity[]
             for (const t of txns) {
-              if ((t as unknown as { deleted?: boolean }).deleted) continue;
-              if (filters && !this.matchesFilters(t, filters)) continue;
-              all.push(t as Transaction);
+              if ((t as unknown as { deleted?: boolean }).deleted) continue
+              if (dateFrom && t.date_time < dateFrom) continue
+              if (dateTo && t.date_time > dateTo) continue
+              if (restFilters && !this.matchesFilters(t, restFilters)) continue
+              all.push(t as Transaction)
             }
           } catch {
-            continue;
+            continue
           }
         }
       }
     }
 
-    log('findAll', dir, { count: all.length });
-    return all;
+    let result = all
+    if (offset && offset > 0) {
+      result = result.slice(offset)
+    }
+    if (limit !== undefined && limit >= 0) {
+      result = result.slice(0, limit)
+    }
+
+    cacheRegistry.set('transaction', cacheKey, result)
+    this.findAllCacheKeys.add(cacheKey)
+    log('findAll', dir, { count: result.length, total: all.length })
+    return result
   }
 
   override async create(data: Omit<Transaction, 'id'> & { id?: string }): Promise<string> {
@@ -157,6 +215,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
 
     this.index.set(id, path);
     this.invalidateIndex();
+    this.invalidateFindAllCache();
     log('create', id, { path, status: 'committed' });
     return id;
   }
@@ -196,6 +255,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     }
 
     this.invalidateIndex();
+    this.invalidateFindAllCache();
     log('update', id, { path: filePath, status: 'committed' });
   }
 
@@ -220,6 +280,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
     });
 
     this.index.delete(id);
+    this.invalidateFindAllCache();
     log('delete', id, { path: filePath, status: 'committed' });
   }
 
