@@ -11,4 +11,3 @@ export { default as PlannedByCategoryWidget } from './PlannedByCategoryWidget.vu
 export { default as PlannedByTimelineWidget } from './PlannedByTimelineWidget.vue'
 export { default as SpendingByCategoryWidget } from './SpendingByCategoryWidget.vue'
 export { default as SpendingByLabelWidget } from './SpendingByLabelWidget.vue'
-export { default as SpendingByNatureWidget } from './SpendingByNatureWidget.vue'

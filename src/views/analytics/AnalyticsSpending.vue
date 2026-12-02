@@ -36,7 +36,7 @@ import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import DateFilterBar from '@/components/shared/DateFilterBar.vue'
 import SpendingByCategoryWidget from '@/views/analytics/components/SpendingByCategoryWidget.vue'
 import SpendingByLabelWidget from '@/views/analytics/components/SpendingByLabelWidget.vue'
-import SpendingByNatureWidget from '@/views/analytics/components/SpendingByNatureWidget.vue'
+import { SpendingByNatureWidget } from '@/widgets/analytics'
 
 const { t } = useI18n()
 

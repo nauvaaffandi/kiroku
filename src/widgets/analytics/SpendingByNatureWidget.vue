@@ -58,6 +58,7 @@ const donutRefs = ref<Record<string, HTMLElement | null>>({
   want: null,
   unclassified: null,
 })
+
 const donutCharts: Record<string, echarts.ECharts | null> = {
   must: null,
   have: null,
