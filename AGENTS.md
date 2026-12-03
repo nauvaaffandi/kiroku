@@ -14,6 +14,7 @@ Read this file fully before changing anything. For any UI work, also read [DESIG
 6. **Every user-facing string goes through i18n** (`en`, `ja`, `id`). No hard-coded UI text.
 7. **Verify before claiming done** (see [section 6](#6-definition-of-done)).
 8. **YAGNI first, then domain-agnostic reuse.** Keep code modular, at most 400 lines per file; split files over 500 lines into small reusable functions/files used elsewhere. Extract logic or UI into shared layers only after it is duplicated in **2+ consumers** or spans multiple domains. No abstractions for single use, no “for later” configuration.
+9. **Git workflow (wajib).** Commit hanya dilakukan jika user secara eksplisit meminta commit dalam task saat ini. AI dilarang meminta izin commit, AI tidak boleh mengajukan atau menyarankan commit. Izin commit hanya berlaku untuk task saat ini dan tidak berlaku ke task berikutnya — commit tidak boleh dibahas di task selanjutnya. Dilarang menggunakan `git add -A`; gunakan `git add <file>` spesifik per file yang dikerjakan. Dilarang `git push` dengan alasan apapun. Jika working tree mengandung banyak topik, pecah commit per topik (satu commit = satu topik/fitur). Dalam setiap laporan, dilarang menyebutkan commit yang belum dilakukan.
 
 ## 2. Project snapshot
 
