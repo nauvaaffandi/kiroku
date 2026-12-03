@@ -25,6 +25,7 @@ export default {
     page: 'Halaman {{current}} dari {{total}}',
     next: 'Selanjutnya',
     select: 'Pilih',
+    clear: 'Bersihkan',
     loadFromTemplate: 'Muat dari Template',
     selectTemplate: 'Pilih template...',
     openCalculator: 'Buka Kalkulator',
@@ -975,6 +976,14 @@ export default {
       delete: 'Gagal menghapus {{entity}}',
       notFound: '{{entity}} tidak ditemukan',
     },
+  },
+  calculator: {
+    title: 'Kalkulator',
+    clear: 'C',
+    backspace: '⌫',
+    equals: '=',
+    history: 'Riwayat',
+    clearHistory: 'Hapus riwayat'
   },
   notFound: {
     title: '404',

@@ -25,6 +25,7 @@ export default {
     page: 'Page {{current}} of {{total}}',
     next: 'Next',
     select: 'Select',
+    clear: 'Clear',
     loadFromTemplate: 'Load from Template',
     selectTemplate: 'Select a template...',
     openCalculator: 'Open Calculator',
@@ -964,6 +965,14 @@ budgets: {
       delete: 'Failed to delete {{entity}}',
       notFound: '{{entity}} not found',
     },
+  },
+  calculator: {
+    title: 'Calculator',
+    clear: 'C',
+    backspace: '⌫',
+    equals: '=',
+    history: 'History',
+    clearHistory: 'Clear history'
   },
   notFound: {
     title: '404',

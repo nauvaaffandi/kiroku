@@ -25,6 +25,7 @@ export default {
     page: '{{current}} / {{total}} ページ',
     next: '次へ',
     select: '選択',
+    clear: 'クリア',
     loadFromTemplate: 'テンプレートから読み込む',
     selectTemplate: 'テンプレートを選択...',
     openCalculator: '電卓を開く',
@@ -975,6 +976,14 @@ budgets: {
       delete: '{{entity}} の削除に失敗しました',
       notFound: '{{entity}} が見つかりません',
     },
+  },
+  calculator: {
+    title: '電卓',
+    clear: 'C',
+    backspace: '⌫',
+    equals: '=',
+    history: '履歴',
+    clearHistory: '履歴をクリア'
   },
   notFound: {
     title: '404',
