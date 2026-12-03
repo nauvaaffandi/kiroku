@@ -1,4 +1,3 @@
-export { default as AmountDisplay } from './AmountDisplay.vue'
 export { default as ColorPicker } from './ColorPicker.vue'
 export { default as DateFilterBar } from './DateFilterBar.vue'
 export { default as ThemeToggle } from './ThemeToggle.vue'
