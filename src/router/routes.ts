@@ -110,30 +110,6 @@ export const routes = [
     meta: { title: t('nav.storage') }
   },
   {
-    path: '/analytics/balance',
-    name: 'AnalyticsBalance',
-    component: () => import('@/views/analytics/AnalyticsBalance.vue'),
-    meta: { title: t('balanceAnalytics.title') }
-  },
-  {
-    path: '/analytics/outlook',
-    name: 'AnalyticsOutlook',
-    component: () => import('@/views/analytics/AnalyticsOutlook.vue'),
-    meta: { title: t('outlook.title') }
-  },
-  {
-    path: '/analytics/cashflow',
-    name: 'AnalyticsCashflow',
-    component: () => import('@/views/analytics/AnalyticsCashflow.vue'),
-    meta: { title: t('analytics.cashflow.title') }
-  },
-  {
-    path: '/analytics/spending',
-    name: 'AnalyticsSpending',
-    component: () => import('@/views/analytics/AnalyticsSpending.vue'),
-    meta: { title: t('analytics.spending.title') }
-  },
-  {
     path: '/goals',
     name: 'Goals',
     component: () => import('@/views/goals/GoalsView.vue'),
