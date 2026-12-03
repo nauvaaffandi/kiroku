@@ -358,14 +358,17 @@ func markUsed(path string) {
 	used[path] = true
 }
 
-// scanImports marks every file reachable via static/dynamic imports.
-func scanImports(path string) {
+// scanImports returns every import target reachable from a single source file.
+// It does not mark anything globally; the caller decides reachability.
+func scanImports(path string) []string {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return
+		return nil
 	}
 	content := stripComments(string(data))
 	fromDir := filepath.Dir(path)
+
+	var targets []string
 
 	// static: (import|export) <clause> from 'spec'
 	reStatic := regexp.MustCompile(`(?s)(?:import|export)\s+(?:inline\s+|type\s+)?([^;]*?)\s+from\s*['"]([^'"]+)['"]`)
@@ -377,14 +380,14 @@ func scanImports(path string) {
 			addUnresolved(spec)
 			continue
 		}
-		markUsed(tgt)
+		targets = append(targets, tgt)
 		names := parseNames(clause)
 		// namespace / side-effect: nothing more to resolve
 		if isBarrel(tgt) && len(names) > 0 {
 			bmap := resolvedExports(tgt, nil)
 			for _, name := range names {
 				if def := bmap[name]; def != "" {
-					markUsed(def)
+					targets = append(targets, def)
 				}
 			}
 		}
@@ -399,7 +402,7 @@ func scanImports(path string) {
 			addUnresolved(spec)
 			continue
 		}
-		markUsed(tgt)
+		targets = append(targets, tgt)
 	}
 
 	// side-effect: import 'spec'
@@ -411,8 +414,10 @@ func scanImports(path string) {
 			addUnresolved(spec)
 			continue
 		}
-		markUsed(tgt)
+		targets = append(targets, tgt)
 	}
+
+	return targets
 }
 
 func addUnresolved(spec string) {
@@ -507,9 +512,31 @@ func main() {
 	markUsed(filepath.Join(srcDir, "main.ts"))
 	markUsed(filepath.Join(srcDir, "router", "index.ts"))
 
-	// scan every file for imports
-	for _, f := range files {
-		scanImports(f)
+	// BFS reachability from entry points: only files reachable via static/dynamic
+	// imports from main.ts or router/index.ts are considered "used".
+	entryPoints := []string{
+		filepath.Join(srcDir, "main.ts"),
+		filepath.Join(srcDir, "router", "index.ts"),
+	}
+	scanned := map[string]bool{}
+	var queue []string
+	for _, ep := range entryPoints {
+		used[ep] = true
+		queue = append(queue, ep)
+	}
+	for len(queue) > 0 {
+		f := queue[0]
+		queue = queue[1:]
+		if scanned[f] {
+			continue
+		}
+		scanned[f] = true
+		for _, tgt := range scanImports(f) {
+			if !used[tgt] {
+				used[tgt] = true
+				queue = append(queue, tgt)
+			}
+		}
 	}
 
 	var dead []string
