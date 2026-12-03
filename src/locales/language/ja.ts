@@ -912,6 +912,8 @@ budgets: {
   },
   map: {
     pickLocation: '場所を選択',
+    showMap: 'マップを表示',
+    selectedLabel: '{{ lat }}, {{ lng }}',
     hint: '地図をクリックして座標を設定してください。'
   },
   stat: {

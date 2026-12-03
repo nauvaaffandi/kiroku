@@ -906,6 +906,8 @@ budgets: {
   },
   map: {
     pickLocation: 'Pick Location',
+    showMap: 'Show Map',
+    selectedLabel: '{{ lat }}, {{ lng }}',
     hint: 'Click on the map to set location coordinates.'
   },
   stat: {

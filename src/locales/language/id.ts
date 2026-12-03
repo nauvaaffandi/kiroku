@@ -912,6 +912,8 @@ export default {
   },
   map: {
     pickLocation: 'Pilih Lokasi',
+    showMap: 'Tampilkan Peta',
+    selectedLabel: '{{ lat }}, {{ lng }}',
     hint: 'Klik pada peta untuk menetapkan koordinat lokasi.'
   },
   stat: {

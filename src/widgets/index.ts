@@ -2,6 +2,7 @@
 export * from './account'
 export * from './analytics'
 export * from './calculator'
+export * from './map'
 export * from './summary'
 export * from './transaction'
 export * from './devtools'
