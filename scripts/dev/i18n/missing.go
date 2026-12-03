@@ -185,7 +185,6 @@ func scanUsageKeys(path string) ([]usage, error) {
 				break
 			}
 			startIdx := i + idx
-			// word boundary: t( must not be part of a larger identifier (e.g. import(, emit(, att( )
 			if startIdx > 0 && isIdentChar(line[startIdx-1]) {
 				i = startIdx + 2
 				continue

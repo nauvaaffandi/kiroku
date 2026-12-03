@@ -236,7 +236,7 @@ func main() {
 			used[k] = true
 		}
 		return nil
-		})
+	})
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to walk src: %v\n", err)
 		os.Exit(1)

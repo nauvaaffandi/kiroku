@@ -13,8 +13,9 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "tw:sync": "go run scripts/dev/tailwindcss-extract-docs.go",
-    "i18n:unused": "go run scripts/dev/unused-i18n.go",
-    "i18n:missing": "go run scripts/dev/missing-i18n/main.go",
+    "i18n:unused": "go run scripts/dev/i18n/unused.go",
+    "i18n:missing": "go run scripts/dev/i18n/missing.go",
+    "i18n:inconsistent": "go run scripts/dev/i18n/inconsistent.go",
     "large-files": "go run scripts/dev/large-files.go",
     "find:deadcode": "go run scripts/dev/find-deadcode.go"
   },
