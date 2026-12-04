@@ -1,141 +1,134 @@
 <template>
   <nav class="sidebar-nav" :class="{ 'sidebar-nav--collapsed': collapsed }">
-    <ul class="nav-list">
-      <li v-for="item in mainNavItems" :key="item.path">
-        <router-link
-          :to="item.path"
-          :class="['nav-link', { active: isActive(item.path) }]"
-          :title="collapsed ? item.label : undefined"
-          :aria-label="collapsed ? item.label : undefined"
-          @click="closeMobileSidebar"
-        >
-          <component :is="item.icon" class="nav-icon" :style="{ color: item.color }" />
-          <span v-if="!collapsed">{{ item.label }}</span>
-        </router-link>
-      </li>
-
-      <li class="nav-group">
-        <button
-          @click="toggleAnalytics"
-          :class="['nav-link nav-group-toggle', { active: isAnalyticsActive && !isAnalyticsOpen }]"
-          :title="collapsed ? t('nav.analytics') : undefined"
-          :aria-label="collapsed ? t('nav.analytics') : undefined"
-          :aria-expanded="isAnalyticsOpen"
-        >
-          <AnalyticsIcon class="nav-icon nav-icon-analytics" />
-          <span class="nav-label" v-if="!collapsed">{{ t('nav.analytics') }}</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            :class="['nav-expand-icon', { 'rotate-180': isAnalyticsOpen }]"
-          >
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-
-        <div class="expandable-wrapper" :style="{ height: isAnalyticsOpen ? analyticsHeight + 'px' : '0px' }">
-          <ul class="sub-nav-list" ref="subNavRef">
-            <li v-for="sub in analyticsItems" :key="sub.path">
-                <router-link
-                  :to="sub.path"
-                  :class="['sub-nav-link', { active: route.path === sub.path }]"
-                  :title="collapsed ? sub.label : undefined"
-                  :aria-label="collapsed ? sub.label : undefined"
-                  @click="closeMobileSidebar"
-                >
-                  <component :is="(sub as any).icon" class="sub-nav-icon" v-if="(sub as any).icon" :style="{ color: sub.color }" />
-                  <span v-if="!collapsed">{{ sub.label }}</span>
+    <!-- ===== SECTION ICON-ONLY (collapsed) ===== -->
+    <section class="nav-section nav-section--icons" v-if="collapsed">
+      <ul class="nav-list">
+        <template v-for="(section, sIdx) in navSections" :key="sIdx">
+          <template v-for="(item, iIdx) in section" :key="`s${sIdx}i${iIdx}`">
+            <li v-if="!item.sub" :key="`s${sIdx}i${iIdx}item`">
+              <router-link
+                :to="item.path"
+                :class="['nav-link', { active: isActive(item.path) }]"
+                :title="item.label"
+                :aria-label="item.label"
+                @click="closeMobileSidebar"
+              >
+                <component :is="item.icon" class="nav-icon" :style="{ color: item.color }" />
               </router-link>
             </li>
-          </ul>
-        </div>
-      </li>
-      <li class="nav-divider" aria-hidden="true" />
+            <li v-else :key="`s${sIdx}i${iIdx}group`">
+              <button
+                @click="toggleGroup"
+                :class="['nav-link nav-group-toggle', { active: isGroupOpen }]"
+                :title="item.label"
+                :aria-label="item.label"
+                :aria-expanded="isGroupOpen"
+              >
+                <component :is="item.icon" class="nav-icon nav-icon-analytics" :style="{ color: item.color }" />
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  :class="['nav-expand-icon', { 'rotate-180': isGroupOpen }]"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
 
-      <li v-for="item in goalsItems" :key="item.path">
-        <router-link
-          :to="item.path"
-          :class="['nav-link', { active: isActive(item.path) }]"
-          :title="collapsed ? item.label : undefined"
-          :aria-label="collapsed ? item.label : undefined"
-          @click="closeMobileSidebar"
-        >
-          <component :is="item.icon" class="nav-icon" :style="{ color: item.color }" />
-          <span v-if="!collapsed">{{ item.label }}</span>
-        </router-link>
-      </li>
-      <li class="nav-divider" aria-hidden="true" />
+              <div
+                class="expandable-wrapper"
+                :class="{ 'expandable-wrapper--open': isGroupOpen }"
+              >
+                <ul class="sub-nav-list sub-nav-list--icons">
+                  <li v-for="sub in item.sub" :key="sub.path">
+                    <router-link
+                      :to="sub.path"
+                      :class="['sub-nav-link', { active: route.path === sub.path }]"
+                      :title="sub.label"
+                      :aria-label="sub.label"
+                      @click="closeMobileSidebar"
+                    >
+                      <component :is="sub.icon" class="sub-nav-icon" :style="{ color: sub.color }" />
+                    </router-link>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </template>
+          <li v-if="sIdx < navSections.length - 1" class="nav-divider" aria-hidden="true" :key="`s${sIdx}div`" />
+        </template>
+      </ul>
+    </section>
 
-      <li v-for="item in section3NavItems" :key="item.path">
-        <router-link
-          :to="item.path"
-          :class="['nav-link', { active: isActive(item.path) }]"
-          :title="collapsed ? item.label : undefined"
-          :aria-label="collapsed ? item.label : undefined"
-          @click="closeMobileSidebar"
-        >
-          <component :is="item.icon" class="nav-icon" :style="{ color: item.color }" />
-          <span v-if="!collapsed">{{ item.label }}</span>
-        </router-link>
-      </li>
-      <li class="nav-divider" aria-hidden="true" />
+    <!-- ===== SECTION WIDE / LEBAR (!collapsed) ===== -->
+    <section class="nav-section nav-section--wide" v-if="!collapsed">
+      <ul class="nav-list">
+        <template v-for="(section, sIdx) in navSections" :key="sIdx">
+          <template v-for="(item, iIdx) in section" :key="`s${sIdx}i${iIdx}`">
+            <li v-if="!item.sub" :key="`s${sIdx}i${iIdx}item`">
+              <router-link
+                :to="item.path"
+                :class="['nav-link', { active: isActive(item.path) }]"
+                @click="closeMobileSidebar"
+              >
+                <component :is="item.icon" class="nav-icon" :style="{ color: item.color }" />
+                <span>{{ item.label }}</span>
+              </router-link>
+            </li>
+            <li v-else :key="`s${sIdx}i${iIdx}group`">
+              <button
+                @click="toggleGroup"
+                :class="['nav-link nav-group-toggle', { active: isGroupOpen }]"
+                :aria-expanded="isGroupOpen"
+              >
+                <component :is="item.icon" class="nav-icon nav-icon-analytics" :style="{ color: item.color }" />
+                <span class="nav-label">{{ item.label }}</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  :class="['nav-expand-icon', { 'rotate-180': isGroupOpen }]"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
 
-      <li v-for="item in section4NavItems" :key="item.path">
-        <router-link
-          :to="item.path"
-          :class="['nav-link', { active: isActive(item.path) }]"
-          :title="collapsed ? item.label : undefined"
-          :aria-label="collapsed ? item.label : undefined"
-          @click="closeMobileSidebar"
-        >
-          <component :is="item.icon" class="nav-icon" :style="{ color: item.color }" />
-          <span v-if="!collapsed">{{ item.label }}</span>
-        </router-link>
-      </li>
-
-      <li v-if="isDev" class="nav-item" :key="'storage'">
-        <router-link
-          to="/storage"
-          :class="['nav-link', { active: isActive('/storage') }]"
-          :title="collapsed ? t('nav.storage') : undefined"
-          :aria-label="collapsed ? t('nav.storage') : undefined"
-          @click="closeMobileSidebar"
-        >
-          <Archive class="nav-icon" color="#84cc16" />
-          <span v-if="!collapsed">{{ t('nav.storage') }}</span>
-        </router-link>
-      </li>
-      <li class="nav-divider" aria-hidden="true" />
-
-      <li class="nav-group">
-        <router-link
-          to="/settings"
-          :class="['nav-link', { active: isActive('/settings') }]"
-          :title="collapsed ? t('nav.settings') : undefined"
-          :aria-label="collapsed ? t('nav.settings') : undefined"
-          @click="closeMobileSidebar"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon nav-icon-settings">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-          <span v-if="!collapsed">{{ t('nav.settings') }}</span>
-        </router-link>
-        <ThemeToggle />
-      </li>
-    </ul>
+              <div
+                class="expandable-wrapper"
+                :class="{ 'expandable-wrapper--open': isGroupOpen }"
+              >
+                <ul class="sub-nav-list">
+                  <li v-for="sub in item.sub" :key="sub.path">
+                    <router-link
+                      :to="sub.path"
+                      :class="['sub-nav-link', { active: route.path === sub.path }]"
+                      @click="closeMobileSidebar"
+                    >
+                      <component :is="sub.icon" class="sub-nav-icon" :style="{ color: sub.color }" />
+                      <span>{{ sub.label }}</span>
+                    </router-link>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </template>
+          <li v-if="sIdx < navSections.length - 1" class="nav-divider" aria-hidden="true" :key="`s${sIdx}div`" />
+        </template>
+      </ul>
+    </section>
 
     <div class="nav-divider" />
-
   </nav>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, nextTick } from 'vue'
+import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
@@ -150,8 +143,7 @@ import ScheduledIcon from '@/components/icons/ScheduledIcon.vue'
 import ReportsIcon from '@/components/icons/ReportsIcon.vue'
 import BudgetIcon from '@/components/icons/BudgetIcon.vue'
 import GoalsIcon from '@/components/icons/GoalsIcon.vue'
-import { Wallet, Binoculars, TrendingUpDown, TrendingDown, Archive } from '@lucide/vue'
-import ThemeToggle from '@/components/shared/ThemeToggle.vue'
+import { Settings, Wallet, Binoculars, TrendingUpDown, TrendingDown, Archive } from '@lucide/vue'
 
 const props = defineProps<{ collapsed?: boolean }>()
 
@@ -159,80 +151,55 @@ const uiStore = useUIStore()
 const { t } = useI18n()
 const route = useRoute()
 const isMobile = computed(() => window.innerWidth < 768)
+const isDev = import.meta.env.VITE_DEV === 'true'
 
-const mainNavItems = [
-  { path: '/', label: t('nav.dashboard'), icon: DashboardIcon, color: '#3b82f6' },
-  { path: '/accounts', label: t('nav.accounts'), icon: AccountsIcon, color: '#06b6d4' },
-  { path: '/transactions', label: t('nav.transactions'), icon: TransactionsIcon, color: '#10b981' }
-]
-
-const analyticsItems = [
-  { path: '/analytics/balance', label: t('nav.analyticsBalance'), icon: Wallet, color: '#6366f1' },
-  { path: '/analytics/outlook', label: t('nav.analyticsOutlook'), icon: Binoculars, color: '#8b5cf6' },
-  { path: '/analytics/cashflow', label: t('nav.analyticsCashflow'), icon: TrendingUpDown, color: '#ec4899' },
-  { path: '/analytics/spending', label: t('nav.analyticsSpending'), icon: TrendingDown, color: '#f43f5e' }
-]
-
-const goalsItems = [
-  { path: '/calendar', label: t('nav.calendar'), icon: CalendarIcon, color: '#f59e0b' },
-  { path: '/budgets', label: t('nav.budgets'), icon: BudgetIcon, color: '#14b8a6' },
-  { path: '/goals', label: t('nav.goals'), icon: GoalsIcon, color: '#eab308' }
-]
-
-const section3NavItems = [
-  { path: '/scheduled', label: t('nav.scheduled'), icon: ScheduledIcon, color: '#0ea5e9' },
-  { path: '/reports', label: t('nav.reports'), icon: ReportsIcon, color: '#a855f7' }
-]
-
-const section4NavItems = [
-  { path: '/categories', label: t('nav.categories'), icon: CategoriesIcon, color: '#84cc16' },
-  { path: '/labels', label: t('nav.labels'), icon: LabelsIcon, color: '#6366f1' }
+const navSections: any[][] = [
+  [
+    { path: '/', label: t('nav.dashboard'), icon: DashboardIcon, color: '#3b82f6' },
+    { path: '/accounts', label: t('nav.accounts'), icon: AccountsIcon, color: '#06b6d4' },
+    { path: '/transactions', label: t('nav.transactions'), icon: TransactionsIcon, color: '#10b981' },
+    {
+      path: '/analytics/balance',
+      label: t('nav.analytics'),
+      icon: AnalyticsIcon,
+      color: '#6366f1',
+      sub: [
+        { path: '/analytics/balance', label: t('nav.analyticsBalance'), icon: Wallet, color: '#6366f1' },
+        { path: '/analytics/outlook', label: t('nav.analyticsOutlook'), icon: Binoculars, color: '#8b5cf6' },
+        { path: '/analytics/cashflow', label: t('nav.analyticsCashflow'), icon: TrendingUpDown, color: '#ec4899' },
+        { path: '/analytics/spending', label: t('nav.analyticsSpending'), icon: TrendingDown, color: '#f43f5e' }
+      ]
+    }
+  ],
+  [
+    { path: '/calendar', label: t('nav.calendar'), icon: CalendarIcon, color: '#f59e0b' },
+    { path: '/budgets', label: t('nav.budgets'), icon: BudgetIcon, color: '#14b8a6' },
+    { path: '/goals', label: t('nav.goals'), icon: GoalsIcon, color: '#eab308' }
+  ],
+  [
+    { path: '/scheduled', label: t('nav.scheduled'), icon: ScheduledIcon, color: '#0ea5e9' },
+    { path: '/reports', label: t('nav.reports'), icon: ReportsIcon, color: '#a855f7' }
+  ],
+  [
+    { path: '/categories', label: t('nav.categories'), icon: CategoriesIcon, color: '#84cc16' },
+    { path: '/labels', label: t('nav.labels'), icon: LabelsIcon, color: '#6366f1' }
+  ],
+  ...(isDev ? [[{ path: '/storage', label: t('nav.storage'), icon: Archive, color: '#84cc16' }]] : []),
+  [
+    { path: '/settings', label: t('nav.settings'), icon: Settings, color: '#6366f1' }
+  ]
 ]
 
 const isActive = (path: string) => route.path.startsWith(path)
-
-const isDev = import.meta.env.VITE_DEV === 'true'
 
 const closeMobileSidebar = () => {
   if (isMobile.value) uiStore.sidebarOpen = false
 }
 
-const subNavRef = ref<HTMLElement | null>(null)
-const isAnalyticsOpen = ref(false)
-const analyticsHeight = ref(0)
-const isAnalyticsActive = computed(() => route.path.startsWith('/analytics'))
+const isGroupOpen = ref(false)
 
-isAnalyticsOpen.value = isAnalyticsActive.value
-
-const updateHeight = () => {
-  if (subNavRef.value) {
-    analyticsHeight.value = subNavRef.value.scrollHeight
-  }
-}
-
-watch(isAnalyticsActive, (val) => {
-  if (val) {
-    isAnalyticsOpen.value = true
-  }
-})
-
-watch(isAnalyticsOpen, () => {
-  nextTick(() => {
-    updateHeight()
-  })
-})
-
-onMounted(() => {
-  if (isAnalyticsActive.value) {
-    isAnalyticsOpen.value = true
-  }
-  nextTick(() => {
-    updateHeight()
-  })
-})
-
-const toggleAnalytics = () => {
-  isAnalyticsOpen.value = !isAnalyticsOpen.value
+const toggleGroup = () => {
+  isGroupOpen.value = !isGroupOpen.value
 }
 </script>
 
@@ -265,8 +232,13 @@ const toggleAnalytics = () => {
 
 .expandable-wrapper {
   overflow: hidden;
-  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 0;
   @apply mx-[0.5rem];
+}
+
+.expandable-wrapper--open {
+  max-height: 500px;
 }
 
 .sub-nav-list {
@@ -274,6 +246,10 @@ const toggleAnalytics = () => {
   padding: 0.25rem 0 0.25rem 2rem;
   margin: 0;
   @apply flex flex-col gap-0.5;
+}
+
+.sub-nav-list--icons {
+  @apply pl-0;
 }
 
 .sub-nav-link {
@@ -295,10 +271,6 @@ const toggleAnalytics = () => {
 
 .nav-icon-analytics {
   @apply text-[var(--accent)];
-}
-
-.nav-icon-settings {
-  @apply text-[var(--text-secondary)];
 }
 
 .sub-nav-icon {
@@ -323,5 +295,21 @@ const toggleAnalytics = () => {
 
 .sidebar-nav--collapsed .nav-link {
   @apply justify-center;
+}
+
+.sidebar-nav--collapsed .nav-group-toggle {
+  @apply justify-center;
+}
+
+.nav-section {
+  @apply w-full;
+}
+
+.nav-section--icons {
+  @apply w-full;
+}
+
+.nav-section--wide {
+  @apply w-full;
 }
 </style>
