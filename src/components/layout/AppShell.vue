@@ -118,14 +118,13 @@ onBeforeUnmount(() => {
 }
 
 .sidebar-rail {
-  @apply flex-shrink-0 border-r min-w-0 border-[var(--border-primary)] bg-[var(--bg-card)] h-full;
+  @apply flex-shrink-0 border-r min-w-0 border-[var(--border-primary)] bg-[var(--bg-card)];
   position: sticky;
   overflow-x: hidden;
   overflow-y: auto;
   touch-action: pan-y;
   transition: width 0.3s ease;
-  top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
+  margin-top: env(safe-area-inset-top);
 }
 
 .sidebar-rail.sidebar-overlay {

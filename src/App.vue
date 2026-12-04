@@ -1,7 +1,7 @@
 <template>
   <VueLenis root :options="lenisOptions" />
   <AppShell />
-   <ErudaWidget />
+  <ErudaWidget />
 </template>
 
 <script setup lang="ts">

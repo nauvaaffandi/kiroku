@@ -26,6 +26,7 @@ export default {
     next: 'Selanjutnya',
     select: 'Pilih',
     clear: 'Bersihkan',
+    pagePlaceholder: 'Halaman {{page}} segera hadir.',
     loadFromTemplate: 'Muat dari Template',
     selectTemplate: 'Pilih template...',
     openCalculator: 'Buka Kalkulator',

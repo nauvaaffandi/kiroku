@@ -110,7 +110,8 @@ Use Tailwind's built-in `dark:` variant for dark-mode styling. Apply it directly
 .hero-title {
   @apply text-zinc-900 dark:text-zinc-100;
 }
-```
+
+**Wajib `dark:` eksplisit di setiap component.** Setiap `<style scoped>` component yang menyatakan warna, background, border, shadow, atau tekstur harus mencantumkan pasangan `dark:<utility>` untuk masing-masing properti yang berefek visual. Jika properti tidak berubah antara light dan dark, tetap tulis `dark:` dengan nilai identik untuk menegaskan sengaja tidak berubah. Dilarang mengandalkan hanya `var(--*)` tanpa nilai `dark:` eksplisit. Peraturan ini berlaku untuk semua level component (Level 1 ui, Level 2 shared/layout, Level 3 widgets, Level 4 view components).
 
 ## 4. Frontend conventions
 
@@ -184,7 +185,8 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 
 - Frontend change: run `npm run ts-check` (vue-tsc type-check only) **only if** the change touches TypeScript types/interfaces. Plain UI-only changes (classes, layout, styling) with no type change may skip ts-check. For heavy or structural changes, run `npm run build` (vue-tsc + vite build) from repo root.
 - UI change: checked in **light and dark**, at 360px width, with long text (Japanese and Indonesian strings are longer or wider than English), and with the hide-amounts setting on.
-- New strings exist in `en`, `ja` and `id`.
+- Setiap UI change: setiap component yang diubah harus memiliki setidaknya satu utilitas `dark:` eksplisit di `<style scoped>`. Audit `dark:` dilakukan sebagai bukti penyesuaian mode gelap.
+- New strings exist in `src/locales/language/*.ts`.
 - Styling follows section 3 and uses only tokens from DESIGN.md.
 - Your summary lists what changed, what you could not verify, and any known gap you hit.
 

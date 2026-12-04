@@ -26,6 +26,7 @@ export default {
     next: 'Next',
     select: 'Select',
     clear: 'Clear',
+    pagePlaceholder: 'The {{page}} page is coming soon.',
     loadFromTemplate: 'Load from Template',
     selectTemplate: 'Select a template...',
     openCalculator: 'Open Calculator',

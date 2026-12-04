@@ -4,14 +4,19 @@
     class="theme-toggle"
     role="button"
     tabindex="0"
-    :aria-label="t('common.toggleTheme')"
+    aria-label="Toggle theme"
   >
-    <span class="theme-toggle-label">{{ isDark ? t('settings.darkMode') : t('settings.lightMode') }}</span>
-    <div class="theme-switch">
+    <div
+      class="theme-switch"
+      :class="isDark ? 'bg-[var(--border-primary)]' : 'bg-[#22d3ee]'"
+    >
       <div
         class="theme-switch-thumb"
         :class="{ active: isDark }"
-      />
+      >
+        <SunIcon v-if="!isDark" class="thumb-icon icon-sun" size="14" stroke="2" />
+        <MoonIcon v-else class="thumb-icon icon-moon" size="14" stroke="2" />
+      </div>
     </div>
   </div>
 </template>
@@ -19,13 +24,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
-import { useI18n } from '@/locales'
 import { useLogger } from '@/composables'
+import SunIcon from '@/components/icons/SunIcon.vue'
+import MoonIcon from '@/components/icons/MoonIcon.vue'
 
 const logger = useLogger()
 
 const settingsStore = useSettingsStore()
-const { t } = useI18n()
 
 const isDark = computed(() => {
   const theme = settingsStore.theme
@@ -45,22 +50,31 @@ const toggleTheme = () => {
 @reference "tailwindcss";
 
 .theme-toggle {
-  @apply flex items-center justify-between gap-3 font-semibold px-3 py-2 cursor-pointer w-full select-none rounded-lg hover:bg-[var(--bg-hover)] bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-primary)];
-}
-
-.theme-toggle-label {
-  @apply text-sm pointer-events-none;
+  @apply flex items-center justify-between gap-3 py-2 cursor-pointer w-fit select-none rounded-lg hover:bg-[var(--bg-hover)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 
 .theme-switch {
-  @apply relative inline-flex items-center h-6 w-11 shrink-0 rounded-full transition-colors duration-200 ease-in-out bg-[var(--border-primary)];
+  @apply relative inline-flex items-center h-6 w-11 shrink-0 rounded-full transition-colors duration-200 ease-in-out p-[1.5px];
 }
 
 .theme-switch-thumb {
-  @apply absolute left-0.5 h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-200;
+  @apply absolute left-0.5 h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-200 z-[2];
+  @apply flex items-center justify-center;
 }
 
 .theme-switch-thumb.active {
   @apply translate-x-5;
+}
+
+.thumb-icon {
+  @apply shrink-0 relative z-[3];
+}
+
+.icon-sun {
+  @apply text-[#f59e0b];
+}
+
+.icon-moon {
+  @apply text-[#2563eb];
 }
 </style>

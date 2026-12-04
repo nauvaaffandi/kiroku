@@ -26,6 +26,7 @@ export default {
     next: '次へ',
     select: '選択',
     clear: 'クリア',
+    pagePlaceholder: '{{page}} ページは近日公開予定です。',
     loadFromTemplate: 'テンプレートから読み込む',
     selectTemplate: 'テンプレートを選択...',
     openCalculator: '電卓を開く',
