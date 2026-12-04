@@ -16,7 +16,7 @@
     "i18n:unused": "go run scripts/dev/i18n/unused.go",
     "i18n:missing": "go run scripts/dev/i18n/missing.go",
     "i18n:inconsistent": "go run scripts/dev/i18n/inconsistent.go",
-    "large-files": "go run scripts/dev/large-files.go",
+    "find:large-files": "go run scripts/dev/large-files.go",
     "find:deadcode": "go run scripts/dev/find-deadcode.go",
     "css:audit": "go run scripts/dev/css/css-audit.go --fail"
   },
