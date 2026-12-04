@@ -33,6 +33,7 @@
     </div>
 
     <ToastContainer />
+    <RefreshBubbleWidget />
   </div>
 </template>
 
@@ -45,6 +46,7 @@ import { gsap } from 'gsap'
 import Sidebar from './Sidebar.vue'
 import Header from './Header.vue'
 import ToastContainer from '@/components/shared/ToastContainer.vue'
+import RefreshBubbleWidget from '@/widgets/devtools/RefreshBubbleWidget.vue'
 
 const uiStore = useUIStore()
 const railEl = ref<HTMLElement | null>(null)

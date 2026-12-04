@@ -104,6 +104,38 @@ export const routes = [
     meta: { title: t('nav.calendar') }
   },
   {
+    path: '/analytics',
+    name: 'Analytics',
+    component: () => import('@/views/analytics/layout.vue'),
+    meta: { title: t('nav.analytics') },
+    children: [
+      {
+        path: 'balance',
+        name: 'AnalyticsBalance',
+        component: () => import('@/views/analytics/balance/BalanceView.vue'),
+        meta: { title: t('nav.analyticsBalance') }
+      },
+      {
+        path: 'outlook',
+        name: 'AnalyticsOutlook',
+        component: () => import('@/views/analytics/outlook/OutlookView.vue'),
+        meta: { title: t('nav.analyticsOutlook') }
+      },
+      {
+        path: 'cashflow',
+        name: 'AnalyticsCashflow',
+        component: () => import('@/views/analytics/cashflow/CashflowView.vue'),
+        meta: { title: t('nav.analyticsCashflow') }
+      },
+      {
+        path: 'spending',
+        name: 'AnalyticsSpending',
+        component: () => import('@/views/analytics/spending/SpendingView.vue'),
+        meta: { title: t('nav.analyticsSpending') }
+      }
+    ]
+  },
+  {
     path: '/storage',
     name: 'Storage',
     component: () => import('@/views/storage/StorageView.vue'),
