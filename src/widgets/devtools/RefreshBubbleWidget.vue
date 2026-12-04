@@ -6,7 +6,7 @@
     class="refresh-bubble"
     @click="refreshPage"
   >
-    <RefreshCcw size="16" stroke="2" class="refresh-icon" />
+    <RefreshCcw :size="16" stroke="2" class="refresh-icon" />
   </FloatingBubble>
 </template>
 

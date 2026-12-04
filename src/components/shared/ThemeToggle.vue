@@ -14,8 +14,8 @@
         class="theme-switch-thumb"
         :class="{ active: isDark }"
       >
-        <SunIcon v-if="!isDark" class="thumb-icon icon-sun" size="14" stroke="2" />
-        <MoonIcon v-else class="thumb-icon icon-moon" size="14" stroke="2" />
+        <SunIcon v-if="!isDark" class="thumb-icon icon-sun" :size="14" stroke="2" />
+        <MoonIcon v-else class="thumb-icon icon-moon" :size="14" stroke="2" />
       </div>
     </div>
   </div>
