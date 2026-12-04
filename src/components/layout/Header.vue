@@ -37,6 +37,9 @@
               <span>{{ t('nav.about') }}</span>
             </button>
           </div>
+          <div class="dropdown-section theme-toggle-section">
+            <ThemeToggle />
+          </div>
           <div class="dropdown-divider" />
         </div>
       </div>
@@ -52,6 +55,7 @@ import { useI18n } from '@/locales'
 import { notificationRepository, currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { Bell } from '@lucide/vue'
+import ThemeToggle from '@/components/shared/ThemeToggle.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -181,7 +185,7 @@ defineEmits(['toggle-sidebar'])
   @apply rounded-lg py-2 bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-[var(--shadow-lg)];
 }
 .dropdown-section {
-  @apply py-1;
+  @apply px-0 py-1;
 }
 .dropdown-item {
   @apply flex items-center gap-3 w-full px-4 py-2.5 text-left bg-transparent border-0 text-sm font-medium cursor-pointer transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-secondary)];
@@ -193,5 +197,9 @@ defineEmits(['toggle-sidebar'])
 .dropdown-divider {
   height: 1px;
   @apply my-1 bg-[var(--border-primary)];
+}
+
+.theme-toggle-section {
+  @apply mx-3 mb-2 mt-1;
 }
 </style>

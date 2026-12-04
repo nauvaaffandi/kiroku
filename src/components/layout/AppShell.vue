@@ -131,7 +131,7 @@ onBeforeUnmount(() => {
 
 .sidebar-rail.sidebar-overlay {
   position: absolute;
-  top: env(safe-area-inset-top);
+  top: 0;
   left: 0;
   z-index: 40;
   height: 100%;
