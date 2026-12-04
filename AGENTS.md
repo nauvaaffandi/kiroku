@@ -183,7 +183,7 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 
 ## 6. Definition of done
 
-- Frontend change: run `npm run ts-check` (vue-tsc type-check only) **only if** the change touches TypeScript types/interfaces. Plain UI-only changes (classes, layout, styling) with no type change may skip ts-check. For heavy or structural changes, run `npm run build` (vue-tsc + vite build) from repo root.
+- **Pre-commit verification:** `npm run build`, `npm run ts-check`, dan `npm run test:run` **hanya dijalankan saat akan melakukan commit** (ketika user secara eksplisit meminta commit). Jika salah satu dari ketiga perintah tersebut gagal, **izin commit otomatis dicabut** — jangan lakukan commit, lalu beri tahu user bagian mana yang salah/gagal beserta detail implementasinya.
 - UI change: checked in **light and dark**, at 360px width, with long text (Japanese and Indonesian strings are longer or wider than English), and with the hide-amounts setting on.
 - Setiap UI change: setiap component yang diubah harus memiliki setidaknya satu utilitas `dark:` eksplisit di `<style scoped>`. Audit `dark:` dilakukan sebagai bukti penyesuaian mode gelap.
 - New strings exist in `src/locales/language/*.ts`.
