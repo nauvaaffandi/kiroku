@@ -2,9 +2,8 @@ import { useI18n } from '@/locales'
 import { useUIStore } from '@/stores/ui'
 import { useLogger } from '@/composables'
 
-const logger = useLogger()
-
 export function useRepositoryProxy<T extends object>(repo: T, entity: string): T {
+  const logger = useLogger()
   const { t } = useI18n()
   const uiStore = useUIStore()
 

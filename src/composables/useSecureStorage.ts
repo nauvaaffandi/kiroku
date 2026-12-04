@@ -1,8 +1,6 @@
 import type { Settings } from '@/types'
 import { useLogger } from '@/composables'
 
-const logger = useLogger()
-
 export const SECURE_KEYS: readonly (keyof Settings)[] = ['ocr_api_key', 'ai_api_key']
 
 let cachedSecureStorage:
@@ -21,6 +19,7 @@ async function getSecureStorage() {
 }
 
 export function useSecureStorage() {
+  const logger = useLogger()
   const setSecure = async (key: string, value: string): Promise<boolean> => {
     logger.info('[SecureStorage] set')
     try {

@@ -9,9 +9,8 @@ import { cacheRegistry } from '../core/cache';
 import { withFileLock } from '../core/file-lock';
 import { useLogger } from '@/composables'
 
-const logger = useLogger()
-
 function log(action: string, kind: string, idOrPath: string, detail?: unknown) {
+  const logger = useLogger()
   logger.debug(`[BaseRepository] ${action} kind=${kind} target=${idOrPath}`, detail ?? '');
 }
 
