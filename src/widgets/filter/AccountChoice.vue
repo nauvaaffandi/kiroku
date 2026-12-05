@@ -39,11 +39,11 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useStatisticsStore } from '@/stores/statistics'
+import { useFilterStore } from '@/stores/filter'
 import { useI18n } from '@/locales'
 import type { Account } from '@/types'
 
-const store = useStatisticsStore()
+const store = useFilterStore()
 const { t } = useI18n()
 
 const accounts = computed<Account[]>(() => store.accounts)

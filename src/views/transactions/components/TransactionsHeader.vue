@@ -5,14 +5,6 @@
       <p class="page-subtitle">{{ t('transactions.addTransaction') }}</p>
     </div>
     <div class="header-actions">
-      <BaseButton variant="secondary" @click="$emit('export-csv')" :disabled="loading">
-        <DownloadIcon />
-        {{ t('transactions.exportCsv') }}
-      </BaseButton>
-      <BaseButton variant="secondary" @click="$emit('export-excel')" :disabled="loading">
-        <FileIcon />
-        {{ t('transactions.exportExcel') }}
-      </BaseButton>
       <BaseButton variant="secondary" @click="$emit('scan-receipt')">
         <CameraIcon />
         {{ t('transactions.scanReceipt') }}
@@ -28,8 +20,6 @@
 <script setup lang="ts">
 import { useI18n } from '@/locales'
 import { BaseButton } from '@/components/ui'
-import DownloadIcon from '@/components/icons/DownloadIcon.vue'
-import FileIcon from '@/components/icons/FileIcon.vue'
 import CameraIcon from '@/components/icons/CameraIcon.vue'
 import PlusIcon from '@/components/icons/PlusIcon.vue'
 

@@ -2,33 +2,28 @@
   <div class="transactions-page">
     <TransactionsHeader
       :loading="loading"
-      @export-csv="handleExportCsv"
-      @export-excel="handleExportExcel"
       @scan-receipt="openScanReceipt"
-      @create="openCreateModal"
+      @create="goCreate"
     />
-    <TransactionFilters
-      v-model="localFilters"
-      :categories="categories"
-      :accounts="accounts"
-      :searchQuery="searchQuery"
-      @change="handleFilterChange"
-      @search="handleSearch"
-    />
+
+    <FilterWidget :label="t('transactions.filters')" />
+
     <div class="table-wrap">
       <TransactionTable
         :transactions="transactions"
-      :loading="loading"
+        :loading="loading"
         @edit="handleEdit"
         @delete="handleDelete"
       />
     </div>
+
     <TransactionsPagination
       :currentPage="currentPage"
       :totalPages="totalPages"
       @prev="prevPage"
       @next="nextPage"
     />
+
     <TransactionFormModal
       v-model="showFormModal"
       :transaction="editingTransaction"
@@ -56,20 +51,22 @@ import { useRouter, useRoute } from 'vue-router'
 import { transactionRepository, accountRepository, categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useUIStore } from '@/stores/ui'
+import { useFilterStore } from '@/stores/filter'
 import { sortArray } from '@/utils/arraySort'
 import { filterByPredicate } from '@/utils/arrayFilter'
 import { paginateArray } from '@/utils/pagination'
 import { generateId, nowISO } from '@/utils/id'
-import type { Transaction, TransactionFilters as ITransactionFilters } from '@/types'
-import { TransactionTable, TransactionFormModal, TransactionFilters, TransactionsHeader, TransactionsPagination } from '@/views/transactions/components'
+import type { Transaction } from '@/types'
+import { FilterWidget } from '@/widgets/filter'
+import { TransactionTable, TransactionFormModal, TransactionsHeader, TransactionsPagination } from '@/views/transactions/components'
 import { BaseButton, BaseModal } from '@/components/ui'
-import { useTransactionExport } from '@/composables/useTransactionExport'
 
 const { t } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
 const uiStore = useUIStore()
+const filterStore = useFilterStore()
 
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
@@ -78,10 +75,6 @@ const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const transactions = ref<Transaction[]>([])
 const loading = ref(false)
 const pagination = ref({ page: 1, limit: 20, total: 0 })
-const filters = ref<ITransactionFilters>({
-  account_id: '', category_id: '', type: '', status: '', date_from: '', date_to: '',
-  amount_min: '', amount_max: '', q: '', label: '', payee: '', sort: 'date_time', order: 'DESC'
-})
 const summary = ref<Record<string, { income: number; expense: number; net: number }>>({})
 const accounts = ref<any[]>([])
 const categories = ref<any[]>([])
@@ -95,44 +88,28 @@ const initialDateTime = computed(() => {
   const d = route.query.date as string | undefined
   return d ? `${d}T00:00` : undefined
 })
-const localFilters = ref<ITransactionFilters>({
-  account_id: '', category_id: '', type: '', status: '', date_from: '', date_to: '',
-  amount_min: '', amount_max: '', q: '', label: '', payee: '', sort: 'date_time', order: 'DESC'
-})
-const searchQuery = ref('')
 
-const matchesFilters = (txn: Transaction) => {
-  const f = filters.value
-  if (f.account_id && txn.from_account_id !== f.account_id && txn.to_account_id !== f.account_id) return false
-  if (f.category_id && txn.category_id !== f.category_id) return false
-  if (f.type && txn.type !== f.type) return false
-  if (f.status && txn.status !== f.status) return false
-  if (f.date_from && txn.date_time < f.date_from) return false
-  if (f.date_to && txn.date_time > f.date_to) return false
-  if (f.amount_min && txn.amount < Number(f.amount_min)) return false
-  if (f.amount_max && txn.amount > Number(f.amount_max)) return false
-  if (f.payee && !(txn.payee_payer ?? '').toLowerCase().includes(f.payee.toLowerCase())) return false
-  if (f.q) {
-    const q = f.q.toLowerCase()
-    const text = [txn.note, txn.payee_payer, txn.place_name].join(' ').toLowerCase()
-    if (!text.includes(q)) return false
-  }
-  if (f.label) {
-    const labels = Array.isArray(txn.labels) ? txn.labels : String(txn.labels ?? '').split(',')
-    if (!labels.map((l) => l.trim()).includes(f.label)) return false
-  }
-  return true
-}
+const dateRange = computed(() => filterStore.dateRange)
+const isAllAccounts = computed(() => filterStore.isAllAccounts)
+const selectedAccounts = computed(() => filterStore.filter.selectedAccounts)
 
 const totalPages = computed(() => Math.ceil(pagination.value.total / pagination.value.limit))
 const currentPage = computed(() => pagination.value.page)
+
+const matchesFilters = (txn: Transaction) => {
+  const { from, to } = dateRange.value
+  if (from && txn.date_time < from) return false
+  if (to && txn.date_time > to) return false
+  if (!isAllAccounts.value && selectedAccounts.value.length > 0 && !selectedAccounts.value.includes(txn.from_account_id ?? '')) return false
+  return true
+}
 
 const fetchTransactions = async (page = 1) => {
   loading.value = true
   try {
     const all = await txRepo.findAll()
     const filtered = filterByPredicate(all, matchesFilters)
-    const sorted = sortArray(filtered, filters.value.sort as keyof Transaction, filters.value.order as 'ASC' | 'DESC')
+    const sorted = sortArray(filtered, 'date_time', 'DESC')
     const { items, meta } = paginateArray(sorted, page, pagination.value.limit)
     pagination.value.total = meta.total
     pagination.value.page = meta.page
@@ -196,20 +173,12 @@ const fetchCategories = async () => {
   categories.value = await catRepo.findAll()
 }
 
-let searchTimeout: ReturnType<typeof setTimeout>
-watch(searchQuery, (value) => {
-  clearTimeout(searchTimeout)
-  searchTimeout = setTimeout(() => {
-    filters.value.q = value
-    fetchTransactions(1)
-  }, 300)
-})
+watch(
+  () => filterStore.filter,
+  () => fetchTransactions(1),
+  { deep: true }
+)
 
-const handleFilterChange = () => {
-  filters.value = { ...localFilters.value }
-  fetchTransactions(1)
-}
-const handleSearch = (value: string) => { searchQuery.value = value }
 const handleEdit = (txn: Transaction) => {
   editingTransaction.value = txn
   showFormModal.value = true
@@ -218,9 +187,8 @@ const handleDelete = (id: string) => {
   deleteId.value = id
   showDeleteConfirm.value = true
 }
-const openCreateModal = () => {
-  editingTransaction.value = null
-  showFormModal.value = true
+const goCreate = () => {
+  router.push('/transactions/new')
 }
 const openScanReceipt = () => { router.push('/transactions/scan') }
 const closeDeleteConfirm = () => {
@@ -264,23 +232,14 @@ onMounted(async () => {
   await Promise.all([
     fetchTransactions(),
     fetchAccounts(),
-    fetchCategories()
+    fetchCategories(),
+    filterStore.fetchAccounts()
   ])
   if (route.query.create === 'true' || route.query.type) {
-    openCreateModal()
+    goCreate()
     router.replace({ query: { ...route.query, create: undefined, date: undefined } })
   }
 })
-
-const handleExportCsv = async () => {
-  const { exportCsv } = useTransactionExport()
-  await exportCsv()
-}
-
-const handleExportExcel = async () => {
-  const { exportExcel } = useTransactionExport()
-  await exportExcel()
-}
 </script>
 
 <style scoped>
@@ -288,6 +247,14 @@ const handleExportExcel = async () => {
 
 .transactions-page {
   @apply min-h-screen flex flex-col;
+}
+
+.filter-toolbar {
+  @apply flex flex-col gap-3 md:flex-row md:items-center md:justify-between px-4 py-3;
+}
+
+.search-field {
+  @apply flex-1 min-w-[0];
 }
 
 .table-wrap {

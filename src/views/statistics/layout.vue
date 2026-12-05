@@ -1,38 +1,23 @@
 <template>
   <div class="statistics-layout">
     <RouterView />
+    <FilterWidget
+      :label="t('statistics.filter.toggle')"
+    />
   </div>
-
-  <FloatingPanel
-    v-model="panelExpanded"
-    label="Toggle statistics filters"
-    :left="sidebarLeft"
-    :width="sidebarPanelWidth"
-  >
-    <template #collapsed>
-      <StatisticsFilter compact />
-    </template>
-    <StatisticsFilter />
-  </FloatingPanel>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { useUIStore } from '@/stores/ui'
-import { useStatisticsStore } from '@/stores/statistics'
-import FloatingPanel from '@/components/shared/FloatingPanel.vue'
-import StatisticsFilter from '@/views/statistics/components/StatisticsFilter.vue'
+import { onMounted } from 'vue'
+import { useFilterStore } from '@/stores/filter'
+import { useI18n } from '@/locales'
+import { FilterWidget } from '@/widgets/filter'
 
-const uiStore = useUIStore()
-const store = useStatisticsStore()
-const panelExpanded = ref(false)
-
-const sidebarPx = computed(() => (uiStore.sidebarOpen ? 280 : 64))
-const sidebarLeft = computed(() => `${sidebarPx.value}px`)
-const sidebarPanelWidth = computed(() => `calc(100% - ${sidebarPx.value}px)`)
+const filterStore = useFilterStore()
+const { t } = useI18n()
 
 onMounted(() => {
-  store.fetchAccounts()
+  filterStore.fetchAccounts()
 })
 </script>
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="statistics-filter" :class="{ compact: isCompact }">
+  <div class="filter-content" :class="{ compact: isCompact }">
     <div class="filter-section">
       <label class="filter-section-title">{{ t('statistics.filter.timeRange') }}</label>
 
@@ -19,16 +19,16 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useStatisticsStore } from '@/stores/statistics'
+import { useFilterStore } from '@/stores/filter'
 import { useI18n } from '@/locales'
 import ModeSegment from './ModeSegment.vue'
 import PresetGroup from './PresetGroup.vue'
 import RelativeNav from './RelativeNav.vue'
 import CustomRange from './CustomRange.vue'
 import AccountChoice from './AccountChoice.vue'
-import type { DateRangeMode } from '@/stores/statistics'
+import type { DateRangeMode } from '@/stores/filter'
 
-const store = useStatisticsStore()
+const store = useFilterStore()
 const { t } = useI18n()
 
 const props = defineProps<{
@@ -42,11 +42,11 @@ const activeMode = computed<DateRangeMode>(() => store.filter.mode)
 <style scoped>
 @reference "tailwindcss";
 
-.statistics-filter {
+.filter-content {
   @apply flex flex-col gap-4;
 }
 
-.statistics-filter.compact {
+.filter-content.compact {
   @apply gap-2;
 }
 

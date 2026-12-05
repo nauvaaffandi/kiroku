@@ -74,11 +74,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ChevronDown, ChevronLeft, ChevronRight } from '@lucide/vue'
-import { useStatisticsStore } from '@/stores/statistics'
+import { useFilterStore } from '@/stores/filter'
 import { useI18n } from '@/locales'
-import type { RelativePeriod } from '@/stores/statistics'
+import type { RelativePeriod } from '@/stores/filter'
 
-const store = useStatisticsStore()
+const store = useFilterStore()
 const { t } = useI18n()
 
 const activePeriod = computed(() => store.filter.relativePeriod ?? 'month')
@@ -87,7 +87,17 @@ const periodOpen = ref(false)
 const periodLabel = computed(() => {
   const period = activePeriod.value
   const offset = store.filter.relativeOffset
-  const base =
+
+  const unit =
+    period === 'today'
+      ? t('statistics.filter.relToday')
+      : period === 'week'
+        ? t('statistics.filter.relWeek')
+        : period === 'month'
+          ? t('statistics.filter.relMonth')
+          : t('statistics.filter.relYear')
+
+  const current =
     period === 'today'
       ? t('statistics.filter.periodToday')
       : period === 'week'
@@ -95,9 +105,13 @@ const periodLabel = computed(() => {
         : period === 'month'
           ? t('statistics.filter.periodMonth')
           : t('statistics.filter.periodYear')
-  if (offset === 0) return `This ${base}`
-  if (offset < 0) return `Previous ${base}`
-  return `Next ${base}`
+
+  // offset 0: show translated period label as-is (keeps natural word order per locale).
+  if (offset === 0) return current
+
+  // offset != 0: direction + neutral unit name, all translated.
+  if (offset < 0) return `${t('statistics.filter.relPrev')} ${unit}`
+  return `${t('statistics.filter.relNext')} ${unit}`
 })
 
 function navigateRelative(delta: number) {

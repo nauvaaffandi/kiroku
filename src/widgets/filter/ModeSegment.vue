@@ -32,10 +32,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useStatisticsStore } from '@/stores/statistics'
+import { useFilterStore } from '@/stores/filter'
 import { useI18n } from '@/locales'
 
-const store = useStatisticsStore()
+const store = useFilterStore()
 const { t } = useI18n()
 
 const activeMode = computed(() => store.filter.mode)

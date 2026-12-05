@@ -16,10 +16,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useStatisticsStore } from '@/stores/statistics'
-import type { PresetRange } from '@/stores/statistics'
+import { useFilterStore } from '@/stores/filter'
+import type { PresetRange } from '@/stores/filter'
 
-const store = useStatisticsStore()
+const store = useFilterStore()
 
 const activePreset = computed(() => store.filter.preset)
 
