@@ -38,9 +38,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onBeforeUnmount } from 'vue'
+import { computed, ref, onBeforeUnmount } from 'vue'
+import { useSwipe } from '@vueuse/core'
 import { useUIStore } from '@/stores/ui'
-import { attachHorizontalSwipe } from '@/utils/swipeGesture'
 import { gsap } from 'gsap'
 
 import Sidebar from './Sidebar.vue'
@@ -83,23 +83,17 @@ const onPageEnter = (el: Element, done: () => void) => {
   )
 }
 
-let unbindSwipe: (() => void) | null = null
-
-watch(railEl, (el) => {
-  if (unbindSwipe) unbindSwipe()
-  unbindSwipe = null
-  if (el) {
-    unbindSwipe = attachHorizontalSwipe(el, {
-      holdMs: 100,
-      distancePx: 48,
-      onSwipeLeft: () => { if (uiStore.sidebarOpen) uiStore.toggleSidebar() },
-      onSwipeRight: () => { if (!uiStore.sidebarOpen) uiStore.toggleSidebar() },
-    })
-  }
-}, { immediate: true })
+const railSwipe = useSwipe(railEl, {
+  threshold: 50,
+  onSwipeEnd: (_e, direction) => {
+    if (direction === 'left' && uiStore.sidebarOpen) {
+      uiStore.toggleSidebar()
+    }
+  },
+})
 
 onBeforeUnmount(() => {
-  if (unbindSwipe) unbindSwipe()
+  railSwipe.stop()
 })
 </script>
 
