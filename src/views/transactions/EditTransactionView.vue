@@ -1,175 +1,24 @@
 <template>
   <div class="transaction-edit-page">
-    <header class="page-header">
-      <button
-        type="button"
-        class="back-btn"
-        @click="goBack"
-        :aria-label="t('common.back')"
-      >
-        <ArrowLeft class="back-icon" aria-hidden="true" />
-      </button>
-      <h1 class="page-title">{{ t('transactions.editTransaction') }}</h1>
-    </header>
+    <PageHeader :title="t('transactions.editTransaction')" @back="goBack" />
 
-    <form @submit.prevent="handleSubmit" class="transaction-form">
-      <div class="form-grid">
-        <div class="form-group">
-          <label class="form-label">{{ t('transactions.labelType') }} *</label>
-          <BaseSelect
-            v-model="form.type"
-            :options="typeOptions"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('transactions.labelDateTime') }} *</label>
-          <BaseInput
-            v-model="form.date_time"
-            type="datetime-local"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('common.amount') }} *</label>
-          <BaseInput
-            v-model.number="form.amount"
-            type="number"
-            :min="0"
-            :step="0.01"
-            required
-            :placeholder="t('transactions.placeholderAmount')"
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('common.currency') }} *</label>
-          <BaseSelect
-            v-model="form.currency"
-            :options="currencyOptions"
-            required
-          />
-        </div>
-
-        <div class="form-group" v-if="form.type !== 'transfer'">
-          <label class="form-label">{{ t('common.account') }} *</label>
-          <BaseSelect
-            v-model="form.from_account_id"
-            :options="accountOptions"
-            required
-          />
-        </div>
-
-        <div class="form-group" v-if="form.type === 'transfer'">
-          <label class="form-label">{{ t('common.fromAccount') }} *</label>
-          <BaseSelect
-            v-model="form.from_account_id"
-            :options="accountOptions"
-            required
-          />
-        </div>
-
-        <div class="form-group" v-if="form.type === 'transfer'">
-          <label class="form-label">{{ t('common.toAccount') }} *</label>
-          <BaseSelect
-            v-model="form.to_account_id"
-            :options="toAccountOptions"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('common.category') }}</label>
-          <BaseSelect
-            v-model="form.category_id"
-            :options="categoryOptions"
-            placeholder="Select category (optional)"
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('common.paymentType') }}</label>
-          <BaseInput
-            v-model="form.payment_type"
-            :placeholder="t('transactions.placeholderPaymentType')"
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('transactions.labelPayeePayer') }}</label>
-          <BaseInput
-            v-model="form.payee_payer"
-            :placeholder="t('transactions.placeholderPayeePayer')"
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('transactions.labelLabels') }}</label>
-          <BaseInput
-            v-model="form.labels"
-            :placeholder="t('transactions.placeholderLabels')"
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('common.note') }}</label>
-          <textarea
-            v-model="form.note"
-            class="form-textarea"
-            rows="3"
-            :placeholder="t('common.optionalNote')"
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('transactions.labelPlace') }}</label>
-          <BaseInput
-            v-model="form.place_name"
-            :placeholder="t('common.locationName')"
-          />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">{{ t('common.status') }} *</label>
-          <BaseSelect
-            v-model="form.status"
-            :options="statusOptions"
-            required
-          />
-        </div>
-
-        <div class="form-group" v-if="form.type === 'expense' || form.type === 'income'">
-          <label class="form-label">{{ t('common.warrantyUntil') }}</label>
-          <BaseInput
-            v-model="form.warranty_until"
-            type="date"
-          />
-        </div>
-      </div>
-
-      <div class="form-actions">
-        <BaseButton
-          type="button"
-          variant="secondary"
-          @click="goBack"
-        >
-          {{ t('common.cancel') }}
-        </BaseButton>
-        <BaseButton
-          type="submit"
-          :disabled="isSubmitting"
-        >
-          {{ t('common.save') }}
-        </BaseButton>
-      </div>
-    </form>
+    <TransactionForm
+      v-model="form"
+      :typeOptions="typeOptions"
+      :currencyOptions="currencyOptions"
+      :accountOptions="accountOptions"
+      :toAccountOptions="toAccountOptions"
+      :categoryOptions="categoryOptions"
+      :statusOptions="statusOptions"
+      :isSubmitting="isSubmitting"
+      @submit="handleSubmit"
+      @cancel="goBack"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import {
   transactionRepository,
@@ -182,14 +31,13 @@ import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import type {
   Transaction,
-  TransactionType,
-  TransactionStatus,
   Account,
   Category
 } from '@/types'
-import { BaseButton, BaseInput, BaseSelect } from '@/components/ui'
-import { ArrowLeft } from '@lucide/vue'
+import { PageHeader } from '@/components/ui'
 import { useLogger } from '@/composables'
+import TransactionForm from './components/TransactionForm.vue'
+import type { TransactionFormData } from './components/TransactionForm.vue'
 
 const logger = useLogger()
 
@@ -208,22 +56,7 @@ const categories = ref<Category[]>([])
 const currencies = ref<string[]>([])
 const isSubmitting = ref(false)
 
-const form = ref<{
-  type: TransactionType
-  date_time: string
-  amount: string
-  currency: string
-  from_account_id: string
-  to_account_id: string
-  category_id: string
-  payment_type: string
-  payee_payer: string
-  labels: string
-  note: string
-  place_name: string
-  warranty_until: string
-  status: TransactionStatus
-}>({
+const form = ref<TransactionFormData>({
   type: 'expense',
   date_time: '',
   amount: '0',
@@ -278,9 +111,18 @@ const goBack = () => {
 
 const loadTransaction = async () => {
   const id = route.params.id as string
+  if (!id) {
+    logger.warn('[TransactionEditView] missing transaction id')
+    goBack()
+    return
+  }
   logger.info('[TransactionEditView] loading transaction', { id })
   const tx = await txRepo.findById(id)
-  if (!tx) return
+  if (!tx) {
+    logger.warn('[TransactionEditView] transaction not found', { id })
+    goBack()
+    return
+  }
   transaction.value = tx
   form.value = {
     type: tx.type,
@@ -306,36 +148,27 @@ const loadReferenceData = async () => {
   currencies.value = (await currencyRepo.findPicked()).map((c) => c.code)
 }
 
-watch(() => form.value.type, (newType) => {
-  if (newType === 'transfer') {
-    if (!form.value.to_account_id && form.value.from_account_id) {
-      const match = accounts.value.find((a) => a.id !== form.value.from_account_id)
-      form.value.to_account_id = match ? match.id : ''
-    }
-  }
-})
-
-const handleSubmit = async () => {
+const handleSubmit = async (formData: TransactionFormData) => {
   if (!transaction.value) return
   isSubmitting.value = true
   try {
     logger.info('[TransactionEditView] updating transaction', {
       id: transaction.value.id,
-      data: form.value
+      data: formData
     })
     await txRepo.update(transaction.value.id, {
-      ...form.value,
-      amount: Number(form.value.amount),
-      from_account_id: form.value.from_account_id || null,
-      to_account_id: form.value.to_account_id || null,
-      category_id: form.value.category_id || null,
-      warranty_until: form.value.warranty_until || null,
+      ...formData,
+      amount: Number(formData.amount),
+      from_account_id: formData.from_account_id || null,
+      to_account_id: formData.to_account_id || null,
+      category_id: formData.category_id || null,
+      warranty_until: formData.warranty_until || null,
       updated_at: new Date().toISOString()
     } as Transaction)
     logger.info('[TransactionEditView] transaction updated')
     goBack()
   } catch (err) {
-    console.error('[TransactionEditView] update failed', err)
+    logger.error('[TransactionEditView] update failed', err)
   } finally {
     isSubmitting.value = false
   }
@@ -351,52 +184,6 @@ onMounted(async () => {
 @reference "tailwindcss";
 
 .transaction-edit-page {
-  @apply min-h-screen flex flex-col bg-[var(--bg-primary)];
-}
-
-.page-header {
-  @apply flex justify-between items-start px-4 py-4 bg-[var(--bg-card)] border-b border-[var(--border-primary)];
-}
-
-.page-header svg,
-.page-header [class*="lucide-icon"],
-.page-header i {
-  @apply mr-2;
-}
-
-.back-btn {
-  @apply flex items-center justify-center rounded-lg bg-[var(--bg-hover)] text-[var(--text-primary)] shrink-0;
-}
-
-.back-icon {
-  @apply w-5 h-5;
-}
-
-.page-title {
-  @apply text-[20px] font-semibold m-0 text-[var(--text-primary)];
-}
-
-.transaction-form {
-  @apply px-4 py-5;
-}
-
-.form-grid {
-  @apply grid gap-4 grid-cols-[repeat(auto-fit,minmax(280px,1fr))];
-}
-
-.form-group {
-  @apply flex flex-col gap-1.5;
-}
-
-.form-label {
-  @apply text-[0.8125rem] font-medium text-[var(--text-primary)];
-}
-
-.form-textarea {
-  @apply w-full px-3 py-2 text-sm font-sans resize-y transition-[border-color,box-shadow] duration-150 ease-in-out border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] focus-visible:border-[var(--border-focus)] focus-visible:ring-3 focus-visible:ring-[var(--accent-light)] focus-visible:outline-none placeholder-[var(--text-muted)]; border-radius: var(--radius);
-}
-
-.form-actions {
-  @apply flex justify-end gap-3 mt-6 px-4;
+  @apply min-h-screen flex flex-col gap-4 bg-[var(--bg-primary)] dark:bg-[var(--bg-primary)];
 }
 </style>

@@ -1,0 +1,257 @@
+<template>
+  <form @submit.prevent="emit('submit', localForm)" class="transaction-form">
+    <div class="form-card">
+      <FormField :label="t('transactions.labelType')" :required="true">
+        <BaseSelect
+          v-model="localForm.type"
+          :options="props.typeOptions"
+          required
+        />
+      </FormField>
+
+      <div class="form-row">
+        <FormField :label="t('transactions.labelDateTime')" :required="true">
+          <BaseInput
+            v-model="localForm.date_time"
+            type="datetime-local"
+            required
+          />
+        </FormField>
+        <FormField :label="t('common.amount')" :required="true">
+          <BaseInput
+            v-model="localForm.amount"
+            type="number"
+            :min="0"
+            :step="0.01"
+            required
+            :placeholder="t('transactions.placeholderAmount')"
+          />
+        </FormField>
+      </div>
+
+      <div class="form-row">
+        <FormField :label="t('common.currency')" :required="true">
+          <BaseSelect
+            v-model="localForm.currency"
+            :options="props.currencyOptions"
+            required
+          />
+        </FormField>
+        <FormField :label="t('common.account')" :required="true">
+          <BaseSelect
+            v-model="localForm.from_account_id"
+            :options="props.accountOptions"
+            required
+          />
+        </FormField>
+      </div>
+
+      <div class="form-row" v-if="localForm.type === 'transfer'">
+        <FormField :label="t('common.fromAccount')" :required="true">
+          <BaseSelect
+            v-model="localForm.from_account_id"
+            :options="props.accountOptions"
+            required
+          />
+        </FormField>
+        <FormField :label="t('common.toAccount')" :required="true">
+          <BaseSelect
+            v-model="localForm.to_account_id"
+            :options="props.toAccountOptions"
+            required
+          />
+        </FormField>
+      </div>
+
+      <FormField :label="t('common.category')">
+        <BaseSelect
+          v-model="localForm.category_id"
+          :options="props.categoryOptions"
+          :placeholder="t('transactions.placeholderCategoryOptional')"
+        />
+      </FormField>
+
+      <FormField :label="t('common.paymentType')">
+        <BaseInput
+          v-model="localForm.payment_type"
+          :placeholder="t('transactions.placeholderPaymentType')"
+        />
+      </FormField>
+
+      <FormField :label="t('transactions.labelPayeePayer')">
+        <BaseInput
+          v-model="localForm.payee_payer"
+          :placeholder="t('transactions.placeholderPayeePayer')"
+        />
+      </FormField>
+
+      <FormField :label="t('transactions.labelLabels')">
+        <BaseInput
+          v-model="localForm.labels"
+          :placeholder="t('transactions.placeholderLabels')"
+        />
+      </FormField>
+
+      <FormField :label="t('common.note')">
+        <textarea
+          v-model="localForm.note"
+          class="form-textarea"
+          rows="3"
+          :placeholder="t('common.optionalNote')"
+        />
+      </FormField>
+
+      <FormField :label="t('transactions.labelPlace')">
+        <BaseInput
+          v-model="localForm.place_name"
+          :placeholder="t('common.locationName')"
+        />
+      </FormField>
+
+      <FormField :label="t('common.status')" :required="true">
+        <BaseSelect
+          v-model="localForm.status"
+          :options="props.statusOptions"
+          required
+        />
+      </FormField>
+
+      <div class="form-row" v-if="localForm.type === 'expense' || localForm.type === 'income'">
+        <FormField :label="t('common.warrantyUntil')">
+          <BaseInput
+            v-model="localForm.warranty_until"
+            type="date"
+          />
+        </FormField>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <BaseButton
+        v-if="props.showCancel"
+        type="button"
+        variant="secondary"
+        class="cancel-btn"
+        @click="emit('cancel')"
+      >
+        {{ cancelLabel }}
+      </BaseButton>
+      <BaseButton
+        type="submit"
+        class="submit-btn"
+        :disabled="props.isSubmitting"
+      >
+        <span v-if="props.isSubmitting" class="btn-loading" aria-hidden="true"></span>
+        {{ submitLabel }}
+      </BaseButton>
+    </div>
+  </form>
+</template>
+
+<script setup lang="ts">
+import { computed, watch } from 'vue'
+import { useI18n } from '@/locales'
+import { BaseButton, BaseInput, BaseSelect, FormField } from '@/components/ui'
+
+interface Option {
+  value: string
+  label: string
+  disabled?: boolean
+}
+
+export interface TransactionFormData {
+  type: 'income' | 'expense' | 'transfer'
+  date_time: string
+  amount: string
+  currency: string
+  from_account_id: string
+  to_account_id: string
+  category_id: string
+  payment_type: string
+  payee_payer: string
+  labels: string
+  note: string
+  place_name: string
+  warranty_until: string
+  status: 'cleared' | 'pending'
+}
+
+const props = defineProps<{
+  modelValue: TransactionFormData
+  typeOptions: Option[]
+  currencyOptions: Option[]
+  accountOptions: Option[]
+  toAccountOptions: Option[]
+  categoryOptions: Option[]
+  statusOptions: Option[]
+  isSubmitting: boolean
+  submitLabel?: string
+  cancelLabel?: string
+  showCancel?: boolean
+}>()
+
+const emit = defineEmits<{
+  'update:modelValue': [value: TransactionFormData]
+  submit: [value: TransactionFormData]
+  cancel: []
+}>()
+
+const { t } = useI18n()
+
+const localForm = computed<TransactionFormData>({
+  get: () => props.modelValue,
+  set: (val) => emit('update:modelValue', val)
+})
+
+const submitLabel = computed(() => props.submitLabel ?? t('common.save'))
+const cancelLabel = computed(() => props.cancelLabel ?? t('common.cancel'))
+
+watch(() => localForm.value.type, (newType) => {
+  if (newType === 'transfer' && !localForm.value.to_account_id && props.toAccountOptions.length > 0) {
+    emit('update:modelValue', {
+      ...localForm.value,
+      to_account_id: props.toAccountOptions[0].value
+    })
+  }
+})
+</script>
+
+<style scoped>
+@reference "tailwindcss";
+
+.transaction-form {
+  @apply flex-1 flex flex-col px-4 py-6 overflow-y-auto;
+}
+
+.form-card {
+  @apply flex flex-col gap-4;
+}
+
+.form-row {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.form-textarea {
+  @apply w-full px-3 py-2 text-sm font-sans resize-y transition-[border-color,box-shadow] duration-150 ease-in-out border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-[var(--radius)] focus-visible:border-[var(--border-focus)] focus-visible:ring-3 focus-visible:ring-[var(--accent-light)] focus-visible:outline-none placeholder-[var(--text-muted)] dark:border-[var(--border-primary)] dark:bg-[var(--bg-card)] dark:text-[var(--text-primary)] dark:focus-visible:border-[var(--border-focus)] dark:focus-visible:ring-[var(--accent-light)] dark:placeholder-[var(--text-muted)];
+}
+
+.form-actions {
+  @apply px-4 pb-8 pt-8 grid grid-cols-2 gap-3;
+}
+
+.cancel-btn {
+  @apply w-full h-[3.25rem] text-base font-medium rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-150 dark:border-[var(--border-primary)] dark:bg-[var(--bg-card)] dark:text-[var(--text-primary)] dark:hover:bg-[var(--bg-hover)];
+}
+
+.submit-btn {
+  @apply w-full h-[3.25rem] text-base font-semibold rounded-xl bg-[var(--accent)] text-white hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150;
+}
+
+.btn-loading {
+  @apply w-5 h-5 border-2 border-current border-r-transparent rounded-full animate-spin;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+</style>

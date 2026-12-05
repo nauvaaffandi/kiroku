@@ -22,13 +22,19 @@ export const routes = [
   {
     path: '/transactions/scan',
     name: 'ScanReceipt',
-    component: () => import('@/views/transactions/ScanReceiptView.vue'),
+    component: () => import('@/views/transactions/ScanTransactionView.vue'),
     meta: { title: t('nav.scanReceipt') }
+  },
+  {
+    path: '/transactions/new',
+    name: 'TransactionNew',
+    component: () => import('@/views/transactions/NewTransactionView.vue'),
+    meta: { title: t('transactions.createTransaction') }
   },
   {
     path: '/transactions/:id/edit',
     name: 'TransactionEdit',
-    component: () => import('@/views/transactions/TransactionEditView.vue'),
+    component: () => import('@/views/transactions/EditTransactionView.vue'),
     meta: { title: t('transactions.editTransaction') }
   },
   {

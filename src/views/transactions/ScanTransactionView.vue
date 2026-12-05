@@ -1,14 +1,6 @@
 <template>
   <div class="scan-receipt-page">
-    <header class="page-header">
-      <div>
-        <h1>{{ t('nav.scanReceipt') }}</h1>
-        <p class="page-subtitle">{{ t('receipt.scanDesc') }}</p>
-      </div>
-      <BaseButton variant="secondary" @click="router.push('/transactions')">
-        {{ t('receipt.backToTransactions') }}
-      </BaseButton>
-    </header>
+    <PageHeader :title="t('nav.scanReceipt')" @back="goBack" />
 
     <div class="scan-container">
       <ReceiptUploadCard v-if="step === 'upload'" @file-selected="processFile" />
@@ -19,36 +11,55 @@
         <ReceiptProcessingCard :originalSize="originalSize" :compressedSize="compressedSize" :events="events" />
       </div>
 
-      <ReceiptReviewCard 
-        v-if="step === 'review' && draft" 
-        :draft="draft" 
-        :accounts="accounts" 
-        :categories="categories" 
-        :submitting="submitting"
-        @confirm="confirmTransaction" 
-        @reset="resetScan" 
+      <TransactionForm
+        v-if="step === 'review' && draft"
+        v-model="reviewForm"
+        :typeOptions="typeOptions"
+        :currencyOptions="currencyOptions"
+        :accountOptions="accountOptions"
+        :toAccountOptions="toAccountOptions"
+        :categoryOptions="categoryOptions"
+        :statusOptions="statusOptions"
+        :isSubmitting="submitting"
+        :submit-label="t('receipt.confirmSave')"
+        :cancel-label="t('receipt.discardScan')"
+        @submit="handleScanSubmit"
+        @cancel="resetScan"
       />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUIStore } from '@/stores/ui'
-import { accountRepository, categoryRepository } from '@/repository'
+import {
+  transactionRepository,
+  accountRepository,
+  categoryRepository,
+  currencyRepository
+} from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import { BaseButton } from '@/components/ui'
-import type { ReceiptJobEvent, AINormalizationResult, Category, Account } from '@/types'
+import { PageHeader } from '@/components/ui'
+import type {
+  ReceiptJobEvent,
+  AINormalizationResult,
+  Category,
+  Account
+} from '@/types'
 import { useI18n } from '@/locales'
+import TransactionForm from './components/TransactionForm.vue'
+import type { TransactionFormData } from './components/TransactionForm.vue'
 import ReceiptUploadCard from './components/ReceiptUploadCard.vue'
 import ReceiptProcessingCard from './components/ReceiptProcessingCard.vue'
-import ReceiptReviewCard from './components/ReceiptReviewCard.vue'
 
 const router = useRouter()
 const uiStore = useUIStore()
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const catRepo = useRepositoryProxy(categoryRepository, 'category')
+const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
 const { t } = useI18n()
 
 const step = ref<'upload' | 'processing' | 'review'>('upload')
@@ -61,8 +72,103 @@ const submitting = ref(false)
 
 const categories = ref<Category[]>([])
 const accounts = ref<Account[]>([])
+const currencies = ref<string[]>([])
 
 let pollTimer: ReturnType<typeof setInterval> | null = null
+
+const reviewForm = computed<TransactionFormData>({
+  get: () => {
+    if (!draft.value) {
+      return emptyForm()
+    }
+    return {
+      type: draft.value.type as TransactionFormData['type'],
+      date_time: draft.value.date_time,
+      amount: String(draft.value.amount ?? 0),
+      currency: draft.value.currency,
+      from_account_id: draft.value.from_account_id ?? '',
+      to_account_id: draft.value.to_account_id ?? '',
+      category_id: draft.value.category_id ?? '',
+      payment_type: draft.value.payment_type ?? '',
+      payee_payer: draft.value.payee_payer ?? '',
+      labels: draft.value.labels ?? '',
+      note: draft.value.note ?? '',
+      place_name: draft.value.place_name ?? '',
+      warranty_until: draft.value.warranty_until ?? '',
+      status: (draft.value.status ?? 'cleared') as TransactionFormData['status']
+    }
+  },
+  set: (val) => {
+    draft.value = {
+      ...draft.value,
+      type: val.type,
+      date_time: val.date_time,
+      amount: Number(val.amount),
+      currency: val.currency,
+      from_account_id: val.from_account_id || null,
+      to_account_id: val.to_account_id || null,
+      category_id: val.category_id || null,
+      payment_type: val.payment_type,
+      payee_payer: val.payee_payer,
+      labels: val.labels,
+      note: val.note,
+      place_name: val.place_name,
+      warranty_until: val.warranty_until || null,
+      status: val.status
+    }
+  }
+})
+
+const typeOptions = [
+  { value: 'income', label: t('transactions.typeIncome') },
+  { value: 'expense', label: t('transactions.typeExpense') },
+  { value: 'transfer', label: t('transactions.typeTransfer') }
+]
+
+const statusOptions = [
+  { value: 'cleared', label: t('transactions.statusCleared') },
+  { value: 'pending', label: t('transactions.statusPending') }
+]
+
+const currencyOptions = computed(() =>
+  currencies.value.map((c) => ({ value: c, label: c }))
+)
+
+const accountOptions = computed(() =>
+  accounts.value.map((a) => ({ value: a.id, label: a.name }))
+)
+
+const toAccountOptions = computed(() => {
+  const fromId = reviewForm.value.from_account_id
+  return accounts.value
+    .filter((a) => a.id !== fromId)
+    .map((a) => ({ value: a.id, label: a.name }))
+})
+
+const categoryOptions = computed(() =>
+  categories.value
+    .filter((c) => !c.children || c.children.length === 0)
+    .map((c) => ({ value: c.id, label: c.path || c.name }))
+)
+
+function emptyForm(): TransactionFormData {
+  return {
+    type: 'expense',
+    date_time: '',
+    amount: '0',
+    currency: '',
+    from_account_id: '',
+    to_account_id: '',
+    category_id: '',
+    payment_type: '',
+    payee_payer: '',
+    labels: '',
+    note: '',
+    place_name: '',
+    warranty_until: '',
+    status: 'cleared'
+  }
+}
 
 const compressImageIfNeeded = async (file: File): Promise<{ base64: string; originalSize: number; compressedSize: number }> => {
   originalSize.value = file.size
@@ -142,11 +248,33 @@ const startPolling = (_id: string) => {
   }, 2000)
 }
 
-const confirmTransaction = async (_draftData: AINormalizationResult) => {
+const handleScanSubmit = async (formData: TransactionFormData) => {
   if (!jobId.value) return
   submitting.value = true
   try {
-    uiStore.success('Transaction created (offline draft)')
+    await txRepo.create({
+      type: formData.type,
+      date_time: formData.date_time,
+      amount: Number(formData.amount),
+      currency: formData.currency,
+      from_account_id: formData.from_account_id || null,
+      to_account_id: formData.to_account_id || null,
+      category_id: formData.category_id || null,
+      payment_type: formData.payment_type,
+      payee_payer: formData.payee_payer,
+      labels: formData.labels,
+      note: formData.note,
+      place_name: formData.place_name,
+      warranty_until: formData.warranty_until || null,
+      status: formData.status,
+      place_lat: null,
+      place_lng: null,
+      attachments: '',
+      template_id: null,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    })
+    uiStore.success(t('receipt.saveSuccess'))
     router.push('/transactions')
   } catch (e: any) {
     uiStore.error(e.response?.data?.error || t('receipt.saveFailed'))
@@ -163,12 +291,20 @@ const resetScan = () => {
   step.value = 'upload'
 }
 
+const goBack = () => {
+  router.back()
+}
+
 onMounted(async () => {
   try {
-    [categories.value, accounts.value] = await Promise.all([
+    const [cats, accts, picked] = await Promise.all([
       catRepo.findAll(),
-      acctRepo.findAll()
+      acctRepo.findAll(),
+      currencyRepo.findPicked()
     ])
+    categories.value = cats
+    accounts.value = accts
+    currencies.value = picked.map((c) => c.code)
   } catch (e) {
     // ignore
   }
@@ -182,19 +318,7 @@ onUnmounted(() => {
 <style scoped>
 @reference "tailwindcss";
 .scan-receipt-page {
-  @apply min-h-[100vh] flex flex-col;
-}
-
-.page-header {
-  @apply flex items-start justify-between p-6 bg-[var(--color-neutral-100)] border-b border-[var(--color-neutral-200)];
-}
-
-.page-header h1 {
-  @apply text-2xl font-semibold text-[var(--color-neutral-900)];
-}
-
-.page-subtitle {
-  @apply text-[var(--color-neutral-500)] text-sm mt-1;
+  @apply min-h-screen flex flex-col dark:bg-[var(--bg-primary)];
 }
 
 .scan-container {
@@ -202,6 +326,6 @@ onUnmounted(() => {
 }
 
 .card {
-  @apply bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius)] p-8 shadow-[var(--shadow)];
+  @apply bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-[var(--radius)] p-8 shadow-[var(--shadow-lg)] dark:bg-[var(--bg-card)] dark:border-[var(--border-primary)] dark:shadow-[var(--shadow-lg)];
 }
 </style>
