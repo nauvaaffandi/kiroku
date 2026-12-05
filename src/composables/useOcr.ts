@@ -1,7 +1,7 @@
 import { ref, computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
 import type { AINormalizationResult } from '@/types'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

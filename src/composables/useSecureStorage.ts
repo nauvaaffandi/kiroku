@@ -1,5 +1,5 @@
 import type { Settings } from '@/types'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 export const SECURE_KEYS: readonly (keyof Settings)[] = ['ocr_api_key', 'ai_api_key']
 

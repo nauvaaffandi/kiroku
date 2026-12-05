@@ -1,7 +1,7 @@
 import type { WriteOperation } from '../types';
 import { filesystem } from '../core/filesystem';
 import { withFileLock } from '../core/file-lock';
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

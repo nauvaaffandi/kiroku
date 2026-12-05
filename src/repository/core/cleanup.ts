@@ -1,7 +1,7 @@
 import { filesystem } from './filesystem';
 import { journal } from './journal';
 import { atomicWrite } from './atomic-write';
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

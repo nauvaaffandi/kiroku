@@ -1,6 +1,6 @@
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import type { FileEntry } from '../types';
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

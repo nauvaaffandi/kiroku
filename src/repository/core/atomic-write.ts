@@ -1,7 +1,7 @@
 import type { JournalEntry } from '../types';
 import { filesystem } from './filesystem';
 import { journal } from './journal';
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

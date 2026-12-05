@@ -1,5 +1,5 @@
 import { BackgroundRunner } from '@capacitor/background-runner'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

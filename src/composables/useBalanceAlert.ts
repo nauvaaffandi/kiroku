@@ -2,9 +2,9 @@ import { accountRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useLocalNotification } from '@/composables/useLocalNotification'
 import { useI18n } from '@/locales'
-import { useAmount } from '@/composables'
+import { useAmount } from '@/composables/useAmount'
 import { Preferences } from '@capacitor/preferences'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

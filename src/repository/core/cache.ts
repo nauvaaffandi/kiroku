@@ -1,5 +1,5 @@
 import type { CacheEntry } from '../types';
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

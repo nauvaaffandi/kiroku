@@ -1,5 +1,5 @@
 import { filesystem } from './filesystem';
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

@@ -1,6 +1,6 @@
 import { BaseRepository } from '../crud/base'
 import type { Currency } from '@/types/currency'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

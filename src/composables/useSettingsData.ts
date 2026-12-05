@@ -4,7 +4,7 @@ import { useI18n } from '@/locales'
 import { filesystem, type EntityKind } from '@/repository'
 import { cacheRegistry } from '@/repository'
 import { useDialog } from '@/composables/useDialog'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

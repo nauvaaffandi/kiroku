@@ -7,7 +7,7 @@ import type {
 import { filesystem } from '../core/filesystem';
 import { cacheRegistry } from '../core/cache';
 import { withFileLock } from '../core/file-lock';
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 function log(action: string, kind: string, idOrPath: string, detail?: unknown) {
   const logger = useLogger()

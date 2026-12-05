@@ -1,7 +1,7 @@
 import type { EntityKind } from '../types'
 import { filesystem } from './filesystem'
 import { currencyRepository } from '../entities/currency.repository'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 

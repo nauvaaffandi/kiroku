@@ -4,7 +4,7 @@ import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { transactionRepository } from '@/repository'
 import { buildCsvContent, buildExcelRows, makeExportFilename, downloadBlob } from '@/utils/export'
 import { exportToExcel } from '@/utils/exportExcel'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 
