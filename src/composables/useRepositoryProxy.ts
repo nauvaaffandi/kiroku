@@ -29,7 +29,7 @@ export function useRepositoryProxy<T extends object>(repo: T, entity: string): T
             const errorMsg = err instanceof Error ? err.message : String(err)
             uiStore.error(t('repository.error.fetch', { entity }))
 
-            console.error(`[${entity}Repository] ${method} error target=${targetId}`, errorMsg)
+            logger.error(`[${entity}Repository] ${method} error target=${targetId}`, errorMsg)
             alert(`[${entity}Repository] ${method} error target=${targetId}: ${errorMsg}`)
             throw err
           }

@@ -36,7 +36,7 @@ export async function seed(): Promise<void> {
 			created++
 			logger.debug('[Seed] created', { dir })
 		} catch (error) {
-			console.error('[Seed] ensure failed', { dir, error })
+			logger.error('[Seed] ensure failed', { dir, error })
 		}
 	}
 

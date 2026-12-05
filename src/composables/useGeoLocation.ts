@@ -28,7 +28,7 @@ export function useGeoLocation() {
       logger.info('[GeoLocation] getCurrentPosition success', result.coords)
       return result
     } catch (err) {
-      console.error('[GeoLocation] getCurrentPosition failed', err)
+      logger.error('[GeoLocation] getCurrentPosition failed', err)
       throw err
     }
   }
@@ -44,7 +44,7 @@ export function useGeoLocation() {
       logger.info('[GeoLocation] watchPosition success', { id })
       return id
     } catch (err) {
-      console.error('[GeoLocation] watchPosition failed', err)
+      logger.error('[GeoLocation] watchPosition failed', err)
       throw err
     }
   }
@@ -58,7 +58,7 @@ export function useGeoLocation() {
       await Geolocation.clearWatch(options)
       logger.info('[GeoLocation] clearWatch success')
     } catch (err) {
-      console.error('[GeoLocation] clearWatch failed', err)
+      logger.error('[GeoLocation] clearWatch failed', err)
       throw err
     }
   }
@@ -71,7 +71,7 @@ export function useGeoLocation() {
       logger.info('[GeoLocation] checkPermissions success', result)
       return result
     } catch (err) {
-      console.error('[GeoLocation] checkPermissions failed', err)
+      logger.error('[GeoLocation] checkPermissions failed', err)
       throw err
     }
   }
@@ -86,7 +86,7 @@ export function useGeoLocation() {
       logger.info('[GeoLocation] requestPermissions success', result)
       return result
     } catch (err) {
-      console.error('[GeoLocation] requestPermissions failed', err)
+      logger.error('[GeoLocation] requestPermissions failed', err)
       throw err
     }
   }

@@ -36,7 +36,7 @@ export function useBalanceAlert() {
         await schedule({ id: n.id, title: n.title, body: n.body })
         logger.info('[BalanceAlert] drained notification', { id: n.id, title: n.title })
       } catch (err) {
-        console.error('[BalanceAlert] drain failed', { id: n.id }, err)
+        logger.error('[BalanceAlert] drain failed', { id: n.id }, err)
       }
     }
     await Preferences.remove({ key: QUEUE_KEY })
@@ -47,7 +47,7 @@ export function useBalanceAlert() {
     try {
       accounts = await acctRepo.findAll()
     } catch (err) {
-      console.error('[BalanceAlert] failed to read accounts', err)
+      logger.error('[BalanceAlert] failed to read accounts', err)
       return
     }
 
@@ -75,7 +75,7 @@ export function useBalanceAlert() {
           })
           logger.info('[BalanceAlert] min alert queued', { accountId: account.id, balance: account.balance })
         } catch (err) {
-          console.error('[BalanceAlert] min queue failed', err)
+          logger.error('[BalanceAlert] min queue failed', err)
         }
       }
 
@@ -96,7 +96,7 @@ export function useBalanceAlert() {
           })
           logger.info('[BalanceAlert] max alert queued', { accountId: account.id, balance: account.balance })
         } catch (err) {
-          console.error('[BalanceAlert] max queue failed', err)
+          logger.error('[BalanceAlert] max queue failed', err)
         }
       }
     }

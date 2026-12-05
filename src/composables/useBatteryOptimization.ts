@@ -26,7 +26,7 @@ export function useBatteryOptimization() {
       logger.info('[BatteryOptimization] isBatteryOptimizationEnabled success', result)
       return result
     } catch (err) {
-      console.error('[BatteryOptimization] isBatteryOptimizationEnabled failed', err)
+      logger.error('[BatteryOptimization] isBatteryOptimizationEnabled failed', err)
       throw err
     }
   }
@@ -38,7 +38,7 @@ export function useBatteryOptimization() {
       await BatteryOptimization.openBatteryOptimizationSettings()
       logger.info('[BatteryOptimization] openBatteryOptimizationSettings success')
     } catch (err) {
-      console.error('[BatteryOptimization] openBatteryOptimizationSettings failed', err)
+      logger.error('[BatteryOptimization] openBatteryOptimizationSettings failed', err)
       throw err
     }
   }
@@ -50,7 +50,7 @@ export function useBatteryOptimization() {
       await BatteryOptimization.requestIgnoreBatteryOptimization()
       logger.info('[BatteryOptimization] requestIgnoreBatteryOptimization success')
     } catch (err) {
-      console.error('[BatteryOptimization] requestIgnoreBatteryOptimization failed', err)
+      logger.error('[BatteryOptimization] requestIgnoreBatteryOptimization failed', err)
       throw err
     }
   }

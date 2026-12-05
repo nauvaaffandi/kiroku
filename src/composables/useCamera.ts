@@ -26,7 +26,7 @@ export function useCamera() {
       logger.info('[Camera] checkPermissions success', result)
       return result
     } catch (err) {
-      console.error('[Camera] checkPermissions failed', err)
+      logger.error('[Camera] checkPermissions failed', err)
       throw err
     }
   }
@@ -39,7 +39,7 @@ export function useCamera() {
       logger.info('[Camera] requestPermissions success', result)
       return result
     } catch (err) {
-      console.error('[Camera] requestPermissions failed', err)
+      logger.error('[Camera] requestPermissions failed', err)
       throw err
     }
   }
@@ -55,7 +55,7 @@ export function useCamera() {
       logger.info('[Camera] getPhoto success', { ...result, base64String: result.base64String ? '<redacted>' : undefined })
       return result
     } catch (err) {
-      console.error('[Camera] getPhoto failed', err)
+      logger.error('[Camera] getPhoto failed', err)
       throw err
     }
   }
@@ -72,7 +72,7 @@ export function useCamera() {
       logger.info('[Camera] takePhoto success', { ...result, base64String: result.base64String ? '<redacted>' : undefined })
       return result
     } catch (err) {
-      console.error('[Camera] takePhoto failed', err)
+      logger.error('[Camera] takePhoto failed', err)
       throw err
     }
   }

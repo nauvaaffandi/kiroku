@@ -26,7 +26,7 @@ export function useClipboard() {
       logger.info('[Clipboard] read success', { value: result.value ? '<redacted>' : undefined })
       return result
     } catch (err) {
-      console.error('[Clipboard] read failed', err)
+      logger.error('[Clipboard] read failed', err)
       throw err
     }
   }
@@ -38,7 +38,7 @@ export function useClipboard() {
       await Clipboard.write({ string: text })
       logger.info('[Clipboard] write success')
     } catch (err) {
-      console.error('[Clipboard] write failed', err)
+      logger.error('[Clipboard] write failed', err)
       throw err
     }
   }

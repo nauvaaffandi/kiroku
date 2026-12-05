@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
+import { useLogger } from '@/composables/useLogger'
 
 const FRANKFURTER_BASE = 'https://api.frankfurter.app/latest'
 const CACHE_TTL_MS = 60 * 60 * 1000 // 1 jam
@@ -10,6 +11,8 @@ interface RateState {
   error: string | null
   lastFetched: number | null
 }
+
+const logger = useLogger()
 
 const state = ref<RateState>({
   rate: null,
@@ -56,7 +59,7 @@ export function useExchangeRate() {
     } catch (e: any) {
       const msg = e instanceof Error ? e.message : 'Unknown error'
       state.value.error = msg
-      console.warn('Failed to fetch exchange rate:', e)
+      logger.warn('Failed to fetch exchange rate:', e)
       return 1 // fallback 1:1 agar tidak crash UI
     } finally {
       state.value.loading = false

@@ -27,7 +27,7 @@ export function useDialog() {
       await Dialog.alert(options)
       logger.info('[Dialog] alert success')
     } catch (err) {
-      console.error('[Dialog] alert failed', err)
+      logger.error('[Dialog] alert failed', err)
       throw err
     }
   }
@@ -42,7 +42,7 @@ export function useDialog() {
       logger.info('[Dialog] prompt success', result)
       return result
     } catch (err) {
-      console.error('[Dialog] prompt failed', err)
+      logger.error('[Dialog] prompt failed', err)
       throw err
     }
   }
@@ -57,7 +57,7 @@ export function useDialog() {
       logger.info('[Dialog] confirm success', result)
       return result
     } catch (err) {
-      console.error('[Dialog] confirm failed', err)
+      logger.error('[Dialog] confirm failed', err)
       throw err
     }
   }

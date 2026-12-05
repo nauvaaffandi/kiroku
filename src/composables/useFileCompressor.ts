@@ -28,7 +28,7 @@ export function useFileCompressor() {
       logger.info('[FileCompressor] compressImage success', result)
       return result
     } catch (err) {
-      console.error('[FileCompressor] compressImage failed', err)
+      logger.error('[FileCompressor] compressImage failed', err)
       throw err
     }
   }
@@ -41,7 +41,7 @@ export function useFileCompressor() {
       logger.info('[FileCompressor] getPluginVersion success', result)
       return result
     } catch (err) {
-      console.error('[FileCompressor] getPluginVersion failed', err)
+      logger.error('[FileCompressor] getPluginVersion failed', err)
       throw err
     }
   }

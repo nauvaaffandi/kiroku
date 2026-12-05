@@ -27,7 +27,7 @@ export function usePreferences() {
       await Preferences.configure(options)
       logger.info('[Preferences] configure success')
     } catch (err) {
-      console.error('[Preferences] configure failed', err)
+      logger.error('[Preferences] configure failed', err)
       throw err
     }
   }
@@ -42,7 +42,7 @@ export function usePreferences() {
       logger.info('[Preferences] get success', { key: options.key, hasValue: result.value !== null })
       return result
     } catch (err) {
-      console.error('[Preferences] get failed', err)
+      logger.error('[Preferences] get failed', err)
       throw err
     }
   }
@@ -56,7 +56,7 @@ export function usePreferences() {
       await Preferences.set(options)
       logger.info('[Preferences] set success', { key: options.key })
     } catch (err) {
-      console.error('[Preferences] set failed', err)
+      logger.error('[Preferences] set failed', err)
       throw err
     }
   }
@@ -70,7 +70,7 @@ export function usePreferences() {
       await Preferences.remove(options)
       logger.info('[Preferences] remove success', { key: options.key })
     } catch (err) {
-      console.error('[Preferences] remove failed', err)
+      logger.error('[Preferences] remove failed', err)
       throw err
     }
   }
@@ -82,7 +82,7 @@ export function usePreferences() {
       await Preferences.clear()
       logger.info('[Preferences] clear success')
     } catch (err) {
-      console.error('[Preferences] clear failed', err)
+      logger.error('[Preferences] clear failed', err)
       throw err
     }
   }
@@ -95,7 +95,7 @@ export function usePreferences() {
       logger.info('[Preferences] keys success', { count: result.keys.length })
       return result
     } catch (err) {
-      console.error('[Preferences] keys failed', err)
+      logger.error('[Preferences] keys failed', err)
       throw err
     }
   }
@@ -108,7 +108,7 @@ export function usePreferences() {
       logger.info('[Preferences] migrate success', result)
       return result
     } catch (err) {
-      console.error('[Preferences] migrate failed', err)
+      logger.error('[Preferences] migrate failed', err)
       throw err
     }
   }
@@ -120,7 +120,7 @@ export function usePreferences() {
       await Preferences.removeOld()
       logger.info('[Preferences] removeOld success')
     } catch (err) {
-      console.error('[Preferences] removeOld failed', err)
+      logger.error('[Preferences] removeOld failed', err)
       throw err
     }
   }

@@ -63,7 +63,7 @@ export class FilesystemAdapter {
         await Filesystem.mkdir({ path, directory: this.directory, recursive: true });
         return [];
       }
-      console.error(`[FilesystemAdapter] readDir error path=${path}`, err);
+      logger.error(`[FilesystemAdapter] readDir error path=${path}`, err);
       throw err;
     }
   }

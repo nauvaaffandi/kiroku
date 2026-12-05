@@ -18,7 +18,7 @@ export function useBackgroundRunner() {
       logger.debug('[BackgroundRunner] permissions', status)
       started = true
     } catch (err) {
-      console.warn('[BackgroundRunner] not available on this platform', err)
+      logger.warn('[BackgroundRunner] not available on this platform', err)
     }
   }
 
@@ -31,7 +31,7 @@ export function useBackgroundRunner() {
       })
       logger.info('[BackgroundRunner] event dispatched', { label: RUNNER_LABEL, event: RUNNER_EVENT })
     } catch (err) {
-      console.error('[BackgroundRunner] dispatch failed', err)
+      logger.error('[BackgroundRunner] dispatch failed', err)
     }
   }
 
@@ -40,7 +40,7 @@ export function useBackgroundRunner() {
       const status = await BackgroundRunner.checkPermissions()
       return { notifications: status.notifications }
     } catch (err) {
-      console.warn('[BackgroundRunner] checkPermissions failed', err)
+      logger.warn('[BackgroundRunner] checkPermissions failed', err)
       return { notifications: 'unknown' }
     }
   }
@@ -50,7 +50,7 @@ export function useBackgroundRunner() {
       await BackgroundRunner.requestPermissions({ apis: ['notifications'] })
       logger.info('[BackgroundRunner] permissions granted')
     } catch (err) {
-      console.error('[BackgroundRunner] requestPermissions failed', err)
+      logger.error('[BackgroundRunner] requestPermissions failed', err)
     }
   }
 

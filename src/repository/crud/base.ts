@@ -9,11 +9,6 @@ import { cacheRegistry } from '../core/cache';
 import { withFileLock } from '../core/file-lock';
 import { useLogger } from '@/composables/useLogger'
 
-function log(action: string, kind: string, idOrPath: string, detail?: unknown) {
-  const logger = useLogger()
-  logger.debug(`[BaseRepository] ${action} kind=${kind} target=${idOrPath}`, detail ?? '');
-}
-
 const DEFAULT_CONFIG: RepositoryConfig = {
   basePath: 'data',
   maxCacheEntries: 500,
@@ -25,6 +20,7 @@ export abstract class BaseRepository<T extends { id: string }> {
   protected readonly kind: EntityKind;
   protected readonly config: RepositoryConfig;
   protected pathResolver: (id: string, entity?: T) => string;
+  protected readonly logger = useLogger();
 
   constructor(kind: EntityKind, config?: Partial<RepositoryConfig>) {
     this.kind = kind;
@@ -44,7 +40,7 @@ export abstract class BaseRepository<T extends { id: string }> {
     const key = this.cacheKey(id);
     const cached = cacheRegistry.get<T>(this.kind, key);
     if (cached !== null) {
-      log('findById', this.kind, id, { source: 'cache' });
+      this.logger.debug(`[BaseRepository] findById kind=${this.kind} target=${id}`, { source: 'cache' });
       return cached;
     }
 
@@ -57,7 +53,7 @@ export abstract class BaseRepository<T extends { id: string }> {
     }
 
     if (!exists) {
-      log('findById', this.kind, id, { source: 'filesystem', found: false });
+      this.logger.debug(`[BaseRepository] findById kind=${this.kind} target=${id}`, { source: 'filesystem', found: false });
       return null;
     }
 
@@ -65,7 +61,7 @@ export abstract class BaseRepository<T extends { id: string }> {
     try {
       raw = await filesystem.readFile(path);
     } catch (error) {
-      console.error(`[BaseRepository] findById readFile error kind=${this.kind} id=${id}`, error);
+      this.logger.error(`[BaseRepository] findById readFile error kind=${this.kind} id=${id}`, error);
       return null;
     }
 
@@ -73,23 +69,23 @@ export abstract class BaseRepository<T extends { id: string }> {
     try {
       entity = JSON.parse(raw) as T;
     } catch {
-      console.error(`[BaseRepository] findById invalid JSON kind=${this.kind} id=${id} path=${path}`);
+      this.logger.error(`[BaseRepository] findById invalid JSON kind=${this.kind} id=${id} path=${path}`);
       return null;
     }
 
     if ((entity as unknown as { deleted?: boolean }).deleted) {
-      log('findById', this.kind, id, { source: 'filesystem', found: false, reason: 'soft-deleted' });
+      this.logger.debug(`[BaseRepository] findById kind=${this.kind} target=${id}`, { source: 'filesystem', found: false, reason: 'soft-deleted' });
       return null;
     }
 
     cacheRegistry.set(this.kind, key, entity);
-    log('findById', this.kind, id, { source: 'filesystem', found: true });
+    this.logger.debug(`[BaseRepository] findById kind=${this.kind} target=${id}`, { source: 'filesystem', found: true });
     return entity;
   }
 
   async findAll(filters?: Filter): Promise<T[]> {
     const dir = this.dirPath();
-    log('findAll', this.kind, dir, { hasFilters: !!filters });
+    this.logger.debug(`[BaseRepository] findAll kind=${this.kind} target=${dir}`, { hasFilters: !!filters });
 
     let entries: FileEntry[];
     try {
@@ -118,7 +114,7 @@ export abstract class BaseRepository<T extends { id: string }> {
       try {
         raw = await filesystem.readFile(entry.path);
       } catch (error) {
-        console.error(`[BaseRepository] findAll readFile error kind=${this.kind} path=${entry.path}`, error);
+        this.logger.error(`[BaseRepository] findAll readFile error kind=${this.kind} path=${entry.path}`, error);
         continue;
       }
 
@@ -126,7 +122,7 @@ export abstract class BaseRepository<T extends { id: string }> {
       try {
         entity = JSON.parse(raw) as T;
       } catch (error) {
-        console.error(`[BaseRepository] findAll invalid JSON kind=${this.kind} path=${entry.path}`, error);
+        this.logger.error(`[BaseRepository] findAll invalid JSON kind=${this.kind} path=${entry.path}`, error);
         continue;
       }
 
@@ -142,7 +138,7 @@ export abstract class BaseRepository<T extends { id: string }> {
       results.push(entity);
     }
 
-    log('findAll', this.kind, dir, { count: results.length });
+    this.logger.debug(`[BaseRepository] findAll kind=${this.kind} target=${dir}`, { count: results.length });
     return results;
   }
 
@@ -161,7 +157,7 @@ export abstract class BaseRepository<T extends { id: string }> {
     const entity = { id, ...data } as T;
     const path = this.pathResolver(id);
 
-    log('create', this.kind, id, { path });
+    this.logger.debug(`[BaseRepository] create kind=${this.kind} target=${id}`, { path });
 
     await withFileLock(path, async () => {
       const dir = this.dirPath();
@@ -175,14 +171,14 @@ export abstract class BaseRepository<T extends { id: string }> {
       cacheRegistry.set(this.kind, this.cacheKey(id), entity);
     });
 
-    log('create', this.kind, id, { path, status: 'committed' });
+    this.logger.debug(`[BaseRepository] create kind=${this.kind} target=${id}`, { path, status: 'committed' });
     return id;
   }
 
   async update(id: string, data: Partial<T>): Promise<void> {
     const path = this.pathResolver(id);
 
-    log('update', this.kind, id, { path });
+    this.logger.debug(`[BaseRepository] update kind=${this.kind} target=${id}`, { path });
 
     await withFileLock(path, async () => {
       const current = await this.findById(id);
@@ -195,13 +191,13 @@ export abstract class BaseRepository<T extends { id: string }> {
       cacheRegistry.set(this.kind, this.cacheKey(id), updated);
     });
 
-    log('update', this.kind, id, { path, status: 'committed' });
+    this.logger.debug(`[BaseRepository] update kind=${this.kind} target=${id}`, { path, status: 'committed' });
   }
 
   async delete(id: string): Promise<void> {
     const path = this.pathResolver(id);
 
-    log('delete', this.kind, id, { path });
+    this.logger.debug(`[BaseRepository] delete kind=${this.kind} target=${id}`, { path });
 
     await withFileLock(path, async () => {
       const current = await this.findById(id);
@@ -214,22 +210,22 @@ export abstract class BaseRepository<T extends { id: string }> {
       cacheRegistry.delete(this.kind, this.cacheKey(id));
     });
 
-    log('delete', this.kind, id, { path, status: 'committed' });
+    this.logger.debug(`[BaseRepository] delete kind=${this.kind} target=${id}`, { path, status: 'committed' });
   }
 
   async count(filters?: Filter): Promise<number> {
     const all = await this.findAll(filters);
-    log('count', this.kind, this.dirPath(), { count: all.length });
+    this.logger.debug(`[BaseRepository] count kind=${this.kind} target=${this.dirPath()}`, { count: all.length });
     return all.length;
   }
 
   async invalidateCache(id?: string): Promise<void> {
     if (id) {
       cacheRegistry.delete(this.kind, this.cacheKey(id));
-      log('invalidateCache', this.kind, id);
+      this.logger.debug(`[BaseRepository] invalidateCache kind=${this.kind} target=${id}`);
     } else {
       cacheRegistry.clear(this.kind);
-      log('invalidateCache', this.kind, 'all');
+      this.logger.debug(`[BaseRepository] invalidateCache kind=${this.kind} target=all`);
     }
   }
 }

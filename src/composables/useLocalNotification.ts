@@ -35,7 +35,7 @@ export function useLocalNotification() {
       })
       logger.info('[LocalNotification] scheduled')
     } catch (err) {
-      console.error('[LocalNotification] schedule failed', err)
+      logger.error('[LocalNotification] schedule failed', err)
       throw err
     }
   }

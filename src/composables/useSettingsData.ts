@@ -49,7 +49,7 @@ export function useSettingsData() {
       logger.info(`[SettingsData] Backup downloaded as ${filename}`)
       uiStore.success(t('settings.backupDownloaded'))
     } catch (e) {
-      console.error('[SettingsData] Failed to create backup:', e)
+      logger.error('[SettingsData] Failed to create backup:', e)
       uiStore.error(t('settings.backupFailed'))
     }
   }
@@ -105,7 +105,7 @@ export function useSettingsData() {
       uiStore.success('All data cleared. Reloading...')
       window.location.reload()
     } catch (e) {
-      console.error('[SettingsData] Failed to clear data:', e)
+      logger.error('[SettingsData] Failed to clear data:', e)
       uiStore.error('Failed to clear data')
     }
   }
