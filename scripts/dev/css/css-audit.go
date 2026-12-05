@@ -185,6 +185,7 @@ func auditFile(path string) ([]finding, error) {
 			continue
 		}
 
+		wasInside := atDepth > 0
 		closeBraces := strings.Count(trimmed, "}")
 		if closeBraces > 0 && atDepth > 0 {
 			atDepth -= closeBraces
@@ -192,7 +193,7 @@ func auditFile(path string) ([]finding, error) {
 				atDepth = 0
 			}
 		}
-		if atDepth > 0 {
+		if wasInside {
 			continue
 		}
 
