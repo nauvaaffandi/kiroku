@@ -148,6 +148,12 @@ export const routes = [
     meta: { title: t('goals.title') }
   },
   {
+    path: '/currencies',
+    name: 'Currencies',
+    component: () => import('@/views/currencies/CurrenciesView.vue'),
+    meta: { title: t('nav.currencies') }
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: () => import('@/views/404.vue'),

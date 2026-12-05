@@ -188,6 +188,6 @@ const handlePickFromSheet = async (code: string) => {
 }
 
 .currency-list {
-  @apply flex flex-col gap-1.5;
+  @apply flex flex-col gap-1.5 overflow-y-auto max-h-[64vh];
 }
 </style>
