@@ -8,10 +8,7 @@
             <h2>{{ goal.name }}</h2>
           </div>
           <button @click="$emit('close')" class="modal-close" aria-label="Close">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
+            <XIcon />
           </button>
         </div>
         <div class="modal-body">
@@ -67,6 +64,7 @@ import { TitleComponent, TooltipComponent, GridComponent } from 'echarts/compone
 import { CanvasRenderer } from 'echarts/renderers'
 import { useI18n } from '@/locales'
 import type { Goal, GoalProjection } from '@/types/goal'
+import XIcon from '@/components/icons/XIcon.vue'
 
 echarts.use([LineChart, TitleComponent, TooltipComponent, GridComponent, CanvasRenderer])
 

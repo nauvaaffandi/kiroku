@@ -38,10 +38,7 @@
         :message="t('accounts.noTransactions')"
       >
         <template #icon>
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <XIcon />
         </template>
       </EmptyState>
     </section>
@@ -82,6 +79,7 @@ import type { Account, AccountType, Transaction } from '@/types'
 import { EmptyState } from '@/components/ui'
 import BalanceChart from '@/components/charts/BalanceChart.vue'
 import { ArrowLeft, ArrowRight } from '@lucide/vue'
+import XIcon from '@/components/icons/XIcon.vue'
 import { useLogger } from '@/composables'
 
 const logger = useLogger()

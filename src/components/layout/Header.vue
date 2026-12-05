@@ -20,13 +20,9 @@
 
       
       <div class="more-menu-container">
-        <button @click="toggleMoreMenu" class="icon-btn" aria-label="More options">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="1"></circle>
-            <circle cx="19" cy="12" r="1"></circle>
-            <circle cx="5" cy="12" r="1"></circle>
-          </svg>
-        </button>
+      <button @click="toggleMoreMenu" class="icon-btn" aria-label="More options">
+        <MoreVerticalIcon />
+      </button>
         
         <div v-if="showMoreMenu" class="more-dropdown">
           <div class="dropdown-section">
@@ -56,6 +52,7 @@ import { notificationRepository, currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { Bell } from '@lucide/vue'
 import ThemeToggle from '@/components/shared/ThemeToggle.vue'
+import MoreVerticalIcon from '@/components/icons/MoreVerticalIcon.vue'
 
 const route = useRoute()
 const router = useRouter()

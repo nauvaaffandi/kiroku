@@ -7,10 +7,7 @@
       @action="$emit('create')"
     >
       <template #icon>
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-          <line x1="2" y1="10" x2="22" y2="10"></line>
-        </svg>
+        <WalletIcon />
       </template>
     </EmptyState>
 
@@ -29,6 +26,7 @@
 <script setup lang="ts">
 import { useI18n } from '@/locales'
 import { EmptyState } from '@/components/ui'
+import WalletIcon from '@/components/icons/WalletIcon.vue'
 import AccountCard from './AccountCard.vue'
 import type { Account } from '@/types'
 

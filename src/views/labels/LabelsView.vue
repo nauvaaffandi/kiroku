@@ -6,10 +6,7 @@
         <p class="page-subtitle">{{ t('labels.empty') }}</p>
       </div>
       <BaseButton @click="openCreateModal">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
+        <PlusIcon />
         {{ t('labels.addLabel') }}
       </BaseButton>
     </header>
@@ -48,6 +45,7 @@ import { useI18n } from '@/locales'
 import type { Label, CreateLabelRequest } from '@/types'
 import { LabelCard, LabelFormModal } from '@/views/labels/components'
 import { BaseButton } from '@/components/ui'
+import PlusIcon from '@/components/icons/PlusIcon.vue'
 import { useLogger } from '@/composables'
 
 const logger = useLogger()

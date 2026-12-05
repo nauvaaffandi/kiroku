@@ -18,10 +18,7 @@
       @action="goToNew"
     >
       <template #icon>
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-          <line x1="2" y1="10" x2="22" y2="10"></line>
-        </svg>
+        <WalletIcon />
       </template>
     </EmptyState>
 
@@ -57,6 +54,7 @@ import { getAccountIcon } from '@/definitions/map/account-icons'
 import type { Account, AccountType } from '@/types'
 import { BaseButton, EmptyState } from '@/components/ui'
 import { Plus, ArrowRight } from '@lucide/vue'
+import WalletIcon from '@/components/icons/WalletIcon.vue'
 import { useLogger } from '@/composables'
 
 const logger = useLogger()

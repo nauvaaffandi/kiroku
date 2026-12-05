@@ -23,15 +23,7 @@
     </div>
 
     <div v-if="isLoading" class="storage-loading">
-      <svg class="storage-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="10" stroke-dasharray="60 20"></circle>
-        <animate
-          attributeName="stroke-dashoffset"
-          values="0;60"
-          dur="1s"
-          repeatCount="indefinite"
-        />
-      </svg>
+      <StorageSpinnerIcon />
       <span>{{ t('storage.loading') }}</span>
     </div>
 
@@ -77,6 +69,7 @@ import { ChevronLeft, RefreshCw, Archive } from '@lucide/vue'
 import { filesystem } from '@/repository'
 import { useI18n } from '@/locales'
 import { BaseButton } from '@/components/ui'
+import StorageSpinnerIcon from '@/components/icons/StorageSpinnerIcon.vue'
 
 type EntityKind =
   | 'account'

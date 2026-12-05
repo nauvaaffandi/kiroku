@@ -24,9 +24,7 @@
           {{ option.label }}
         </option>
       </select>
-      <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
+      <ChevronDownIcon class="select-icon" aria-hidden="true" />
     </div>
     <p v-if="error" :id="`${id}-error`" class="form-error" role="alert">{{ error }}</p>
     <p v-else-if="hint" :id="`${id}-hint`" class="form-hint">{{ hint }}</p>
@@ -34,6 +32,8 @@
 </template>
 
 <script setup lang="ts">
+import ChevronDownIcon from '@/components/icons/ChevronDownIcon.vue'
+
 interface Option {
   value: string
   label: string

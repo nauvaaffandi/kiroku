@@ -5,10 +5,7 @@
         <div class="modal-header">
           <h2 class="modal-title">{{ t('goals.addGoal') }}</h2>
           <button @click="emit('close')" class="modal-close" aria-label="Close">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
+            <XIcon />
           </button>
         </div>
         <form @submit.prevent="submit" class="modal-body">
@@ -48,6 +45,7 @@ import { goalRepository } from '@/repository'
 import ColorPicker from '@/components/shared/ColorPicker.vue'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
+import XIcon from '@/components/icons/XIcon.vue'
 import type { CreateGoalInput } from '@/types/goal'
 
 const props = defineProps<{

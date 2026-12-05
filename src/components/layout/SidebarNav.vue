@@ -25,17 +25,6 @@
                 :aria-expanded="isGroupOpen"
               >
                 <component :is="item.icon" class="nav-icon nav-icon-statistics" :style="{ color: item.color }" />
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  :class="['nav-expand-icon', { 'rotate-180': isGroupOpen }]"
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
               </button>
 
               <div
@@ -86,17 +75,10 @@
               >
                 <component :is="item.icon" class="nav-icon nav-icon-statistics" :style="{ color: item.color }" />
                 <span class="nav-label">{{ item.label }}</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  :class="['nav-expand-icon', { 'rotate-180': isGroupOpen }]"
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
+                <ChevronDownIcon
+                  class="nav-expand-icon"
+                  :class="{ 'rotate-180': isGroupOpen }"
+                />
               </button>
 
               <div
@@ -139,10 +121,12 @@ import CalendarIcon from '@/components/icons/CalendarIcon.vue'
 import AccountsIcon from '@/components/icons/AccountsIcon.vue'
 import CategoriesIcon from '@/components/icons/CategoriesIcon.vue'
 import LabelsIcon from '@/components/icons/LabelsIcon.vue'
+import CurrencyIcon from '@/components/icons/CurrencyIcon.vue'
 import ScheduledIcon from '@/components/icons/ScheduledIcon.vue'
 import ReportsIcon from '@/components/icons/ReportsIcon.vue'
 import BudgetIcon from '@/components/icons/BudgetIcon.vue'
 import GoalsIcon from '@/components/icons/GoalsIcon.vue'
+import ChevronDownIcon from '@/components/icons/ChevronDownIcon.vue'
 import { Settings, Wallet, Binoculars, TrendingUpDown, TrendingDown, Archive } from '@lucide/vue'
 
 const props = defineProps<{ collapsed?: boolean }>()
@@ -182,7 +166,8 @@ const navSections: any[][] = [
   ],
   [
     { path: '/categories', label: t('nav.categories'), icon: CategoriesIcon, color: '#84cc16' },
-    { path: '/labels', label: t('nav.labels'), icon: LabelsIcon, color: '#6366f1' }
+    { path: '/labels', label: t('nav.labels'), icon: LabelsIcon, color: '#6366f1' },
+    { path: '/currencies', label: t('nav.currencies'), icon: CurrencyIcon, color: '#f59e0b' }
   ],
   ...(isDev ? [[{ path: '/storage', label: t('nav.storage'), icon: Archive, color: '#84cc16' }]] : []),
   [

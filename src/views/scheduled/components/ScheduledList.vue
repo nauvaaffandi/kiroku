@@ -7,10 +7,7 @@
       @action="$emit('create')"
     >
       <template #icon>
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
+        <CalendarIcon />
       </template>
     </EmptyState>
 
@@ -30,6 +27,7 @@
 <script setup lang="ts">
 import { useI18n } from '@/locales'
 import { EmptyState } from '@/components/ui'
+import CalendarIcon from '@/components/icons/CalendarIcon.vue'
 import ScheduledCard from './ScheduledCard.vue'
 import type { ScheduledTransaction } from '@/types'
 
