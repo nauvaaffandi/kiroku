@@ -165,8 +165,7 @@ onBeforeUnmount(() => {
 @reference "tailwindcss";
 
 .modal-overlay {
-  @apply fixed inset-0 flex items-center justify-center p-4 z-[1000];
-  background-color: rgba(0, 0, 0, 0.5);
+  @apply fixed inset-0 flex items-center justify-center p-4 z-[1000] bg-black/50;
 }
 .modal-container {
   @apply border rounded-xl w-full max-w-[500px] max-h-[90vh] overflow-hidden bg-[var(--bg-card)] border-[var(--border-primary)];

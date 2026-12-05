@@ -95,17 +95,11 @@ const handleFocus = (event: FocusEvent) => {
 }
 
 .form-select {
-  @apply w-full px-3 py-2 text-sm pl-3 pr-10 font-sans rounded border appearance-none cursor-pointer transition-colors
-    focus-visible:border-[var(--accent)] focus-visible:outline-none
-    focus-visible:ring-[3px] focus-visible:ring-[var(--accent)]
-    disabled:bg-[var(--bg-hover)] disabled:text-[var(--text-muted)]
-    disabled:cursor-not-allowed text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-primary)];
-  font-family: inherit;
+  @apply w-full px-3 py-2 text-sm pl-3 pr-10 font-sans rounded border appearance-none cursor-pointer transition-colors focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--accent)] disabled:bg-[var(--bg-hover)] disabled:text-[var(--text-muted)] disabled:cursor-not-allowed text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 
 .select-icon {
-  @apply absolute right-[0.75rem] top-[50%] w-[1rem] h-[1rem] pointer-events-none text-[var(--text-muted)];
-  transform: translateY(-50%);
+  @apply absolute right-[0.75rem] top-[50%] w-[1rem] h-[1rem] pointer-events-none text-[var(--text-muted)] -translate-y-1/2;
 }
 
 .form-error {

@@ -164,7 +164,7 @@ defineEmits(['toggle-sidebar'])
   @apply px-3 py-1.5 rounded text-sm font-medium cursor-pointer border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 .notification-btn {
-  position: relative;
+  @apply relative;
 }
 .icon-btn {
   @apply flex items-center justify-center w-10 h-10 rounded-full border-0 bg-transparent cursor-pointer transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-secondary)];
@@ -174,15 +174,10 @@ defineEmits(['toggle-sidebar'])
   @apply absolute top-[2px] right-[2px] min-h-[14px] min-w-[14px] rounded-full border-0 px-[4px] text-[10px] font-medium leading-[14px] bg-[var(--error)] text-[var(--text-inverse)];
 }
 .more-menu-container {
-  position: relative;
+  @apply relative;
 }
 .more-dropdown {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  width: 14rem;
-  z-index: 300;
-  @apply rounded-lg py-2 bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-[var(--shadow-lg)];
+  @apply absolute top-[calc(100%+0.5rem)] right-0 w-[14rem] z-[300] rounded-lg py-2 bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-[var(--shadow-lg)];
 }
 .dropdown-section {
   @apply px-0 py-1;
@@ -195,8 +190,7 @@ defineEmits(['toggle-sidebar'])
   @apply text-[var(--error)];
 }
 .dropdown-divider {
-  height: 1px;
-  @apply my-1 bg-[var(--border-primary)];
+  @apply h-[1px] my-1 bg-[var(--border-primary)];
 }
 
 .theme-toggle-section {

@@ -139,7 +139,7 @@ watch(() => props.data, () => {
   @apply flex items-center gap-1 cursor-pointer;
 }
 .toggle-label input[type="checkbox"] {
-  accent-color: var(--accent);
+  @apply accent-[var(--accent)];
 }
 .confidence-badge {
   @apply px-2 py-[0.125rem] text-xs rounded-full font-medium;
@@ -157,7 +157,6 @@ watch(() => props.data, () => {
   @apply p-4;
 }
 .chart-container {
-  @apply w-full;
-  height: 300px;
+  @apply w-full h-[300px];
 }
 </style>

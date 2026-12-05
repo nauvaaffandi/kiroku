@@ -17,6 +17,6 @@
 }
 
 .footer-link svg {
-  flex-shrink: 0;
+  @apply shrink-0;
 }
 </style>

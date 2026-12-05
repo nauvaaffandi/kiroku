@@ -301,10 +301,7 @@ function toggleAccount(accountId: string) {
 }
 
 .mode-btn {
-  @apply flex-1 flex items-center justify-center px-3 py-2 text-sm
-    rounded-[var(--radius-sm)] border border-[var(--border-primary)]
-    bg-[var(--bg-secondary)] text-[var(--text-primary)]
-    hover:bg-[var(--bg-hover)] transition-colors duration-120;
+  @apply flex-1 flex items-center justify-center px-3 py-2 text-sm rounded-[var(--radius-sm)] border border-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-120;
 }
 
 .mode-btn.active {
@@ -316,10 +313,7 @@ function toggleAccount(accountId: string) {
 }
 
 .preset-btn {
-  @apply flex-1 flex items-center justify-center px-3 py-2 text-sm
-    rounded-[var(--radius-sm)] border border-[var(--border-primary)]
-    bg-[var(--bg-secondary)] text-[var(--text-primary)]
-    hover:bg-[var(--bg-hover)] transition-colors duration-120;
+  @apply flex-1 flex items-center justify-center px-3 py-2 text-sm rounded-[var(--radius-sm)] border border-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-120;
 }
 
 .preset-btn.active {
@@ -331,14 +325,7 @@ function toggleAccount(accountId: string) {
 }
 
 .nav-btn {
-  @apply flex items-center justify-center p-2 rounded-[var(--radius-sm)]
-    min-w-[10px] min-h-[10px]
-    bg-[var(--bg-secondary)] text-[var(--text-primary)]
-    border border-[var(--border-primary)]
-    hover:bg-[var(--bg-hover)] transition-colors duration-120;
-  background: transparent;
-  border-style: solid;
-  cursor: pointer;
+  @apply flex items-center justify-center p-2 rounded-[var(--radius-sm)] min-w-[10px] min-h-[10px] bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-120 bg-transparent border-solid cursor-pointer;
 }
 
 .period-picker {
@@ -346,14 +333,7 @@ function toggleAccount(accountId: string) {
 }
 
 .period-btn {
-  @apply w-full flex items-center justify-between px-3 py-2 text-sm
-    rounded-[var(--radius-sm)] border border-[var(--border-primary)]
-    bg-[var(--bg-secondary)] text-[var(--text-primary)]
-    hover:bg-[var(--bg-hover)] transition-colors duration-120;
-  background: transparent;
-  border-style: solid;
-  cursor: pointer;
-  text-align: left;
+  @apply w-full flex items-center justify-between px-3 py-2 text-sm rounded-[var(--radius-sm)] border border-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-120 bg-transparent border-solid cursor-pointer text-left;
 }
 
 .period-arrow {
@@ -361,22 +341,11 @@ function toggleAccount(accountId: string) {
 }
 
 .period-list {
-  @apply absolute z-[600] w-full mt-1 rounded-[var(--radius)]
-    bg-[var(--bg-card)] border border-[var(--border-primary)]
-    shadow-[var(--shadow-lg)] flex flex-col overflow-hidden;
-  max-height: 240px;
-  overflow-y: auto;
+  @apply absolute z-[600] w-full mt-1 rounded-[var(--radius)] bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-[var(--shadow-lg)] flex flex-col overflow-hidden max-h-[240px] overflow-y-auto;
 }
 
 .period-item {
-  @apply flex items-center justify-between px-3 py-2.5 text-sm
-    text-[var(--text-primary)] hover:bg-[var(--bg-hover)]
-    transition-colors duration-120;
-  background: transparent;
-  border: none;
-  text-align: left;
-  cursor: pointer;
-  width: 100%;
+  @apply flex items-center justify-between px-3 py-2.5 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-120 bg-transparent border-0 text-left cursor-pointer w-full;
 }
 
 .period-item.active {
@@ -396,11 +365,7 @@ function toggleAccount(accountId: string) {
 }
 
 .date-input {
-  @apply w-[140px] px-2.5 py-1.5 text-sm rounded-[var(--radius-sm)]
-    border border-[var(--border-primary)] bg-[var(--bg-input)]
-    text-[var(--text-primary)]
-    focus-visible:ring-2 focus-visible:ring-[var(--accent)]
-    focus-visible:outline-none;
+  @apply w-[140px] px-2.5 py-1.5 text-sm rounded-[var(--radius-sm)] border border-[var(--border-primary)] bg-[var(--bg-input)] text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none;
 }
 
 .range-separator {

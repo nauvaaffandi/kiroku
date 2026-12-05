@@ -86,13 +86,7 @@ const handleFocus = (event: FocusEvent) => {
 }
 
 .form-input {
-  @apply w-full px-3 py-2 text-sm font-sans rounded border transition-colors
-    focus-visible:border-[var(--accent)] focus-visible:outline-none
-    focus-visible:ring-[3px] focus-visible:ring-[var(--accent)]
-    disabled:bg-[var(--bg-hover)] disabled:text-[var(--text-muted)]
-    disabled:cursor-not-allowed placeholder-[var(--text-muted)]
-    text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-primary)];
-  font-family: inherit;
+  @apply w-full px-3 py-2 text-sm font-sans rounded border transition-colors focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--accent)] disabled:bg-[var(--bg-hover)] disabled:text-[var(--text-muted)] disabled:cursor-not-allowed placeholder-[var(--text-muted)] text-[var(--text-primary)] bg-[var(--bg-card)] border-[var(--border-primary)];
 }
 
 .input-prefix,

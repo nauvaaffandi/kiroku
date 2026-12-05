@@ -137,15 +137,13 @@ onMounted(() => {
   @apply p-4 overflow-hidden w-full max-w-full box-border;
 }
 .chart-container {
-  @apply w-full max-w-full;
-  height: 240px;
+  @apply w-full max-w-full h-[240px];
 }
 .currencies-summary {
   @apply mt-4 w-full;
 }
 .currency-row {
-  @apply flex flex-col sm:flex-row gap-1 justify-between items-start sm:items-center p-2 border-b border-[var(--border-primary)];
-  white-space: normal;
+  @apply flex flex-col sm:flex-row gap-1 justify-between items-start sm:items-center p-2 border-b border-[var(--border-primary)] whitespace-normal;
 }
 .currency-row.total {
   @apply border-t-2 bg-[var(--bg-secondary)] border-[var(--border-primary)];

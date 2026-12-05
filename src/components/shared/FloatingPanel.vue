@@ -86,17 +86,7 @@ function toggle() {
 }
 
 .panel-toggle {
-  @apply inline-flex items-center justify-center p-2.5 rounded-[10px]
-    min-w-[44px] min-h-[44px]
-    bg-[var(--bg-hover)] text-[var(--text-primary)]
-    border border-[var(--border-primary)]
-    transition-colors duration-120 ease-out
-    hover:bg-[var(--bg-active)]
-    focus-visible:ring-2 focus-visible:ring-offset-2
-    focus-visible:rounded-[10px]
-    focus-visible:ring-offset-[var(--bg-card)]
-    focus-visible:ring-[var(--accent)];
-  @apply bg-transparent border-solid cursor-pointer;
+  @apply inline-flex items-center justify-center p-2.5 rounded-[10px] min-w-[44px] min-h-[44px] bg-[var(--bg-hover)] text-[var(--text-primary)] border border-[var(--border-primary)] transition-colors duration-120 ease-out hover:bg-[var(--bg-active)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px] focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)] bg-transparent border-solid cursor-pointer;
 }
 
 .panel-expanded {
@@ -115,15 +105,7 @@ function toggle() {
 }
 
 .panel-close {
-  @apply inline-flex items-center justify-center p-2.5 rounded-[10px]
-    min-w-[44px] min-h-[44px]
-    text-[var(--text-muted)] hover:text-[var(--text-primary)]
-    hover:bg-[var(--bg-hover)] transition-colors duration-120 ease-out
-    focus-visible:ring-2 focus-visible:ring-offset-2
-    focus-visible:rounded-[10px]
-    focus-visible:ring-offset-[var(--bg-card)]
-    focus-visible:ring-[var(--accent)]
-    bg-transparent border-none cursor-pointer;
+  @apply inline-flex items-center justify-center p-2.5 rounded-[10px] min-w-[44px] min-h-[44px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-120 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px] focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)] bg-transparent border-none cursor-pointer;
 }
 
 .panel-body {

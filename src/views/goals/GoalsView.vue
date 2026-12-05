@@ -140,8 +140,7 @@ watchEffect(() => {
 }
 
 .page-header {
-  @apply flex items-start justify-between pb-4 flex-wrap gap-4 w-full;
-  border-bottom: 1px solid var(--border-primary);
+  @apply flex items-start justify-between pb-4 flex-wrap gap-4 w-full border-b border-[var(--border-primary)];
 }
 
 .header-left h1 {
@@ -157,8 +156,7 @@ watchEffect(() => {
 }
 
 .goals-grid {
-  @apply grid gap-4;
-  grid-template-columns: minmax(0, 1fr);
+  @apply grid gap-4 grid-cols-[minmax(0,1fr)];
 }
 
 .goals-empty {

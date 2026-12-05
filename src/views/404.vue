@@ -43,36 +43,27 @@ const goHome = () => {
 }
 
 .character {
-  @apply text-6xl;
-  animation: float 4s ease-in-out infinite;
+  @apply text-6xl animate-[float_4s_ease-in-out_infinite];
 }
 
 .float-deco {
-  @apply absolute inline-block text-2xl;
-  animation: float 5s ease-in-out infinite;
+  @apply absolute inline-block text-2xl animate-[float_5s_ease-in-out_infinite];
 }
 
 .float-deco--1 {
-  @apply top-1/4 left-1/4 text-yellow-400;
-  animation-delay: 0s;
-  content: '✨';
+  @apply top-1/4 left-1/4 text-yellow-400 delay-0 content-['✨'];
 }
 
 .float-deco--2 {
-  @apply bottom-1/3 right-1/3 text-emerald-400;
-  animation-delay: 1.5s;
-  content: '🌙';
+  @apply bottom-1/3 right-1/3 text-emerald-400 delay-[1.5s] content-['🌙'];
 }
 
 .float-deco--3 {
-  @apply top-1/2 left-2/3 text-rose-400;
-  animation-delay: 3s;
-  content: '⭐';
+  @apply top-1/2 left-2/3 text-rose-400 delay-[3s] content-['⭐'];
 }
 
 .not-found-title {
-  @apply text-6xl font-bold tracking-tight text-[var(--text-primary)] mb-2;
-  letter-spacing: -0.05em;
+  @apply text-6xl font-bold tracking-tight text-[var(--text-primary)] mb-2 tracking-tighter;
 }
 
 .not-found-message {
@@ -88,12 +79,8 @@ const goHome = () => {
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
 @media (max-width: 480px) {

@@ -69,9 +69,7 @@ const onSearch = (event: Event) => {
 @reference "tailwindcss";
 
 .filters-bar {
-  @apply grid gap-4 mb-6 p-4 border border-[var(--border-primary)] bg-[var(--bg-card)];
-  border-radius: var(--radius-lg);
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  @apply grid gap-4 mb-6 p-4 border border-[var(--border-primary)] bg-[var(--bg-card)] rounded-[var(--radius-lg)] grid-cols-[repeat(auto-fit,minmax(180px,1fr))];
 }
 
 .filter-group {

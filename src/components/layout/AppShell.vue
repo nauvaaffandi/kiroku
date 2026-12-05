@@ -107,53 +107,32 @@ onBeforeUnmount(() => {
 @reference "tailwindcss";
 
 .app-shell {
-  @apply flex flex-col m-auto w-full max-w-[480px] bg-[var(--bg-primary)];
-  min-height: 100dvh;
-  position: relative;
-  overflow-x: hidden;
+  @apply flex flex-col m-auto w-full max-w-[480px] bg-[var(--bg-primary)] min-h-[100dvh] relative overflow-hidden;
 }
 
 .app-body {
-  @apply flex flex-1 min-h-[100dvh] min-w-0;
-  position: relative;
-  min-h: 0;
+  @apply flex flex-1 min-h-[100dvh] min-w-0 relative min-h-0;
 }
 
 .sidebar-rail {
-  @apply flex-shrink-0 border-r min-w-0 border-[var(--border-primary)] bg-[var(--bg-card)];
-  position: sticky;
-  overflow-x: hidden;
-  overflow-y: auto;
-  touch-action: pan-y;
-  transition: width 0.3s ease;
+  @apply flex-shrink-0 border-r min-w-0 border-[var(--border-primary)] bg-[var(--bg-card)] sticky overflow-hidden overflow-auto touch-pan-y transition-all duration-300 ease-out;
   margin-top: env(safe-area-inset-top);
 }
 
 .sidebar-rail.sidebar-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 40;
-  height: 100%;
+  @apply absolute top-0 left-0 z-40 h-full;
 }
 
 .sidebar-backdrop {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.4);
-  z-index: 35;
+  @apply absolute inset-0 z-35 bg-black/40;
 }
 
 .main-wrapper {
-  @apply flex-1 flex flex-col min-h-0 min-w-0;
-  transition: margin-left 0.3s ease;
+  @apply flex-1 flex flex-col min-h-0 min-w-0 transition-[margin-left] duration-300 ease-out;
 }
 
 .app-header {
-  position: sticky;
-  top: env(safe-area-inset-top);
-  z-index: 100;
-  @apply bg-[var(--bg-card)] border-b border-[var(--border-primary)];
+  @apply sticky top-[env(safe-area-inset-top)] z-100 bg-[var(--bg-card)] border-b border-[var(--border-primary)];
 }
 
 .app-main {

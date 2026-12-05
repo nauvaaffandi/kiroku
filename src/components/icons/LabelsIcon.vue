@@ -9,10 +9,6 @@ import { Tag } from '@lucide/vue'
 <style scoped>
 @reference "tailwindcss";
 .lucide-icon {
-  width: 20px;
-  height: 20px;
-  stroke-width: 1.75;
-  stroke: currentColor;
-  fill: none;
+  @apply w-[20px] h-[20px] stroke-[1.75] stroke-current fill-none;
 }
 </style>

@@ -37,7 +37,6 @@ defineEmits<{
 
 .btn {
   @apply inline-flex items-center justify-center gap-2 font-medium rounded-lg border-0 cursor-pointer transition-all font-sans whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)];
-  font-family: inherit;
 }
 
 .btn.loading {
@@ -77,8 +76,7 @@ defineEmits<{
 }
 
 .btn-spinner {
-  @apply w-[1em] h-[1em] border-2 border-current border-r-transparent rounded-full;
-  animation: spin 0.6s linear infinite;
+  @apply w-[1em] h-[1em] border-2 border-current border-r-transparent rounded-full animate-spin;
 }
 
 @keyframes spin {

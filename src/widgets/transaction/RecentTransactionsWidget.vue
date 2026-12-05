@@ -126,9 +126,7 @@ const formatRowAmount = (amount: number, type: 'income' | 'expense' | 'transfer'
 }
 
 .transaction-row {
-  @apply flex items-center gap-3 py-3 last:border-b-0;
-  min-height: 56px;
-  border-bottom: 1px solid var(--border-primary);
+  @apply flex items-center gap-3 py-3 last:border-b-0 min-h-[56px] border-b border-[var(--border-primary)];
 }
 
 .category-dot-wrapper {
@@ -172,7 +170,6 @@ const formatRowAmount = (amount: number, type: 'income' | 'expense' | 'transfer'
 }
 
 .btn-add-transaction {
-  @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md text-[var(--text-inverse)] bg-[var(--text-primary)] transition-opacity hover:opacity-90;
-  min-height: 44px;
+  @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md text-[var(--text-inverse)] bg-[var(--text-primary)] transition-opacity hover:opacity-90 min-h-[44px];
 }
 </style>

@@ -56,7 +56,6 @@ defineEmits<{
 @reference "tailwindcss";
 
 .scheduled-grid {
-  @apply grid gap-4;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  @apply grid gap-4 grid-cols-[repeat(auto-fill,minmax(350px,1fr))];
 }
 </style>

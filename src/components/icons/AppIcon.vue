@@ -16,29 +16,23 @@
 @reference "tailwindcss";
 
 .app-icon {
-  @apply inline-block h-full w-full shrink-0;
-  width: 1em;
-  height: 1em;
+  @apply inline-block h-full w-full shrink-0 w-[1em] h-[1em];
 }
 
 /* Size variants via class */
 .app-icon--sm {
-  width: 1rem;
-  height: 1rem;
+  @apply w-[1rem] h-[1rem];
 }
 
 .app-icon--md {
-  width: 1.5rem;
-  height: 1.5rem;
+  @apply w-6 h-6;
 }
 
 .app-icon--lg {
-  width: 2rem;
-  height: 2rem;
+  @apply w-8 h-8;
 }
 
 .app-icon--xl {
-  width: 3rem;
-  height: 3rem;
+  @apply w-12 h-12;
 }
 </style>

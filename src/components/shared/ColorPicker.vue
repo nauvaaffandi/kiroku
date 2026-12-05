@@ -96,9 +96,7 @@ onBeforeUnmount(() => {
 }
 
 .color-trigger {
-  @apply inline-flex items-center justify-center rounded cursor-pointer w-[2.75rem] h-[2.75rem] bg-[var(--bg-card)] border-[1px] border-[var(--border-primary)]
-    focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2
-    focus-visible:outline-[var(--border-focus)];
+  @apply inline-flex items-center justify-center rounded cursor-pointer w-[2.75rem] h-[2.75rem] bg-[var(--bg-card)] border-[1px] border-[var(--border-primary)] focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-focus)];
 }
 
 .color-preview {
@@ -106,17 +104,11 @@ onBeforeUnmount(() => {
 }
 
 .color-popover {
-  @apply fixed flex flex-col overflow-y-auto z-[99999] gap-[1px] w-[80vw] max-h-[55vh] rounded-[var(--radius)] bg-[var(--bg-card)] border-[1px] border-[var(--border-primary)] shadow-[var(--shadow-md)] p-[0.5rem];
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  @apply fixed flex flex-col overflow-y-auto z-[99999] gap-[1px] w-[80vw] max-h-[55vh] rounded-[var(--radius)] bg-[var(--bg-card)] border-[1px] border-[var(--border-primary)] shadow-[var(--shadow-md)] p-[0.5rem] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
 }
 
 .color-popover .color-swatch {
-  @apply flex shrink-0 items-center justify-center cursor-pointer w-full h-[3rem] rounded-[var(--radius-sm)] border-[2px] border-transparent
-    focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px]
-    focus-visible:outline-[var(--border-focus)]
-    disabled:cursor-not-allowed disabled:opacity-50;
+  @apply flex shrink-0 items-center justify-center cursor-pointer w-full h-[3rem] rounded-[var(--radius-sm)] border-[2px] border-transparent focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--border-focus)] disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .color-popover .color-swatch.active {

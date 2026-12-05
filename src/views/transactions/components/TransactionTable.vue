@@ -61,8 +61,7 @@ const { t } = useI18n()
 @reference "tailwindcss";
 
 .table-container {
-  @apply w-full overflow-x-auto border border-[var(--border-primary)] bg-[var(--bg-card)];
-  border-radius: var(--radius-lg);
+  @apply w-full overflow-x-auto border border-[var(--border-primary)] bg-[var(--bg-card)] rounded-[var(--radius-lg)];
 }
 
 .data-table {
@@ -74,9 +73,7 @@ const { t } = useI18n()
 }
 
 .data-table th {
-  @apply bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-b-[var(--border-primary)] px-4 py-3 font-semibold whitespace-nowrap;
-  border-bottom-width: 1px;
-  border-bottom-style: solid;
+  @apply bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-b-[var(--border-primary)] border-b-[1px] border-solid px-4 py-3 font-semibold whitespace-nowrap;
 }
 
 .data-table td {

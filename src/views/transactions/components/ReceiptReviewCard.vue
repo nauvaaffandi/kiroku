@@ -98,54 +98,34 @@ const { t } = useI18n()
 <style scoped>
 @reference "tailwindcss";
 .review-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  @apply shadow-[var(--shadow)];
+  @apply bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius)] p-8 shadow-[var(--shadow)];
 }
 
 .transaction-form {
-  margin-top: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  @apply mt-6 flex flex-col gap-6;
 }
 
 .form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  @apply grid grid-cols-2 gap-4;
 }
 
 .form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
+  @apply flex flex-col gap-1.5;
 }
 
 .form-group.full-width {
-  grid-column: span 2;
+  @apply col-span-2;
 }
 
 .form-group label {
-  font-size: 0.8125rem;
-  font-weight: 500;
+  @apply text-[0.8125rem] font-medium;
 }
 
 .form-input {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  @apply bg-[var(--color-surface)] text-[var(--color-text)];
-  font-size: 0.875rem;
+  @apply w-full px-3 py-2 border border-[var(--color-border)] rounded-[var(--radius-sm)] text-sm bg-[var(--color-surface)] text-[var(--color-text)];
 }
 
 .modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  @apply flex justify-end gap-3 mt-4;
 }
 </style>

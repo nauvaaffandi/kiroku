@@ -42,8 +42,7 @@ defineProps<{
 @reference "tailwindcss";
 
 .summary-cards {
-  @apply grid gap-4;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  @apply grid gap-4 grid-cols-[repeat(auto-fit,minmax(140px,1fr))];
 }
 .summary-card {
   @apply border rounded-xl p-4 flex flex-col gap-1 bg-[var(--bg-card)] border-[var(--border-primary)];

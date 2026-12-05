@@ -381,8 +381,7 @@ onMounted(async () => {
 }
 
 .form-grid {
-  @apply grid gap-4;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  @apply grid gap-4 grid-cols-[repeat(auto-fit,minmax(280px,1fr))];
 }
 
 .form-group {

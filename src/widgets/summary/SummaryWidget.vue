@@ -100,8 +100,7 @@ const netClass = computed(() => monthlyNet.value > 0 ? 'income' : monthlyNet.val
   @apply text-xs font-medium m-0 block mb-4 text-[var(--text-muted)];
 }
 .summary-grid {
-  @apply grid gap-4;
-  grid-template-columns: repeat(2, 1fr);
+  @apply grid gap-4 grid-cols-2;
 }
 .summary-item {
   @apply flex flex-col gap-1;

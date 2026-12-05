@@ -152,8 +152,7 @@ onMounted(() => {
   @apply p-4 overflow-hidden w-full max-w-full box-border;
 }
 .chart-container {
-  @apply w-full max-w-full;
-  height: 240px;
+  @apply w-full max-w-full h-[240px];
 }
 .accounts-table-wrapper {
   @apply mt-4 w-full overflow-x-auto;

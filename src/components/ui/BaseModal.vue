@@ -58,9 +58,7 @@ const handleOverlayClick = () => {
 @reference "tailwindcss";
 
 .modal-overlay {
-  @apply fixed inset-0 flex items-center justify-center p-4 z-[500];
-  background-color: rgba(0, 0, 0, 0.5);
-  animation: fadeIn 0.2s ease;
+  @apply fixed inset-0 flex items-center justify-center p-4 z-[500] bg-black/50 animate-[fadeIn_0.2s_ease];
 }
 
 @keyframes fadeIn {
@@ -69,19 +67,12 @@ const handleOverlayClick = () => {
 }
 
 .modal {
-  @apply rounded-lg flex flex-col w-full max-h-[90vh] bg-[var(--bg-card)] shadow-[var(--shadow-xl)];
-  animation: slideUp 0.2s ease;
+  @apply rounded-lg flex flex-col w-full max-h-[90vh] bg-[var(--bg-card)] shadow-[var(--shadow-xl)] animate-[slideUp_0.2s_ease];
 }
 
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .modal-sm { @apply max-w-[320px]; }
@@ -99,8 +90,7 @@ const handleOverlayClick = () => {
 }
 
 .modal-close {
-  @apply flex items-center justify-center w-8 h-8 border-0 bg-transparent rounded cursor-pointer transition-colors
-    hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-muted)];
+  @apply flex items-center justify-center w-8 h-8 border-0 bg-transparent rounded cursor-pointer transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] text-[var(--text-muted)];
 }
 
 .modal-body {
@@ -108,7 +98,6 @@ const handleOverlayClick = () => {
 }
 
 .modal-actions {
-  @apply flex justify-end gap-3 px-5 py-4 border-t bg-[var(--bg-card)] border-[var(--border-primary)];
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  @apply flex justify-end gap-3 px-5 py-4 border-t bg-[var(--bg-card)] border-[var(--border-primary)] rounded-t-[0] rounded-b-[var(--radius-lg)];
 }
 </style>

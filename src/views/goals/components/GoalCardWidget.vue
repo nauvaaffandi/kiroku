@@ -108,8 +108,7 @@ function strokeOffset(progressPct: number): number {
 @reference "tailwindcss";
 
 .goal-card {
-  @apply border rounded-xl p-[1.25rem] cursor-pointer hover:-translate-y-[2px] hover:border-[var(--accent)] bg-[var(--bg-card)] border-[var(--border-primary)] shadow-[var(--shadow-lg)];
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  @apply border rounded-xl p-[1.25rem] cursor-pointer hover:-translate-y-[2px] hover:border-[var(--accent)] bg-[var(--bg-card)] border-[var(--border-primary)] shadow-[var(--shadow-lg)] transition-all duration-200 ease-out;
 }
 .goal-header {
   @apply flex items-center justify-between mb-3;
@@ -139,11 +138,10 @@ function strokeOffset(progressPct: number): number {
   @apply w-full h-full;
 }
 .progress-fill {
-  transition: stroke-dashoffset 0.5s ease;
+  @apply transition-all duration-500 ease-out;
 }
 .progress-text {
-  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center;
-  pointer-events: none;
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none;
 }
 .progress-pct {
   @apply block text-xl font-bold text-[var(--text-primary)];

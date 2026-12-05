@@ -106,11 +106,10 @@ const formatAccountBalance = (balance: number, currency: string): string => {
   @apply grid grid-cols-2 gap-2;
 }
 .account-bar {
-  @apply flex flex-col gap-0.5 py-1 px-2 rounded-[8px] cursor-pointer hover:bg-[var(--bg-hover)];
-  border-bottom: none;
+  @apply flex flex-col gap-0.5 py-1 px-2 rounded-[8px] cursor-pointer hover:bg-[var(--bg-hover)] border-b-0;
 }
 .account-bar.is-archived {
-  opacity: 0.6;
+  @apply opacity-60;
 }
 .account-row {
   @apply flex items-center gap-1 min-w-0;

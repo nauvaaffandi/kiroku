@@ -78,8 +78,7 @@ const formatFrequency = (freq: string) => {
 <style scoped>
 @reference "tailwindcss";
 .scheduled-card {
-  @apply p-5 flex flex-col gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)];
-  border-radius: var(--radius-lg);
+  @apply p-5 flex flex-col gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)] rounded-[var(--radius-lg)];
 }
 
 .scheduled-header {

@@ -114,8 +114,7 @@ function formatCurrency(val: number): string {
   @apply overflow-x-auto;
 }
 .budget-table {
-  @apply w-full border-collapse;
-  font-size: 0.8125rem;
+  @apply w-full border-collapse text-[0.8125rem];
 }
 .budget-table th {
   @apply text-left py-3 px-2 font-semibold border-b-2 whitespace-nowrap text-[var(--text-secondary)] border-[var(--border-primary)];
@@ -145,8 +144,7 @@ function formatCurrency(val: number): string {
 .status-badge.under { @apply bg-[var(--success-light)] text-[var(--success)]; }
 .status-badge.over { @apply bg-[var(--error-light)] text-[var(--error)]; }
 .icon-btn {
-  @apply inline-flex items-center justify-center px-2 py-1 rounded-sm border font-medium text-xs no-underline hover:bg-[var(--bg-hover)] border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
-  margin-left: 0.25rem;
+  @apply inline-flex items-center justify-center px-2 py-1 rounded-sm border font-medium text-xs no-underline hover:bg-[var(--bg-hover)] border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] ml-1;
 }
 .icon-btn.edit { @apply text-[var(--accent)] border-[var(--accent-light)]; }
 .icon-btn.delete { @apply text-[var(--error)] border-[var(--error-light)]; }

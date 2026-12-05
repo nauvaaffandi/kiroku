@@ -147,7 +147,6 @@ onMounted(() => {
   @apply p-4;
 }
 .chart-container {
-  @apply w-full;
-  height: 300px;
+  @apply w-full h-[300px];
 }
 </style>

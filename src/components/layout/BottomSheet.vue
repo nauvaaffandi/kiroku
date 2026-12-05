@@ -74,12 +74,11 @@ const handleScrimClick = () => {
 @reference "tailwindcss";
 
 .bs-overlay {
-  @apply fixed inset-0 z-[500];
-  background-color: rgb(0 0 0 / 0.4);
+  @apply fixed inset-0 z-[500] bg-black/40 dark:bg-black/60;
 }
 
 [data-theme="dark"] .bs-overlay {
-  background-color: rgb(0 0 0 / 0.6);
+  @apply bg-black/60;
 }
 
 .bs-sheet {
@@ -95,10 +94,7 @@ const handleScrimClick = () => {
 }
 
 .bs-close {
-  @apply p-2.5 rounded-[10px] flex items-center justify-center min-w-[44px] min-h-[44px] transition-colors duration-120 ease-out hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px] focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)] text-[var(--text-muted)];
-  background: transparent;
-  border: none;
-  cursor: pointer;
+  @apply p-2.5 rounded-[10px] flex items-center justify-center min-w-[44px] min-h-[44px] transition-colors duration-120 ease-out hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px] focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)] text-[var(--text-muted)] border-0 bg-transparent cursor-pointer;
 }
 
 .bs-body {
@@ -115,13 +111,11 @@ const handleScrimClick = () => {
 }
 
 .bs-enter-from {
-  @apply translate-y-full;
-  opacity: 0;
+  @apply translate-y-full opacity-0;
 }
 
 .bs-leave-to {
-  @apply translate-y-full;
-  opacity: 0;
+  @apply translate-y-full opacity-0;
 }
 
 @media (prefers-reduced-motion: reduce) {

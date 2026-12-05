@@ -372,14 +372,11 @@ const handleSubmit = async () => {
 }
 
 .submit-btn {
-  @apply w-full h-[3.25rem] text-base font-semibold rounded-xl bg-[var(--accent)] text-white
-    hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed
-    transition-colors duration-150;
+  @apply w-full h-[3.25rem] text-base font-semibold rounded-xl bg-[var(--accent)] text-white hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150;
 }
 
 .btn-loading {
-  @apply w-5 h-5 border-2 border-current border-r-transparent rounded-full;
-  animation: spin 0.6s linear infinite;
+  @apply w-5 h-5 border-2 border-current border-r-transparent rounded-full animate-spin;
 }
 
 @keyframes spin {

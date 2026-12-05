@@ -53,8 +53,7 @@ const { t } = useI18n()
 }
 
 .toggle-badge {
-  @apply flex items-center justify-center w-8 h-8 rounded-md border border-[var(--border-primary)] bg-[var(--bg-hover)] transition-all duration-200;
-  flex-shrink: 0;
+  @apply flex items-center justify-center w-8 h-8 rounded-md border border-[var(--border-primary)] bg-[var(--bg-hover)] transition-all duration-200 shrink-0;
 }
 
 .badge-expanded {
@@ -62,11 +61,7 @@ const { t } = useI18n()
 }
 
 .toggle-arrow {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-  color: currentColor;
-  transition: transform 0.2s ease-out;
+  @apply w-4 h-4 shrink-0 text-current transition-transform duration-200 ease-out;
 }
 
 .arrow-rotated {
@@ -82,9 +77,6 @@ const { t } = useI18n()
 }
 
 .app-icon-logo {
-  width: 2rem;
-  height: 2rem;
-  flex-shrink: 0;
-  @apply text-[var(--accent)];
+  @apply w-8 h-8 shrink-0 text-[var(--accent)];
 }
 </style>

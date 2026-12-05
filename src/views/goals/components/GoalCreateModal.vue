@@ -110,8 +110,7 @@ watch(() => props.visible, (val) => {
 @reference "tailwindcss";
 
 .modal-overlay {
-  @apply fixed inset-0 flex items-center justify-center p-4 z-[1000];
-  background-color: rgba(0, 0, 0, 0.5);
+  @apply fixed inset-0 flex items-center justify-center p-4 z-[1000] bg-black/50;
 }
 .modal-container {
   @apply border rounded-xl w-full max-w-[400px] max-h-[90vh] overflow-hidden bg-[var(--bg-card)] border-[var(--border-primary)];
@@ -142,21 +141,15 @@ watch(() => props.visible, (val) => {
 }
 
 .color-native {
-  @apply w-8 h-8 p-0 border-none cursor-pointer rounded-full;
-  background-color: transparent;
+  @apply w-8 h-8 p-0 border-none cursor-pointer rounded-full bg-transparent;
 }
 .form-actions {
   @apply flex justify-end gap-2 mt-6;
 }
 .btn-primary {
-  @apply inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm no-underline disabled:opacity-50 disabled:cursor-not-allowed bg-[var(--accent)] text-[var(--text-inverse)];
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm no-underline disabled:opacity-50 disabled:cursor-not-allowed bg-[var(--accent)] text-[var(--text-inverse)] border-0 cursor-pointer transition-opacity duration-200;
 }
 .btn-secondary {
-  @apply inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm no-underline bg-[var(--bg-hover)] text-[var(--text-primary)] border border-[var(--border-primary)];
-  cursor: pointer;
-  transition: opacity 0.2s ease;
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm no-underline bg-[var(--bg-hover)] text-[var(--text-primary)] border border-[var(--border-primary)] cursor-pointer transition-opacity duration-200;
 }
 </style>

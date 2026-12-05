@@ -207,10 +207,7 @@ onMounted(() => {
 }
 
 .link-card {
-  @apply flex flex-col items-center gap-2 px-4 py-3 rounded-[10px] border bg-transparent no-underline text-[14px] font-medium transition-colors duration-120 ease-out border-[var(--border-primary)] text-[var(--text-secondary)]
-    hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] hover:border-[var(--border-primary)]
-    focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px]
-    focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)];
+  @apply flex flex-col items-center gap-2 px-4 py-3 rounded-[10px] border bg-transparent no-underline text-[14px] font-medium transition-colors duration-120 ease-out border-[var(--border-primary)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] hover:border-[var(--border-primary)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px] focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)];
 }
 
 .link-card svg {

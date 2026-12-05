@@ -57,8 +57,7 @@ function formatCurrency(val: number): string {
 <style scoped>
 @reference "tailwindcss";
 .modal-backdrop {
-  background-color: rgba(0, 0, 0, 0.5);
-  @apply fixed inset-0 flex items-center justify-center z-50 p-4;
+  @apply fixed inset-0 flex items-center justify-center z-50 p-4 bg-black/50;
 }
 .modal-content {
   @apply rounded max-w-md w-full p-6 flex flex-col gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)] shadow-[var(--shadow-xl)];

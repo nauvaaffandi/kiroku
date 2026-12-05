@@ -129,7 +129,6 @@ onMounted(() => {
   @apply p-4 overflow-hidden w-full max-w-full box-border;
 }
 .chart-container {
-  @apply w-full max-w-full;
-  height: 280px;
+  @apply w-full max-w-full h-[280px];
 }
 </style>

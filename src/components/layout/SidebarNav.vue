@@ -211,9 +211,7 @@ const toggleGroup = () => {
 }
 
 .nav-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  @apply list-none p-0 m-0;
 }
 
 .nav-link {
@@ -222,8 +220,7 @@ const toggleGroup = () => {
 }
 
 .nav-link.active {
-  @apply bg-[var(--accent-light)] text-[var(--accent)];
-  font-weight: 500;
+  @apply bg-[var(--accent-light)] text-[var(--accent)] font-medium;
 }
 
 .nav-group-toggle {
@@ -231,21 +228,15 @@ const toggleGroup = () => {
 }
 
 .expandable-wrapper {
-  overflow: hidden;
-  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  max-height: 0;
-  @apply mx-[0.5rem];
+  @apply overflow-hidden mx-[0.5rem] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] max-h-0;
 }
 
 .expandable-wrapper--open {
-  max-height: 500px;
+  @apply max-h-[500px];
 }
 
 .sub-nav-list {
-  list-style: none;
-  padding: 0.25rem 0 0.25rem 2rem;
-  margin: 0;
-  @apply flex flex-col gap-0.5;
+  @apply list-none pt-1 pb-1 pl-8 m-0 flex flex-col gap-0.5;
 }
 
 .sub-nav-list--icons {
@@ -258,15 +249,11 @@ const toggleGroup = () => {
 }
 
 .sub-nav-link.active {
-  @apply bg-[var(--accent-light)] text-[var(--accent)];
-  font-weight: 600;
+  @apply bg-[var(--accent-light)] text-[var(--accent)] font-bold;
 }
 
 .nav-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  flex-shrink: 0;
-  color: currentColor;
+  @apply w-5 h-5 shrink-0 text-current;
 }
 
 .nav-icon-analytics {
@@ -274,15 +261,11 @@ const toggleGroup = () => {
 }
 
 .sub-nav-icon {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-  color: currentColor;
+  @apply w-4 h-4 shrink-0 text-current;
 }
 
 .nav-divider {
-  height: 1px;
-  @apply my-[1rem] mx-[0.5rem] bg-[var(--border-primary)];
+  @apply h-[1px] my-[1rem] mx-[0.5rem] bg-[var(--border-primary)];
 }
 
 .nav-label {

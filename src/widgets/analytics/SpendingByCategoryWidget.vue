@@ -126,8 +126,7 @@ watch(() => [props.data, props.groupBy], () => {
   @apply p-4;
 }
 .chart-container {
-  @apply w-full;
-  height: 300px;
+  @apply w-full h-[300px];
 }
 .category-legend {
   @apply flex flex-col gap-2 mt-4 pt-4 border-t border-[var(--border-primary)];

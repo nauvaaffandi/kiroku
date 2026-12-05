@@ -182,44 +182,26 @@ onUnmounted(() => {
 <style scoped>
 @reference "tailwindcss";
 .scan-receipt-page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  @apply min-h-[100vh] flex flex-col;
 }
 
 .page-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 1.5rem;
-  @apply bg-[var(--color-neutral-100)];
-  border-bottom: 1px solid var(--color-neutral-200);
+  @apply flex items-start justify-between p-6 bg-[var(--color-neutral-100)] border-b border-[var(--color-neutral-200)];
 }
 
 .page-header h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  @apply text-[var(--color-neutral-900)];
+  @apply text-2xl font-semibold text-[var(--color-neutral-900)];
 }
 
 .page-subtitle {
-  @apply text-[var(--color-neutral-500)];
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
+  @apply text-[var(--color-neutral-500)] text-sm mt-1;
 }
 
 .scan-container {
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  width: 100%;
+  @apply max-w-[800px] mx-auto my-[2rem] px-4 w-full;
 }
 
 .card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  @apply shadow-[var(--shadow)];
+  @apply bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius)] p-8 shadow-[var(--shadow)];
 }
 </style>

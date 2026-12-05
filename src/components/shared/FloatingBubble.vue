@@ -115,15 +115,6 @@ onUnmounted(() => {
 @reference "tailwindcss";
 
 .floating-bubble {
-  @apply fixed z-[600] flex items-center justify-center
-    w-12 h-12 rounded-full bg-[var(--bg-card)] border border-[var(--border-primary)]
-    text-[var(--text-primary)] shadow-[var(--shadow-lg)]
-    cursor-pointer select-none
-    hover:bg-[var(--bg-hover)] transition-colors duration-120 ease-out
-    focus-visible:ring-2 focus-visible:ring-offset-2
-    focus-visible:rounded-full
-    focus-visible:ring-offset-[var(--bg-card)]
-    focus-visible:ring-[var(--accent)];
-  @apply bg-transparent border-solid;
+  @apply fixed z-[600] flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] shadow-[var(--shadow-lg)] cursor-pointer select-none hover:bg-[var(--bg-hover)] transition-colors duration-120 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-full focus-visible:ring-offset-[var(--bg-card)] focus-visible:ring-[var(--accent)] bg-transparent border-solid;
 }
 </style>

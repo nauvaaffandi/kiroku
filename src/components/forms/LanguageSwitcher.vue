@@ -28,22 +28,14 @@ function changeLocale() {
 <style scoped>
 @reference "tailwindcss";
 .language-switcher {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
+  @apply flex flex-col gap-1.5;
 }
 
 .language-label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  @apply text-[var(--text-secondary)];
+  @apply text-sm font-medium text-[var(--text-secondary)] dark:text-[var(--text-secondary)];
 }
 
 .language-select {
-  @apply focus-visible:outline-none focus-visible:border-[var(--accent)] focus-visible:ring-[var(--accent-light)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.875rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  @apply focus-visible:outline-none focus-visible:border-[var(--accent)] focus-visible:ring-[var(--accent-light)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] px-3 py-2 rounded-sm text-sm transition-colors transition-shadow duration-200 dark:border-[var(--border-primary)] dark:bg-[var(--bg-card)] dark:text-[var(--text-primary)];
 }
 </style>

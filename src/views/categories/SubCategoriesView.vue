@@ -149,23 +149,15 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .back-button {
-  @apply w-[44px] h-[44px] rounded-[10px] flex items-center justify-center flex-shrink-0 text-[var(--text-muted)]
-    hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]
-    focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px]
-    focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)];
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
+  @apply w-[44px] h-[44px] rounded-[10px] flex items-center justify-center flex-shrink-0 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px] focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)] bg-transparent border-0 cursor-pointer;
 }
 
 .parent-action-bar {
-  @apply mb-4 p-4 bg-[var(--bg-card)];
-  border-bottom: 1px solid var(--border-primary);
+  @apply mb-4 p-4 bg-[var(--bg-card)] border-b border-[var(--border-primary)];
 }
 
 .parent-title {
-  @apply text-base font-semibold m-0 leading-snug text-left max-w-md text-[var(--text-primary)];
-  margin-bottom: 0.75rem;
+  @apply text-base font-semibold m-0 leading-snug text-left max-w-md text-[var(--text-primary)] mb-3;
 }
 
 .parent-actions {
@@ -173,13 +165,7 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .action-btn {
-  @apply p-2 rounded-[10px] transition-colors duration-120 ease-out flex items-center justify-center bg-transparent border text-[var(--text-muted)] bg-[var(--bg-hover)] border-[var(--border-secondary)]
-    hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]
-    focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px]
-    focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)];
-  cursor: pointer;
-  min-width: 44px;
-  min-height: 44px;
+  @apply p-2 rounded-[10px] transition-colors duration-120 ease-out flex items-center justify-center bg-transparent border text-[var(--text-muted)] bg-[var(--bg-hover)] border-[var(--border-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[10px] focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)] cursor-pointer min-w-[44px] min-h-[44px];
 }
 
 .action-btn.danger {
@@ -191,8 +177,7 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .empty-state {
-  border: 1px dashed var(--border-primary);
-  @apply text-center py-12 px-6 rounded-[14px] mt-6 bg-[var(--bg-card)] text-[var(--text-muted)];
+  @apply text-center py-12 px-6 rounded-[14px] mt-6 bg-[var(--bg-card)] text-[var(--text-muted)] border border-[var(--border-primary)] border-dashed;
 }
 
 .empty-state p {

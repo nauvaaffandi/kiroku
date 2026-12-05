@@ -217,8 +217,7 @@ const title = computed(() => (form.id ? t('common.edit') : t('budgets.add')))
 <style scoped>
 @reference "tailwindcss";
 .modal-overlay {
-  @apply fixed inset-0 flex items-center justify-center p-4 z-[1000];
-  background-color: rgba(0, 0, 0, 0.5);
+  @apply fixed inset-0 flex items-center justify-center p-4 z-[1000] bg-black/50;
 }
 .modal-container {
   @apply border rounded-xl w-full max-w-[560px] max-h-[90vh] overflow-auto bg-[var(--bg-card)] border-[var(--border-primary)];
@@ -245,7 +244,7 @@ const title = computed(() => (form.id ? t('common.edit') : t('budgets.add')))
   @apply block w-full rounded-sm border bg-transparent px-3 py-2 text-sm border-[var(--border-focus)] text-[var(--text-primary)];
 }
 .form-input--multi {
-  min-height: 96px;
+  @apply min-h-[96px];
 }
 .inline-fields {
   @apply flex flex-col gap-2;
@@ -261,7 +260,6 @@ const title = computed(() => (form.id ? t('common.edit') : t('budgets.add')))
   @apply px-4 py-2 rounded-sm font-medium text-sm border border-zinc-300 bg-white text-[var(--text-secondary)];
 }
 .btn-primary {
-  @apply inline-flex items-center justify-center px-4 py-2 rounded-sm font-medium text-sm no-underline hover:opacity-90 bg-[var(--accent)] text-[var(--text-inverse)];
-  transition: opacity 0.2s ease;
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-sm font-medium text-sm no-underline hover:opacity-90 bg-[var(--accent)] text-[var(--text-inverse)] transition-opacity duration-200;
 }
 </style>

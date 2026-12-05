@@ -169,30 +169,26 @@ onMounted(() => {
 }
 .nature-title {
   @apply text-sm font-semibold mb-1;
-  margin: 0 0 0.25rem 0;
 }
 .nature-title.must {
-  color: #28a745;
+  @apply text-[#28a745];
 }
 .nature-title.have {
-  color: #ffc107;
+  @apply text-[#ffc107];
 }
 .nature-title.want {
-  color: #dc3545;
+  @apply text-[#dc3545];
 }
 .nature-title.unclassified {
-  color: #6c757d;
+  @apply text-[#6c757d];
 }
 .nature-amount {
-  @apply text-lg font-bold text-[var(--text-primary)];
-  margin: 0;
+  @apply text-lg font-bold text-[var(--text-primary)] m-0;
 }
 .nature-pct {
-  @apply text-sm text-[var(--text-secondary)];
-  margin: 0;
+  @apply text-sm text-[var(--text-secondary)] m-0;
 }
 .nature-count {
-  @apply text-xs text-[var(--text-muted)];
-  margin-top: 0.25rem;
+  @apply text-xs text-[var(--text-muted)] mt-1;
 }
 </style>

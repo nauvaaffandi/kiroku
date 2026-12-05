@@ -176,8 +176,7 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .empty-state {
-  border: 1px dashed var(--border-primary);
-  @apply text-center py-8 px-6 rounded-[14px] bg-[var(--bg-card)] text-[var(--text-muted)];
+  @apply text-center py-8 px-6 rounded-[14px] bg-[var(--bg-card)] text-[var(--text-muted)] border border-[var(--border-primary)] border-dashed;
 }
 
 .empty-state p {

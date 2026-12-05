@@ -259,8 +259,7 @@ onMounted(() => {
 }
 
 .refresh-btn {
-  @apply flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-[var(--bg-hover)] text-[var(--text-primary)]
-    hover:bg-[var(--bg-hover-active)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  @apply flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-[var(--bg-hover)] text-[var(--text-primary)] hover:bg-[var(--bg-hover-active)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
 }
 
 .refresh-icon {

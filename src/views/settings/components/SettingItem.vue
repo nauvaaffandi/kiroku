@@ -18,8 +18,7 @@ defineProps<{
 <style scoped>
 @reference "tailwindcss";
 .setting-item {
-  @apply flex justify-between items-center p-4 gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)];
-  border-radius: var(--radius);
+  @apply flex justify-between items-center p-4 gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)] rounded-[var(--radius)];
 }
 
 .setting-info {

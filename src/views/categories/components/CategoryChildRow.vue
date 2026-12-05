@@ -65,8 +65,7 @@ const kindLabel = computed(() => {
 @reference "tailwindcss";
 
 .category-child-row {
-  @apply border border-transparent rounded-xl mb-1.5 hover:bg-[var(--bg-hover)] hover:border-[var(--border-secondary)];
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  @apply border border-transparent rounded-xl mb-1.5 hover:bg-[var(--bg-hover)] hover:border-[var(--border-secondary)] transition-colors duration-150 ease-out;
 }
 
 .child-main {

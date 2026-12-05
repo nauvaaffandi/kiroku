@@ -29,14 +29,7 @@ defineEmits<{
 @reference "tailwindcss";
 
 .color-swatch {
-  @apply flex shrink-0 cursor-pointer
-    focus-visible:outline-2 focus-visible:outline-[var(--border-focus)]
-    focus-visible:outline-offset-[-2px]
-    disabled:cursor-not-allowed disabled:opacity-50;
-  width: 100%;
-  height: 3rem;
-  border-radius: var(--radius-sm);
-  border: 2px solid transparent;
+  @apply flex shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--border-focus)] focus-visible:outline-offset-[-2px] disabled:cursor-not-allowed disabled:opacity-50 w-full h-[3rem] rounded-sm border-[2px] border-transparent;
 }
 
 .color-swatch.active {

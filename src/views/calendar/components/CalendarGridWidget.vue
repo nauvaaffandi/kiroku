@@ -98,8 +98,7 @@ function formatCurrency(val: number): string {
 }
 
 .day-cell.today {
-  @apply border-2 border-[var(--accent)];
-  background-color: rgba(74, 144, 217, 0.1);
+  @apply border-2 border-[var(--accent)] bg-[rgba(74,144,217,0.1)];
 }
 
 .day-header {

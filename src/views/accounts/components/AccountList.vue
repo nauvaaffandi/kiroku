@@ -49,7 +49,6 @@ const { t } = useI18n()
 @reference "tailwindcss";
 
 .accounts-grid {
-  @apply grid gap-4;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  @apply grid gap-4 grid-cols-[repeat(auto-fill,minmax(300px,1fr))];
 }
 </style>
