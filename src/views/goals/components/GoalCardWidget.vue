@@ -5,23 +5,8 @@
       <span class="goal-status" :class="goal.status">{{ statusLabel(goal.status) }}</span>
     </div>
     <div class="goal-name">{{ goal.name }}</div>
-    <div class="goal-progress-ring" :style="progressRingStyle(goal.progress_pct)">
-      <svg class="progress-svg" viewBox="0 0 100 100">
-        <circle
-          class="progress-bg"
-          cx="50" cy="50" r="45"
-          fill="none" stroke="var(--bg-tertiary)" stroke-width="8"
-        />
-        <circle
-          class="progress-fill"
-          cx="50" cy="50" r="45"
-          fill="none" :stroke="goal.color" stroke-width="8"
-          :stroke-dasharray="circumference"
-          :stroke-dashoffset="strokeOffset(goal.progress_pct)"
-          stroke-linecap="round"
-          transform="rotate(-90 50 50)"
-        />
-      </svg>
+    <div class="goal-progress-ring">
+      <ProgressRing :value="goal.progress_pct" :color="goal.color" :size="100" />
       <div class="progress-text">
         <span class="progress-pct">{{ goal.progress_pct.toFixed(0) }}%</span>
         <span class="progress-amount">{{ formatCurrencyShort(goal.saved_already) }} / {{ formatCurrencyShort(goal.target_amount) }}</span>
@@ -47,6 +32,7 @@
 <script setup lang="ts">
 import { useI18n } from '@/locales'
 import { computed } from 'vue'
+import { ProgressRing } from '@/components/ui'
 import { useSettingsStore } from '@/stores/settings'
 import { useExchangeRate } from '@/composables/useExchangeRate'
 import { formatAmountForDisplay, getCurrencySymbol } from '@/utils/amountDisplay'
@@ -90,18 +76,6 @@ function formatCurrencyShort(val: number): string {
   const locale = settingsStore.numberFormat || 'en-US'
   return `${symbol}${usd.toLocaleString(locale, { maximumFractionDigits: 0 })}`
 }
-
-function progressRingStyle(progressPct: number) {
-  return {
-    '--progress-pct': progressPct / 100
-  }
-}
-
-const circumference = 2 * Math.PI * 45
-
-function strokeOffset(progressPct: number): number {
-  return circumference * (1 - Math.min(progressPct, 100) / 100)
-}
 </script>
 
 <style scoped>
@@ -133,12 +107,6 @@ function strokeOffset(progressPct: number): number {
 }
 .goal-progress-ring {
   @apply relative w-[100px] h-[100px] mx-auto mb-4;
-}
-.progress-svg {
-  @apply w-full h-full;
-}
-.progress-fill {
-  @apply transition-all duration-500 ease-out;
 }
 .progress-text {
   @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none;
