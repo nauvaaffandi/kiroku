@@ -45,11 +45,11 @@ export default {
     dashboard: 'ダッシュボード',
     transactions: '取引履歴',
     calendar: 'カレンダー',
-    analytics: '分析',
-    analyticsBalance: '残高',
-    analyticsOutlook: '予定分析',
-    analyticsCashflow: 'キャッシュフロー分析',
-    analyticsSpending: '支出分析',
+    statistics: '統計',
+    statisticsBalance: '残高',
+    statisticsOutlook: '予定統計',
+    statisticsCashflow: 'キャッシュフロー統計',
+    statisticsSpending: '支出統計',
     goals: '目標管理',
     accounts: '口座管理',
     categories: 'カテゴリ管理',
@@ -598,9 +598,9 @@ budgets: {
     estimatedWeeks: '推定週数',
     create: '目標を作成',
   },
-  analytics: {
+  statistics: {
     cashflow: {
-      title: 'キャッシュフロー分析',
+      title: 'キャッシュフロー統計',
       comparison: {
         title: '期間比較',
         incomeChange: '収入変化',
@@ -686,8 +686,8 @@ budgets: {
       expense: '支出',
     },
   },
-  balanceAnalytics: {
-    title: '残高分析',
+  balanceStatistics: {
+    title: '残高統計',
     trend: '残高トレンド',
     accounts: '口座別残高',
     currencies: '通貨別残高',

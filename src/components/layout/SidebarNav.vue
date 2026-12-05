@@ -24,7 +24,7 @@
                 :aria-label="item.label"
                 :aria-expanded="isGroupOpen"
               >
-                <component :is="item.icon" class="nav-icon nav-icon-analytics" :style="{ color: item.color }" />
+                <component :is="item.icon" class="nav-icon nav-icon-statistics" :style="{ color: item.color }" />
                 <svg
                   width="16"
                   height="16"
@@ -84,7 +84,7 @@
                 :class="['nav-link nav-group-toggle', { active: isGroupOpen }]"
                 :aria-expanded="isGroupOpen"
               >
-                <component :is="item.icon" class="nav-icon nav-icon-analytics" :style="{ color: item.color }" />
+                <component :is="item.icon" class="nav-icon nav-icon-statistics" :style="{ color: item.color }" />
                 <span class="nav-label">{{ item.label }}</span>
                 <svg
                   width="16"
@@ -132,7 +132,7 @@ import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
-import AnalyticsIcon from '@/components/icons/AnalyticsIcon.vue'
+import StatisticsIcon from '@/components/icons/StatisticsIcon.vue'
 import DashboardIcon from '@/components/icons/DashboardIcon.vue'
 import TransactionsIcon from '@/components/icons/TransactionsIcon.vue'
 import CalendarIcon from '@/components/icons/CalendarIcon.vue'
@@ -159,15 +159,15 @@ const navSections: any[][] = [
     { path: '/accounts', label: t('nav.accounts'), icon: AccountsIcon, color: '#06b6d4' },
     { path: '/transactions', label: t('nav.transactions'), icon: TransactionsIcon, color: '#10b981' },
     {
-      path: '/analytics/balance',
-      label: t('nav.analytics'),
-      icon: AnalyticsIcon,
+      path: '/statistics/balance',
+      label: t('nav.statistics'),
+      icon: StatisticsIcon,
       color: '#6366f1',
       sub: [
-        { path: '/analytics/balance', label: t('nav.analyticsBalance'), icon: Wallet, color: '#6366f1' },
-        { path: '/analytics/outlook', label: t('nav.analyticsOutlook'), icon: Binoculars, color: '#8b5cf6' },
-        { path: '/analytics/cashflow', label: t('nav.analyticsCashflow'), icon: TrendingUpDown, color: '#ec4899' },
-        { path: '/analytics/spending', label: t('nav.analyticsSpending'), icon: TrendingDown, color: '#f43f5e' }
+        { path: '/statistics/balance', label: t('nav.statisticsBalance'), icon: Wallet, color: '#6366f1' },
+        { path: '/statistics/outlook', label: t('nav.statisticsOutlook'), icon: Binoculars, color: '#8b5cf6' },
+        { path: '/statistics/cashflow', label: t('nav.statisticsCashflow'), icon: TrendingUpDown, color: '#ec4899' },
+        { path: '/statistics/spending', label: t('nav.statisticsSpending'), icon: TrendingDown, color: '#f43f5e' }
       ]
     }
   ],
@@ -256,7 +256,7 @@ const toggleGroup = () => {
   @apply w-5 h-5 shrink-0 text-current;
 }
 
-.nav-icon-analytics {
+.nav-icon-statistics {
   @apply text-[var(--accent)];
 }
 

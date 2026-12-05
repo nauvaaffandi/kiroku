@@ -1,15 +1,15 @@
 <template>
   <div class="widget-card">
     <div class="widget-header">
-      <h2>{{ t('outlook.plannedByTimeline') }}</h2>
+      <h2>{{ t('statistics.cashflow.trend.title') }}</h2>
       <select :value="interval" @change="$emit('update:interval', ($event.target as HTMLSelectElement).value)" class="interval-select">
-        <option value="day">{{ t('outlook.intervalDay') }}</option>
-        <option value="week">{{ t('outlook.intervalWeek') }}</option>
-        <option value="month">{{ t('outlook.intervalMonth') }}</option>
+        <option value="day">{{ t('statistics.cashflow.trend.intervalDay') }}</option>
+        <option value="week">{{ t('statistics.cashflow.trend.intervalWeek') }}</option>
+        <option value="month">{{ t('statistics.cashflow.trend.intervalMonth') }}</option>
       </select>
     </div>
     <div class="widget-content" v-if="!loading">
-      <div class="chart-container" ref="chartRef" />
+      <div class="chart-container" ref="trendChartRef" />
     </div>
     <div v-else class="widget-content">
       <div class="skeleton skeleton-chart" />
@@ -18,84 +18,94 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, nextTick, withDefaults } from 'vue'
+import { ref, onMounted, watch, nextTick, withDefaults } from 'vue'
 import * as echarts from 'echarts'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
 
-interface TimelinePoint {
+interface TrendPoint {
   period: string
-  planned_income: number
-  planned_expense: number
+  income: number
+  expense: number
   net: number
-  transaction_count: number
+  cumulative_net: number
 }
 
-const { t } = useI18n()
-
-const settingsStore = useSettingsStore()
-
 const props = withDefaults(defineProps<{
-  loading: boolean
-  data: TimelinePoint[]
   interval: string
+  loading: boolean
+  data: TrendPoint[]
 }>(), {
-  data: () => [] as TimelinePoint[]
+  data: () => [] as TrendPoint[]
 })
+
+const { t } = useI18n()
+const settingsStore = useSettingsStore()
 
 defineEmits<{
   'update:interval': [val: string]
 }>()
 
-const chartRef = ref<HTMLElement>()
-let chart: echarts.ECharts | null = null
+const trendChartRef = ref<HTMLElement>()
+let trendChart: echarts.ECharts | null = null
 
-function renderChart() {
-  if (!chartRef.value || !props.data || props.data.length === 0) return
-  if (chart) chart.dispose()
+function renderTrendChart() {
+  if (!trendChartRef.value || !props.data || props.data.length === 0) return
+  if (trendChart) trendChart.dispose()
 
-  chart = echarts.init(chartRef.value)
+  trendChart = echarts.init(trendChartRef.value)
   const periods = props.data.map(d => d.period)
-  const income = props.data.map(d => d.planned_income)
-  const expense = props.data.map(d => d.planned_expense)
+  const income = props.data.map(d => d.income)
+  const expense = props.data.map(d => d.expense)
   const net = props.data.map(d => d.net)
+  const cumulative = props.data.map(d => d.cumulative_net)
 
-  chart.setOption({
+  trendChart.setOption({
     tooltip: {
       trigger: 'axis',
-formatter: (params: any) => {
-          const p = params[0]
-          return `${p.name}<br/>${t('outlook.income')}: ${formatCurrencyShort(p.value)}<br/>${t('outlook.expense')}: ${formatCurrencyShort(expense[p.dataIndex])}<br/>${t('outlook.net')}: ${formatCurrencyShort(net[p.dataIndex])}`
-        },
+      formatter: (params: any) => {
+        let res = `${params[0].name}<br/>`
+        params.forEach((p: any) => {
+          res += `${p.marker} ${p.seriesName}: ${formatCurrencyShort(p.value)}<br/>`
+        })
+        return res
+      },
     },
-    legend: { data: [t('outlook.income'), t('outlook.expense'), t('outlook.net')], bottom: 0 },
+    legend: { data: [t('statistics.cashflow.trend.income'), t('statistics.cashflow.trend.expense'), t('statistics.cashflow.trend.net'), t('statistics.cashflow.trend.cumulative')], bottom: 0 },
     grid: { left: 40, right: 20, top: 10, bottom: 40 },
     xAxis: { type: 'category', data: periods },
     yAxis: { type: 'value', axisLabel: { formatter: (v: number) => formatCurrencyShort(v) } },
     series: [
       {
-        name: t('analytics.cashflow.trend.income'),
+        name: t('statistics.cashflow.trend.income'),
         type: 'line',
         data: income,
         smooth: true,
-        areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(40,167,69,0.3)' }, { offset: 1, color: 'rgba(40,167,69,0)' }] } },
         lineStyle: { color: '#28a745', width: 2 },
+        areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(40,167,69,0.3)' }, { offset: 1, color: 'rgba(40,167,69,0)' }] } },
       },
       {
-        name: t('analytics.cashflow.trend.expense'),
+        name: t('statistics.cashflow.trend.expense'),
         type: 'line',
         data: expense,
         smooth: true,
-        areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(220,53,69,0.3)' }, { offset: 1, color: 'rgba(220,53,69,0)' }] } },
         lineStyle: { color: '#dc3545', width: 2 },
+        areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(220,53,69,0.3)' }, { offset: 1, color: 'rgba(220,53,69,0)' }] } },
       },
       {
-        name: t('analytics.cashflow.trend.net'),
+        name: t('statistics.cashflow.trend.net'),
         type: 'line',
         data: net,
         smooth: true,
         lineStyle: { color: '#4a90d9', width: 3 },
+      },
+      {
+        name: t('statistics.cashflow.trend.cumulative'),
+        type: 'line',
+        data: cumulative,
+        smooth: true,
+        lineStyle: { color: '#6c757d', width: 2, type: 'dashed' },
       },
     ],
   })
@@ -108,9 +118,14 @@ function formatCurrencyShort(val: number): string {
   return val.toLocaleString('ja-JP')
 }
 
-watch(() => [props.data, props.interval], () => {
-  nextTick(() => renderChart())
+watch(() => props.data, () => {
+  nextTick(() => renderTrendChart())
 }, { deep: true })
+
+onMounted(() => {
+  nextTick(() => renderTrendChart())
+  window.addEventListener('resize', () => trendChart?.resize())
+})
 </script>
 
 <style scoped>

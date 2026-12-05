@@ -104,34 +104,34 @@ export const routes = [
     meta: { title: t('nav.calendar') }
   },
   {
-    path: '/analytics',
-    name: 'Analytics',
-    component: () => import('@/views/analytics/layout.vue'),
-    meta: { title: t('nav.analytics') },
+    path: '/statistics',
+    name: 'Statistics',
+    component: () => import('@/views/statistics/layout.vue'),
+    meta: { title: t('nav.statistics') },
     children: [
       {
         path: 'balance',
-        name: 'AnalyticsBalance',
-        component: () => import('@/views/analytics/balance/BalanceView.vue'),
-        meta: { title: t('nav.analyticsBalance') }
+        name: 'StatisticsBalance',
+        component: () => import('@/views/statistics/balance/BalanceView.vue'),
+        meta: { title: t('nav.statisticsBalance') }
       },
       {
         path: 'outlook',
-        name: 'AnalyticsOutlook',
-        component: () => import('@/views/analytics/outlook/OutlookView.vue'),
-        meta: { title: t('nav.analyticsOutlook') }
+        name: 'StatisticsOutlook',
+        component: () => import('@/views/statistics/outlook/OutlookView.vue'),
+        meta: { title: t('nav.statisticsOutlook') }
       },
       {
         path: 'cashflow',
-        name: 'AnalyticsCashflow',
-        component: () => import('@/views/analytics/cashflow/CashflowView.vue'),
-        meta: { title: t('nav.analyticsCashflow') }
+        name: 'StatisticsCashflow',
+        component: () => import('@/views/statistics/cashflow/CashflowView.vue'),
+        meta: { title: t('nav.statisticsCashflow') }
       },
       {
         path: 'spending',
-        name: 'AnalyticsSpending',
-        component: () => import('@/views/analytics/spending/SpendingView.vue'),
-        meta: { title: t('nav.analyticsSpending') }
+        name: 'StatisticsSpending',
+        component: () => import('@/views/statistics/spending/SpendingView.vue'),
+        meta: { title: t('nav.statisticsSpending') }
       }
     ]
   },

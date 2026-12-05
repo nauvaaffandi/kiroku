@@ -1,7 +1,7 @@
 <template>
   <div class="widget-card">
     <div class="widget-header">
-      <h2>{{ t('balanceAnalytics.accounts') }}</h2>
+      <h2>{{ t('balanceStatistics.accounts') }}</h2>
     </div>
     <div class="widget-content" v-if="!loading">
       <div class="chart-container" ref="accountsChartRef" />
@@ -10,10 +10,10 @@
           <table>
             <thead>
               <tr>
-                <th>{{ t('balanceAnalytics.accountCol') }}</th>
-                <th class="text-right">{{ t('balanceAnalytics.openingBalance') }}</th>
-                <th class="text-right">{{ t('balanceAnalytics.closingBalance') }}</th>
-                <th class="text-right">{{ t('balanceAnalytics.netChange') }}</th>
+                <th>{{ t('balanceStatistics.accountCol') }}</th>
+                <th class="text-right">{{ t('balanceStatistics.openingBalance') }}</th>
+                <th class="text-right">{{ t('balanceStatistics.closingBalance') }}</th>
+                <th class="text-right">{{ t('balanceStatistics.netChange') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -90,7 +90,7 @@ function renderAccountsChart() {
     yAxis: { type: 'category', data: names, axisLabel: { interval: 0 } },
     series: [
       {
-        name: t('balanceAnalytics.closingBalance'),
+        name: t('balanceStatistics.closingBalance'),
         type: 'bar',
         data: closing.map((v, i) => ({ value: v, itemStyle: { color: colors[i] } })),
         label: { show: true, position: 'right', formatter: (p: any) => formatCurrencyShort(p.value) },

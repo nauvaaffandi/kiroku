@@ -17,7 +17,7 @@ import { useRouter } from 'vue-router'
 import RecentTransactionsWidget from '@/widgets/transaction/RecentTransactionsWidget.vue'
 import SummaryWidget from '@/widgets/summary/SummaryWidget.vue'
 import AccountsListWidget from '@/widgets/account/AccountsListWidget.vue'
-import SpendingTrendChartsWidget from '@/widgets/analytics/SpendingTrendChartsWidget.vue'
+import SpendingTrendChartsWidget from '@/widgets/statistics/SpendingTrendChartsWidget.vue'
 
 const router = useRouter()
 </script>

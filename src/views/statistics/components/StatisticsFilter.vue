@@ -1,7 +1,7 @@
 <template>
-  <div class="analytics-filter" :class="{ compact: isCompact }">
+  <div class="statistics-filter" :class="{ compact: isCompact }">
     <div class="filter-section">
-      <label class="filter-section-title">{{ t('analytics.filter.timeRange') }}</label>
+      <label class="filter-section-title">{{ t('statistics.filter.timeRange') }}</label>
 
       <div v-if="!isCompact" class="mode-segment">
         <button
@@ -11,7 +11,7 @@
           :aria-pressed="filter.mode === 'preset'"
           @click="setMode('preset')"
         >
-          {{ t('analytics.filter.modePreset') }}
+          {{ t('statistics.filter.modePreset') }}
         </button>
         <button
           type="button"
@@ -20,7 +20,7 @@
           :aria-pressed="filter.mode === 'relative'"
           @click="setMode('relative')"
         >
-          {{ t('analytics.filter.modeRelative') }}
+          {{ t('statistics.filter.modeRelative') }}
         </button>
         <button
           type="button"
@@ -29,7 +29,7 @@
           :aria-pressed="filter.mode === 'custom'"
           @click="setMode('custom')"
         >
-          {{ t('analytics.filter.modeCustom') }}
+          {{ t('statistics.filter.modeCustom') }}
         </button>
       </div>
 
@@ -53,7 +53,7 @@
         <button
           type="button"
           class="nav-btn"
-          :aria-label="t('analytics.filter.prev')"
+          :aria-label="t('statistics.filter.prev')"
           @click="navigateRelative(-1)"
         >
           <ChevronLeft :size="18" stroke-width="2" />
@@ -63,7 +63,7 @@
           <button
             type="button"
             class="period-btn"
-            :aria-label="t('analytics.filter.selectPeriod')"
+            :aria-label="t('statistics.filter.selectPeriod')"
             :aria-expanded="periodOpen"
             @click="periodOpen = !periodOpen"
           >
@@ -81,7 +81,7 @@
               :class="{ active: filter.relativePeriod === 'today' }"
               @click="selectRelativePeriod('today')"
             >
-              {{ t('analytics.filter.periodToday') }}
+              {{ t('statistics.filter.periodToday') }}
             </button>
             <button
               type="button"
@@ -89,7 +89,7 @@
               :class="{ active: filter.relativePeriod === 'week' }"
               @click="selectRelativePeriod('week')"
             >
-              {{ t('analytics.filter.periodWeek') }}
+              {{ t('statistics.filter.periodWeek') }}
             </button>
             <button
               type="button"
@@ -97,7 +97,7 @@
               :class="{ active: filter.relativePeriod === 'month' }"
               @click="selectRelativePeriod('month')"
             >
-              {{ t('analytics.filter.periodMonth') }}
+              {{ t('statistics.filter.periodMonth') }}
             </button>
             <button
               type="button"
@@ -105,7 +105,7 @@
               :class="{ active: filter.relativePeriod === 'year' }"
               @click="selectRelativePeriod('year')"
             >
-              {{ t('analytics.filter.periodYear') }}
+              {{ t('statistics.filter.periodYear') }}
             </button>
           </div>
         </div>
@@ -113,7 +113,7 @@
         <button
           type="button"
           class="nav-btn"
-          :aria-label="t('analytics.filter.next')"
+          :aria-label="t('statistics.filter.next')"
           @click="navigateRelative(1)"
         >
           <ChevronRight :size="18" stroke-width="2" />
@@ -123,7 +123,7 @@
       <!-- Mode 3: Custom date range -->
       <div v-else-if="!isCompact && filter.mode === 'custom'" class="custom-range">
         <div class="date-field">
-          <label class="date-field-label">{{ t('analytics.filter.from') }}</label>
+          <label class="date-field-label">{{ t('statistics.filter.from') }}</label>
           <input
             type="date"
             class="date-input"
@@ -134,7 +134,7 @@
         </div>
         <span class="range-separator">{{ t('common.of') }}</span>
         <div class="date-field">
-          <label class="date-field-label">{{ t('analytics.filter.to') }}</label>
+          <label class="date-field-label">{{ t('statistics.filter.to') }}</label>
           <input
             type="date"
             class="date-input"
@@ -147,7 +147,7 @@
     </div>
 
     <div class="filter-section" v-if="!isCompact">
-      <label class="filter-section-title">{{ t('analytics.filter.account') }}</label>
+      <label class="filter-section-title">{{ t('statistics.filter.account') }}</label>
 
       <div class="account-choice">
         <label class="account-all">
@@ -156,7 +156,7 @@
             :checked="isAllAccounts"
             @change="toggleAllAccounts"
           />
-          <span>{{ t('analytics.filter.allAccounts') }}</span>
+          <span>{{ t('statistics.filter.allAccounts') }}</span>
         </label>
       </div>
 
@@ -179,7 +179,7 @@
       </div>
 
       <p v-if="accounts.length === 0" class="empty-accounts">
-        {{ t('analytics.filter.noAccounts') }}
+        {{ t('statistics.filter.noAccounts') }}
       </p>
     </div>
   </div>
@@ -188,15 +188,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ChevronDown, ChevronLeft, ChevronRight } from '@lucide/vue'
-import { useAnalyticsStore } from '@/stores/analytics'
+import { useStatisticsStore } from '@/stores/statistics'
 import { useI18n } from '@/locales'
-import type { PresetRange, RelativePeriod } from '@/stores/analytics'
+import type { PresetRange, RelativePeriod } from '@/stores/statistics'
 
 const props = defineProps<{
   compact?: boolean
 }>()
 
-const store = useAnalyticsStore()
+const store = useStatisticsStore()
 const { t } = useI18n()
 
 const filter = computed(() => store.filter)
@@ -219,12 +219,12 @@ const periodLabel = computed(() => {
   const offset = filter.value.relativeOffset
   const base =
     period === 'today'
-      ? t('analytics.filter.periodToday')
+      ? t('statistics.filter.periodToday')
       : period === 'week'
-        ? t('analytics.filter.periodWeek')
+        ? t('statistics.filter.periodWeek')
         : period === 'month'
-          ? t('analytics.filter.periodMonth')
-          : t('analytics.filter.periodYear')
+          ? t('statistics.filter.periodMonth')
+          : t('statistics.filter.periodYear')
   if (offset === 0) return `This ${base}`
   if (offset < 0) return `Previous ${base}`
   return `Next ${base}`
@@ -274,11 +274,11 @@ function toggleAccount(accountId: string) {
 <style scoped>
 @reference "tailwindcss";
 
-.analytics-filter {
+.statistics-filter {
   @apply flex flex-col gap-4;
 }
 
-.analytics-filter.compact {
+.statistics-filter.compact {
   @apply gap-2;
 }
 
@@ -288,7 +288,7 @@ function toggleAccount(accountId: string) {
     rounded-[var(--radius)];
 }
 
-.analytics-filter.compact .filter-section {
+.statistics-filter.compact .filter-section {
   @apply p-2;
 }
 

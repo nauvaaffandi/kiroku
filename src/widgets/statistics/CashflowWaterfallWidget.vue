@@ -1,7 +1,7 @@
 <template>
   <div class="widget-card">
     <div class="widget-header">
-      <h2>{{ t('analytics.cashflow.waterfall.title') }}</h2>
+      <h2>{{ t('statistics.cashflow.waterfall.title') }}</h2>
     </div>
     <div class="widget-content" v-if="!loading">
       <div class="chart-container" ref="flowChartRef" />
@@ -55,12 +55,12 @@ function renderFlowChart() {
   const categories = data.by_category.filter(c => c.net !== 0).slice(0, 8)
 
   const seriesData = [
-    { name: t('analytics.cashflow.waterfall.openingBalance'), value: data.opening_balance },
+    { name: t('statistics.cashflow.waterfall.openingBalance'), value: data.opening_balance },
     ...categories.flatMap(c => [
-      { name: `${t('analytics.cashflow.waterfall.incomePrefix')}: ${c.name}`, value: c.income },
-      { name: `${t('analytics.cashflow.waterfall.expensePrefix')}: ${c.name}`, value: -c.expense },
+      { name: `${t('statistics.cashflow.waterfall.incomePrefix')}: ${c.name}`, value: c.income },
+      { name: `${t('statistics.cashflow.waterfall.expensePrefix')}: ${c.name}`, value: -c.expense },
     ]),
-    { name: t('analytics.cashflow.waterfall.closingBalance'), value: data.closing_balance },
+    { name: t('statistics.cashflow.waterfall.closingBalance'), value: data.closing_balance },
   ]
 
   flowChart.setOption({
@@ -76,7 +76,7 @@ function renderFlowChart() {
     yAxis: { type: 'value', axisLabel: { formatter: (v: number) => formatCurrencyShort(v) } },
     series: [
       {
-        name: t('analytics.cashflow.waterfall.amount'),
+        name: t('statistics.cashflow.waterfall.amount'),
         type: 'bar',
         data: seriesData.map((d, i) => ({
           value: d.value,

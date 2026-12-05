@@ -45,15 +45,15 @@ const draw = () => {
       const line = params.map((p: any) => `${p.seriesName}: ${symbol}${p.value}`).join('<br/>')
       return line
     } },
-    legend: { data: [t('analytics.income'), t('analytics.expense'), t('analytics.net')], bottom: 0, textStyle: { fontSize: 11 } },
+    legend: { data: [t('statistics.income'), t('statistics.expense'), t('statistics.net')], bottom: 0, textStyle: { fontSize: 11 } },
     animation: !reducedMotion,
     grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
     xAxis: { type: 'category', data: data.map((d: any) => d.month) },
     yAxis: { type: 'value', axisLabel: { formatter: `${symbol}{value}` } },
     series: [
-      { name: t('analytics.income'), type: 'line', data: data.map((d: any) => d.income), smooth: true, itemStyle: { color: incomeColor } },
-      { name: t('analytics.expense'), type: 'line', data: data.map((d: any) => d.expense), smooth: true, itemStyle: { color: expenseColor } },
-      { name: t('analytics.net'), type: 'line', data: data.map((d: any) => d.net), smooth: true, itemStyle: { color: netColor } }
+      { name: t('statistics.income'), type: 'line', data: data.map((d: any) => d.income), smooth: true, itemStyle: { color: incomeColor } },
+      { name: t('statistics.expense'), type: 'line', data: data.map((d: any) => d.expense), smooth: true, itemStyle: { color: expenseColor } },
+      { name: t('statistics.net'), type: 'line', data: data.map((d: any) => d.net), smooth: true, itemStyle: { color: netColor } }
     ]
   })
 }

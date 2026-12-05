@@ -1,30 +1,30 @@
 <template>
-  <div class="analytics-layout">
+  <div class="statistics-layout">
     <RouterView />
   </div>
 
   <FloatingPanel
     v-model="panelExpanded"
-    label="Toggle analytics filters"
+    label="Toggle statistics filters"
     :left="sidebarLeft"
     :width="sidebarPanelWidth"
   >
     <template #collapsed>
-      <AnalyticsFilter compact />
+      <StatisticsFilter compact />
     </template>
-    <AnalyticsFilter />
+    <StatisticsFilter />
   </FloatingPanel>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useUIStore } from '@/stores/ui'
-import { useAnalyticsStore } from '@/stores/analytics'
+import { useStatisticsStore } from '@/stores/statistics'
 import FloatingPanel from '@/components/shared/FloatingPanel.vue'
-import AnalyticsFilter from '@/views/analytics/components/AnalyticsFilter.vue'
+import StatisticsFilter from '@/views/statistics/components/StatisticsFilter.vue'
 
 const uiStore = useUIStore()
-const store = useAnalyticsStore()
+const store = useStatisticsStore()
 const panelExpanded = ref(false)
 
 const sidebarPx = computed(() => (uiStore.sidebarOpen ? 280 : 64))
@@ -39,7 +39,7 @@ onMounted(() => {
 <style scoped>
 @reference "tailwindcss";
 
-.analytics-layout {
+.statistics-layout {
   @apply mx-auto p-4 flex flex-col w-full max-w-[480px] pb-[100px];
 }
 </style>

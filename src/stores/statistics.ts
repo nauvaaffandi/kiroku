@@ -8,7 +8,7 @@ export type DateRangeMode = 'preset' | 'relative' | 'custom'
 export type PresetRange = '7d' | '30d' | '12w' | '6m' | '1y'
 export type RelativePeriod = 'today' | 'week' | 'month' | 'year'
 
-export interface AnalyticsFilterState {
+export interface StatisticsFilterState {
   mode: DateRangeMode
   preset: PresetRange | null
   relativePeriod: RelativePeriod | null
@@ -18,14 +18,14 @@ export interface AnalyticsFilterState {
   selectedAccounts: string[]
 }
 
-export interface AnalyticsDateRange {
+export interface StatisticsDateRange {
   from: string
   to: string
   mode: DateRangeMode
   preset?: PresetRange
 }
 
-const defaultFilter: AnalyticsFilterState = {
+const defaultFilter: StatisticsFilterState = {
   mode: 'preset',
   preset: '30d',
   relativePeriod: 'month',
@@ -69,18 +69,18 @@ function relativeBounds(period: RelativePeriod, offset: number): { from: string;
   }
 }
 
-export const useAnalyticsStore = defineStore('analytics', () => {
-  const filter = ref<AnalyticsFilterState>({ ...defaultFilter })
+export const useStatisticsStore = defineStore('statistics', () => {
+  const filter = ref<StatisticsFilterState>({ ...defaultFilter })
   const accounts = ref<Account[]>([])
   const loading = ref(false)
 
-  const dateRange = computed<AnalyticsDateRange>(() => {
+  const dateRange = computed<StatisticsDateRange>(() => {
     const f = filter.value
     const now = dayjs().startOf('day')
 
     if (f.mode === 'preset' && f.preset) {
       const start = presetStart(f.preset, now)
-      console.log('[AnalyticsStore] dateRange computed', {
+      console.log('[StatisticsStore] dateRange computed', {
         mode: 'preset',
         preset: f.preset,
         from: start.format('YYYY-MM-DD'),
@@ -96,7 +96,7 @@ export const useAnalyticsStore = defineStore('analytics', () => {
 
     if (f.mode === 'relative') {
       const bounds = relativeBounds(f.relativePeriod ?? 'month', f.relativeOffset)
-      console.log('[AnalyticsStore] dateRange computed', {
+      console.log('[StatisticsStore] dateRange computed', {
         mode: 'relative',
         period: f.relativePeriod,
         offset: f.relativeOffset,
@@ -107,7 +107,7 @@ export const useAnalyticsStore = defineStore('analytics', () => {
     }
 
     if (f.mode === 'custom' && f.customFrom && f.customTo) {
-      console.log('[AnalyticsStore] dateRange computed', {
+      console.log('[StatisticsStore] dateRange computed', {
         mode: 'custom',
         from: f.customFrom,
         to: f.customTo,
@@ -116,7 +116,7 @@ export const useAnalyticsStore = defineStore('analytics', () => {
     }
 
     const fallback = presetStart('30d', now)
-    console.log('[AnalyticsStore] dateRange computed fallback', {
+    console.log('[StatisticsStore] dateRange computed fallback', {
       from: fallback.format('YYYY-MM-DD'),
       to: now.format('YYYY-MM-DD'),
     })
@@ -138,15 +138,15 @@ export const useAnalyticsStore = defineStore('analytics', () => {
   })
 
   const fetchAccounts = async () => {
-    console.log('[AnalyticsStore] fetchAccounts start')
+    console.log('[StatisticsStore] fetchAccounts start')
     loading.value = true
     try {
       const list = await accountRepository.findAll()
       const active = list.filter((acc) => !acc.archived)
       accounts.value = active
-      console.log('[AnalyticsStore] fetchAccounts success', { count: active.length })
+      console.log('[StatisticsStore] fetchAccounts success', { count: active.length })
     } catch (e) {
-      console.error('[AnalyticsStore] fetchAccounts error', e)
+      console.error('[StatisticsStore] fetchAccounts error', e)
       accounts.value = []
     } finally {
       loading.value = false
@@ -154,38 +154,38 @@ export const useAnalyticsStore = defineStore('analytics', () => {
   }
 
   const setMode = (mode: DateRangeMode) => {
-    console.log('[AnalyticsStore] setMode', { mode })
+    console.log('[StatisticsStore] setMode', { mode })
     filter.value.mode = mode
   }
 
   const setPreset = (preset: PresetRange) => {
-    console.log('[AnalyticsStore] setPreset', { preset })
+    console.log('[StatisticsStore] setPreset', { preset })
     filter.value.mode = 'preset'
     filter.value.preset = preset
   }
 
   const setRelativePeriod = (period: RelativePeriod) => {
-    console.log('[AnalyticsStore] setRelativePeriod', { period })
+    console.log('[StatisticsStore] setRelativePeriod', { period })
     filter.value.mode = 'relative'
     filter.value.relativePeriod = period
     filter.value.relativeOffset = 0
   }
 
   const navigateRelative = (delta: number) => {
-    console.log('[AnalyticsStore] navigateRelative', { delta })
+    console.log('[StatisticsStore] navigateRelative', { delta })
     filter.value.mode = 'relative'
     filter.value.relativeOffset += delta
   }
 
   const setCustomRange = (from: string | null, to: string | null) => {
-    console.log('[AnalyticsStore] setCustomRange', { from, to })
+    console.log('[StatisticsStore] setCustomRange', { from, to })
     filter.value.mode = 'custom'
     filter.value.customFrom = from
     filter.value.customTo = to
   }
 
   const toggleAccount = (accountId: string) => {
-    console.log('[AnalyticsStore] toggleAccount', { accountId })
+    console.log('[StatisticsStore] toggleAccount', { accountId })
     const ids = [...filter.value.selectedAccounts]
     const index = ids.indexOf(accountId)
     if (index === -1) {
@@ -197,12 +197,12 @@ export const useAnalyticsStore = defineStore('analytics', () => {
   }
 
   const setSelectedAccounts = (accountIds: string[]) => {
-    console.log('[AnalyticsStore] setSelectedAccounts', { accountIds })
+    console.log('[StatisticsStore] setSelectedAccounts', { accountIds })
     filter.value.selectedAccounts = accountIds
   }
 
   const reset = () => {
-    console.log('[AnalyticsStore] reset')
+    console.log('[StatisticsStore] reset')
     filter.value = { ...defaultFilter }
   }
 

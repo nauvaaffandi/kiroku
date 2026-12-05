@@ -1,23 +1,10 @@
 <template>
   <div class="widget-card">
     <div class="widget-header">
-      <h2>{{ t('analytics.spendingByCategory.title') }}</h2>
-      <div class="widget-controls">
-        <select :value="groupBy" @change="$emit('update:groupBy', ($event.target as HTMLSelectElement).value)" class="interval-select">
-          <option value="category">{{ t('analytics.spendingByCategory.groupByCategory') }}</option>
-          <option value="parent_category">{{ t('analytics.spendingByCategory.groupByParent') }}</option>
-        </select>
-      </div>
+      <h2>{{ t('statistics.spendingByLabel.title') }}</h2>
     </div>
     <div class="widget-content" v-if="!loading">
       <div class="chart-container" ref="chartRef" />
-      <div class="category-legend" v-if="data.length > 0">
-        <div v-for="cat in data.slice(0, 10)" :key="cat.id" class="legend-item">
-          <span class="legend-color" :style="{ backgroundColor: cat.color || '#4a90d9' }" />
-          <span class="legend-name">{{ cat.name }}</span>
-          <span class="legend-value">{{ formatCurrencyShort(cat.amount) }} ({{ cat.percentage.toFixed(1) }}%)</span>
-        </div>
-      </div>
     </div>
     <div v-else class="widget-content">
       <div class="skeleton skeleton-chart" />
@@ -32,29 +19,19 @@ import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
 
-interface CategorySpending {
-  id: string
-  name: string
-  parent_id: string
-  color: string
-  kind: string
+interface LabelSpending {
+  label: string
   amount: number
   count: number
   percentage: number
-  children: any[]
 }
 
 const props = withDefaults(defineProps<{
   loading: boolean
-  data: CategorySpending[]
-  groupBy: string
+  data: LabelSpending[]
 }>(), {
-  data: () => [] as CategorySpending[]
+  data: () => [] as LabelSpending[]
 })
-
-defineEmits<{
-  'update:groupBy': [val: string]
-}>()
 
 const { t } = useI18n()
 const settingsStore = useSettingsStore()
@@ -67,29 +44,37 @@ function renderChart() {
   if (chart) chart.dispose()
 
   chart = echarts.init(chartRef.value)
-  const data = props.data.slice(0, 10)
-  const colors = data.map(d => d.color || '#4a90d9')
+  const data = props.data
 
   chart.setOption({
     tooltip: {
       trigger: 'item',
       formatter: (params: any) => `${params.name}<br/>${formatCurrencyShort(params.value)} (${params.percent}%)`,
     },
+    legend: { orient: 'vertical', right: 0, top: 'center' },
     series: [
       {
-        name: t('analytics.spendingByCategory.seriesName'),
-        type: 'treemap',
+        name: t('statistics.spendingByLabel.seriesName'),
+        type: 'pie',
+        radius: ['50%', '70%'],
+        avoidLabelOverlap: false,
         data: data.map((d, i) => ({
-          name: d.name,
+          name: d.label,
           value: d.amount,
-          itemStyle: { color: colors[i] },
-          label: { show: true, formatter: '{b}\n{c}', position: 'inside' },
+          itemStyle: { color: getColor(i) },
         })),
-        breadcrumb: { show: false },
-        nodeClick: false,
+        label: { show: false },
+        emphasis: {
+          label: { show: true, fontSize: 14, fontWeight: 'bold' },
+        },
       },
     ],
   })
+}
+
+function getColor(index: number): string {
+  const colors = ['#4a90d9', '#28a745', '#ffc107', '#dc3545', '#17a2b8', '#6f42c1', '#e83e8c', '#fd7e14', '#20c997', '#6c757d']
+  return colors[index % colors.length]
 }
 
 function formatCurrencyShort(val: number): string {
@@ -99,7 +84,7 @@ function formatCurrencyShort(val: number): string {
   return val.toLocaleString('ja-JP')
 }
 
-watch(() => [props.data, props.groupBy], () => {
+watch(() => props.data, () => {
   nextTick(() => renderChart())
 }, { deep: true })
 </script>
@@ -116,31 +101,10 @@ watch(() => [props.data, props.groupBy], () => {
 .widget-header h2 {
   @apply text-lg font-semibold text-[var(--text-primary)];
 }
-.widget-controls {
-  @apply flex gap-2;
-}
-.interval-select {
-  @apply px-2 py-1 text-sm border rounded-sm border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
-}
 .widget-content {
   @apply p-4;
 }
 .chart-container {
   @apply w-full h-[300px];
-}
-.category-legend {
-  @apply flex flex-col gap-2 mt-4 pt-4 border-t border-[var(--border-primary)];
-}
-.legend-item {
-  @apply flex items-center gap-2 text-sm;
-}
-.legend-color {
-  @apply w-[12px] h-[12px] rounded-[2px] shrink-0;
-}
-.legend-name {
-  @apply flex-1 truncate text-[var(--text-primary)];
-}
-.legend-value {
-  @apply text-xs whitespace-nowrap text-[var(--text-secondary)];
 }
 </style>

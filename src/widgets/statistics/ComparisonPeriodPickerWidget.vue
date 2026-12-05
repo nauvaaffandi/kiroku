@@ -1,18 +1,18 @@
 <template>
   <div class="comparison-periods" v-if="showComparisonPeriods">
     <div class="period-picker">
-      <label>{{ t('analytics.cashflow.periodPicker.periodA') }}</label>
+      <label>{{ t('statistics.cashflow.periodPicker.periodA') }}</label>
       <div class="period-inputs">
         <input type="date" :value="periodAFrom" @input="$emit('update:periodAFrom', ($event.target as HTMLInputElement).value)" class="date-input" />
-        <span>{{ t('analytics.cashflow.periodPicker.ellipsis') }}</span>
+        <span>{{ t('statistics.cashflow.periodPicker.ellipsis') }}</span>
         <input type="date" :value="periodATo" @input="$emit('update:periodATo', ($event.target as HTMLInputElement).value)" class="date-input" />
       </div>
     </div>
     <div class="period-picker">
-      <label>{{ t('analytics.cashflow.periodPicker.periodB') }}</label>
+      <label>{{ t('statistics.cashflow.periodPicker.periodB') }}</label>
       <div class="period-inputs">
         <input type="date" :value="periodBFrom" @input="$emit('update:periodBFrom', ($event.target as HTMLInputElement).value)" class="date-input" />
-        <span>{{ t('analytics.cashflow.periodPicker.ellipsis') }}</span>
+        <span>{{ t('statistics.cashflow.periodPicker.ellipsis') }}</span>
         <input type="date" :value="periodBTo" @input="$emit('update:periodBTo', ($event.target as HTMLInputElement).value)" class="date-input" />
       </div>
     </div>

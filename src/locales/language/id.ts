@@ -45,11 +45,11 @@ export default {
     dashboard: 'Dasbor',
     transactions: 'Transaksi',
     calendar: 'Kalender',
-    analytics: 'Analisis',
-    analyticsBalance: 'Saldo',
-    analyticsOutlook: 'Perkiraan',
-    analyticsCashflow: 'Arus Kas',
-    analyticsSpending: 'Pengeluaran',
+    statistics: 'Statistik',
+    statisticsBalance: 'Saldo',
+    statisticsOutlook: 'Perkiraan',
+    statisticsCashflow: 'Arus Kas',
+    statisticsSpending: 'Pengeluaran',
     goals: 'Tujuan',
     accounts: 'Akun',
     categories: 'Kategori',
@@ -582,9 +582,9 @@ export default {
     estimatedWeeks: 'Minggu Perkiraan',
     create: 'Buat Target',
   },
-  analytics: {
+  statistics: {
     cashflow: {
-      title: 'Analisis Arus Kas',
+      title: 'Statistik Arus Kas',
       comparison: {
         title: 'Perbandingan Periode',
         incomeChange: 'Perubahan Pemasukan',
@@ -670,8 +670,8 @@ export default {
       expense: 'Pengeluaran',
     },
   },
-  balanceAnalytics: {
-    title: 'Analisis Saldo',
+  balanceStatistics: {
+    title: 'Statistik Saldo',
     trend: 'Tren Saldo',
     accounts: 'Saldo per Akun',
     currencies: 'Saldo per Mata Uang',

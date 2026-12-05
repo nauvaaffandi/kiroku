@@ -32,7 +32,7 @@ Offline-first personal finance tracker. Single user, many accounts and currencie
 - Single user, many accounts and multiple currencies.
 - Mobile-first PWA / Capacitor Android app. App shell is a centered column (max 480px).
 - Offline-first by design: no network request is required to record a transaction or view accounts.
-- No third-party analytics, no cloud telemetry, no mandatory SaaS dependencies.
+- No third-party statistics, no cloud telemetry, no mandatory SaaS dependencies.
 - Every user-facing string is internationalized across English (`en`), Japanese (`ja`), and Indonesian (`id`).
 
 ---

@@ -1,7 +1,7 @@
 <template>
   <div class="widget-card">
     <div class="widget-header">
-      <h2>{{ t('balanceAnalytics.currencies') }}</h2>
+      <h2>{{ t('balanceStatistics.currencies') }}</h2>
     </div>
     <div class="widget-content" v-if="!loading">
       <div class="chart-container" ref="currenciesChartRef" />
@@ -22,7 +22,7 @@
           </div>
         </div>
         <div class="currency-row total">
-          <span><strong>{{ t('balanceAnalytics.convertedTotal') }}</strong></span>
+          <span><strong>{{ t('balanceStatistics.convertedTotal') }}</strong></span>
           <div class="currency-values">
             <strong>{{ formatCurrency(totalConvertedOpening) }}</strong>
             <span class="arrow">→</span>
@@ -76,13 +76,13 @@ function renderCurrenciesChart() {
 
   currenciesChart.setOption({
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { data: [t('balanceAnalytics.legendOpening'), t('balanceAnalytics.legendClosing')], bottom: 0 },
+    legend: { data: [t('balanceStatistics.legendOpening'), t('balanceStatistics.legendClosing')], bottom: 0 },
     grid: { left: 10, right: 20, top: 10, bottom: 50, containLabel: true },
     xAxis: { type: 'category', data: names },
     yAxis: { type: 'value', axisLabel: { formatter: (v: number) => formatCurrencyShort(v) } },
     series: [
-      { name: t('balanceAnalytics.legendOpening'), type: 'bar', stack: 'total', data: opening, itemStyle: { color: '#999' } },
-      { name: t('balanceAnalytics.legendClosing'), type: 'bar', stack: 'total', data: closing, itemStyle: { color: '#4a90d9' } },
+      { name: t('balanceStatistics.legendOpening'), type: 'bar', stack: 'total', data: opening, itemStyle: { color: '#999' } },
+      { name: t('balanceStatistics.legendClosing'), type: 'bar', stack: 'total', data: closing, itemStyle: { color: '#4a90d9' } },
     ],
   })
 }

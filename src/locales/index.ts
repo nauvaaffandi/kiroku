@@ -17,7 +17,7 @@ interface LocaleMessages {
   reports: typeof en.reports
   settings: typeof en.settings
   notifications: typeof en.notifications
-  balanceAnalytics: typeof en.balanceAnalytics
+  balanceStatistics: typeof en.balanceStatistics
   calendar: typeof en.calendar
   outlook: typeof en.outlook
   scheduled: typeof en.scheduled

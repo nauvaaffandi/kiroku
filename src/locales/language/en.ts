@@ -45,11 +45,11 @@ export default {
     dashboard: 'Dashboard',
     transactions: 'Transactions',
     calendar: 'Calendar',
-    analytics: 'Analytics',
-    analyticsBalance: 'Balance',
-    analyticsOutlook: 'Outlook',
-    analyticsCashflow: 'Cashflow',
-    analyticsSpending: 'Spending',
+    statistics: 'Statistics',
+    statisticsBalance: 'Balance',
+    statisticsOutlook: 'Outlook',
+    statisticsCashflow: 'Cashflow',
+    statisticsSpending: 'Spending',
     goals: 'Goals',
     accounts: 'Accounts',
     categories: 'Categories',
@@ -586,7 +586,7 @@ budgets: {
     estimatedWeeks: 'Estimated Weeks',
     create: 'Create Goal',
   },
-  analytics: {
+  statistics: {
     cashflow: {
       title: 'Cashflow Analysis',
       comparison: {
@@ -674,8 +674,8 @@ budgets: {
       expense: 'Expense',
     },
   },
-  balanceAnalytics: {
-    title: 'Balance Analytics',
+  balanceStatistics: {
+    title: 'Balance Statistics',
     trend: 'Balance Trend',
     accounts: 'Balance by Accounts',
     currencies: 'Balance by Currencies',

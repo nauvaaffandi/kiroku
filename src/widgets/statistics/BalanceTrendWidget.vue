@@ -1,11 +1,11 @@
 <template>
   <div class="widget-card">
     <div class="widget-header">
-      <h2>{{ t('balanceAnalytics.trend') }}</h2>
+      <h2>{{ t('balanceStatistics.trend') }}</h2>
       <select :value="interval" @change="$emit('update:interval', ($event.target as HTMLSelectElement).value)" class="interval-select">
-        <option value="day">{{ t('balanceAnalytics.intervalDay') }}</option>
-        <option value="week">{{ t('balanceAnalytics.intervalWeek') }}</option>
-        <option value="month">{{ t('balanceAnalytics.intervalMonth') }}</option>
+        <option value="day">{{ t('balanceStatistics.intervalDay') }}</option>
+        <option value="week">{{ t('balanceStatistics.intervalWeek') }}</option>
+        <option value="month">{{ t('balanceStatistics.intervalMonth') }}</option>
       </select>
     </div>
     <div class="widget-content" v-if="!loading">
@@ -57,7 +57,7 @@ function renderTrendChart() {
       trigger: 'axis',
       formatter: (params: any) => {
         const p = params[0]
-        return `${p.name}<br/>${t('balanceAnalytics.closingBalance')}: ${formatCurrency(p.value)}<br/>${t('balanceAnalytics.netChange')}: ${p.value >= 0 ? '+' : ''}${formatCurrency(net[p.dataIndex])}`
+        return `${p.name}<br/>${t('balanceStatistics.closingBalance')}: ${formatCurrency(p.value)}<br/>${t('balanceStatistics.netChange')}: ${p.value >= 0 ? '+' : ''}${formatCurrency(net[p.dataIndex])}`
       },
     },
     grid: { left: 40, right: 20, top: 10, bottom: 40, containLabel: true },
@@ -65,7 +65,7 @@ function renderTrendChart() {
     yAxis: { type: 'value', axisLabel: { formatter: (v: number) => formatCurrencyShort(v) } },
     series: [
       {
-        name: t('balanceAnalytics.legendBalance'),
+        name: t('balanceStatistics.legendBalance'),
         type: 'line',
         data: closing,
         smooth: true,

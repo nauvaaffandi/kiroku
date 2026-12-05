@@ -1,7 +1,7 @@
 <template>
   <div class="widget-card">
     <div class="widget-header">
-      <h2>{{ t('analytics.spendingByNature.title') }}</h2>
+      <h2>{{ t('statistics.spendingByNature.title') }}</h2>
     </div>
     <div class="widget-content" v-if="!loading">
       <div class="nature-charts">
@@ -11,16 +11,16 @@
             <h3 class="nature-title" :class="nature">{{ natureLabels[nature] }}</h3>
             <p class="nature-amount">{{ formatCurrencyShort(data[nature]?.amount || 0) }}</p>
             <p class="nature-pct">{{ data[nature]?.percentage?.toFixed(1) || 0 }}%</p>
-            <p class="nature-count">{{ data[nature]?.count || 0 }} {{ t('analytics.spendingByNature.count') }}</p>
+            <p class="nature-count">{{ data[nature]?.count || 0 }} {{ t('statistics.spendingByNature.count') }}</p>
           </div>
         </div>
         <div class="nature-donut unclassified">
           <div class="donut-container" ref="donutRefs.unclassified" />
           <div class="nature-summary">
-            <h3 class="nature-title unclassified">{{ t('analytics.spendingByNature.unclassified') }}</h3>
+            <h3 class="nature-title unclassified">{{ t('statistics.spendingByNature.unclassified') }}</h3>
             <p class="nature-amount">{{ formatCurrencyShort(data.unclassified?.amount || 0) }}</p>
             <p class="nature-pct">{{ data.unclassified?.percentage?.toFixed(1) || 0 }}%</p>
-            <p class="nature-count">{{ data.unclassified?.count || 0 }} {{ t('analytics.spendingByNature.count') }}</p>
+            <p class="nature-count">{{ data.unclassified?.count || 0 }} {{ t('statistics.spendingByNature.count') }}</p>
           </div>
         </div>
       </div>
@@ -67,10 +67,10 @@ const donutCharts: Record<string, echarts.ECharts | null> = {
 }
 
 const natureLabels: Record<string, string> = {
-  must: t('analytics.spendingByNature.must'),
-  have: t('analytics.spendingByNature.have'),
-  want: t('analytics.spendingByNature.want'),
-  unclassified: t('analytics.spendingByNature.unclassified'),
+  must: t('statistics.spendingByNature.must'),
+  have: t('statistics.spendingByNature.have'),
+  want: t('statistics.spendingByNature.want'),
+  unclassified: t('statistics.spendingByNature.unclassified'),
 }
 
 const natureColors: Record<string, string> = {
@@ -100,7 +100,7 @@ function renderDonutCharts() {
           radius: ['60%', '80%'],
           avoidLabelOverlap: false,
           data: [
-            { value: amount,         name: t('analytics.spendingByNature.seriesName'), itemStyle: { color: natureColors[nature] } },
+            { value: amount,         name: t('statistics.spendingByNature.seriesName'), itemStyle: { color: natureColors[nature] } },
             { value: 100 - pct, name: '', itemStyle: { color: '#eee' }, label: { show: false } },
           ],
           label: { show: false },

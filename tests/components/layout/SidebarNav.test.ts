@@ -19,10 +19,10 @@ const routes = [
   { path: '/about', component: { template: '<div />' } },
   { path: '/labels', component: { template: '<div />' } },
   { path: '/calendar', component: { template: '<div />' } },
-  { path: '/analytics/balance', component: { template: '<div />' } },
-  { path: '/analytics/outlook', component: { template: '<div />' } },
-  { path: '/analytics/cashflow', component: { template: '<div />' } },
-  { path: '/analytics/spending', component: { template: '<div />' } },
+  { path: '/statistics/balance', component: { template: '<div />' } },
+  { path: '/statistics/outlook', component: { template: '<div />' } },
+  { path: '/statistics/cashflow', component: { template: '<div />' } },
+  { path: '/statistics/spending', component: { template: '<div />' } },
   { path: '/goals', component: { template: '<div />' } }
 ]
 
@@ -78,7 +78,7 @@ describe('SidebarNav — collapsible nav (planned API, TDD red phase)', () => {
     expect(acc.classes()).not.toContain('active')
   })
 
-  test('analytics sub-nav expand/collapse toggles rotate-180', async () => {
+  test('statistics sub-nav expand/collapse toggles rotate-180', async () => {
     const wrapper = await mountNav('/')
     const toggle = wrapper.find('.nav-group-toggle')
     expect(toggle.exists()).toBe(true)

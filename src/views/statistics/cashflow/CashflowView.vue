@@ -1,7 +1,7 @@
 <template>
-  <div class="analytics-page">
-    <h1 class="page-title">{{ t('nav.analyticsOutlook') }}</h1>
-    <p class="page-sub">{{ t('common.pagePlaceholder', { page: t('nav.analyticsOutlook') }) }}</p>
+  <div class="statistics-page">
+    <h1 class="page-title">{{ t('nav.statisticsCashflow') }}</h1>
+    <p class="page-sub">{{ t('common.pagePlaceholder', { page: t('nav.statisticsCashflow') }) }}</p>
   </div>
 </template>
 
@@ -14,7 +14,7 @@ const { t } = useI18n()
 <style scoped>
 @reference "tailwindcss";
 
-.analytics-page {
+.statistics-page {
   @apply mx-auto p-4 flex flex-col w-full max-w-[480px];
 }
 
