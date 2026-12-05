@@ -8,9 +8,8 @@ let cachedLocalNotifications:
   | null = null
 
 // Lazy dynamic import is intentional: the Capacitor native plugin is unavailable
-// in web/dev/test and the package is not resolvable outside a native Android
-// build. import() defers resolution until first use, avoids module-load failure,
-// and keeps the module interceptable by vitest `vi.mock`.
+// in web/dev and the package is not resolvable outside a native Android
+// build. import() defers resolution until first use and avoids module-load failure.
 async function getLocalNotifications() {
   if (!cachedLocalNotifications) {
     cachedLocalNotifications = await import('@capacitor/local-notifications')
