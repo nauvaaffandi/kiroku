@@ -69,6 +69,28 @@ func stripComments(s string) string {
 	var b strings.Builder
 	i := 0
 	for i < len(s) {
+		ch := s[i]
+		// Inside a string literal: copy verbatim, no comment stripping so
+		// that "https://..." style slashes are not mistaken for comments.
+		if ch == '\'' || ch == '"' || ch == '`' {
+			b.WriteByte(ch)
+			i++
+			for i < len(s) {
+				b.WriteByte(s[i])
+				if s[i] == '\\' && i+1 < len(s) {
+					i++
+					b.WriteByte(s[i])
+					i++
+					continue
+				}
+				if s[i] == ch {
+					i++
+					break
+				}
+				i++
+			}
+			continue
+		}
 		if i+1 < len(s) && s[i] == '/' && s[i+1] == '/' {
 			for i < len(s) && s[i] != '\n' {
 				i++
@@ -88,7 +110,7 @@ func stripComments(s string) string {
 			b.WriteByte(' ')
 			continue
 		}
-		b.WriteByte(s[i])
+		b.WriteByte(ch)
 		i++
 	}
 	return b.String()
@@ -163,36 +185,125 @@ func parseDefinedKeys(path string) (map[string]bool, error) {
 	return defined, nil
 }
 
-func scanUsageKeys(path string) (map[string]bool, error) {
+func scanUsageKeys(path string) (map[string]bool, []string, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, nil, err
+	}
+	content := stripComments(string(data))
+	literals := map[string]bool{}
+	dynamicPrefixes := []string{}
+
+	// Antrian string yang akan discan untuk menemukan quote bertingkat
+	// (nested quote). Contoh: t('key') di dalam :attr="..." HTML attribute
+	// menghasilkan literal luar "t('key')" yang kemudian di-scan kembali
+	// untuk menangkap 'key' di dalamnya.
+	type scanItem struct {
+		s        string
+		topLevel bool
+	}
+	queue := []scanItem{{s: content, topLevel: true}}
+	for len(queue) > 0 {
+		item := queue[0]
+		queue = queue[1:]
+		cur := item.s
+		i := 0
+		for i < len(cur) {
+			next := -1
+			var quote byte
+			for j := i; j < len(cur); j++ {
+				if cur[j] == '\'' || cur[j] == '"' || cur[j] == '`' {
+					next = j
+					quote = cur[j]
+					break
+				}
+			}
+			if next < 0 {
+				break
+			}
+			end := readQuoted(cur, next)
+			// Guard: quote tanpa pasang penutup (unterminated, misal quote
+			// adalah karakter terakhir) akan menghasilkan end <= next+1,
+			// yang memanic slice cur[next+1:end-1]. Lewati kasus itu.
+			if end <= next+1 {
+				i++
+				continue
+			}
+			literal := cur[next+1 : end-1]
+			if literal != "" {
+				literals[literal] = true
+				if item.topLevel && quote == '`' {
+					if prefix := staticPrefixBeforeDynamic(literal); prefix != "" {
+						dynamicPrefixes = append(dynamicPrefixes, prefix)
+					}
+				}
+				queue = append(queue, scanItem{s: literal, topLevel: false})
+			}
+			i = end
+		}
+	}
+
+	return literals, dynamicPrefixes, nil
+}
+
+// staticPrefixBeforeDynamic returns the leading static portion of a template
+// literal before the first "${...}". e.g. "standardCategories.${id}" -> "standardCategories."
+func staticPrefixBeforeDynamic(tmpl string) string {
+	idx := strings.Index(tmpl, "${")
+	if idx < 0 {
+		return ""
+	}
+	return tmpl[:idx]
+}
+
+// scanTemplatePrefixes scans all backtick template literals in the file and
+// returns the static prefix before the first "${" for each one. This catches
+// dynamic i18n lookups like `t(\`standardCategories.${id}\`)` or
+// `const key = \`standardCategories.${category.id}\`; t(key)`.
+func scanTemplatePrefixes(path string) ([]string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
 	content := stripComments(string(data))
-	used := map[string]bool{}
+	var prefixes []string
 	i := 0
 	for i < len(content) {
-		idx := strings.Index(content[i:], "t(")
+		idx := strings.IndexByte(content[i:], '`')
 		if idx < 0 {
 			break
 		}
-		i += idx + 2
-		i = skipSpaces(content, i)
+		i += idx + 1 // position after opening backtick
 		if i >= len(content) {
 			break
 		}
-		if content[i] == '\'' || content[i] == '"' || content[i] == '`' {
-			start := i + 1
-			end := readQuoted(content, i)
-			key := strings.TrimSpace(content[start : end-1])
-			if key != "" {
-				used[key] = true
-			}
-			i = end
+		start := i
+		end := readQuotedBacktick(content, i)
+		tmpl := content[start : end-1]
+		if prefix := staticPrefixBeforeDynamic(tmpl); prefix != "" {
+			prefixes = append(prefixes, prefix)
+		}
+		i = end
+	}
+	return prefixes, nil
+}
+
+// readQuotedBacktick reads a template literal starting at the opening backtick
+// (position i points to the first char after the backtick) and returns the
+// position just after the closing backtick.
+func readQuotedBacktick(s string, i int) int {
+	for i < len(s) {
+		if s[i] == '\\' && i+1 < len(s) {
+			i += 2
 			continue
 		}
+		if s[i] == '`' {
+			i++
+			return i
+		}
+		i++
 	}
-	return used, nil
+	return i
 }
 
 func main() {
@@ -213,6 +324,7 @@ func main() {
 
 	exts := map[string]bool{".ts": true, ".vue": true, ".js": true, ".jsx": true, ".tsx": true, ".mjs": true}
 	used := map[string]bool{}
+	dynamicPrefixes := []string{}
 
 	err = filepath.WalkDir(srcDir, func(path string, entry os.DirEntry, walkErr error) error {
 		if walkErr != nil {
@@ -227,7 +339,7 @@ func main() {
 		if !exts[filepath.Ext(path)] {
 			return nil
 		}
-		fileUsed, err := scanUsageKeys(path)
+		fileUsed, filePrefixes, err := scanUsageKeys(path)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "failed to scan %s: %v\n", path, err)
 			return nil
@@ -235,11 +347,30 @@ func main() {
 		for k := range fileUsed {
 			used[k] = true
 		}
+		dynamicPrefixes = append(dynamicPrefixes, filePrefixes...)
+
+		fileTmplPrefixes, err := scanTemplatePrefixes(path)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "failed to scan template literals in %s: %v\n", path, err)
+			return nil
+		}
+		dynamicPrefixes = append(dynamicPrefixes, fileTmplPrefixes...)
 		return nil
 	})
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to walk src: %v\n", err)
 		os.Exit(1)
+	}
+
+	// keys accessed via dynamic template literal (e.g. standardCategories.${id})
+	// are considered used if their defined key starts with any detected prefix.
+	for k := range defined {
+		for _, p := range dynamicPrefixes {
+			if strings.HasPrefix(k, p) {
+				used[k] = true
+				break
+			}
+		}
 	}
 
 	var unused []string
