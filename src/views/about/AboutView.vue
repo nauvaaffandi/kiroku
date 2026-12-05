@@ -8,7 +8,7 @@
       <section class="about-section">
         <div class="app-info">
           <div class="app-icon">
-            <AppIcon />
+            <AppIcon class="app-icon--md" />
           </div>
           <div class="app-details">
             <h2>{{ t('about.appName') }}</h2>
