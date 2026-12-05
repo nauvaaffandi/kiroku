@@ -5,11 +5,6 @@
     </div>
     
     <div class="header-right">
-      <div class="currency-selector">
-        <select :value="settingsStore.settings.base_currency || 'USD'" @change="changeCurrency" aria-label="Base currency">
-          <option v-for="c of currencies" :key="c" :value="c">{{ c }}</option>
-        </select>
-      </div>
       <button class="icon-btn notification-btn" :aria-label="t('nav.notifications')" @click="router.push('/notifications')">
         <Bell :size="20" aria-hidden="true" />
         <span v-if="unreadCount > 0" class="notification-badge">
@@ -46,9 +41,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useSettingsStore } from '@/stores/settings'
 import { useI18n } from '@/locales'
-import { notificationRepository, currencyRepository } from '@/repository'
+import { notificationRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { Bell } from '@lucide/vue'
 import ThemeToggle from '@/components/shared/ThemeToggle.vue'
@@ -56,23 +50,19 @@ import MoreVerticalIcon from '@/components/icons/MoreVerticalIcon.vue'
 
 const route = useRoute()
 const router = useRouter()
-const settingsStore = useSettingsStore()
 const { t } = useI18n()
 
 const showMoreMenu = ref(false)
 const notifRepo = useRepositoryProxy(notificationRepository, 'notification')
-const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
-const currencies = ref<string[]>([])
 const unreadCount = ref(0)
 
-const fetchCurrencies = async () => {
-  currencies.value = (await currencyRepo.findPicked()).map((c) => c.code)
+const fetchNotifications = async () => {
+  const rows = await notifRepo.findAll()
+  unreadCount.value = rows.filter((n) => !n.deleted_at && !n.read_at).length
 }
 
 onMounted(async () => {
-  await fetchCurrencies()
-  const rows = await notifRepo.findAll()
-  unreadCount.value = rows.filter((n) => !n.deleted_at && !n.read_at).length
+  await fetchNotifications()
 })
 
 const PAGE_TITLES: Record<string, string> = {
@@ -106,11 +96,6 @@ const pageTitle = computed(() => {
   if (!name) return t('nav.dashboard')
   return t(PAGE_TITLES[name] ?? '') || name
 })
-
-const changeCurrency = async (e: Event) => {
-  const val = (e.target as HTMLSelectElement).value
-  await settingsStore.updateSettings({ base_currency: val })
-}
 
 const toggleMoreMenu = () => {
   showMoreMenu.value = !showMoreMenu.value
@@ -156,9 +141,6 @@ defineEmits(['toggle-sidebar'])
 }
 .header-right {
   @apply flex items-center gap-3;
-}
-.currency-selector select {
-  @apply px-3 py-1.5 rounded text-sm font-medium cursor-pointer border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)];
 }
 .notification-btn {
   @apply relative;
