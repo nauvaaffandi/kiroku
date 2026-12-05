@@ -49,7 +49,6 @@ All commands run from the repo root (there is no `frontend/` or `backend/` direc
 | Styling | Tailwind CSS v4, consumed only via `<style scoped>` blocks with `@reference "tailwindcss";` and `@apply` |
 | Build / dev server | Vite |
 | Type check | `vue-tsc` (part of `npm run build`) |
-| Tests | vitest (`tests/**`) |
 | Local storage | Capacitor + `@capacitor/filesystem`, local JSON (`src/repository/`), offline-first |
 | Icons | `@lucide/vue` |
 | Dates | `dayjs` |
@@ -172,8 +171,6 @@ npm run build
 # Preview production build locally
 npm run preview
 
-# Unit tests (vitest)
-npm run test:run
 ```
 
 `npm run build` is also the type-check (`bunx vue-tsc && bunx vite build`).
@@ -237,9 +234,8 @@ Runtime: No remote backend — data reads/writes go through composables → `src
 
 ## Known Gaps & Limitations
 
-- **Secure storage: real package installed, stub is dev/test/CI only.** `capacitor-secure-storage-plugin` is installed at `^0.14.2`. The vite alias resolves to the in-memory stub only in non-production modes (dev / test / CI); production builds resolve the real package from `node_modules`. Stub is not at-rest encrypted — never ship to production. Production Android at-rest encryption requires `npx cap sync android` + `./gradlew assembleDebug` (native rebuild).
+- **Secure storage: real package installed.** `capacitor-secure-storage-plugin` is installed at `^0.14.2`. Stub is not at-rest encrypted — never ship to production. Production Android at-rest encryption requires `npx cap sync android` + `./gradlew assembleDebug` (native rebuild).
 - **Backups exclude API keys.** `createBackup()` zips all entity kinds including `setting`, but API keys live in secure storage and are not included; re-enter them after restore.
-- **Tests folder.** vitest is configured for `tests/**`; the folder exists with test suites under `components/`, `composables/`, `i18n/`, `settings/`, `shared-access/`, `stores/`. Run `npm run test:run` to execute.
 - **No `start.sh`.** Previously referenced PM2 + cloudflared wrapper; it does not exist. Do not reference it.
 - **No `go.yml` CI.** Only `.github/workflows/build-app.yml` (Android APK) is active.
 - **`.env.example` is partly decorative.** It contains commented-out backend reference vars (PORT, JWT_SECRET, ARGON2_*, 9Router, OCR, Telegram, Cloudflare, Upstash, Backup, VAPID, logging) that are not read from the environment; no `config.yaml` exists.

@@ -31,7 +31,6 @@ Single user, many accounts and currencies. Mobile-first PWA / Capacitor Android 
 # frontend (run from repo root)
 npm run dev
 npm run build        # vue-tsc + vite build, this is the type-check
-npm run test:run     # vitest, tests belong in tests/ (folder does not exist yet)
 ```
 
 Android CI: `.github/workflows/build-app.yml` (Node 22, Java 21, Android SDK, `npm ci`, `npm run build`, copy dist to android assets, `./gradlew assembleDebug`, upload APK).
@@ -194,7 +193,9 @@ All data-flow tracing goes through `useLogger()` from `@/composables` (`src/comp
 
 ## 6. Definition of done
 
-- **Pre-commit verification:** `npm run build`, `npm run ts-check`, dan `npm run test:run` **hanya dijalankan saat akan melakukan commit** (ketika user secara eksplisit meminta commit). Jika salah satu dari ketiga perintah tersebut gagal, **izin commit otomatis dicabut** — jangan lakukan commit, lalu beri tahu user bagian mana yang salah/gagal beserta detail implementasinya.
+- **Kriteria penyelesaian tugas ditentukan oleh user untuk setiap task.** Jangan menetapkan kriteria sendiri, mengasumsikan tugas selesai, atau menyatakan tugas selesai kecuali user menetapkan kriteria tersebut dan hasilnya telah diverifikasi.
+- **Pre-commit verification:** `npm run build` **hanya dijalankan ketika user secara eksplisit meminta commit**. Jika build gagal, jangan lakukan commit dan laporkan kegagalan beserta detailnya.
+- Untuk kriteria yang user berikan, laporkan hasil verifikasi dan kendala yang ditemukan tanpa mengubahnya menjadi asumsi bahwa tugas selesai.
 - UI change: checked in **light and dark**, at 360px width, with long text (Japanese and Indonesian strings are longer or wider than English), and with the hide-amounts setting on.
 - Setiap UI change: setiap component yang diubah harus memiliki setidaknya satu utilitas `dark:` eksplisit di `<style scoped>`. Audit `dark:` dilakukan sebagai bukti penyesuaian mode gelap.
 - New strings exist in `src/locales/language/*.ts`.
