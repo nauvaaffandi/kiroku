@@ -1,5 +1,6 @@
 import type { EntityKind } from '../types'
 import { filesystem } from './filesystem'
+import { currencyRepository } from '../entities/currency.repository'
 import { useLogger } from '@/composables'
 
 const logger = useLogger()
@@ -38,6 +39,9 @@ export async function seed(): Promise<void> {
 			console.error('[Seed] ensure failed', { dir, error })
 		}
 	}
+
+	await currencyRepository.pick('USD')
+	logger.debug('[Seed] USD picked as default')
 
 	logger.debug('[Seed] done', { count: dirs.length, created })
 }
