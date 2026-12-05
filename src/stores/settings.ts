@@ -97,7 +97,7 @@ export const useSettingsStore = defineStore('settings', () => {
       if (secureAi) settings.value.ai_api_key = secureAi
       applyTheme(settings.value.theme || 'system')
     } catch (e) {
-      console.error('Failed to load settings:', e)
+      logger.error('Failed to load settings:', e)
     } finally {
       loading.value = false
     }
@@ -127,7 +127,7 @@ export const useSettingsStore = defineStore('settings', () => {
       if (newSettings.theme) applyTheme(newSettings.theme)
       return true
     } catch (e) {
-      console.error('Failed to save settings:', e)
+      logger.error('Failed to save settings:', e)
       return false
     }
   }
