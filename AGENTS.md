@@ -162,9 +162,9 @@ All AI agents must strictly categorize every component into one of these 4 tiers
   - `queue/write-queue.ts` — `WriteQueue` (serialize writes per target file; not yet wired into BaseRepository)
   - **Flow:** Component → composable (`src/composables/use*.ts`) → entity repository → `BaseRepository` → `filesystem` → local JSON at `data/{kind}/`. Components and views may call composables directly, or wrap a repository instance with `useRepositoryProxy`.
   - **Soft delete:** `deleted: true` + `deletedAt`; filtered out on all reads unless trash/restore
-  - **Logging:** every get/save/update/delete must have `console.log` (input, response, errors) — in both the repository layer and its composable wrapper.
+  - **Logging:** use `useLogger()` from `@/composables` for all data-flow tracing (see [Section 5](#5-logging)). Never raw `console.log`. Applies to both the repository layer and its composable wrapper.
   - **Repository wrapper pattern:** use `useRepositoryProxy<T>(repo, entity)` from `src/composables/useRepositoryProxy.ts` to wrap any repository instance. The Proxy:
-    - calls `console.log` at the start and end (success/error) of every method automatically (no per-method registration needed),
+    - logs at the start and end (success/error) of every method automatically via `useLogger()` (no per-method registration needed),
     - triggers `useUIStore().error()` **only when an operation throws** — never on success,
     - translates user-facing messages with `useI18n().t('repository.error.fetch', { entity })`,
     - re-throws the error after logging and notifying so callers can still handle it.
@@ -180,7 +180,17 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 - **Theme:** read and update theme state through `useSettingsStore` / `useUIStore`. Never manipulate `data-theme` directly elsewhere.
 - **Storage:** entities are soft-deleted (`deleted = true`). Queries must filter `deleted = false` unless the feature is about trash or restore.
 - **Accessibility:** use semantic `<button>` and `<a>` elements, provide accessible labels for icon-only buttons, maintain visible `:focus-visible` states, ensure touch targets are at least 44px, and never rely on color alone to distinguish income from expenses.
-- **Logging:** Full frontend, no complex logging level. Always use `console.log()` for all data flow operations. Every **get**, **save**, **update**, and **delete** process MUST have `console.log()` to trace input payload, response data, and errors. Never log secrets, PINs, or raw auth tokens.
+- **Logging:** Full frontend, no complex logging level. Always use `useLogger()` from `@/composables` for all data flow operations. Every **get**, **save**, **update**, and **delete** process MUST log input payload, response data, and errors. Never log secrets, PINs, or raw auth tokens.
+
+## 5. Logging
+
+All data-flow tracing goes through `useLogger()` from `@/composables` (`src/composables/useLogger.ts`). Never use raw `console.log()`.
+
+- **API:** `useLogger()` returns `{ trace, debug, info, warn, error }`, each `(...args: unknown[]): void`.
+- **Level filter:** `trace | debug | info | warn | error`. Minimum level comes from env `VITE_LOG_LEVEL`; default `info` (`trace` when `VITE_DEV=true`). Lower levels than the minimum are silently dropped.
+- **Wajib log:** input payload, response data, dan errors di awal dan akhir setiap operasi **get**, **save**, **update**, dan **delete** — di layer repository dan di wrapper composable (`useRepositoryProxy`).
+- **Dilarang:** log secrets, PINs, token, `data/`, `*.db*`, atau tunnel URLs.
+- **Imports:** file di dalam `src/composables/**` dan `src/repository/**` impor eksplisit ke `@/composables/useLogger`, bukan lewat barrel `@/composables` (lihat aturan no barrel self-import di Section 4).
 
 ## 6. Definition of done
 
