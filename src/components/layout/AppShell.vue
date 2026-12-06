@@ -89,6 +89,9 @@ const railSwipe = useSwipe(railEl, {
     if (direction === 'left' && uiStore.sidebarOpen) {
       uiStore.toggleSidebar()
     }
+    if (direction === 'right' && !uiStore.sidebarOpen) {
+      uiStore.toggleSidebar()
+    }
   },
 })
 
