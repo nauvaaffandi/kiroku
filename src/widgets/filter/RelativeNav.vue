@@ -73,6 +73,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import dayjs from 'dayjs'
 import { ChevronDown, ChevronLeft, ChevronRight } from '@lucide/vue'
 import { useFilterStore } from '@/stores/filter'
 import { useI18n } from '@/locales'
@@ -88,15 +89,6 @@ const periodLabel = computed(() => {
   const period = activePeriod.value
   const offset = store.filter.relativeOffset
 
-  const unit =
-    period === 'today'
-      ? t('statistics.filter.relToday')
-      : period === 'week'
-        ? t('statistics.filter.relWeek')
-        : period === 'month'
-          ? t('statistics.filter.relMonth')
-          : t('statistics.filter.relYear')
-
   const current =
     period === 'today'
       ? t('statistics.filter.periodToday')
@@ -109,9 +101,31 @@ const periodLabel = computed(() => {
   // offset 0: show translated period label as-is (keeps natural word order per locale).
   if (offset === 0) return current
 
-  // offset != 0: direction + neutral unit name, all translated.
-  if (offset < 0) return `${t('statistics.filter.relPrev')} ${unit}`
-  return `${t('statistics.filter.relNext')} ${unit}`
+  // static mapping: tiap locale mengatur urutan kata sendiri, tanpa kunci i18n dinamis.
+  const prevLabels = {
+    today: t('statistics.filter.relPrevToday'),
+    week: t('statistics.filter.relPrevWeek'),
+    month: t('statistics.filter.relPrevMonth'),
+    year: t('statistics.filter.relPrevYear'),
+  }
+  const nextLabels = {
+    today: t('statistics.filter.relNextToday'),
+    week: t('statistics.filter.relNextWeek'),
+    month: t('statistics.filter.relNextMonth'),
+    year: t('statistics.filter.relNextYear'),
+  }
+
+  // offset magnitude 1: ambil dari mapping statis di atas.
+  if (offset === -1) return prevLabels[period]
+  if (offset === 1) return nextLabels[period]
+
+  // offset magnitude >= 2: concrete date range so repeated clicks stay visible.
+  const { from, to } = store.dateRange
+
+  // today is a single day: show just one date instead of an identical range.
+  if (period === 'today') return dayjs(from).format('YYYY/MM/DD')
+
+  return `${dayjs(from).format('YYYY/MM/DD')} - ${dayjs(to).format('YYYY/MM/DD')}`
 })
 
 function navigateRelative(delta: number) {
