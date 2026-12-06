@@ -525,23 +525,25 @@ budgets: {
     reportIssues: '問題を報告',
     mitLicense: 'MITライセンス',
     privacyPolicy: 'プライバシーポリシー',
-    systemInfo: 'システム情報',
-    frontend: 'フロントエンド',
-    uiFramework: 'UIフレームワーク',
-    stateManagement: '状態管理',
-    charts: 'チャート',
-    backend: 'バックエンド',
-    database: 'データベース',
-    auth: '認証',
-    architecture: 'アーキテクチャ',
-    stackFrontend: 'Vue 3 + TypeScript + Vite',
-    stackUi: 'Tailwind CSS v4',
-    stackState: 'Pinia',
-    stackChart: 'ECharts',
-    stackBackend: 'ローカル JSON（オフラインファースト）',
-    stackDatabase: 'ローカル JSON ファイル',
-    stackAuth: 'シングルユーザー（認証なし）',
-    stackArch: 'シングルページ フロントエンド',
+    overview: 'Kirokuについて',
+    overviewDesc: 'Kiroku は、セルフホスト型かつオフラインファーストの個人向け財務トラッカーです。データはすべてあなたのデバイスに保存されます—クラウド、アカウント、トラッキングはありません。複数の口座や通貨で収入と支出を記録し、予算を設定し、支出の傾向を確認できます。すべてスマートフォンから利用可能です。',
+    features: '機能',
+    featurePrivacy: {
+      title: 'プライバシーを設計に',
+      desc: '財務データはデバイスから外に出ることはありません。データは完全にあなたのものです。'
+    },
+    featureAccounts: {
+      title: '複数口座',
+      desc: '多くの口座と通貨を一箇所で管理できます。'
+    },
+    featureBudgets: {
+      title: '予算と目標',
+      desc: '予算を設定し、財務目標への進捗を追跡できます。'
+    },
+    featureOffline: {
+      title: 'オフラインで動作',
+      desc: 'すべてのデータはローカルに保存されます。インターネットは不要です。'
+    },
     acknowledgments: '謝辞',
     acknowledgmentsDesc: 'オープンソーステクノロジーで構築されています。すべてのコントリビューターとオープンソースコミュニティに感謝します。',
     appName: 'Kiroku',

@@ -525,23 +525,25 @@ export default {
     reportIssues: 'Laporkan Masalah',
     mitLicense: 'Lisensi MIT',
     privacyPolicy: 'Kebijakan Privasi',
-    systemInfo: 'Informasi Sistem',
-    frontend: 'Frontend',
-    uiFramework: 'Kerangka Kerja UI',
-    stateManagement: 'Manajemen Status',
-    charts: 'Grafik',
-    backend: 'Backend',
-    database: 'Basis Data',
-    auth: 'Autentikasi',
-    architecture: 'Arsitektur',
-    stackFrontend: 'Vue 3 + TypeScript + Vite',
-    stackUi: 'Tailwind CSS v4',
-    stackState: 'Pinia',
-    stackChart: 'ECharts',
-    stackBackend: 'JSON lokal (offline-first)',
-    stackDatabase: 'File JSON lokal',
-    stackAuth: 'Pengguna tunggal (tanpa autentikasi)',
-    stackArch: 'Frontend halaman tunggal',
+    overview: 'Tentang Kiroku',
+    overviewDesc: 'Kiroku adalah pelacak keuangan pribadi self-hosted dan offline-first. Data Anda tetap berada di perangkat — tidak ada cloud, tidak ada akun, tidak ada pelacakan. Catat pemasukan dan pengeluaran di banyak akun dan mata uang, atur anggaran, dan tinjau tren pengeluaran, semua dari ponsel Anda.',
+    features: 'Fitur',
+    featurePrivacy: {
+      title: 'Pribadi oleh desain',
+      desc: 'Data keuangan Anda tidak pernah keluar dari perangkat. Anda memiliki data sepenuhnya.'
+    },
+    featureAccounts: {
+      title: 'Banyak akun',
+      desc: 'Kelola banyak akun dan mata uang dalam satu tempat.'
+    },
+    featureBudgets: {
+      title: 'Anggaran & tujuan',
+      desc: 'Atur anggaran dan lacapkan progres menuju tujuan keuangan Anda.'
+    },
+    featureOffline: {
+      title: 'Berjalan offline',
+      desc: 'Semua data disimpan secara lokal. Tidak perlu internet.'
+    },
     acknowledgments: 'Pengakuan',
     acknowledgmentsDesc: 'Dibangun dengan teknologi sumber terbuka. Terima kasih kepada semua kontributor dan komunitas sumber terbuka.',
     appName: 'Kiroku',

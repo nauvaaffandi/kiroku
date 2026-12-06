@@ -524,23 +524,25 @@ budgets: {
     reportIssues: 'Report Issues',
     mitLicense: 'MIT License',
     privacyPolicy: 'Privacy Policy',
-    systemInfo: 'System Information',
-    frontend: 'Frontend',
-    uiFramework: 'UI Framework',
-    stateManagement: 'State Management',
-    charts: 'Charts',
-    backend: 'Backend',
-    database: 'Database',
-    auth: 'Auth',
-    architecture: 'Architecture',
-    stackFrontend: 'Vue 3 + TypeScript + Vite',
-    stackUi: 'Tailwind CSS v4',
-    stackState: 'Pinia',
-    stackChart: 'ECharts',
-    stackBackend: 'Local JSON (offline-first)',
-    stackDatabase: 'Local JSON files',
-    stackAuth: 'Single user (no auth)',
-    stackArch: 'Single-page frontend',
+    overview: 'About Kiroku',
+    overviewDesc: 'Kiroku is a self-hosted, offline-first personal finance tracker. Your data stays on your device — no cloud, no account, no tracking. Track income and expenses across multiple accounts and currencies, set budgets, and review spending trends, all from your phone.',
+    features: 'Features',
+    featurePrivacy: {
+      title: 'Private by design',
+      desc: 'Your financial data never leaves your device. You own your data completely.'
+    },
+    featureAccounts: {
+      title: 'Multiple accounts',
+      desc: 'Manage many accounts and currencies in one place.'
+    },
+    featureBudgets: {
+      title: 'Budgets & goals',
+      desc: 'Set budgets and track progress toward your financial goals.'
+    },
+    featureOffline: {
+      title: 'Works offline',
+      desc: 'All data is stored locally. No internet required.'
+    },
     acknowledgments: 'Acknowledgments',
     acknowledgmentsDesc: 'Built with open source technologies. Thanks to all contributors and the open source community.',
     appName: 'Kiroku',
