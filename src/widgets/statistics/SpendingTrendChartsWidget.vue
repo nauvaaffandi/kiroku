@@ -12,10 +12,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
+import { ref, onMounted, onBeforeUnmount, computed, watch, defineModel } from 'vue'
 import { useI18n } from '@/locales'
 import { transactionRepository, categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
+import { applyFilter, type FilterModel } from '@/composables/useFilter'
 import { useSettingsStore } from '@/stores/settings'
 import { useCategoryName } from '@/utils/categoryName'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
@@ -42,6 +43,20 @@ let trendChartInstance: echarts.ECharts | null = null
 
 const categories = ref<any[]>([])
 const transactions = ref<any[]>([])
+const filter = defineModel<FilterModel | null>('filter', { default: null })
+const filteredTransactions = computed(() => applyFilter(transactions.value, filter.value))
+
+watch(
+  () => [transactions.value, filter.value] as const,
+  () => {
+    if (spendingChartInstance || trendChartInstance) {
+      spendingChartInstance?.dispose()
+      trendChartInstance?.dispose()
+      initCharts()
+    }
+  },
+  { deep: true },
+)
 
 const numberFormat = computed(() => settingsStore.numberFormat)
 const formatCurrency = (num: number) => {
@@ -65,7 +80,7 @@ const initCharts = () => {
     spendingChartInstance = echarts.init(spendingChart.value)
     const expenseCats = categories.value.slice(0, 8)
     const data = expenseCats.map(c => {
-      const total = (transactions.value || []).filter(t => t.category_id === c.id).reduce((sum, t) => sum + t.amount, 0)
+      const total = filteredTransactions.value.filter(t => t.category_id === c.id).reduce((sum, t) => sum + t.amount, 0)
       return { name: translate(c), value: total, color: c.color || getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() }
     }).sort((a, b) => b.value - a.value)
 

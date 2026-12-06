@@ -18,11 +18,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, nextTick, withDefaults } from 'vue'
+import { ref, onMounted, watch, nextTick, withDefaults, defineModel, computed } from 'vue'
 import * as echarts from 'echarts'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
+import { applyFilter, type FilterModel } from '@/composables/useFilter'
 
 interface TrendPoint {
   period: string
@@ -42,6 +43,8 @@ const props = withDefaults(defineProps<{
 
 const { t } = useI18n()
 const settingsStore = useSettingsStore()
+const filter = defineModel<FilterModel | null>('filter', { default: null })
+const filteredData = computed(() => applyFilter(props.data, filter.value))
 
 defineEmits<{
   'update:interval': [val: string]
@@ -51,15 +54,15 @@ const trendChartRef = ref<HTMLElement>()
 let trendChart: echarts.ECharts | null = null
 
 function renderTrendChart() {
-  if (!trendChartRef.value || !props.data || props.data.length === 0) return
+  if (!trendChartRef.value || filteredData.value.length === 0) return
   if (trendChart) trendChart.dispose()
 
   trendChart = echarts.init(trendChartRef.value)
-  const periods = props.data.map(d => d.period)
-  const income = props.data.map(d => d.income)
-  const expense = props.data.map(d => d.expense)
-  const net = props.data.map(d => d.net)
-  const cumulative = props.data.map(d => d.cumulative_net)
+  const periods = filteredData.value.map(d => d.period)
+  const income = filteredData.value.map(d => d.income)
+  const expense = filteredData.value.map(d => d.expense)
+  const net = filteredData.value.map(d => d.net)
+  const cumulative = filteredData.value.map(d => d.cumulative_net)
 
   trendChart.setOption({
     tooltip: {
@@ -118,7 +121,7 @@ function formatCurrencyShort(val: number): string {
   return val.toLocaleString('ja-JP')
 }
 
-watch(() => props.data, () => {
+watch(() => [props.data, filter.value], () => {
   nextTick(() => renderTrendChart())
 }, { deep: true })
 

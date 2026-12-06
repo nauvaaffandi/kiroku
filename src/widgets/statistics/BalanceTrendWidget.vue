@@ -18,12 +18,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, nextTick, withDefaults } from 'vue'
+import { ref, onMounted, watch, nextTick, withDefaults, defineModel, computed } from 'vue'
 import * as echarts from 'echarts'
 import type { BalanceTrendPoint } from '@/types/report'
 import { useSettingsStore } from '@/stores/settings'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
 import { useI18n } from '@/locales'
+import { applyFilter, type FilterRange } from '@/composables/useFilter'
 
 const { t } = useI18n()
 
@@ -42,15 +43,17 @@ defineEmits<{
 const trendChartRef = ref<HTMLElement>()
 let trendChart: echarts.ECharts | null = null
 const settingsStore = useSettingsStore()
+const filterRange = defineModel<FilterRange | null>('filterRange', { default: null })
+const filteredData = computed(() => applyFilter(props.data, { dateRange: filterRange.value, accountId: null }))
 
 function renderTrendChart() {
-  if (!trendChartRef.value || !props.data || props.data.length === 0) return
+  if (!trendChartRef.value || filteredData.value.length === 0) return
   if (trendChart) trendChart.dispose()
 
   trendChart = echarts.init(trendChartRef.value)
-  const periods = props.data.map(d => d.period)
-  const closing = props.data.map(d => d.closing_balance)
-  const net = props.data.map(d => d.net_change)
+  const periods = filteredData.value.map(d => d.period)
+  const closing = filteredData.value.map(d => d.closing_balance)
+  const net = filteredData.value.map(d => d.net_change)
 
   trendChart.setOption({
     tooltip: {

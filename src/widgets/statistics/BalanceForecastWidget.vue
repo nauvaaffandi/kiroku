@@ -24,11 +24,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, nextTick, withDefaults } from 'vue'
+import { ref, watch, nextTick, withDefaults, computed, defineModel } from 'vue'
 import * as echarts from 'echarts'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
+import { applyFilter, type FilterRange } from '@/composables/useFilter'
 
 interface ForecastPoint {
   date: string
@@ -48,6 +49,7 @@ const confidenceLabel = (level: string): string => {
 }
 
 const settingsStore = useSettingsStore()
+const filterRange = defineModel<FilterRange | null>('filterRange', { default: null })
 
 const props = withDefaults(defineProps<{
   loading: boolean
@@ -64,14 +66,15 @@ const emit = defineEmits<{
 
 const chartRef = ref<HTMLElement>()
 let chart: echarts.ECharts | null = null
+const filteredData = computed(() => applyFilter(props.data, { dateRange: filterRange.value, accountId: null }))
 
 function renderChart() {
-  if (!chartRef.value || !props.data || props.data.length === 0) return
+  if (!chartRef.value || filteredData.value.length === 0) return
   if (chart) chart.dispose()
 
   chart = echarts.init(chartRef.value)
-  const dates = props.data.map(d => d.date)
-  const balances = props.data.map(d => d.projected_balance)
+  const dates = filteredData.value.map(d => d.date)
+  const balances = filteredData.value.map(d => d.projected_balance)
 
   chart.setOption({
     tooltip: {
@@ -115,7 +118,7 @@ function toggleConfidence(level: string) {
   emit('update:selectedConfidence', current)
 }
 
-watch(() => props.data, () => {
+watch(() => [props.data, filterRange.value], () => {
   nextTick(() => renderChart())
 }, { deep: true })
 </script>

@@ -17,7 +17,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="acc in data" :key="acc.id">
+              <tr v-for="acc in filteredData" :key="acc.id">
                 <td>
                   <div class="account-cell">
                     <span class="account-color" :style="{ backgroundColor: acc.color }" />
@@ -50,12 +50,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, nextTick, computed, withDefaults } from 'vue'
+import { ref, onMounted, watch, nextTick, computed, withDefaults, defineModel } from 'vue'
 import * as echarts from 'echarts'
 import type { AccountBalanceSummary } from '@/types/report'
 import { useSettingsStore } from '@/stores/settings'
 import { formatAmountForDisplay } from '@/utils/amountDisplay'
 import { useI18n } from '@/locales'
+import { applyFilter, type FilterModel } from '@/composables/useFilter'
 
 const { t } = useI18n()
 const settingsStore = useSettingsStore()
@@ -69,10 +70,12 @@ const props = withDefaults(defineProps<{
 
 const accountsChartRef = ref<HTMLElement>()
 let accountsChart: echarts.ECharts | null = null
+const filter = defineModel<FilterModel | null>('filter', { default: null })
+const filteredData = computed(() => applyFilter(props.data, filter.value))
 
-const totalOpening = computed(() => props.data.reduce((sum, a) => sum + a.opening_balance, 0))
-const totalClosing = computed(() => props.data.reduce((sum, a) => sum + a.closing_balance, 0))
-const totalNet = computed(() => props.data.reduce((sum, a) => sum + a.net_change, 0))
+const totalOpening = computed(() => filteredData.value.reduce((sum, a) => sum + a.opening_balance, 0))
+const totalClosing = computed(() => filteredData.value.reduce((sum, a) => sum + a.closing_balance, 0))
+const totalNet = computed(() => filteredData.value.reduce((sum, a) => sum + a.net_change, 0))
 
 function renderAccountsChart() {
   if (!accountsChartRef.value || !props.data || props.data.length === 0) return

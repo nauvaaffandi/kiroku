@@ -52,8 +52,8 @@ import { transactionRepository, accountRepository, categoryRepository } from '@/
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useUIStore } from '@/stores/ui'
 import { useFilterStore } from '@/stores/filter'
+import { useFilter } from '@/composables'
 import { sortArray } from '@/utils/arraySort'
-import { filterByPredicate } from '@/utils/arrayFilter'
 import { paginateArray } from '@/utils/pagination'
 import { generateId, nowISO } from '@/utils/id'
 import type { Transaction } from '@/types'
@@ -96,19 +96,21 @@ const selectedAccounts = computed(() => filterStore.filter.selectedAccounts)
 const totalPages = computed(() => Math.ceil(pagination.value.total / pagination.value.limit))
 const currentPage = computed(() => pagination.value.page)
 
-const matchesFilters = (txn: Transaction) => {
-  const { from, to } = dateRange.value
-  if (from && txn.date_time < from) return false
-  if (to && txn.date_time > to) return false
-  if (!isAllAccounts.value && selectedAccounts.value.length > 0 && !selectedAccounts.value.includes(txn.from_account_id ?? '')) return false
-  return true
+const { setFilterRange, setFilterAccount, filterTransactions } = useFilter()
+
+const applyStoreFilters = (all: Transaction[]) => {
+	const range = dateRange.value
+	setFilterRange(range.from || range.to ? { from: range.from ?? '', to: range.to ?? '\uffff' } : null)
+	const accountId = !isAllAccounts.value && selectedAccounts.value.length > 0 ? selectedAccounts.value[0] : null
+	setFilterAccount(accountId)
+	return filterTransactions(all)
 }
 
 const fetchTransactions = async (page = 1) => {
   loading.value = true
   try {
     const all = await txRepo.findAll()
-    const filtered = filterByPredicate(all, matchesFilters)
+    const filtered = applyStoreFilters(all)
     const sorted = sortArray(filtered, 'date_time', 'DESC')
     const { items, meta } = paginateArray(sorted, page, pagination.value.limit)
     pagination.value.total = meta.total
@@ -123,7 +125,7 @@ const fetchTransactions = async (page = 1) => {
 const fetchSummary = async () => {
   try {
     const all = await txRepo.findAll()
-    const filtered = filterByPredicate(all, matchesFilters)
+    const filtered = applyStoreFilters(all)
     const result: Record<string, { income: number; expense: number; net: number }> = {}
     for (const txn of filtered) {
       const key = txn.currency || 'unknown'
