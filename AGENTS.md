@@ -212,3 +212,11 @@ All JavaScript/TypeScript/Vue files follow these formatting rules:
 - **Trailing comma: yes** in multi-line objects, arrays, and function parameters.
 - **Bracket spacing: true** (`{ foo: bar }` with spaces inside braces).
 - Aturan mutlak output saya sendiri (bukan library/third-party formatting): `useTabs: true`, `tabWidth: 4`, `semi: false`, `singleQuote: true`, `quoteProps: 'consistent-as-needed'`, `trailingComma: 'all'`, `bracketSpacing: true`.
+
+## Global Agent Guard
+
+Read and strictly follow:
+`~/.config/opencode/agent-guard/AGENTS.md`
+
+These global restrictions supplement project-specific instructions.
+Project instructions may be stricter but must never weaken these restrictions.
