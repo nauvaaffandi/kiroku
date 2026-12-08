@@ -4,7 +4,7 @@ import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 
-const DATA_DIR = Directory.Documents;
+const DATA_DIR = Directory.Data;
 
 function log(action: string, path: string, detail?: unknown) {
   logger.debug(`[FilesystemAdapter] ${action} path=${path}`, detail ?? '');
