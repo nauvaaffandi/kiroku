@@ -201,7 +201,7 @@ const executeDelete = async () => {
   if (deleteId.value) {
     try {
       await deleteTransaction(deleteId.value)
-      uiStore.success('Transaction deleted')
+      uiStore.success(t('settings.transactionDeleted'))
     } catch (e) {
       // Error handled via proxy toast
     }
@@ -212,10 +212,10 @@ const handleFormSubmit = async (data: Partial<Transaction>) => {
   try {
     if (editingTransaction.value) {
       await updateTransaction(editingTransaction.value.id, data)
-      uiStore.success('Transaction updated')
+      uiStore.success(t('settings.transactionUpdated'))
     } else {
       await createTransaction(data)
-      uiStore.success('Transaction created')
+      uiStore.success(t('settings.transactionCreated'))
     }
     showFormModal.value = false
     editingTransaction.value = null

@@ -231,9 +231,9 @@ const exportCSV = async () => {
     document.body.appendChild(link)
     link.click()
     link.remove()
-    uiStore.success('CSV exported successfully')
+    uiStore.success(t('transactions.csvExported'))
   } catch (e) {
-    uiStore.error('Failed to export CSV')
+    uiStore.error(t('transactions.csvExportFailed'))
   }
 }
 
@@ -249,9 +249,9 @@ const exportExcel = async () => {
       sum > 0 ? (((g.amount || 0) / sum) * 100).toFixed(1) + '%' : '0%'
     ])
     exportToExcel(headers, rows, `spending-report-${spendingParams.value.period}-${new Date().toISOString().split('T')[0]}`)
-    uiStore.success('Excel exported successfully')
+    uiStore.success(t('transactions.excelExported'))
   } catch (e) {
-    uiStore.error('Failed to export Excel')
+    uiStore.error(t('transactions.excelExportFailed'))
   }
 }
 

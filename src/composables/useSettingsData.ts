@@ -102,11 +102,11 @@ export function useSettingsData() {
         logger.info('[SettingsData] cache cleared', { kind })
       }
 
-      uiStore.success('All data cleared. Reloading...')
+      uiStore.success(t('settings.dataCleared'))
       window.location.reload()
     } catch (e) {
       logger.error('[SettingsData] Failed to clear data:', e)
-      uiStore.error('Failed to clear data')
+      uiStore.error(t('settings.clearDataFailed'))
     }
   }
 

@@ -1,10 +1,12 @@
 import { ref, computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
 import { useUIStore } from '@/stores/ui'
+import { useI18n } from '@/locales'
 import BASE_PROMPT from '@/prompts/ai-base-prompt.txt?raw'
 import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
+const { t } = useI18n()
 
 const MAX_ATTEMPTS = 3
 const BASE_DELAY_MS = 1000 // jeda awal 1 detik
@@ -171,7 +173,7 @@ export function useAi() {
           lastError = new Error(err)
           state.value.error = err
           logger.error(`[AI] attempt ${attempt} error`, err)
-          uiStore.error(`AI gagal (attempt ${attempt}/${MAX_ATTEMPTS}): ${err}`)
+          uiStore.error(t('settings.aiFailed', { attempt, max: MAX_ATTEMPTS, msg: err }))
           if (attempt < MAX_ATTEMPTS) {
             await sleep(delayForAttempt(attempt))
             continue
@@ -206,7 +208,7 @@ export function useAi() {
         lastError = e
         state.value.error = msg
         logger.error(`[AI] attempt ${attempt} exception`, msg)
-        uiStore.error(`AI gagal (attempt ${attempt}/${MAX_ATTEMPTS}): ${msg}`)
+        uiStore.error(t('settings.aiFailed', { attempt, max: MAX_ATTEMPTS, msg }))
         if (attempt < MAX_ATTEMPTS) {
           await sleep(delayForAttempt(attempt))
           continue

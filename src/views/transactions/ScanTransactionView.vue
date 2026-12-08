@@ -241,7 +241,7 @@ const startPolling = (_id: string) => {
     try {
       if (pollTimer) clearInterval(pollTimer)
       step.value = 'review'
-      uiStore.info('OCR receipt processing not available offline')
+      uiStore.info(t('settings.ocrNotAvailableOffline'))
     } catch (e) {
       // ignore
     }
