@@ -33,6 +33,7 @@
     "@capacitor/toast": "^8.0.1",
     "@capawesome-team/capacitor-android-battery-optimization": "^8.0.1",
     "@capawesome/capacitor-app-icon": "^0.1.3",
+    "@capawesome/capacitor-live-update": "^8.10.0",
     "@capgo/capacitor-file-compressor": "8.1.23",
     "@lucide/vue": "^1.59.0",
     "@vueuse/core": "^15.1.0",
