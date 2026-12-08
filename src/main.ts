@@ -1,61 +1,184 @@
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-import router from './router'
-import App from './App.vue'
-import './assets/css/main.css'
-import { useI18nStore } from '@/locales'
-import { useBackgroundRunner } from '@/composables/useBackgroundRunner'
-import { useLiveUpdate } from '@/composables/useLiveUpdate'
-import { cleanup, manifestManager, seed, checkAndProcessNewMonth } from '@/repository'
-import {
-  Capacitor,
-  SystemBars,
-  SystemBarsStyle
-} from '@capacitor/core'
+import { useLogger } from '@/composables/useLogger'
 
-async function init() {
-  // Initialize filesystem repository layer on app startup.
-  // Wrapped in try/catch so a missing native plugin (e.g. browser/dev) does not
-  // prevent the app from mounting.
+const logger = useLogger()
+
+async function bootstrap(): Promise<void> {
+  // --- Dynamic imports (module-level import gagal akan membunuh seluruh
+  //     main.ts tanpa ada yang bisa catch. Semua diwakilkan ke import()
+  //     dinamis di dalam try/catch supaya error tetap teralert lewat fatal.) ---
+  let createApp: any
+  let createPinia: any
+  let routerDefault: any
+  let AppDefault: any
+  let useI18nStoreFn: any
+  let useBackgroundRunnerFn: any
+  let useLiveUpdateFn: any
+  let Capacitor: any
+  let SystemBars: any
+  let SystemBarsStyle: any
+  let seedFn: any
+  let cleanupObj: any
+  let manifestManagerObj: any
+  let checkAndProcessNewMonthFn: any
+
   try {
-    await seed()
-    await cleanup.runStartup()
-    await manifestManager.load()
-    // Auto-create transaction day files for a new month (year taken from current date).
-    await checkAndProcessNewMonth()
+    ;({ createApp } = await import('vue'))
   } catch (e) {
-    console.error('[Repository] startup init failed:', e)
+    logger.fatal('[Import] vue failed:', e)
+    return
   }
 
-  // Configure system bars for edge-to-edge layout (native only).
+  try {
+    ;({ createPinia } = await import('pinia'))
+  } catch (e) {
+    logger.fatal('[Import] pinia failed:', e)
+    return
+  }
+
+  try {
+    routerDefault = (await import('./router')).default
+  } catch (e) {
+    logger.fatal('[Import] ./router failed:', e)
+    return
+  }
+
+  try {
+    AppDefault = (await import('./App.vue')).default
+  } catch (e) {
+    logger.fatal('[Import] ./App.vue failed:', e)
+    return
+  }
+
+  try {
+    await import('./assets/css/main.css')
+  } catch (e) {
+    logger.fatal('[Import] ./assets/css/main.css failed:', e)
+    return
+  }
+
+  try {
+    ;({ useI18nStore: useI18nStoreFn } = await import('@/locales'))
+  } catch (e) {
+    logger.fatal('[Import] @/locales failed:', e)
+    return
+  }
+
+  try {
+    ;({ useBackgroundRunner: useBackgroundRunnerFn } = await import('@/composables/useBackgroundRunner'))
+  } catch (e) {
+    logger.fatal('[Import] @/composables/useBackgroundRunner failed:', e)
+    return
+  }
+
+  try {
+    ;({ useLiveUpdate: useLiveUpdateFn } = await import('@/composables/useLiveUpdate'))
+  } catch (e) {
+    logger.fatal('[Import] @/composables/useLiveUpdate failed:', e)
+    return
+  }
+
+  try {
+    ;({
+      cleanup: cleanupObj,
+      manifestManager: manifestManagerObj,
+      seed: seedFn,
+      checkAndProcessNewMonth: checkAndProcessNewMonthFn,
+    } = await import('@/repository'))
+  } catch (e) {
+    logger.fatal('[Import] @/repository failed:', e)
+    return
+  }
+
+  try {
+    ;({
+      Capacitor,
+      SystemBars,
+      SystemBarsStyle,
+    } = await import('@capacitor/core'))
+  } catch (e) {
+    logger.fatal('[Import] @capacitor/core failed:', e)
+    return
+  }
+
+  // --- Repository startup (setiap panggilan try/catch sendiri) ---
+  try {
+    await seedFn()
+  } catch (e) {
+    logger.fatal('[Repository] seed failed:', e)
+  }
+
+  try {
+    await cleanupObj.runStartup()
+  } catch (e) {
+    logger.fatal('[Repository] cleanup.runStartup failed:', e)
+  }
+
+  try {
+    await manifestManagerObj.load()
+  } catch (e) {
+    logger.fatal('[Repository] manifestManager.load failed:', e)
+  }
+
+  try {
+    await checkAndProcessNewMonthFn()
+  } catch (e) {
+    logger.fatal('[Repository] checkAndProcessNewMonth failed:', e)
+  }
+
+  // --- System bars (native only) ---
   if (Capacitor.isNativePlatform()) {
-    await SystemBars.setStyle({
-      style: SystemBarsStyle.Dark
-    })
+    try {
+      await SystemBars.setStyle({
+        style: SystemBarsStyle.Dark
+      })
+    } catch (e) {
+      logger.fatal('[Capacitor] SystemBars.setStyle failed:', e)
+    }
 
-    await SystemBars.show()
+    try {
+      await SystemBars.show()
+    } catch (e) {
+      logger.fatal('[Capacitor] SystemBars.show failed:', e)
+    }
   }
 
-  const app = createApp(App)
-  const pinia = createPinia()
-  app.use(pinia)
-  app.use(router)
+  // --- App setup ---
+  try {
+    const app = createApp(AppDefault)
+    const pinia = createPinia()
+    app.use(pinia)
+    app.use(routerDefault)
 
-  // Initialize i18n store (sets document lang from localStorage)
-  useI18nStore()
+    try {
+      useI18nStoreFn()
+    } catch (e) {
+      logger.fatal('[I18n] useI18nStore failed:', e)
+    }
 
-  // Register background runner for balance alerts (native only; no-op on web)
-  useBackgroundRunner().start()
+    try {
+      await useBackgroundRunnerFn().start()
+    } catch (e) {
+      logger.fatal('[BackgroundRunner] start failed:', e)
+    }
 
-  // Initialize Live Update: stop the plugin rollback timer once the app is ready.
-  // Native only; safe to call in dev / browser (no-op).
-  if (Capacitor.isNativePlatform()) {
-    useLiveUpdate().init().catch((e) => console.error('[LiveUpdate] init error:', e))
+    if (Capacitor.isNativePlatform()) {
+      try {
+        await useLiveUpdateFn().init()
+      } catch (e) {
+        logger.fatal('[LiveUpdate] init failed:', e)
+      }
+    }
+
+    try {
+      app.mount('#app')
+    } catch (e) {
+      logger.fatal('[Vue] app.mount failed:', e)
+    }
+  } catch (e) {
+    logger.fatal('[App] app setup failed:', e)
   }
-
-  app.mount('#app')
 }
 
-init().catch((e) => {
-  console.error('[Repository] init error:', e)
+bootstrap().catch((e) => {
+  logger.fatal('[Bootstrap] top-level error:', e)
 })

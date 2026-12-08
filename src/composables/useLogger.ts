@@ -53,7 +53,11 @@ function createLogger() {
     console.error('[Kiroku]', ...args)
   }
 
-  return { trace, debug, info, warn, error }
+  const fatal = (...args: unknown[]): void => {
+    alert('[Kiroku] FATAL\n' + args.map(String).join(' '))
+  }
+
+  return { trace, debug, info, warn, error, fatal }
 }
 
 export function useLogger() {
