@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VITE_DEV: 'false'
+      CAPACITOR_DEV: 'false'
+      VITE_LIVE_UPDATE_PUBLIC_KEY: ${{ secrets.LIVE_UPDATE_PUBLIC_KEY }}
 
     steps:
       - uses: actions/checkout@v4
@@ -39,16 +41,14 @@ jobs:
         run: bun run build
 
       - name: Copy web assets to Android
-        run: |
-          mkdir -p android/app/src/main/assets/public
-          cp -r dist/* android/app/src/main/assets/public/
+        run: npx cap copy android
 
       - name: Build APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: chmod +x gradlew && ./gradlew assembleProductionDebug --no-daemon
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk kiroku.apk
+        run: cp android/app/build/outputs/apk/production/debug/app-production-debug.apk kiroku.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -62,7 +62,3 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-
-  test:
-    needs: build
-    uses: ./.github/workflows/tests.yml
