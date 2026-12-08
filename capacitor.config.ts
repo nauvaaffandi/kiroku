@@ -12,6 +12,20 @@ import type { CapacitorConfig } from '@capacitor/cli';
 /// <reference types="@capawesome/capacitor-app-icon" />
 /// <reference types="@capgo/capacitor-file-compressor" />
 
+/// <reference types="@capawesome/capacitor-live-update" />
+
+const liveUpdatePlugin = process.env.VITE_LIVE_UPDATE_PUBLIC_KEY
+  ? {
+      LiveUpdate: {
+        appId: 'kiroku',
+        publicKey: process.env.VITE_LIVE_UPDATE_PUBLIC_KEY,
+        defaultChannel: 'production',
+        readyTimeout: 10000,
+        autoUpdateStrategy: 'none'
+      }
+    }
+  : {}
+
 const config: CapacitorConfig = {
   appId: 'app.kiroku.finance',
   appName: 'Kiroku',
@@ -41,12 +55,17 @@ const config: CapacitorConfig = {
       insetsHandling: 'disable',
       style: 'DARK',
       hidden: false
-    }
+    },
+    ...liveUpdatePlugin
   },
-  server: {
-    url: 'http://localhost:5173',
-    cleartext: true,
-  },
+  ...(process.env.CAPACITOR_DEV === 'true'
+    ? {
+        server: {
+          url: 'http://localhost:5173',
+          cleartext: true
+        }
+      }
+    : {})
 };
 
 export default config;
