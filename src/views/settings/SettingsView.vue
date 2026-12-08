@@ -17,6 +17,8 @@
     <SettingsDataSection @download-backup="createBackup" @clear-data="confirmClearData" />
 
     <SettingsOCRAISection />
+
+    <SettingsUpdateSection />
   </div>
 </template>
 
@@ -33,6 +35,7 @@ import SettingsThemeSection from '@/views/settings/components/SettingsThemeSecti
 import SettingsCurrencyLanguageSection from '@/views/settings/components/SettingsCurrencyLanguageSection.vue'
 import SettingsDataSection from '@/views/settings/components/SettingsDataSection.vue'
 import SettingsOCRAISection from '@/views/settings/components/SettingsOCRAISection.vue'
+import SettingsUpdateSection from '@/views/settings/components/SettingsUpdateSection.vue'
 
 const settingsStore = useSettingsStore()
 const uiStore = useUIStore()
@@ -103,10 +106,10 @@ const handleAddCurrency = async () => {
   if (!code) return
   const success = await addCurrency(code)
   if (success) {
-    uiStore.success(`Currency ${code} added`)
+    uiStore.success(t('settings.currencyAdded', { code }))
     newCurrencyCode.value = ''
   } else {
-    uiStore.error('Failed to add currency')
+    uiStore.error(t('settings.addCurrencyFailed'))
   }
 }
 
