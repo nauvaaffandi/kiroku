@@ -1,6 +1,6 @@
 <template>
   <FloatingBubble
-    v-if="isDev"
+    v-if="isDev()"
     :x="bubbleX"
     :y="bubbleY"
     class="refresh-bubble"
@@ -14,8 +14,7 @@
 import { RefreshCcw } from '@lucide/vue'
 import FloatingBubble from '@/components/shared/FloatingBubble.vue'
 import { onMounted, ref } from 'vue'
-
-const isDev = import.meta.env.VITE_DEV === 'true'
+import { isDev } from '@/utils/env'
 
 const BUBBLE_SIZE = 40
 const MARGIN = 50

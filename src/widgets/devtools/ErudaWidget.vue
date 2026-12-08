@@ -4,9 +4,10 @@
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
+import { isDev } from '@/utils/env'
 
 onMounted(() => {
-  if (import.meta.env.VITE_DEV === 'true') {
+  if (isDev()) {
     const script = document.createElement('script')
     script.src = 'https://cdn.jsdelivr.net/npm/eruda'
     script.onload = () => {

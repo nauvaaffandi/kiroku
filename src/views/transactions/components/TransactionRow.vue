@@ -49,6 +49,7 @@ import { useI18n } from '@/locales'
 import { useDateFormat } from '@/composables'
 import type { Transaction } from '@/types'
 import { useLogger } from '@/composables'
+import { isDev } from '@/utils/env'
 
 const logger = useLogger()
 
@@ -84,7 +85,7 @@ onMounted(async () => {
     catRepo.findAll(),
     acctRepo.findAll()
   ])
-  if (import.meta.env.DEV) logger.trace('[TransactionRow] rendering transaction', {
+  if (isDev()) logger.trace('[TransactionRow] rendering transaction', {
     id: props.transaction.id,
     type: props.transaction.type,
     amount: props.transaction.amount
@@ -118,7 +119,7 @@ const amountClass = computed(() => {
 })
 
 const formatRowAmount = (amount: number, type: 'income' | 'expense' | 'transfer') => {
-  if (import.meta.env.DEV) logger.debug('[TransactionRow] formatting amount', { amount, type })
+  if (isDev()) logger.debug('[TransactionRow] formatting amount', { amount, type })
   return format(amount, { type })
 }
 </script>

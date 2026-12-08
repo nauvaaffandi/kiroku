@@ -46,6 +46,7 @@ import { ScheduledList, ScheduledFormModal, ScheduledFilters } from '@/views/sch
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
 import { useLogger } from '@/composables'
+import { isDev } from '@/utils/env'
 
 const logger = useLogger()
 
@@ -168,7 +169,7 @@ const handleToggle = (s: ScheduledTransaction) => {
 
 const handleDelete = (id: string) => {
   if (confirm(t('scheduled.deleteConfirm'))) {
-    if (import.meta.env.DEV) logger.warn('[ScheduledView] deleting scheduled', { id })
+    if (isDev()) logger.warn('[ScheduledView] deleting scheduled', { id })
     deleteScheduled(id)
   }
 }
@@ -179,7 +180,7 @@ const openCreateModal = () => {
 }
 
 const handleFormSubmit = async (data: Partial<ScheduledTransaction>) => {
-  if (import.meta.env.DEV) logger.info('[ScheduledView] saving scheduled', { id: editingScheduled.value?.id, data })
+  if (isDev()) logger.info('[ScheduledView] saving scheduled', { id: editingScheduled.value?.id, data })
   if (editingScheduled.value) {
     await updateScheduled(editingScheduled.value.id, data)
   } else {

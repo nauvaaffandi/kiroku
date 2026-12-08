@@ -47,6 +47,7 @@ import { LabelCard, LabelFormModal } from '@/views/labels/components'
 import { BaseButton } from '@/components/ui'
 import PlusIcon from '@/components/icons/PlusIcon.vue'
 import { useLogger } from '@/composables'
+import { isDev } from '@/utils/env'
 
 const logger = useLogger()
 
@@ -85,7 +86,7 @@ const handleEdit = (label: Label) => {
 const handleDelete = async (id: string) => {
   const label = labels.value.find(l => l.id === id)
   if (confirm(t('labels.deleteConfirm', { name: label?.name ?? '' }))) {
-    if (import.meta.env.DEV) logger.warn('[LabelsView] deleting label', { id })
+    if (isDev()) logger.warn('[LabelsView] deleting label', { id })
     await lblRepo.delete(id)
     labels.value = labels.value.filter((l) => l.id !== id)
   }

@@ -41,6 +41,7 @@ import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { getAccountIcon } from '@/definitions/map/account-icons'
 import type { AccountType } from '@/types/account'
 import { useLogger } from '@/composables'
+import { isDev } from '@/utils/env'
 
 const logger = useLogger()
 
@@ -79,7 +80,7 @@ const accountTextColor = (color: string): string => {
 const formatAccountBalance = (balance: number, currency: string): string => {
   const sign = balance < 0 ? '−' : ''
   const formatted = format(Math.abs(balance), { currency })
-  if (import.meta.env.DEV) logger.trace('[Accounts] formatting balance', { balance, currency, formatted, sign })
+  if (isDev()) logger.trace('[Accounts] formatting balance', { balance, currency, formatted, sign })
   return `${sign}${formatted}`
 }
 </script>

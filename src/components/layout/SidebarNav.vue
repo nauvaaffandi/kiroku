@@ -128,6 +128,7 @@ import BudgetIcon from '@/components/icons/BudgetIcon.vue'
 import GoalsIcon from '@/components/icons/GoalsIcon.vue'
 import ChevronDownIcon from '@/components/icons/ChevronDownIcon.vue'
 import { Settings, Wallet, Binoculars, TrendingUpDown, TrendingDown, Archive } from '@lucide/vue'
+import { isDev } from '@/utils/env'
 
 const props = defineProps<{ collapsed?: boolean }>()
 
@@ -135,7 +136,6 @@ const uiStore = useUIStore()
 const { t } = useI18n()
 const route = useRoute()
 const isMobile = computed(() => window.innerWidth < 768)
-const isDev = import.meta.env.VITE_DEV === 'true'
 
 const navSections: any[][] = [
   [
@@ -169,7 +169,7 @@ const navSections: any[][] = [
     { path: '/labels', label: t('nav.labels'), icon: LabelsIcon, color: '#6366f1' },
     { path: '/currencies', label: t('nav.currencies'), icon: CurrencyIcon, color: '#f59e0b' }
   ],
-  ...(isDev ? [[{ path: '/storage', label: t('nav.storage'), icon: Archive, color: '#84cc16' }]] : []),
+  ...(isDev() ? [[{ path: '/storage', label: t('nav.storage'), icon: Archive, color: '#84cc16' }]] : []),
   [
     { path: '/settings', label: t('nav.settings'), icon: Settings, color: '#6366f1' }
   ]
