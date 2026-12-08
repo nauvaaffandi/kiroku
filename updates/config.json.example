@@ -1,0 +1,8 @@
+{
+  "useLiveUpdate": false,
+  "appId": "kiroku",
+  "defaultChannel": "production",
+  "baseUrl": "https://nauvaaffandi.github.io/kiroku/updates/",
+  "checkIntervalMs": 1800000,
+  "manifestPath": "/latest.json"
+}
