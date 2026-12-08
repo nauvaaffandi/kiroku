@@ -75,6 +75,9 @@ export default {
     expand: 'Perlebar bilah sisi',
     collapse: 'Susutkan bilah sisi',
   },
+  filters: {
+    toggle: 'Aktifkan filter',
+  },
   dashboard: {
     title: 'Dasbor',
     summary: 'Ringkasan Bulanan',
@@ -134,6 +137,10 @@ export default {
     createTransaction: 'Buat Transaksi',
     deleteConfirm: 'Apakah Anda yakin ingin menghapus transaksi ini?',
     filters: 'Filter',
+    filter: {
+      from: 'Dari tanggal',
+      to: 'Sampai tanggal',
+    },
   },
   accounts: {
     title: 'Akun',
