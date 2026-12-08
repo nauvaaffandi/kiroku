@@ -75,6 +75,9 @@ export default {
     expand: 'Expand sidebar',
     collapse: 'Collapse sidebar',
   },
+  filters: {
+    toggle: 'Toggle filter',
+  },
   dashboard: {
     title: 'Dashboard',
     summary: 'Monthly Summary',
@@ -134,6 +137,10 @@ export default {
     createTransaction: 'Create Transaction',
     deleteConfirm: 'Are you sure you want to delete this transaction?',
     filters: 'Filters',
+    filter: {
+      from: 'From date',
+      to: 'To date',
+    },
   },
   accounts: {
     title: 'Accounts',
