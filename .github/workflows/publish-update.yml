@@ -1,0 +1,111 @@
+name: Publish Live Update Bundle (GitHub Pages)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: live-update-publish-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VITE_DEV: 'false'
+      CAPACITOR_DEV: 'false'
+      VITE_LIVE_UPDATE_PUBLIC_KEY: ${{ secrets.LIVE_UPDATE_PUBLIC_KEY }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build production frontend
+        run: bun run build
+
+      - name: Determine bundle version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            echo "version=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=dev-$(date +%Y%m%d%H%M%S)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Package update bundle (zip of dist/)
+        run: |
+          cd dist && zip -r ../bundle.zip . && cd ..
+          ls -la bundle.zip
+
+      - name: Compute checksum and sign bundle
+        id: sign
+        env:
+          SIGNING_PRIVATE_KEY: ${{ secrets.LIVE_UPDATE_SIGNING_PRIVATE_KEY }}
+        run: |
+          CHECKSUM=$(sha256sum bundle.zip | cut -d' ' -f1)
+          echo "checksum=$CHECKSUM" >> "$GITHUB_OUTPUT"
+
+          KEYFILE=$(mktemp)
+          printf '%s' "$SIGNING_PRIVATE_KEY" > "$KEYFILE"
+          chmod 600 "$KEYFILE"
+          SIGNATURE=$(openssl dgst -sha256 -sign "$KEYFILE" -binary bundle.zip | base64 -w0)
+          shred -u "$KEYFILE"
+          echo "signature=$SIGNATURE" >> "$GITHUB_OUTPUT"
+
+      - name: Commit bundle + manifest to updates/ (GitHub Pages)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=${{ steps.version.outputs.version }}
+          CHECKSUM=${{ steps.sign.outputs.checksum }}
+          SIGNATURE=${{ steps.sign.outputs.signature }}
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Simpan bundle zip ke updates/bundles/ (trackable)
+          mkdir -p updates/bundles
+          cp bundle.zip "updates/bundles/${VERSION}.zip"
+
+          # Tulis manifest statis di updates/latest.json (baseUrl sudah termasuk /updates/)
+          PUBLISHED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          cat > updates/latest.json <<JSON
+{
+  "bundleId": "${VERSION}",
+  "version": "${VERSION}",
+  "channel": "production",
+  "artifactType": "zip",
+  "downloadUrl": "bundles/${VERSION}.zip",
+  "checksum": "${CHECKSUM}",
+  "signature": "${SIGNATURE}",
+  "size": $(stat -c%s bundle.zip),
+  "publishedAt": "${PUBLISHED_AT}",
+  "customProperties": {}
+}
+JSON
+
+          git add updates/bundles/"${VERSION}.zip" updates/latest.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan untuk di-commit."
+          else
+            git commit -m "chore(live-update): publish bundle ${VERSION}" -m "checksum: ${CHECKSUM}"
+            git push origin HEAD:${{ github.ref }}
+          fi
+
+      - name: Notify Telegram publish result
+        if: always()
+        run: bun scripts/ci/build-success-notify.js --workflow "Publish Live Update Bundle (GitHub Pages)" --job publish --status ${{ job.status }} --run-id ${{ github.run_id }} --run-url ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} --branch ${{ github.ref_name }} --repo ${{ github.repository }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
