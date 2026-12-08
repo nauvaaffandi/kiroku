@@ -1,23 +1,20 @@
-# Frontend
+# Dependencies
 node_modules/
-dist/
+**/node_modules
 .vite/
-*.local
-dev-dist/
 
-# Android build outputs (keep source platform files, ignore generated artifacts)
+# Build outputs
+dist/
+dev-dist/
+*.tar.gzp
+*.tar.gz.enc
+
+# Android (generated artifacts only; keep source platform files)
 android/build/
 android/.gradle/
 android/app/build/
 android/app/.gradle/
 android/app/src/main/assets/public/
-
-
-# Logctl
-logctl/logctl
-
-# Config
-config/ecosystem.config.js
 
 # Environment
 .env
@@ -32,32 +29,24 @@ logs/
 
 # OS
 .DS_Store
-Thumbs.db
+Thumbs.swp
+*.swp
+*.swo
 
 # IDE
 .idea/
 .vscode/
-*.swp
-*.swo
 
-# Graphify
+# Project-specific
+logctl/logctl
+config/ecosystem.config.js
 graphify-out/
-
-**/node_modules
 **/tmp/
 .working/
-
-# Build artifacts
-*.tar.gzp
-*.tar.gz.enc
-
-# Agent
 .agent/
 .agents/
 .claude/
 opencode.json
-
-# Other
 **/cookie.txt
 **/cookies.txt
 archieve/
@@ -66,5 +55,7 @@ skills-lock.json
 .repomixignore
 repomix.config.json
 coverage/
-
 .docs/
+
+# Secrets & keys (never commit)
+updates/keys/
