@@ -75,6 +75,9 @@ export default {
     expand: 'サイドバーを展開',
     collapse: 'サイドバーを折りたたむ',
   },
+  filters: {
+    toggle: 'フィルターを切り替え',
+  },
   dashboard: {
     title: 'ダッシュボード',
     summary: '月次サマリー',
@@ -134,6 +137,10 @@ export default {
     createTransaction: '取引を作成',
     deleteConfirm: 'この取引を削除してもよろしいですか?',
     filters: 'フィルター',
+    filter: {
+      from: '開始日',
+      to: '終了日',
+    },
   },
   accounts: {
     title: '口座管理',
