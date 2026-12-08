@@ -8,6 +8,8 @@ async function bootstrap(): Promise<void> {
   //     dinamis di dalam try/catch supaya error tetap teralert lewat fatal.) ---
   let createApp: any
   let createPinia: any
+  let setActivePinia: any
+  let piniaInstance: any
   let routerDefault: any
   let AppDefault: any
   let useI18nStoreFn: any
@@ -29,7 +31,9 @@ async function bootstrap(): Promise<void> {
   }
 
   try {
-    ;({ createPinia } = await import('pinia'))
+    ;({ createPinia, setActivePinia } = await import('pinia'))
+    piniaInstance = createPinia()
+    setActivePinia(piniaInstance) // aktifkan Pinia sebelum import router/composer yang memakai store di module level
   } catch (e) {
     logger.fatal('[Import] pinia failed:', e)
     return
@@ -145,8 +149,7 @@ async function bootstrap(): Promise<void> {
   // --- App setup ---
   try {
     const app = createApp(AppDefault)
-    const pinia = createPinia()
-    app.use(pinia)
+    app.use(piniaInstance)
     app.use(routerDefault)
 
     try {
