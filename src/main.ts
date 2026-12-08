@@ -5,6 +5,7 @@ import App from './App.vue'
 import './assets/css/main.css'
 import { useI18nStore } from '@/locales'
 import { useBackgroundRunner } from '@/composables/useBackgroundRunner'
+import { useLiveUpdate } from '@/composables/useLiveUpdate'
 import { cleanup, manifestManager, seed, checkAndProcessNewMonth } from '@/repository'
 import {
   Capacitor,
@@ -45,6 +46,12 @@ async function init() {
 
   // Register background runner for balance alerts (native only; no-op on web)
   useBackgroundRunner().start()
+
+  // Initialize Live Update: stop the plugin rollback timer once the app is ready.
+  // Native only; safe to call in dev / browser (no-op).
+  if (Capacitor.isNativePlatform()) {
+    useLiveUpdate().init().catch((e) => console.error('[LiveUpdate] init error:', e))
+  }
 
   app.mount('#app')
 }
