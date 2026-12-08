@@ -23,9 +23,5 @@
 			"interval": 15,
 			"autoStart": true
 		}
-	},
-	"server": {
-		"url": "http://localhost:5173",
-		"cleartext": true
 	}
 }
