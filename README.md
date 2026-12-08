@@ -210,6 +210,27 @@ CI: `.github/workflows/build-app.yml` (Node 22, Java 21, Android SDK):
 
 ---
 
+## Self-Hosted Live Update (Capawesome)
+
+Kiroku integrates `@capawesome/capacitor-live-update` (v8.10.0) with a self-hosted update server that lives in `updates/` and deploys independently to Vercel.
+
+- **Infrastructure:** `updates/` — API routes, storage adapters, signing keygen, `vercel.json`. See `updates/README.md`.
+- **Frontend integration:** `src/composables/useLiveUpdate.ts` + `SettingsUpdateSection`. `capacitor.config.ts` configures `LiveUpdate` (`serverDomain`, `publicKey`, `defaultChannel: 'production'`, `readyTimeout: 10000`) for production builds only.
+- **App lifecycle:** `main.ts` calls `LiveUpdate.ready()` on native once the app is ready (stops the plugin rollback timer).
+- **Update channel:** `production`. Manual "Check for updates" / "Apply update" in Settings.
+- **Code signing:** bundles are signed with SHA256withRSA. Private key lives only in GitHub Secret `LIVE_UPDATE_SIGNING_PRIVATE_KEY`; public key is embedded in the app.
+- **Publishing:** `.github/workflows/publish-update.yml` builds `dist/`, zips it, signs it, and uploads it to `POST /v1/upload` on the self-hosted server. Triggered on release or `workflow_dispatch`. Development builds (`CAPACITOR_DEV=true`) never point at the production update server.
+
+### Release procedure
+
+1. Tag and create a GitHub release (e.g. `v1.0.1`).
+2. `publish-update.yml` runs: builds, zips `dist/`, signs, uploads to the `production` channel.
+3. Installed clients detect the new bundle on the next update check and can apply it from Settings.
+
+Required GitHub Secrets: `LIVE_UPDATE_SIGNING_PRIVATE_KEY`, `LIVE_UPDATE_PUBLIC_KEY`, `LIVE_UPDATE_SERVER_DOMAIN`, `UPLOAD_TOKEN`, `UPDATE_SERVER_URL`.
+
+---
+
 ## Environment Variables (`.env` rule)
 
 **Rule:** Never open or commit `.env`. Read `.env.example` only. Never print, log, or commit secrets, tokens, PINs, `data/`, `*.db*`, or tunnel URLs.
