@@ -1,0 +1,11 @@
+# GitHub Pages custom headers for Kiroku Live Update static assets.
+# Served at https://nauvaaffandi.github.io/kiroku/
+
+/updates/config.json:
+  Access-Control-Allow-Origin: *
+
+/updates/bundles/*:
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Access-Control-Allow-Headers: Range
+  Cache-Control: public, max-age=31536000, immutable
