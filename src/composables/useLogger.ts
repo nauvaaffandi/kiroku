@@ -1,3 +1,5 @@
+import { isDev } from '@/utils/env'
+
 type LogLevel = 'trace' | 'debug' | 'info' | 'warn' | 'error'
 
 const LEVEL_ORDER: Record<LogLevel, number> = {
@@ -13,7 +15,7 @@ function resolveMinLevel(): LogLevel {
   if (envLevel && envLevel in LEVEL_ORDER) {
     return envLevel
   }
-  if (import.meta.env.VITE_DEV === 'true') {
+  if (isDev()) {
     return 'trace'
   }
   return 'info'
