@@ -1,0 +1,8 @@
+{
+  "liveUpdate": {
+    "enabled": false,
+    "baseUrl": "https://nauvaaffandi.github.io/kiroku/updates",
+    "manifestPath": "/latest.json",
+    "checkIntervalMs": 1800000
+  }
+}

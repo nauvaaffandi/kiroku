@@ -1,13 +1,13 @@
 // Composable untuk Capawesome Self-Hosted Live Update (GitHub Pages, full dinamis).
 //
 // Mekanisme layering:
-//   1. Fetch statis ke https://nauvaaffandi.github.io/kiroku/updates/config.json
+//   1. Fetch statis ke https://nauvaaffandi.github.io/kiroku/remote-config.json
 //      (entry point tetap ke GitHub Pages).
-//   2. Baca useLiveUpdate dari config.json. Jika != true -> skip semua
+//   2. Baca useLiveUpdate dari remote-config.json. Jika != true -> skip semua
 //      (offline-first utuh, development tidak disentuh).
-//   3. Baca baseUrl dari config.json. Semua URL selanjutnya (manifest, bundle)
+//   3. Baca baseUrl dari remote-config.json. Semua URL selanjutnya (manifest, bundle)
 //      di-resolve terhadap baseUrl ini, sehingga APK full dinamis tanpa rebuild.
-//   4. Fetch manifest dari ${baseUrl}/updates/channels/<channel>/latest.json.
+//   4. Fetch manifest dari ${baseUrl}/latest.json (atau manifestPath dari config).
 //   5. downloadBundle() -> verifikasi signature (SHA256withRSA via publicKey) +
 //      checksum -> setNextBundle() -> reload().
 //
@@ -26,22 +26,21 @@ const uiStore = useUIStore()
 
 const CHECK_COOLDOWN_MS = 30 * 60 * 1000
 
-// Entry point tetap ke GitHub Pages config.json. baseUrl di dalamnya yang dinamis.
-const CONFIG_URL = 'https://nauvaaffandi.github.io/kiroku/updates/config.json'
+// Entry point tetap ke GitHub Pages remote-config.json. baseUrl di dalamnya yang dinamis.
+const CONFIG_URL = 'https://nauvaaffandi.github.io/kiroku/remote-config.json'
 
 interface LiveUpdateConfig {
-  useLiveUpdate: boolean
-  appId?: string
-  defaultChannel?: string
-  baseUrl: string
-  checkIntervalMs?: number
-  manifestPath?: string
+  liveUpdate: {
+    enabled: boolean
+    baseUrl: string
+    manifestPath: string
+    checkIntervalMs?: number
+  }
 }
 
 interface LiveUpdateManifest {
   bundleId: string
   version: string
-  channel: string
   artifactType: 'zip' | 'manifest'
   downloadUrl: string // relatif terhadap baseUrl
   checksum: string // SHA-256 hex
@@ -92,7 +91,7 @@ const error = ref<string | null>(null)
 const lastCheckAt = ref(0)
 
 const isEnabled = computed(() =>
-  Capacitor.isNativePlatform() && config.value?.useLiveUpdate === true
+  Capacitor.isNativePlatform() && config.value?.liveUpdate?.enabled === true
 )
 
 const logError = (context: string, e: unknown) => {
@@ -121,8 +120,8 @@ async function loadConfig(): Promise<void> {
     const c = await fetchJson<LiveUpdateConfig>(CONFIG_URL)
     config.value = c ?? null
     logger.info('[LiveUpdate] config loaded', {
-      enabled: config.value?.useLiveUpdate,
-      baseUrl: config.value?.baseUrl,
+      enabled: config.value?.liveUpdate?.enabled,
+      baseUrl: config.value?.liveUpdate?.baseUrl,
     })
   } catch (e) {
     config.value = null
@@ -155,7 +154,7 @@ export function useLiveUpdate() {
   }
 
   const canCheck = () =>
-    Date.now() - lastCheckAt.value >= (config.value?.checkIntervalMs ?? CHECK_COOLDOWN_MS)
+    Date.now() - lastCheckAt.value >= (config.value?.liveUpdate?.checkIntervalMs ?? CHECK_COOLDOWN_MS)
 
   const checkForUpdates = async (loud = false) => {
     await loadConfig()
@@ -168,8 +167,8 @@ export function useLiveUpdate() {
     clearError()
     lastCheckAt.value = Date.now()
     try {
-      const baseUrl = config.value?.baseUrl ?? ''
-      const manifestPath = config.value?.manifestPath ?? '/latest.json'
+      const baseUrl = config.value?.liveUpdate?.baseUrl ?? ''
+      const manifestPath = config.value?.liveUpdate?.manifestPath ?? '/latest.json'
       const manifestUrl = resolveUrl(baseUrl, manifestPath)
       const manifest = await fetchJson<LiveUpdateManifest>(manifestUrl)
       if (!manifest?.bundleId || !manifest.downloadUrl || !manifest.signature) {
@@ -203,7 +202,7 @@ export function useLiveUpdate() {
     try {
       const plugin = await getPlugin()
       if (!plugin) return
-      const baseUrl = config.value?.baseUrl ?? ''
+      const baseUrl = config.value?.liveUpdate?.baseUrl ?? ''
       const { bundleId, downloadUrl, checksum, signature } = available.value
       await plugin.downloadBundle({
         url: resolveUrl(baseUrl, downloadUrl),
