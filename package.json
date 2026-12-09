@@ -9,13 +9,15 @@
     "ts-check": "bunx vue-tsc",
     "build:only": "bunx vite build",
     "preview": "bunx vite preview",
+    "v": "npm pkg get version",
     "tw:sync": "go run scripts/dev/tailwindcss-extract-docs.go",
     "i18n:unused": "go run scripts/dev/i18n/unused.go",
     "i18n:missing": "go run scripts/dev/i18n/missing.go",
     "i18n:inconsistent": "go run scripts/dev/i18n/inconsistent.go",
     "find:large-files": "go run scripts/dev/large-files.go",
     "find:deadcode": "go run scripts/dev/find-deadcode.go",
-    "css:audit": "go run scripts/dev/css/css-audit.go --fail"
+    "css:audit": "go run scripts/dev/css/css-audit.go --fail",
+    "release": "go run scripts/ci/release.go"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",
