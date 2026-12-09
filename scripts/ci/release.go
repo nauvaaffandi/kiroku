@@ -338,21 +338,14 @@ func findRootVersionValueSpan(content string) (int, int, error) {
 			switch tok {
 			case '{', '[':
 				depth++
-				expectKey = true
 			case '}', ']':
 				depth--
-				expectKey = false
-			case ':':
-				expectKey = false
-			case ',':
-				expectKey = true
+				if depth == 1 {
+					expectKey = true
+				}
 			}
 		case string:
 			if depth == 1 && expectKey && tok == "version" {
-				// Read and discard the colon delimiter, then the value token.
-				if _, err := dec.Token(); err != nil {
-					return 0, 0, err
-				}
 				valTok, err := dec.Token()
 				if err != nil {
 					return 0, 0, err
@@ -362,7 +355,6 @@ func findRootVersionValueSpan(content string) (int, int, error) {
 				}
 				end := int(dec.InputOffset())
 
-				// Search backwards from end to find the opening quote of the value.
 				start := end - 1
 				for start >= 0 && content[start] != '"' {
 					start--
@@ -372,9 +364,13 @@ func findRootVersionValueSpan(content string) (int, int, error) {
 				}
 				return start, end, nil
 			}
-			expectKey = false
+			if depth == 1 {
+				expectKey = !expectKey
+			}
 		default:
-			expectKey = false
+			if depth == 1 {
+				expectKey = true
+			}
 		}
 	}
 
