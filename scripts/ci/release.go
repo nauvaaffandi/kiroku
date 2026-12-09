@@ -73,6 +73,7 @@ func main() {
 	originalPkgContent := readFile(packageJSONPath)
 	originalGradleContent := readFile(gradlePath)
 
+	newPkgContent := preparePackageJSONContent(currentPkgVersion, version)
 	newGradleContent := prepareGradleContent(version, currentCode+1)
 
 	fmt.Println("Planned release changes:")
@@ -83,14 +84,13 @@ func main() {
 	fmt.Println("Files to stage: package.json, android/app/build.gradle")
 	fmt.Println()
 
-	if err := runNpmPkgSetVersion(version); err != nil {
-		fatal("Failed to set package.json version via npm pkg set: %v", err)
+	if err := writeFileAtomic(packageJSONPath, newPkgContent); err != nil {
+		fatal("Failed to write package.json: %v", err)
 	}
-
 	if err := writeFileAtomic(gradlePath, newGradleContent); err != nil {
 		// Rollback: restore package.json to original if gradle write failed
 		if rerr := writeFileAtomic(packageJSONPath, originalPkgContent); rerr != nil {
-			fatal("npm pkg set succeeded but gradle write failed (%v) and rollback of package.json also failed (%v)", err, rerr)
+			fatal("Gradle write failed (%v) and rollback of package.json also failed (%v)", err, rerr)
 		}
 		fatal("Gradle write failed: %v", err)
 	}
@@ -302,16 +302,15 @@ func validateGradleVersions(expectedName string, oldCode int) error {
 	return nil
 }
 
-func runNpmPkgSetVersion(version string) error {
-	cmd := exec.Command("npm", "pkg", "set", fmt.Sprintf("version=%s", version))
-	cmd.Dir = rootDir
-	var stdout, stderr bytes.Buffer
-	cmd.Stdout = &stdout
-	cmd.Stderr = &stderr
-	if err := cmd.Run(); err != nil {
-		return fmt.Errorf("npm pkg set failed: %v\n%s", err, strings.TrimSpace(stderr.String()))
+func preparePackageJSONContent(currentVersion, version string) string {
+	content := readFile(packageJSONPath)
+	old := fmt.Sprintf(`"version": "%s"`, currentVersion)
+	new := fmt.Sprintf(`"version": "%s"`, version)
+	newContent := strings.Replace(content, old, new, 1)
+	if newContent == content {
+		fatal("package.json version field not updated")
 	}
-	return nil
+	return newContent
 }
 
 func prepareGradleContent(version string, code int) string {
