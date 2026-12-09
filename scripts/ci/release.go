@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -74,7 +73,6 @@ func main() {
 	originalPkgContent := readFile(packageJSONPath)
 	originalGradleContent := readFile(gradlePath)
 
-	newPkgContent := preparePackageJSONContent(version)
 	newGradleContent := prepareGradleContent(version, currentCode+1)
 
 	fmt.Println("Planned release changes:")
@@ -85,13 +83,14 @@ func main() {
 	fmt.Println("Files to stage: package.json, android/app/build.gradle")
 	fmt.Println()
 
-	if err := writeFileAtomic(packageJSONPath, newPkgContent); err != nil {
-		fatal("Failed to write package.json: %v", err)
+	if err := runNpmPkgSetVersion(version); err != nil {
+		fatal("Failed to set package.json version via npm pkg set: %v", err)
 	}
+
 	if err := writeFileAtomic(gradlePath, newGradleContent); err != nil {
 		// Rollback: restore package.json to original if gradle write failed
 		if rerr := writeFileAtomic(packageJSONPath, originalPkgContent); rerr != nil {
-			fatal("Gradle write failed (%v) and rollback of package.json also failed (%v)", err, rerr)
+			fatal("npm pkg set succeeded but gradle write failed (%v) and rollback of package.json also failed (%v)", err, rerr)
 		}
 		fatal("Gradle write failed: %v", err)
 	}
@@ -303,78 +302,16 @@ func validateGradleVersions(expectedName string, oldCode int) error {
 	return nil
 }
 
-func preparePackageJSONContent(version string) string {
-	content := readFile(packageJSONPath)
-	start, end, err := findRootVersionValueSpan(content)
-	if err != nil {
-		fatal("Failed to locate root version field in package.json: %v", err)
+func runNpmPkgSetVersion(version string) error {
+	cmd := exec.Command("npm", "pkg", "set", fmt.Sprintf("version=%s", version))
+	cmd.Dir = rootDir
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("npm pkg set failed: %v\n%s", err, strings.TrimSpace(stderr.String()))
 	}
-	newContent := content[:start] + strconv.Quote(version) + content[end:]
-	if newContent == content {
-		fatal("package.json version field not updated")
-	}
-	return newContent
-}
-
-// findRootVersionValueSpan returns the [start, end) byte span of the root-level
-// "version" string value in a JSON document, using json.Decoder token offsets
-// so that nested "version" keys (e.g. in dependencies) are never matched.
-func findRootVersionValueSpan(content string) (int, int, error) {
-	dec := json.NewDecoder(strings.NewReader(content))
-	depth := 0
-	expectKey := true
-
-	for {
-		t, err := dec.Token()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return 0, 0, err
-		}
-
-		switch tok := t.(type) {
-		case json.Delim:
-			switch tok {
-			case '{', '[':
-				depth++
-			case '}', ']':
-				depth--
-				if depth == 1 {
-					expectKey = true
-				}
-			}
-		case string:
-			if depth == 1 && expectKey && tok == "version" {
-				valTok, err := dec.Token()
-				if err != nil {
-					return 0, 0, err
-				}
-				if _, ok := valTok.(string); !ok {
-					return 0, 0, fmt.Errorf("version value is not a string")
-				}
-				end := int(dec.InputOffset())
-
-				start := end - 1
-				for start >= 0 && content[start] != '"' {
-					start--
-				}
-				if start < 0 {
-					return 0, 0, fmt.Errorf("no opening quote found for version value")
-				}
-				return start, end, nil
-			}
-			if depth == 1 {
-				expectKey = !expectKey
-			}
-		default:
-			if depth == 1 {
-				expectKey = true
-			}
-		}
-	}
-
-	return 0, 0, fmt.Errorf("root version field not found")
+	return nil
 }
 
 func prepareGradleContent(version string, code int) string {
