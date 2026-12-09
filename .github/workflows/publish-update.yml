@@ -1,10 +1,9 @@
 name: Publish Live Update Bundle (GitHub Pages)
 
 on:
+  release:
+    types: [published]
   workflow_dispatch:
-  push:
-    tags:
-      - 'release-*'
 
 concurrency:
   group: live-update-publish-${{ github.ref }}
@@ -101,7 +100,7 @@ JSON
             echo "Tidak ada perubahan untuk di-commit."
           else
             git commit -m "chore(live-update): publish bundle ${VERSION}" -m "checksum: ${CHECKSUM}"
-            git push origin HEAD:${{ github.ref }}
+            git push origin HEAD:main
           fi
 
       - name: Notify Telegram publish result
