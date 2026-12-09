@@ -38,3 +38,7 @@ export {
   transactionRepository,
   type TransactionRepository,
 } from './transaction.repository';
+export {
+  cacheRepository,
+  type CacheRepository,
+} from './cache.repository';

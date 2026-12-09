@@ -18,6 +18,8 @@
 
     <SettingsOCRAISection />
 
+    <SettingsRemoteConfigSection />
+
     <SettingsUpdateSection />
   </div>
 </template>
@@ -35,6 +37,7 @@ import SettingsThemeSection from '@/views/settings/components/SettingsThemeSecti
 import SettingsCurrencyLanguageSection from '@/views/settings/components/SettingsCurrencyLanguageSection.vue'
 import SettingsDataSection from '@/views/settings/components/SettingsDataSection.vue'
 import SettingsOCRAISection from '@/views/settings/components/SettingsOCRAISection.vue'
+import SettingsRemoteConfigSection from '@/views/settings/components/SettingsRemoteConfigSection.vue'
 import SettingsUpdateSection from '@/views/settings/components/SettingsUpdateSection.vue'
 
 const settingsStore = useSettingsStore()
