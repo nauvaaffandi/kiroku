@@ -135,13 +135,13 @@ func runGit(args ...string) {
 func gitOutput(args ...string) string {
 	cmd := exec.Command("git", args...)
 	cmd.Dir = rootDir
-	var out bytes.Buffer
-	cmd.Stdout = &out
-	cmd.Stderr = &out
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {
-		fatal("git %s failed: %v\n%s", strings.Join(args, " "), err, out.String())
+		fatal("git %s failed: %v\n%s", strings.Join(args, " "), err, strings.TrimSpace(stderr.String()))
 	}
-	return strings.TrimSpace(out.String())
+	return strings.TrimSpace(stdout.String())
 }
 
 func validateGitRepository() {
