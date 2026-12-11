@@ -18,8 +18,8 @@ dependencies {
     implementation project(':capacitor-local-notifications')
     implementation project(':capacitor-preferences')
     implementation project(':capacitor-toast')
-    implementation project(':capawesome-team-capacitor-android-battery-optimization')
     implementation project(':capawesome-capacitor-app-icon')
+    implementation project(':capawesome-capacitor-live-update')
     implementation project(':capgo-capacitor-file-compressor')
     implementation project(':capacitor-secure-storage-plugin')
 

@@ -29,11 +29,11 @@ project(':capacitor-preferences').projectDir = new File('../node_modules/@capaci
 include ':capacitor-toast'
 project(':capacitor-toast').projectDir = new File('../node_modules/@capacitor/toast/android')
 
-include ':capawesome-team-capacitor-android-battery-optimization'
-project(':capawesome-team-capacitor-android-battery-optimization').projectDir = new File('../node_modules/@capawesome-team/capacitor-android-battery-optimization/android')
-
 include ':capawesome-capacitor-app-icon'
 project(':capawesome-capacitor-app-icon').projectDir = new File('../node_modules/@capawesome/capacitor-app-icon/android')
+
+include ':capawesome-capacitor-live-update'
+project(':capawesome-capacitor-live-update').projectDir = new File('../node_modules/@capawesome/capacitor-live-update/android')
 
 include ':capgo-capacitor-file-compressor'
 project(':capgo-capacitor-file-compressor').projectDir = new File('../node_modules/@capgo/capacitor-file-compressor/android')

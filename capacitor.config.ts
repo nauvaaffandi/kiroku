@@ -8,7 +8,6 @@ import type { CapacitorConfig } from '@capacitor/cli';
 /// <reference types="@capacitor/geolocation" />
 /// <reference types="@capacitor/dialog" />
 /// <reference types="@capacitor/motion" />
-/// <reference types="@capawesome-team/capacitor-android-battery-optimization" />
 /// <reference types="@capawesome/capacitor-app-icon" />
 /// <reference types="@capgo/capacitor-file-compressor" />
 
@@ -40,7 +39,6 @@ const config: CapacitorConfig = {
     Toast: {},
     Dialog: {},
     Motion: {},
-    AndroidBatteryOptimization: {},
     AppIcon: {},
     FileCompressor: {},
     BackgroundRunner: {

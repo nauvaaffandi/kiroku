@@ -36,12 +36,12 @@
 		"classpath": "com.capacitorjs.plugins.toast.ToastPlugin"
 	},
 	{
-		"pkg": "@capawesome-team/capacitor-android-battery-optimization",
-		"classpath": "io.capawesome.capacitorjs.plugins.batteryoptimization.BatteryOptimizationPlugin"
-	},
-	{
 		"pkg": "@capawesome/capacitor-app-icon",
 		"classpath": "io.capawesome.capacitorjs.plugins.appicon.AppIconPlugin"
+	},
+	{
+		"pkg": "@capawesome/capacitor-live-update",
+		"classpath": "io.capawesome.capacitorjs.plugins.liveupdate.LiveUpdatePlugin"
 	},
 	{
 		"pkg": "@capgo/capacitor-file-compressor",

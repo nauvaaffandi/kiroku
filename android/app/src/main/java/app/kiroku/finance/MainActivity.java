@@ -17,7 +17,6 @@ import com.capacitorjs.plugins.localnotifications.LocalNotificationsPlugin;
 import com.capacitorjs.plugins.preferences.PreferencesPlugin;
 import com.capacitorjs.plugins.toast.ToastPlugin;
 import io.capawesome.capacitorjs.plugins.appicon.AppIconPlugin;
-import io.capawesome.capacitorjs.plugins.batteryoptimization.BatteryOptimizationPlugin;
 import io.ionic.backgroundrunner.plugin.BackgroundRunnerPlugin;
 
 public class MainActivity extends BridgeActivity {
@@ -50,7 +49,6 @@ public class MainActivity extends BridgeActivity {
     this.registerPlugin(PreferencesPlugin.class);
     this.registerPlugin(ToastPlugin.class);
     this.registerPlugin(DialogPlugin.class);
-    this.registerPlugin(BatteryOptimizationPlugin.class);
     this.registerPlugin(AppIconPlugin.class);
     this.registerPlugin(BackgroundRunnerPlugin.class);
   }
