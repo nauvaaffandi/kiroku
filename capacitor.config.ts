@@ -27,7 +27,7 @@ const liveUpdatePlugin = process.env.VITE_LIVE_UPDATE_PUBLIC_KEY
 
 const config: CapacitorConfig = {
   appId: 'app.kiroku.finance',
-  appName: process.env.CAPACITOR_DEV === 'true' ? 'kiroku dev' : 'Kiroku',
+  appName: process.env.CAPACITOR_DEV === 'true' ? 'Kiroku Dev' : 'Kiroku',
   webDir: 'dist',
   plugins: {
     SecureStoragePlugin: {},
