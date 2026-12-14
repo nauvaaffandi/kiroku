@@ -13,7 +13,7 @@
           <div class="app-details">
             <h2>{{ t('about.appName') }}</h2>
             <p class="app-version">{{ t('about.appVersion', { version: appVersion }) }}</p>
-            <p class="assets-version">{{ t('about.assetsVersion', { version: assetsVersion }) }}</p>
+            <p v-if="assetsVersion" class="assets-version">{{ t('about.assetsVersion', { version: assetsVersion }) }}</p>
             <p class="app-desc">{{ t('about.desc') }}</p>
           </div>
         </div>
