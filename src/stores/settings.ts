@@ -49,7 +49,9 @@ const defaultSettings: Settings = {
   ai_provider_enabled: false,
   ai_provider_url: '',
   ai_model: '',
-  ai_api_key: ''
+  ai_api_key: '',
+  appVersion: '',
+  assetsVersion: ''
 }
 
 export const useSettingsStore = defineStore('settings', () => {
@@ -70,6 +72,8 @@ export const useSettingsStore = defineStore('settings', () => {
   const isHideAmounts = computed(() => settings.value.hide_amounts === true)
   const isOcrEnabled = computed(() => settings.value.ocr_enabled === true)
   const isAiProviderEnabled = computed(() => settings.value.ai_provider_enabled === true)
+  const appVersion = computed(() => settings.value.appVersion || '')
+  const assetsVersion = computed(() => settings.value.assetsVersion || '')
 
   const fetchSettings = async () => {
     logger.info('[Settings] fetchSettings')
@@ -137,6 +141,14 @@ export const useSettingsStore = defineStore('settings', () => {
     await updateSettings({ [key]: value } as Partial<Settings>)
   }
 
+  const setAppVersion = async (version: string) => {
+    await updateSettings({ appVersion: version })
+  }
+
+  const setAssetsVersion = async (version: string) => {
+    await updateSettings({ assetsVersion: version })
+  }
+
   const createBackup = async (): Promise<Blob> => {
     logger.info('[Backup] Starting backup creation')
     const zip = new JSZip()
@@ -189,10 +201,14 @@ export const useSettingsStore = defineStore('settings', () => {
     isHideAmounts,
     isOcrEnabled,
     isAiProviderEnabled,
+    appVersion,
+    assetsVersion,
     fetchSettings,
     updateSettings,
     getSetting,
     setSetting,
+    setAppVersion,
+    setAssetsVersion,
     createBackup,
     clearAllData
   }

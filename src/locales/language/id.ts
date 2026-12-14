@@ -563,7 +563,8 @@ export default {
   },
   about: {
     title: 'Tentang',
-    version: 'Versi {{version}}',
+    appVersion: 'Versi Aplikasi {{version}}',
+    assetsVersion: 'Versi Aset {{version}}',
     buildDate: 'Tanggal Build: {{date}}',
     desc: 'Pelacak keuangan pribadi offline-first',
     links: 'Tautan',

@@ -19,6 +19,7 @@ import { Capacitor } from '@capacitor/core'
 import { useI18n } from '@/locales'
 import { useLogger } from '@/composables/useLogger'
 import { useUIStore } from '@/stores/ui'
+import { useSettingsStore } from '@/stores/settings'
 
 const logger = useLogger()
 const { t } = useI18n()
@@ -214,6 +215,9 @@ export function useLiveUpdate() {
       logger.info('[LiveUpdate] bundle downloaded', { bundleId })
       await plugin.setNextBundle({ bundleId })
       logger.info('[LiveUpdate] next bundle set', { bundleId })
+      const settingsStore = useSettingsStore()
+      await settingsStore.setAssetsVersion(available.value?.version ?? '')
+      logger.info('[LiveUpdate] assets version saved', { version: available.value?.version })
       if (reloadNow) {
         await plugin.reload()
       }

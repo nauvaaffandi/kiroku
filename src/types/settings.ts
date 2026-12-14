@@ -26,6 +26,8 @@ export interface Settings {
   ai_api_key: string
   // Base URL OCR (default OCR.space gratis). Tidak terhubung ke ai_provider_url.
   ocr_provider_url: string
+  appVersion: string
+  assetsVersion: string
   [key: string]: string | boolean | number | undefined
 }
 
@@ -42,6 +44,8 @@ export interface SettingsState {
   isHideAmounts: boolean
   isOcrEnabled: boolean
   isAiProviderEnabled: boolean
+  appVersion: string
+  assetsVersion: string
 }
 
 export interface UpdateSettingsRequest {
@@ -52,5 +56,7 @@ export interface UpdateSettingsRequest {
   number_format?: NumberFormat
   week_start?: WeekStart
   totp_enabled?: boolean
+  appVersion?: string
+  assetsVersion?: string
   [key: string]: string | boolean | number | undefined
 }

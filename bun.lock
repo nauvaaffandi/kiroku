@@ -6,6 +6,7 @@
       "name": "kiroku-frontend",
       "dependencies": {
         "@capacitor/android": "^8.6.2",
+        "@capacitor/app": "^8.0.0",
         "@capacitor/background-runner": "^2.3.1",
         "@capacitor/camera": "^8.2.6",
         "@capacitor/cli": "^8.6.2",
@@ -238,6 +239,8 @@
     "@babel/types": ["@babel/types@7.29.17", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.17", "@babel/helper-validator-identifier": "^7.29.17" } }, "sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q=="],
 
     "@capacitor/android": ["@capacitor/android@8.6.3", "", { "peerDependencies": { "@capacitor/core": "^8.6.0" } }, "sha512-hTRLGYBUr7UoFSvn+1dnTwgPV7q0FgcTAVA6Y2i0wYzEkq3vR3oSaIs6ERO8WiqeIAupbbL74iG3OwM7BA1bcQ=="],
+
+    "@capacitor/app": ["@capacitor/app@8.1.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-uKBlsrXH0IdvUn69e/KKYbZ32A06pcrUdG8LWuZ/6y33YMXZXLEEdNSwl+jKS/SrsTWqnePs8EqSWaiQM3mUGA=="],
 
     "@capacitor/background-runner": ["@capacitor/background-runner@2.3.1", "", { "peerDependencies": { "@capacitor/core": ">=6.0.0" }, "hasInstallScript": true }, "sha512-p3502srZXYOYlC6vYLJGvSiZlbZIqgc6k2/4eqVHG7YZ7HIFE0w2pp2pnRCliWsatEbQ70eAW4TL30HqUywUqw=="],
 

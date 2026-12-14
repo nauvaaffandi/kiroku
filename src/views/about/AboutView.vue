@@ -12,7 +12,8 @@
           </div>
           <div class="app-details">
             <h2>{{ t('about.appName') }}</h2>
-            <p class="app-version">{{ t('about.version', { version: appVersion }) }}</p>
+            <p class="app-version">{{ t('about.appVersion', { version: appVersion }) }}</p>
+            <p class="assets-version">{{ t('about.assetsVersion', { version: assetsVersion }) }}</p>
             <p class="app-desc">{{ t('about.desc') }}</p>
           </div>
         </div>
@@ -114,7 +115,10 @@
 <script setup lang="ts">
 import { useI18n } from '@/locales'
 import AppIcon from '@/components/icons/AppIcon.vue'
-import pkg from '../../../package.json'
+import { App } from '@capacitor/app'
+import { computed, onMounted, ref } from 'vue'
+import { useSettingsStore } from '@/stores/settings'
+import { useLogger } from '@/composables/useLogger'
 import {
   GitBranch,
   FileText,
@@ -126,8 +130,22 @@ import {
 } from '@lucide/vue'
 
 const { t } = useI18n()
+const logger = useLogger()
+const settingsStore = useSettingsStore()
 
-const appVersion = pkg.version
+const appVersion = ref('')
+const assetsVersion = computed(() => settingsStore.assetsVersion)
+
+onMounted(async () => {
+  try {
+    const info = await App.getInfo()
+    const version = info.version
+    appVersion.value = version
+    await settingsStore.setAppVersion(version)
+  } catch (e) {
+    logger.warn('[About] failed to fetch app version', e)
+  }
+})
 </script>
 
 <style scoped>
@@ -171,6 +189,10 @@ const appVersion = pkg.version
 
 .app-version {
   @apply text-[14px] m-[0_0_0.25rem_0] text-[var(--text-secondary)] dark:text-[var(--text-secondary)];
+}
+
+.assets-version {
+  @apply text-[12px] m-0 text-[var(--text-muted)] dark:text-[var(--text-muted)];
 }
 
 .app-desc {

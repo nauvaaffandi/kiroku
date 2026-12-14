@@ -563,7 +563,8 @@ budgets: {
   },
   about: {
     title: 'アプリについて',
-    version: 'バージョン {{version}}',
+    appVersion: 'アプリバージョン {{version}}',
+    assetsVersion: 'アセットバージョン {{version}}',
     buildDate: 'ビルド日: {{date}}',
     desc: 'オフラインファーストの個人財務管理',
     links: 'リンク',

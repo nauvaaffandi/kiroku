@@ -562,7 +562,8 @@ budgets: {
   },
   about: {
     title: 'About',
-    version: 'Version {{version}}',
+    appVersion: 'App Version {{version}}',
+    assetsVersion: 'Assets Version {{version}}',
     buildDate: 'Build Date: {{date}}',
     desc: 'Offline-first personal finance tracker',
     links: 'Links',
