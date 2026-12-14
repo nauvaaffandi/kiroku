@@ -126,7 +126,12 @@ export const useSettingsStore = defineStore('settings', () => {
         }
       }
       settings.value = next
-      await settingRepository.update(SETTINGS_ID, payload as Settings)
+      const existing = await settingRepository.findById(SETTINGS_ID)
+      if (!existing) {
+        await settingRepository.create({ id: SETTINGS_ID, ...payload } as Settings)
+      } else {
+        await settingRepository.update(SETTINGS_ID, payload as Settings)
+      }
       logger.info('[Settings] settings updated')
       if (newSettings.theme) applyTheme(newSettings.theme)
       return true
