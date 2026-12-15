@@ -1,7 +1,7 @@
 import { useI18n } from '@/locales'
 import { useUIStore } from '@/stores/ui'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
-import { transactionRepository } from '@/repository'
+import { transactionRepository } from '@/repository/entities/transaction.repository'
 import { buildCsvContent, buildExcelRows, makeExportFilename, downloadBlob } from '@/utils/export'
 import { exportToExcel } from '@/utils/exportExcel'
 import { useLogger } from '@/composables/useLogger'

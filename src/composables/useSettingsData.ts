@@ -1,8 +1,9 @@
 import { useSettingsStore } from '@/stores/settings'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
-import { filesystem, type EntityKind } from '@/repository'
-import { cacheRegistry } from '@/repository'
+import { filesystem } from '@/repository/core/filesystem'
+import type { EntityKind } from '@/repository/types'
+import { cacheRegistry } from '@/repository/core/cache'
 import { useDialog } from '@/composables/useDialog'
 import { useLogger } from '@/composables/useLogger'
 

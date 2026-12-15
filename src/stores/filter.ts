@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import dayjs from 'dayjs'
 import { accountRepository } from '@/repository'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 import type { Account } from '@/types'
 
 export type DateRangeMode = 'preset' | 'relative' | 'custom'

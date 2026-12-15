@@ -15,7 +15,7 @@ import {
 } from '@/repository'
 import { useSecureStorage, SECURE_KEYS } from '@/composables/useSecureStorage'
 import type { Settings, Theme, Language, DateFormat, NumberFormat, WeekStart, NotifySettings } from '@/types'
-import { useLogger } from '@/composables'
+import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 
