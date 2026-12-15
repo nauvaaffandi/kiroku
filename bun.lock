@@ -7,7 +7,7 @@
       "dependencies": {
         "@capacitor/android": "^8.6.2",
         "@capacitor/app": "^8.0.0",
-        "@capacitor/background-runner": "^2.3.1",
+        "@capacitor/background-runner": "^3.0.0",
         "@capacitor/camera": "^8.2.6",
         "@capacitor/cli": "^8.6.2",
         "@capacitor/clipboard": "^8.0.1",
@@ -242,7 +242,7 @@
 
     "@capacitor/app": ["@capacitor/app@8.1.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-uKBlsrXH0IdvUn69e/KKYbZ32A06pcrUdG8LWuZ/6y33YMXZXLEEdNSwl+jKS/SrsTWqnePs8EqSWaiQM3mUGA=="],
 
-    "@capacitor/background-runner": ["@capacitor/background-runner@2.3.1", "", { "peerDependencies": { "@capacitor/core": ">=6.0.0" }, "hasInstallScript": true }, "sha512-p3502srZXYOYlC6vYLJGvSiZlbZIqgc6k2/4eqVHG7YZ7HIFE0w2pp2pnRCliWsatEbQ70eAW4TL30HqUywUqw=="],
+    "@capacitor/background-runner": ["@capacitor/background-runner@3.0.0", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" }, "hasInstallScript": true }, "sha512-BSUypHc9P7p8A8O7a686ifzUWq6W03n384C+WVpUrXHvwZdtpvm7gJO3NIXACb9mvYuKv+bh4CYv7YfB4rBIcg=="],
 
     "@capacitor/camera": ["@capacitor/camera@8.2.7", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-j5xRwPH+cxeOHvzAszELC5ZhSyMni4vdCdQLvNAkwSE2IqMAsYH5d04NOdKxfzb5tibCFI6L9eorQxZ4SnEyvQ=="],
 
