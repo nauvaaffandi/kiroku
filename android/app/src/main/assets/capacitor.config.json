@@ -14,10 +14,11 @@
 		"Motion": {},
 		"AppIcon": {},
 		"FileCompressor": {},
+		"Filesystem": {},
 		"BackgroundRunner": {
-			"label": "kiroku.balance-alert",
-			"src": "runners/balance-alert.js",
-			"event": "balance-alert",
+			"label": "kiroku.notification",
+			"src": "runners/background.js",
+			"event": "periodic",
 			"repeat": true,
 			"interval": 15,
 			"autoStart": true
@@ -26,6 +27,13 @@
 			"insetsHandling": "disable",
 			"style": "DARK",
 			"hidden": false
+		},
+		"LiveUpdate": {
+			"appId": "kiroku",
+			"publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsIOr5oV3bCkvNIn632Xx\ndazYSTEeL6bpdgPt6I5ys+koeQhPpwmsKsG4KjdJAFPUXUwIUu22CVWLySI7Kw2W\n1uq2heqaiLpjezy+eBUsEXHYdwbuSwjG1aJxPauikB4WT8tefWdza0QiCvFE+BbT\nkcHtTZroz4Q87zLKajcWD5fcj0RJaUaQjD2ZH/sNGkxBhxTLGTTo1kofx4SH41VD\ntvqYVQAfggpt8oir8H45MHnn6LTvUFXZdyL4t+5+VGuMejjqZXQdjlv8llFh/YHA\n/HZx+WPU/U67cDj8gS6zwNzZcIYRR8yJeZ3/QMVW/GQjRai5YNiSS1+1Sff00Wdy\nPQIDAQAB\n-----END PUBLIC KEY-----",
+			"defaultChannel": "production",
+			"readyTimeout": 10000,
+			"autoUpdateStrategy": "none"
 		}
 	}
 }

@@ -60,6 +60,7 @@ import type { Transaction } from '@/types'
 import { FilterWidget } from '@/widgets/filter'
 import { TransactionTable, TransactionFormModal, TransactionsHeader, TransactionsPagination } from '@/views/transactions/components'
 import { BaseButton, BaseModal } from '@/components/ui'
+import { Preferences } from '@capacitor/preferences'
 
 const { t } = useI18n()
 
@@ -67,6 +68,8 @@ const router = useRouter()
 const route = useRoute()
 const uiStore = useUIStore()
 const filterStore = useFilterStore()
+
+const KV_LAST_TXN_DATE = 'wallet_reminder:last_txn_date'
 
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
@@ -151,6 +154,7 @@ const createTransaction = async (data: Partial<Transaction>) => {
     created_at: now, updated_at: now, ...data
   } as Transaction
   await txRepo.create(transaction)
+  await Preferences.set({ key: KV_LAST_TXN_DATE, value: new Date().toISOString().slice(0, 10) })
   await fetchTransactions(pagination.value.page)
   return id
 }

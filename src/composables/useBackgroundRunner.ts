@@ -3,8 +3,8 @@ import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 
-const RUNNER_LABEL = 'kiroku.balance-alert'
-const RUNNER_EVENT = 'balance-alert'
+const RUNNER_LABEL = 'kiroku.notification'
+const RUNNER_EVENT = 'periodic'
 
 export function useBackgroundRunner() {
   let started = false

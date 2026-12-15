@@ -1,5 +1,6 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
+/// <reference types="@capacitor/filesystem" />
 /// <reference types="@capacitor/preferences" />
 /// <reference types="@capacitor/local-notifications" />
 /// <reference types="@capacitor/toast" />
@@ -41,10 +42,11 @@ const config: CapacitorConfig = {
     Motion: {},
     AppIcon: {},
     FileCompressor: {},
+    Filesystem: {},
     BackgroundRunner: {
-      label: 'kiroku.balance-alert',
-      src: 'runners/balance-alert.js',
-      event: 'balance-alert',
+      label: 'kiroku.notification',
+      src: 'runners/background.js',
+      event: 'periodic',
       repeat: true,
       interval: 15,
       autoStart: true

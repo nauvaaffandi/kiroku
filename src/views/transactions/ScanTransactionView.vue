@@ -53,6 +53,7 @@ import TransactionForm from './components/TransactionForm.vue'
 import type { TransactionFormData } from './components/TransactionForm.vue'
 import ReceiptUploadCard from './components/ReceiptUploadCard.vue'
 import ReceiptProcessingCard from './components/ReceiptProcessingCard.vue'
+import { Preferences } from '@capacitor/preferences'
 
 const router = useRouter()
 const uiStore = useUIStore()
@@ -61,6 +62,8 @@ const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
 const { t } = useI18n()
+
+const KV_LAST_TXN_DATE = 'wallet_reminder:last_txn_date'
 
 const step = ref<'upload' | 'processing' | 'review'>('upload')
 const originalSize = ref(0)
@@ -275,6 +278,7 @@ const handleScanSubmit = async (formData: TransactionFormData) => {
       updated_at: new Date().toISOString()
     })
     uiStore.success(t('receipt.saveSuccess'))
+    await Preferences.set({ key: KV_LAST_TXN_DATE, value: new Date().toISOString().slice(0, 10) })
     router.push('/transactions')
   } catch (e: any) {
     uiStore.error(e.response?.data?.error || t('receipt.saveFailed'))

@@ -5,6 +5,10 @@ export type DateFormat = 'YYYY-MM-DD' | 'DD/MM/YYYY' | 'MM/DD/YYYY'
 export type NumberFormat = 'ja-JP' | 'en-US' | 'id-ID'
 export type WeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6 // 0 = Sunday, 1 = Monday
 
+export interface NotifySettings {
+  wallet_reminder: boolean
+}
+
 export interface Settings {
   theme: Theme
   language: Language
@@ -15,6 +19,7 @@ export interface Settings {
   totp_enabled: boolean
   hide_amounts: boolean
   ocr_enabled: boolean
+  notify: NotifySettings
   // Populated from secure storage (useSecureStorage), not the local JSON payload.
   // The local JSON payload stores '' for this field; the live value lives in encrypted at-rest storage.
   ocr_api_key: string
@@ -28,7 +33,7 @@ export interface Settings {
   ocr_provider_url: string
   appVersion: string
   assetsVersion: string
-  [key: string]: string | boolean | number | undefined
+  [key: string]: string | boolean | number | NotifySettings | undefined
 }
 
 export interface SettingsState {

@@ -542,7 +542,10 @@ budgets: {
     transactionDeleted: 'トランザクションを削除しました',
     transactionUpdated: 'トランザクションを更新しました',
     transactionCreated: 'トランザクションを作成しました',
-    biometricNotConfigured: '指紋が登録されていません。設定から有効にしてください。'
+    biometricNotConfigured: '指紋が登録されていません。設定から有効にしてください。',
+    notificationTitle: 'ウォレットリマインダー',
+    walletReminder: '今日の支出を記録するようリマインド',
+    walletReminderDesc: '今日の支出が記録されていない場合、夜間に通知します',
   },
   auth: {
   },

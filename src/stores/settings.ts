@@ -14,7 +14,7 @@ import {
   settingRepository,
 } from '@/repository'
 import { useSecureStorage, SECURE_KEYS } from '@/composables/useSecureStorage'
-import type { Settings, Theme, Language, DateFormat, NumberFormat, WeekStart } from '@/types'
+import type { Settings, Theme, Language, DateFormat, NumberFormat, WeekStart, NotifySettings } from '@/types'
 import { useLogger } from '@/composables'
 
 const logger = useLogger()
@@ -51,7 +51,10 @@ const defaultSettings: Settings = {
   ai_model: '',
   ai_api_key: '',
   appVersion: '',
-  assetsVersion: ''
+  assetsVersion: '',
+  notify: {
+    wallet_reminder: false,
+  },
 }
 
 export const useSettingsStore = defineStore('settings', () => {
@@ -72,6 +75,10 @@ export const useSettingsStore = defineStore('settings', () => {
   const isHideAmounts = computed(() => settings.value.hide_amounts === true)
   const isOcrEnabled = computed(() => settings.value.ocr_enabled === true)
   const isAiProviderEnabled = computed(() => settings.value.ai_provider_enabled === true)
+  const isWalletReminderEnabled = computed(() => {
+    const notify = settings.value.notify as NotifySettings | undefined
+    return notify?.wallet_reminder === true
+  })
   const appVersion = computed(() => settings.value.appVersion || '')
   const assetsVersion = computed(() => settings.value.assetsVersion || '')
 
@@ -206,6 +213,7 @@ export const useSettingsStore = defineStore('settings', () => {
     isHideAmounts,
     isOcrEnabled,
     isAiProviderEnabled,
+    isWalletReminderEnabled,
     appVersion,
     assetsVersion,
     fetchSettings,

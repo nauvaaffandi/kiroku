@@ -542,6 +542,9 @@ budgets: {
     transactionDeleted: 'Transaction deleted',
     transactionUpdated: 'Transaction updated',
     transactionCreated: 'Transaction created',
+    notificationTitle: 'Wallet Reminder',
+    walletReminder: 'Remind to log daily expenses',
+    walletReminderDesc: 'Get reminded at night if no expense is logged today',
   },
   notifications: {
     title: 'Notifications',

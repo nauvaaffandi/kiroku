@@ -542,7 +542,10 @@ export default {
     transactionDeleted: 'Transaksi dihapus',
     transactionUpdated: 'Transaksi diperbarui',
     transactionCreated: 'Transaksi dibuat',
-    biometricNotConfigured: 'Belum ada sidik jari terdaftar. Aktifkan di Pengaturan.'
+    biometricNotConfigured: 'Belum ada sidik jari terdaftar. Aktifkan di Pengaturan.',
+    notificationTitle: 'Pengingat Dompet',
+    walletReminder: 'Ingatkan mencatat pengeluaran harian',
+    walletReminderDesc: 'Dapatkan pengingat di malam hari jika belum mencatat pengeluaran hari ini',
   },
   auth: {
   },

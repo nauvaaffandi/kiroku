@@ -38,8 +38,11 @@ import { PageHeader } from '@/components/ui'
 import { useLogger } from '@/composables'
 import TransactionForm from './components/TransactionForm.vue'
 import type { TransactionFormData } from './components/TransactionForm.vue'
+import { Preferences } from '@capacitor/preferences'
 
 const logger = useLogger()
+
+const KV_LAST_TXN_DATE = 'wallet_reminder:last_txn_date'
 
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
@@ -166,6 +169,7 @@ const handleSubmit = async (formData: TransactionFormData) => {
       updated_at: new Date().toISOString()
     } as Transaction)
     logger.info('[TransactionEditView] transaction updated')
+    await Preferences.set({ key: KV_LAST_TXN_DATE, value: new Date().toISOString().slice(0, 10) })
     goBack()
   } catch (err) {
     logger.error('[TransactionEditView] update failed', err)
