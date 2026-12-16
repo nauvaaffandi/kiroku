@@ -15,7 +15,7 @@
 
       
       <div class="more-menu-container">
-      <button @click="toggleMoreMenu" class="icon-btn" aria-label="More options">
+      <button @click="toggleMoreMenu" class="icon-btn" :aria-label="t('nav.moreOptions')">
         <MoreVerticalIcon />
       </button>
         

@@ -63,7 +63,8 @@ export default {
     storage: 'Storage',
     about: 'About',
     scanReceipt: 'Scan Receipt',
-    notifications: 'Notifications'
+    notifications: 'Notifications',
+    moreOptions: 'More options'
   },
   storage: {
     loading: 'Loading storage...',

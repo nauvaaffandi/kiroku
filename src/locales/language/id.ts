@@ -63,7 +63,8 @@ export default {
     storage: 'Penyimpanan',
     about: 'Tentang',
     scanReceipt: 'Pindai Struk',
-    notifications: 'Notifikasi'
+    notifications: 'Notifikasi',
+    moreOptions: 'Lainnya'
   },
   storage: {
     loading: 'Memuat penyimpanan...',

@@ -63,7 +63,8 @@ export default {
     storage: 'ストレージ',
     about: 'アプリについて',
     scanReceipt: 'レシートスキャン',
-    notifications: '通知'
+    notifications: '通知',
+    moreOptions: 'その他のオプション'
   },
   storage: {
     loading: 'ストレージを読み込み中...',
