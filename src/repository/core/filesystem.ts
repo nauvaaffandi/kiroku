@@ -4,10 +4,15 @@ import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 
-const DATA_DIR = Directory.Data;
+const DATA_DIR = Directory.Documents;
+const APP_PREFIX = 'Kiroku';
 
 function log(action: string, path: string, detail?: unknown) {
   logger.debug(`[FilesystemAdapter] ${action} path=${path}`, detail ?? '');
+}
+
+function fullPath(path: string): string {
+  return `${APP_PREFIX}/${path}`;
 }
 
 export class FilesystemAdapter {
@@ -15,29 +20,29 @@ export class FilesystemAdapter {
 
   async ensureDir(path: string): Promise<void> {
     log('ensureDir', path);
-    await Filesystem.mkdir({ path, directory: this.directory, recursive: true });
+    await Filesystem.mkdir({ path: fullPath(path), directory: this.directory, recursive: true });
   }
 
   async writeFile(path: string, data: string): Promise<void> {
     log('writeFile', path, { dataLength: data.length });
-    await Filesystem.writeFile({ path, data, directory: this.directory, encoding: Encoding.UTF8 });
+    await Filesystem.writeFile({ path: fullPath(path), data, directory: this.directory, encoding: Encoding.UTF8 });
   }
 
   async readFile(path: string): Promise<string> {
     log('readFile', path);
-    const result = await Filesystem.readFile({ path, directory: this.directory, encoding: Encoding.UTF8 });
+    const result = await Filesystem.readFile({ path: fullPath(path), directory: this.directory, encoding: Encoding.UTF8 });
     return result.data as string;
   }
 
   async deleteFile(path: string): Promise<void> {
     log('deleteFile', path);
-    await Filesystem.deleteFile({ path, directory: this.directory });
+    await Filesystem.deleteFile({ path: fullPath(path), directory: this.directory });
   }
 
   async fileExists(path: string): Promise<boolean> {
     log('fileExists', path);
     try {
-      await Filesystem.stat({ path, directory: this.directory });
+      await Filesystem.stat({ path: fullPath(path), directory: this.directory });
       return true;
     } catch {
       return false;
@@ -47,9 +52,9 @@ export class FilesystemAdapter {
   async readDir(path: string): Promise<FileEntry[]> {
     log('readDir', path);
     try {
-      const result = await Filesystem.readdir({ path, directory: this.directory });
+      const result = await Filesystem.readdir({ path: fullPath(path), directory: this.directory });
       return (result.files ?? []).map((f) => ({
-        path: `${path}/${f.name}`,
+        path: `${fullPath(path)}/${f.name}`,
         uri: f.uri ?? '',
         name: f.name,
         type: f.type === 'file' ? 'file' : 'directory',
@@ -60,7 +65,7 @@ export class FilesystemAdapter {
       const msg = err?.message ?? '';
       if (/directory does not exist|not found|ENOENT/i.test(msg)) {
         logger.debug(`[FilesystemAdapter] readDir: dir tidak ada, otomatis buat path=${path}`, { error: msg });
-        await Filesystem.mkdir({ path, directory: this.directory, recursive: true });
+        await Filesystem.mkdir({ path: fullPath(path), directory: this.directory, recursive: true });
         return [];
       }
       logger.error(`[FilesystemAdapter] readDir error path=${path}`, err);
@@ -70,7 +75,7 @@ export class FilesystemAdapter {
 
   async rename(from: string, to: string): Promise<void> {
     log('rename', from, { to });
-    await Filesystem.rename({ from, to, directory: this.directory });
+    await Filesystem.rename({ from: fullPath(from), to: fullPath(to), directory: this.directory });
   }
 }
 
