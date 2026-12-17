@@ -3,10 +3,7 @@
     <SettingItem :label="t('settings.currency')" :description="t('settings.currencyDesc')">
       <div class="settings-form">
         <BaseSelect :model-value="baseCurrency" :options="currencyOptions" @update:model-value="(v: any) => emit('baseCurrencyChange', v)" />
-        <div class="settings-form-add-row">
-          <input :model-value="newCurrencyCode" @update:model-value="emit('update:newCurrencyCode', $event)" :placeholder="t('settings.addCurrencyPlaceholder')" class="settings-form-input" maxlength="5" />
-          <BaseButton variant="secondary" @click="handleAddCurrency">{{ t('common.add') }}</BaseButton>
-        </div>
+        <BaseButton variant="secondary" @click="onAddCurrencies">{{ t('currencies.add') }}</BaseButton>
       </div>
     </SettingItem>
     <SettingItem :label="t('settings.language')" :description="t('settings.languageDesc')">
@@ -37,19 +34,16 @@ const props = defineProps<{
   numberFormatOptions: { value: string; label: string }[]
   weekStartOptions: { value: string; label: string }[]
   weekStartStr: string
-  newCurrencyCode: string
   baseCurrency: string
+  onAddCurrencies: () => void
 }>()
 const emit = defineEmits<{
-  addCurrency: []
-  'update:newCurrencyCode': [string]
   dateFormatChange: [string]
   numberFormatChange: [string]
   weekStartChange: [string]
   baseCurrencyChange: [string]
 }>()
 const { t } = useI18n()
-const handleAddCurrency = () => emit('addCurrency')
 </script>
 
 <style scoped>

@@ -19,7 +19,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useUIStore } from '@/stores/ui'
 import {
   transactionRepository,
   accountRepository,
@@ -46,7 +46,7 @@ const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
 const { t } = useI18n()
 const settingsStore = useSettingsStore()
-const router = useRouter()
+const uiStore = useUIStore()
 
 const accounts = ref<Account[]>([])
 const categories = ref<Category[]>([])
@@ -102,8 +102,8 @@ const categoryOptions = computed(() =>
     .map((c) => ({ value: c.id, label: c.path || c.name }))
 )
 
-const goBack = () => {
-  router.back()
+const goBack = async () => {
+  await uiStore.goBackOrStay()
 }
 
 const loadReferenceData = async () => {

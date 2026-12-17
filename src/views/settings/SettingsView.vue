@@ -8,7 +8,7 @@
     <SettingsCurrencyLanguageSection
       :settings="settings" :base-currency="settings.base_currency" :currency-options="currencyOptions" :date-format-options="dateFormatOptions"
       :number-format-options="numberFormatOptions" :week-start-options="weekStartOptions" :week-start-str="weekStartStr"
-      :new-currency-code="newCurrencyCode" @update:new-currency-code="newCurrencyCode = $event" @add-currency="handleAddCurrency"
+      :on-add-currencies="handleAddCurrencies"
       @date-format-change="(v: any) => (settingsStore.settings.date_format = v)"
       @number-format-change="(v: any) => (settingsStore.settings.number_format = v)"
       @week-start-change="(v: any) => settingsStore.setSetting('week_start', parseInt(v, 10) as WeekStart)"
@@ -28,6 +28,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import { useUIStore } from '@/stores/ui'
@@ -45,6 +46,7 @@ import SettingsUpdateSection from '@/views/settings/components/SettingsUpdateSec
 
 const settingsStore = useSettingsStore()
 const uiStore = useUIStore()
+const router = useRouter()
 const { t } = useI18n()
 
 const theme = computed<Theme>({
@@ -59,24 +61,11 @@ const weekStartStr = computed<string>({
   set: (val: string) => settingsStore.setSetting('week_start', parseInt(val, 10) as WeekStart)
 })
 
-const newCurrencyCode = ref('')
-
 const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
 const currencies = ref<string[]>([])
 
 const fetchCurrencies = async () => {
   currencies.value = (await currencyRepo.findPicked()).map((c) => c.code)
-}
-
-const addCurrency = async (code: string): Promise<boolean> => {
-  try {
-    await currencyRepo.pick(code)
-    await fetchCurrencies()
-    return true
-  } catch (e) {
-    console.error('[SettingsView] addCurrency error', { code, error: e })
-    return false
-  }
 }
 
 const currencyOptions = computed(() => currencies.value.map(c => ({ value: c, label: c })))
@@ -107,16 +96,9 @@ const weekStartOptions = [
   { value: '6', label: 'Saturday' }
 ]
 
-const handleAddCurrency = async () => {
-  const code = newCurrencyCode.value.trim().toUpperCase()
-  if (!code) return
-  const success = await addCurrency(code)
-  if (success) {
-    uiStore.success(t('settings.currencyAdded', { code }))
-    newCurrencyCode.value = ''
-  } else {
-    uiStore.error(t('settings.addCurrencyFailed'))
-  }
+const handleAddCurrencies = async () => {
+  uiStore.setPendingReturn() // simpan /settings sebagai tujuan kembali
+  await router.push({ name: 'Currencies' })
 }
 
 const onThemeChange = async (value: string) => settingsStore.setSetting('theme', value as Theme)

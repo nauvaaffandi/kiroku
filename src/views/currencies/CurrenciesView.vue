@@ -75,8 +75,10 @@ import PlusIcon from '@/components/icons/PlusIcon.vue'
 import CurrencyRow from '@/views/currencies/components/CurrencyRow.vue'
 import CurrencyAddSheet from '@/views/currencies/components/CurrencyAddSheet.vue'
 import { useLogger } from '@/composables'
+import { useUIStore } from '@/stores/ui'
 
 const logger = useLogger()
+const uiStore = useUIStore()
 
 const curRepo = useRepositoryProxy(currencyRepository, 'currency')
 const { t } = useI18n()
@@ -125,6 +127,7 @@ const handleUnpick = async (code: string) => {
 const handlePickFromSheet = async (code: string) => {
   await curRepo.pick(code)
   await fetchCurrencies()
+  await uiStore.goBackOrStay() // balik ke /settings kalau ada janji, diam di /currencies kalau tidak ada
 }
 </script>
 
