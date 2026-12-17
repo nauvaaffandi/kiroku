@@ -43,6 +43,7 @@ const defaultSettings: Settings = {
   week_start: 1,
   totp_enabled: false,
   hide_amounts: false,
+  fatal_log_telegram_enabled: false,
   ocr_enabled: false,
   ocr_api_key: '',
   ocr_provider_url: 'https://api.ocr.space',
@@ -73,6 +74,7 @@ export const useSettingsStore = defineStore('settings', () => {
   })
   const isTotpEnabled = computed(() => settings.value.totp_enabled === true)
   const isHideAmounts = computed(() => settings.value.hide_amounts === true)
+  const isFatalLogTelegramEnabled = computed(() => settings.value.fatal_log_telegram_enabled === true)
   const isOcrEnabled = computed(() => settings.value.ocr_enabled === true)
   const isAiProviderEnabled = computed(() => settings.value.ai_provider_enabled === true)
   const isWalletReminderEnabled = computed(() => {
@@ -211,6 +213,7 @@ export const useSettingsStore = defineStore('settings', () => {
     weekStart,
     isTotpEnabled,
     isHideAmounts,
+    isFatalLogTelegramEnabled,
     isOcrEnabled,
     isAiProviderEnabled,
     isWalletReminderEnabled,

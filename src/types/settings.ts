@@ -18,6 +18,7 @@ export interface Settings {
   week_start: WeekStart
   totp_enabled: boolean
   hide_amounts: boolean
+  fatal_log_telegram_enabled: boolean
   ocr_enabled: boolean
   notify: NotifySettings
   // Populated from secure storage (useSecureStorage), not the local JSON payload.

@@ -20,6 +20,8 @@
 
     <SettingsNotificationSection />
 
+    <SettingsFatalLogSection />
+
     <SettingsRemoteConfigSection />
 
     <SettingsUpdateSection />
@@ -41,6 +43,7 @@ import SettingsCurrencyLanguageSection from '@/views/settings/components/Setting
 import SettingsDataSection from '@/views/settings/components/SettingsDataSection.vue'
 import SettingsOCRAISection from '@/views/settings/components/SettingsOCRAISection.vue'
 import SettingsNotificationSection from '@/views/settings/components/SettingsNotificationSection.vue'
+import SettingsFatalLogSection from '@/views/settings/components/SettingsFatalLogSection.vue'
 import SettingsRemoteConfigSection from '@/views/settings/components/SettingsRemoteConfigSection.vue'
 import SettingsUpdateSection from '@/views/settings/components/SettingsUpdateSection.vue'
 

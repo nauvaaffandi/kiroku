@@ -1,4 +1,5 @@
 import { isDev } from '@/utils/env'
+import telegramConfig from '@/definitions/credentials/telegram'
 
 type LogLevel = 'trace' | 'debug' | 'info' | 'warn' | 'error'
 
@@ -54,10 +55,62 @@ function createLogger() {
   }
 
   const fatal = (...args: unknown[]): void => {
-    alert('[Kiroku] FATAL\n' + args.map(String).join(' '))
+    const message = formatFatal(args)
+    alert('[Kiroku] FATAL\n' + message)
+    sendTelegramFatal(message).catch(() => undefined)
   }
 
   return { trace, debug, info, warn, error, fatal }
+}
+
+function formatFatal(args: unknown[]): string {
+  return args
+    .map((arg) => {
+      if (arg instanceof Error) {
+        return `${arg.name}: ${arg.message}\n${arg.stack ?? ''}`
+      }
+      return String(arg)
+    })
+    .join('\n')
+}
+
+function todayStamp(): string {
+  return new Date().toISOString().slice(0, 10)
+}
+
+async function sendTelegramFatal(text: string): Promise<void> {
+  let enabled = false
+  try {
+    const { useSettingsStore } = await import('@/stores/settings')
+    enabled = useSettingsStore().isFatalLogTelegramEnabled
+  } catch {
+    enabled = false
+  }
+  if (!enabled) {
+    return
+  }
+
+  const { token, chat_id } = telegramConfig
+  if (!token || !chat_id) {
+    return
+  }
+
+  const url = `https://api.telegram.org/bot${token}/sendMessage`
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    [`log-fatal-${todayStamp()}`]: '1',
+  }
+
+  const body = JSON.stringify({
+    chat_id,
+    text: `[Kiroku] FATAL\n${text}`,
+    disable_web_page_preview: true,
+  })
+
+  const res = await fetch(url, { method: 'POST', headers, body })
+  if (!res.ok) {
+    throw new Error(`telegram ${res.status}`)
+  }
 }
 
 export function useLogger() {
