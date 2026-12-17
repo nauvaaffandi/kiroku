@@ -1,5 +1,6 @@
 import { isDev } from '@/utils/env'
 import telegramConfig from '@/definitions/credentials/telegram'
+import { useOnline } from '@/composables/useOnline'
 
 type LogLevel = 'trace' | 'debug' | 'info' | 'warn' | 'error'
 
@@ -87,6 +88,11 @@ async function sendTelegramFatal(text: string): Promise<void> {
     enabled = false
   }
   if (!enabled) {
+    return
+  }
+
+  const { check } = useOnline()
+  if (!(await check())) {
     return
   }
 
