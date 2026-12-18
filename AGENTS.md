@@ -6,14 +6,14 @@ Read this file fully before changing anything. For any UI work, also read [DESIG
 
 ## 1. Non-negotiable rules
 
-1. **Styling: Tailwind first, and only through the `<style>` tag.** Start every component style block with `@reference "tailwindcss";`, then write normal CSS rules whose declarations use `@apply`. **Never write raw CSS pseudo-classes (`:hover`, `:focus`, `:focus-visible`, `:disabled`, `:active`, `:last-child`, `:first-child`, `:nth-child`, `:not()`, `::placeholder`, `::before`, `::after`, `::selection`, `::marker`, etc.) in plain CSS.** Always express state/positional styling through Tailwind variants via `@apply` (`hover:`, `focus-visible:`, `disabled:`, `last:`, `placeholder-...`, `group-hover:`, etc.). See [section 3](#3-styling-rule-tailwind-via-style-tag).
+1. **Styling: Tailwind first, and only through the `<style>` tag.** Start every component style block with `@reference "tailwindcss";`, then write normal CSS rules whose declarations use `@apply`. **Never write raw CSS pseudo-classes (`:hover`, `:focus`, `:focus-visible`, `:disabled`, `:last-child`, `:first-child`, `:nth-child`, `:not()`, `::placeholder`, `::before`, `::after`, `::selection`, `::marker`, etc.) in plain CSS.** The `:active` pseudo-class selector is permitted when its declaration block uses `@apply`. Always express state/positional styling through Tailwind variants via `@apply` (`hover:`, `focus-visible:`, `disabled:`, `last:`, `placeholder-...`, `group-hover:`, etc.). See [section 3](#3-styling-rule-tailwind-via-style-tag).
 2. **UI follows DESIGN.md.** Do not invent colors, radii, spacing, shadows or CSS variable names. If DESIGN.md has no answer, pick the closest existing token and say so in your summary.
 3. **Never open `.env`.** Read `.env.example` only. Never print, log or commit secrets, tokens, PINs, `data/`, `*.db*` or tunnel URLs.
 4. **Keep diffs small.** Do the task asked. No unrelated refactors, renames, or reformatting. Reusable domain-agnostic logic/components may be extracted into shared layers (`src/components/ui/`, `src/components/shared/`, `src/composables/`, `src/utils/`) only when the same pattern already exists in **2+ consumers** or is clearly duplicated across features; never for single use or “for later”.
 5. **Strict 4-tier UI Component Hierarchy.** Every AI agent MUST strictly follow the 4-tier UI hierarchy ([section 4](#strict-ui-component-hierarchy-4-tier-rule)): Level 1 `components/ui/` (primitives), Level 2 `components/shared/` (cross-domain), Level 3 `widgets/` (pure composite plug-and-play blocks), Level 4 `views/{domain}/components/` (feature-specific internals). Dumping domain-specific CRUD internals into `widgets/` or mixing primitives into feature views is strictly prohibited.
 6. **Every user-facing string goes through i18n.** No hard-coded UI text. Add every new translation key to all locale files in `src/locales/language/*.ts`, then run `npm run i18n:missing` and `npm run i18n:inconsistent` to verify no key is missing or inconsistent.
 7. **Verify before claiming done** (see [section 6](#6-definition-of-done)).
-8. **YAGNI first, then domain-agnostic reuse.** Keep code modular, at most 400 lines per file; split files over 500 lines into small reusable functions/files used elsewhere. Extract logic or UI into shared layers only after it is duplicated in **2+ consumers** or spans multiple domains. No abstractions for single use, no “for later” configuration.
+8. **YAGNI first, then domain-agnostic reuse.** Keep code modular, at most 400 lines per file; split files over 500 lines into small reusable functions/files used elsewhere. Locale data files in `src/locales/language/*.ts` are exempt from this limit. Extract logic or UI into shared layers only after it is duplicated in **2+ consumers** or spans multiple domains. No abstractions for single use, no “for later” configuration.
 9. **Git workflow (wajib).** Commit hanya dilakukan jika user secara eksplisit meminta commit dalam task saat ini. AI dilarang meminta izin commit, AI tidak boleh mengajukan atau menyarankan commit. Izin commit hanya berlaku untuk task saat ini dan tidak berlaku ke task berikutnya — commit tidak boleh dibahas di task selanjutnya. Dilarang menggunakan `git add -A`; gunakan `git add <file>` spesifik per file yang dikerjakan. Dilarang `git push` dengan alasan apapun. Jika working tree mengandung banyak topik, pecah commit per topik (satu commit = satu topik/fitur). Dalam setiap laporan, dilarang menyebutkan commit yang belum dilakukan.
 
 ## 2. Project snapshot
@@ -33,7 +33,7 @@ npm run dev
 npm run build        # vue-tsc + vite build, this is the type-check
 ```
 
-Android CI: `.github/workflows/build-app.yml` (Node 22, Java 21, Android SDK, `npm ci`, `npm run build`, copy dist to android assets, `./gradlew assembleDebug`, upload APK).
+Android CI: `.github/workflows/build-production.yml` (release), `build-development.yml` (`workflow_dispatch` / push `main`), dan `publish-update.yml` (live update bundles). Semua pakai Bun, Java 21, dan Android SDK; build dengan `bun run build`, salin aset web dengan `npx cap copy android`, dan assemble dengan `./gradlew`.
 
 ## 3. Styling rule: Tailwind via style tag
 
@@ -172,7 +172,7 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 - **No barrel self-imports inside `src/composables/` and `src/repository/`:** File di dalam scope `src/composables/**/*.ts` dan `src/repository/**/*` dilarang mengimpor dari barrel `@/composables` atau `@/repository`. Gunakan impor eksplisit ke file target, contoh: `from '@/composables/useLogger'`, `from '@/composables/useAmount'`, `from '@/repository/core/filesystem'`. Eksepsi: impor dari luar scope (`@/stores`, `@/types`, `@/utils`, `@/locales`) boleh tetap lewat barrel jika ada. File di luar kedua scope (`views/`, `widgets/`, `components/`) boleh mengimpor lewat barrel `@/composables` karena merupakan consumer satu arah.
 - **State:** Pinia stores in `src/stores/`. Components call stores; stores call composables or `src/repository/`. Components may also use `useRepositoryProxy` to access repository directly.
 - **i18n:** use `const { t } = useI18n()` from `@/locales`. Add every new translation key to all locale files in `src/locales/language/*.ts`, then run `npm run i18n:missing` and `npm run i18n:inconsistent` to verify no key is missing or inconsistent.
-- **Icons:** use `@lucide/vue` first (already a dependency) for new icons. Custom icons are allowed in `src/components/icons/*.vue` and must accept props `color`, `size`, and `stroke`. Do not introduce inline `<svg>` blocks. Emoji are reserved for user-selected category and account icons, never UI chrome.
+- **Icons:** use `@lucide/vue` first (already a dependency) for new icons. Custom icons are allowed in `src/components/icons/*.vue` and should accept the `size` prop; `color` and `stroke` are optional where applicable. Do not introduce inline `<svg>` blocks. Emoji are reserved for user-selected category and account icons, never UI chrome.
 - **Utilities:** prefer `@vueuse` (already a dependency) for reusable utility composition (debounce, pagination, throttling, etc.) before writing custom composables. Check `@vueuse/core` exports first; only add a custom composable when `@vueuse` cannot cover the need.
 - **Money:** format values with `Intl.NumberFormat` using the user's number-format settings. Route displayed amounts through `utils/amountDisplay` so the **hide amounts** setting remains effective. Right-align monetary values and use tabular numerals.
 - **Dates:** use `dayjs`. Respect the `date_format` and `week_start` settings.
@@ -185,7 +185,7 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 
 All data-flow tracing goes through `useLogger()` from `@/composables` (`src/composables/useLogger.ts`). Never use raw `console.log()`.
 
-- **API:** `useLogger()` returns `{ trace, debug, info, warn, error }`, each `(...args: unknown[]): void`.
+- **API:** `useLogger()` returns `{ trace, debug, info, warn, error, fatal }`, each `(...args: unknown[]): void`.
 - **Level filter:** `trace | debug | info | warn | error`. Minimum level comes from env `VITE_LOG_LEVEL`; default `info` (`trace` when `VITE_DEV=true`). Lower levels than the minimum are silently dropped.
 - **Wajib log:** input payload, response data, dan errors di awal dan akhir setiap operasi **get**, **save**, **update**, dan **delete** — di layer repository dan di wrapper composable (`useRepositoryProxy`).
 - **Dilarang:** log secrets, PINs, token, `data/`, `*.db*`, atau tunnel URLs.
