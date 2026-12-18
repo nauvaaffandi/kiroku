@@ -127,7 +127,7 @@ import ReportsIcon from '@/components/icons/ReportsIcon.vue'
 import BudgetIcon from '@/components/icons/BudgetIcon.vue'
 import GoalsIcon from '@/components/icons/GoalsIcon.vue'
 import ChevronDownIcon from '@/components/icons/ChevronDownIcon.vue'
-import { Settings, Wallet, Binoculars, TrendingUpDown, TrendingDown, Archive } from '@lucide/vue'
+import { Settings, Wallet, Binoculars, TrendingUpDown, TrendingDown, Archive, HelpCircle } from '@lucide/vue'
 import { isDev } from '@/utils/env'
 
 const props = defineProps<{ collapsed?: boolean }>()
@@ -171,6 +171,7 @@ const navSections: any[][] = [
   ],
   ...(isDev() ? [[{ path: '/storage', label: t('nav.storage'), icon: Archive, color: '#84cc16' }]] : []),
   [
+    { path: '/helps', label: t('nav.helps'), icon: HelpCircle, color: '#6b7280' },
     { path: '/settings', label: t('nav.settings'), icon: Settings, color: '#6366f1' }
   ]
 ]

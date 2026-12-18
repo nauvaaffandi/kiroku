@@ -92,6 +92,18 @@ export const routes = [
     meta: { title: t('settings.title') }
   },
   {
+    path: '/helps',
+    name: 'HelpsIndex',
+    component: () => import('@/views/helps/HelpIndexView.vue'),
+    meta: { title: t('helps.indexTitle') }
+  },
+  {
+    path: '/helps/:topic',
+    name: 'HelpsTopic',
+    component: () => import('@/views/helps/HelpTopicView.vue'),
+    meta: { title: t('helps.title') }
+  },
+  {
     path: '/about',
     name: 'About',
     component: () => import('@/views/about/AboutView.vue'),
