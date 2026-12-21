@@ -16,7 +16,6 @@
         "@capacitor/filesystem": "^8.1.5",
         "@capacitor/geolocation": "^8.2.5",
         "@capacitor/local-notifications": "^8.3.1",
-        "@capacitor/motion": "^8.0.1",
         "@capacitor/preferences": "^8.0.1",
         "@capacitor/toast": "^8.0.1",
         "@capawesome/capacitor-app-icon": "^0.1.3",
@@ -259,8 +258,6 @@
     "@capacitor/geolocation": ["@capacitor/geolocation@8.2.6", "", { "dependencies": { "@capacitor/synapse": "^1.0.4" }, "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-LT31GtZfV54ZsWEJXNZzdU7tlKbE8rnjPAW+gM/zJQOHK8UTmbHpZJD74S7TkH4RVs5ycKxWI8sZL3MeMEJhIQ=="],
 
     "@capacitor/local-notifications": ["@capacitor/local-notifications@8.3.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-F7zu/+p/mIR958YP4axOkeI5hBKRaXDyYjbNPrAil2wWfd7OxScPSTvP9t85NpQ0eULVRu0/sntoxOg6ck477A=="],
-
-    "@capacitor/motion": ["@capacitor/motion@8.0.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-kON6AwzCzMmyw6A76G0zLF/Q7xVPMC66HSfTSCgpMNwoQkRMMMEDHQbfFxZYLmCcS/4apy3lzG/HTvE5coAZiw=="],
 
     "@capacitor/preferences": ["@capacitor/preferences@8.0.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-T6no3ebi79XJCk91U3Jp/liJUwgBdvHR+s6vhvPkPxSuch7z3zx5Rv1bdWM6sWruNx+pViuEGqZvbfCdyBvcHQ=="],
 

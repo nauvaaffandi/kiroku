@@ -39,7 +39,6 @@ const config: CapacitorConfig = {
     Preferences: {},
     Toast: {},
     Dialog: {},
-    Motion: {},
     AppIcon: {},
     FileCompressor: {},
     Filesystem: {},

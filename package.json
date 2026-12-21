@@ -31,7 +31,6 @@
     "@capacitor/filesystem": "^8.1.5",
     "@capacitor/geolocation": "^8.2.5",
     "@capacitor/local-notifications": "^8.3.1",
-    "@capacitor/motion": "^8.0.1",
     "@capacitor/preferences": "^8.0.1",
     "@capacitor/toast": "^8.0.1",
     "@capawesome/capacitor-app-icon": "^0.1.3",
