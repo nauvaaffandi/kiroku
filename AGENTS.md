@@ -155,7 +155,7 @@ All AI agents must strictly categorize every component into one of these 4 tiers
 - **Repository infrastructure (`src/repository/`):**
   - `index.ts` — barrel export (core, crud, entities, queue)
   - `types.ts` — `EntityKind`, `FileEntry`, `Filter`, `RepositoryConfig`, `WriteOperation`, `JournalEntry`, `CacheEntry`
-  - `core/` — `filesystem` (Capacitor `Filesystem` wrapper, `Directory.Documents`), `cache` (MemoryCache + CacheRegistry), `journal` (crash-recovery log), `atomic-write` (two-phase commit via journal), `manifest` (manifest.json), `schedule-month-dirs` (daily `transaction/{y}/{m}/{d}.json`), `cleanup` (startup recovery), `seed` (init `data/{kind}` dirs)
+  - `core/` — `filesystem` (Capacitor `Filesystem` wrapper, `Directory.Data`), `cache` (MemoryCache + CacheRegistry), `journal` (crash-recovery log), `atomic-write` (two-phase commit via journal), `manifest` (manifest.json), `schedule-month-dirs` (daily `transaction/{y}/{m}/{d}.json`), `cleanup` (startup recovery), `seed` (init `data/{kind}` dirs)
   - `crud/base.ts` — `BaseRepository<T>` (findById, findAll, create, update, soft-delete, count; in-memory cache + per-file locks)
   - `entities/` — one repository per `EntityKind` extending `BaseRepository`; `transaction.repository.ts` overrides to store daily arrays with in-memory id→path index
   - `queue/write-queue.ts` — `WriteQueue` (serialize writes per target file; not yet wired into BaseRepository)

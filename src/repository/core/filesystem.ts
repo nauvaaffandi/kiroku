@@ -1,11 +1,10 @@
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import type { FileEntry } from '../types';
 import { useLogger } from '@/composables/useLogger'
-import { isDev } from '@/utils/env'
 
 const logger = useLogger()
 
-const DATA_DIR = isDev() ? Directory.Data : Directory.Documents;
+const DATA_DIR = Directory.Data;
 const APP_PREFIX = 'Kiroku';
 
 function log(action: string, path: string, detail?: unknown) {
