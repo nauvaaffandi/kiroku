@@ -29,3 +29,4 @@ export { budgetRepository, type BudgetRepository } from './entities/budget.repos
 export { goalRepository, type GoalRepository } from './entities/goal.repository';
 export { settingRepository, type SettingRepository } from './entities/setting.repository';
 export { transactionRepository, type TransactionRepository } from './entities/transaction.repository';
+export { spendingDecisionRepository, type SpendingDecisionRepository } from './entities/spending-decision.repository';

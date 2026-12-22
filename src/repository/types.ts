@@ -57,6 +57,7 @@ export type EntityKind =
 	| 'budget'
 	| 'goal'
 	| 'setting'
+	| 'spending_decision'
 
 export interface Filter {
 	[key: string]: unknown

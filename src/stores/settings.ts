@@ -12,6 +12,7 @@ import {
   budgetRepository,
   goalRepository,
   settingRepository,
+  spendingDecisionRepository,
 } from '@/repository'
 import { useSecureStorage, SECURE_KEYS } from '@/composables/useSecureStorage'
 import type { Settings, Theme, Language, DateFormat, NumberFormat, WeekStart, NotifySettings } from '@/types'
@@ -30,6 +31,7 @@ const BACKUP_REPOS: Record<string, { findAll: () => Promise<unknown[]> }> = {
   budget: budgetRepository,
   goal: goalRepository,
   setting: settingRepository,
+  spending_decision: spendingDecisionRepository,
 }
 
 const SETTINGS_ID = 'settings'

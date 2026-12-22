@@ -9,6 +9,7 @@ export default {
     all: 'All',
     total: 'Total',
     confirm: 'Confirm',
+    confirmDelete: 'Are you sure?',
     back: 'Back',
     close: 'Close',
     add: 'Add',
@@ -44,6 +45,7 @@ export default {
   nav: {
     dashboard: 'Dashboard',
     transactions: 'Transactions',
+    spendingDecisions: 'Spending Decisions',
     calendar: 'Calendar',
     statistics: 'Statistics',
     statisticsBalance: 'Balance',
@@ -1056,6 +1058,81 @@ budgets: {
         ],
       },
     },
+  },
+  spendingDecisions: {
+    title: 'Spending Decisions',
+    subtitle: 'Keduluan pembelian dengan jeda pendingin sebelum validasi',
+    btn: {
+      addDecision: 'Tambah Keputusan',
+      hideForm: 'Sembunyikan Formulir',
+      edit: 'Edit',
+      validate: 'Validasi',
+      extend3d: 'Perpanjang 3 Hari',
+      reject: 'Tolak',
+      approve: 'Setujui',
+    },
+    status: {
+      waiting: 'Menunggu',
+      readyForValidation: 'Siap Validasi',
+      approved: 'Disetujui',
+      rejected: 'Ditolak',
+      extended: 'Diperpanjang',
+    },
+    category: {
+      small: 'Kecil',
+      medium: 'Menengah',
+      large: 'Besar',
+    },
+    timer: {
+      remaining: 'Waktu tersisa',
+      expired: 'Sudah habis',
+    },
+    form: {
+      createTitle: 'Tambah Keputusan Pembelian',
+      editTitle: 'Edit Keputusan Pembelian',
+      label: {
+        itemName: 'Nama Barang',
+        amount: 'Jumlah',
+        currency: 'Mata Uang',
+        category: 'Kategori',
+        coolingOffHours: 'Durasi Pendingin (jam)',
+        note: 'Catatan',
+      },
+      placeholder: {
+        itemName: 'Contoh: Sepatu lari baru',
+        amount: '0',
+        coolingOffHours: '7-30 hari',
+        note: 'Catatan opsional',
+      },
+      hint: {
+        category: 'Ditentukan otomatis berdasarkan jumlah',
+        coolingOffHours: 'Hanya untuk kategori Besar',
+      },
+    },
+    empty: {
+      message: 'Belum ada keputusan pembelian',
+    },
+    validation: {
+      title: 'Validasi Pembelian',
+      intro: 'Apakah Anda masih ingin membeli ini setelah menunggu?',
+      question: {
+        stillWant: 'Apakah saya masih ingin barang ini setelah menunggu?',
+        genuineNeed: 'Apakah saya benar-benar membutuhkannya, atau hanya ingin secara impulsif?',
+        usageFrequency: 'Seberapa sering saya secara realistis akan menggunakannya?',
+        financialGoals: 'Apakah pembelian ini mengganggu tujuan atau prioritas keuangan saya?',
+        withoutAdvertisement: 'Apakah saya masih akan menganggap ini berharga jika belum pernah melihat iklan atau rekomendasi?',
+      },
+      answer: {
+        yes: 'Ya',
+        no: 'Tidak',
+        unsure: 'Tidak Yakin',
+      },
+    },
+    notification: {
+      readyTitle: 'Waktu pendingin telah habis',
+      readyBody: '{{ item }} siap divalidasi. Pastikan keputusan Anda sengaja.',
+    },
+    confirmDelete: 'Yakin ingin menghapus keputusan ini?',
   },
   notFound: {
     title: '404',

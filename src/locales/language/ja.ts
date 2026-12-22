@@ -9,6 +9,7 @@ export default {
     all: 'すべて',
     total: '合計',
     confirm: '確認',
+    confirmDelete: '削除してもよろしいですか？',
     back: '戻る',
     close: '閉じる',
     add: '追加',
@@ -44,6 +45,7 @@ export default {
   nav: {
     dashboard: 'ダッシュボード',
     transactions: '取引履歴',
+    spendingDecisions: '支出決定',
     calendar: 'カレンダー',
     statistics: '統計',
     statisticsBalance: '残高',
@@ -1057,6 +1059,81 @@ budgets: {
         ],
       },
     },
+  },
+  spendingDecisions: {
+    title: '支出決定',
+    subtitle: '購入前にクーリングオフ期間を設けて検討',
+    btn: {
+      addDecision: '決定を追加',
+      hideForm: 'フォームを非表示',
+      edit: '編集',
+      validate: '検証',
+      extend3d: '3日間延長',
+      reject: '却下',
+      approve: '承認',
+    },
+    status: {
+      waiting: '待機中',
+      readyForValidation: '検証可能',
+      approved: '承認済み',
+      rejected: '却下済み',
+      extended: '延長済み',
+    },
+    category: {
+      small: '小',
+      medium: '中',
+      large: '大',
+    },
+    timer: {
+      remaining: '残り時間',
+      expired: '期限切れ',
+    },
+    form: {
+      createTitle: '支出決定を追加',
+      editTitle: '支出決定を編集',
+      label: {
+        itemName: '品目名',
+        amount: '金額',
+        currency: '通貨',
+        category: 'カテゴリ',
+        coolingOffHours: 'クーリングオフ期間（時間）',
+        note: 'メモ',
+      },
+      placeholder: {
+        itemName: '例: 新しいランニングシューズ',
+        amount: '0',
+        coolingOffHours: '7-30日',
+        note: 'オプションのメモ',
+      },
+      hint: {
+        category: '金額に基づき自動で決定',
+        coolingOffHours: '大カテゴリのみ',
+      },
+    },
+    empty: {
+      message: '支出決定はまだありません',
+    },
+    validation: {
+      title: '購入検証',
+      intro: '待機後もこの商品を購入したいですか？',
+      question: {
+        stillWant: '待機後もこの商品をまだ欲しいですか？',
+        genuineNeed: '本当に必要ですか、それとも衝動的に欲しいだけですか？',
+        usageFrequency: '現実的にどのくらいの頻度で使用しますか？',
+        financialGoals: 'この購入は財務目標や優先事項を妨げますか？',
+        withoutAdvertisement: '広告や推奨を見たことがなくても、やはり価値があると思いますか？',
+      },
+      answer: {
+        yes: 'はい',
+        no: 'いいえ',
+        unsure: 'わからない',
+      },
+    },
+    notification: {
+      readyTitle: 'クーリングオフ期間が終了しました',
+      readyBody: '{{ item }} は検証の準備ができました。慎重に決定してください。',
+    },
+    confirmDelete: 'この決定を削除してもよろしいですか？',
   },
   notFound: {
     title: '404',

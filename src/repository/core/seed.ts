@@ -19,6 +19,7 @@ const ENTITY_DIRS = {
 	budget: true,
 	goal: true,
 	setting: true,
+	spending_decision: true,
 } satisfies Record<EntityKind, true>
 
 export async function seed(): Promise<void> {

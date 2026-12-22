@@ -172,6 +172,12 @@ export const routes = [
     meta: { title: t('nav.currencies') }
   },
   {
+    path: '/spending-decisions',
+    name: 'SpendingDecisions',
+    component: () => import('@/views/spending-decisions/SpendingDecisionView.vue'),
+    meta: { title: t('spendingDecisions.title') }
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: () => import('@/views/404.vue'),
