@@ -1,6 +1,3 @@
-// Barrel export for src/repository layer
-
-// Infrastructure (core)
 export { filesystem } from './core/filesystem';
 export { checkAndProcessNewMonth } from './core/schedule-month-dirs';
 export type { MonthDirsResult } from './core/schedule-month-dirs';
@@ -12,12 +9,10 @@ export { seed } from './core/seed';
 export { manifestManager, type Manifest } from './core/manifest';
 export { journal } from './core/journal';
 
-// Base CRUD
 export { BaseRepository } from './crud/base';
 import type { EntityKind, FileEntry, Filter, RepositoryConfig, WriteOperation } from './types';
 export type { EntityKind, FileEntry, Filter, RepositoryConfig, WriteOperation };
 
-// Entity repositories
 export { accountRepository, type AccountRepository } from './entities/account.repository';
 export { currencyRepository, type CurrencyRepository } from './entities/currency.repository';
 export { categoryRepository, type CategoryRepository } from './entities/category.repository';

@@ -1,4 +1,3 @@
-// Scheduled Types
 export type ScheduledType = 'income' | 'expense' | 'transfer'
 export type ScheduledFrequency = 'daily' | 'weekly' | 'monthly' | 'yearly' | 'custom'
 

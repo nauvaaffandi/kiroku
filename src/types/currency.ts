@@ -1,4 +1,3 @@
-// Currency Types
 export type CurrencyCode = string
 
 export interface Currency {

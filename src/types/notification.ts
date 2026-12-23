@@ -40,7 +40,6 @@ export interface VAPIDConfig {
 
 export type PushSubscriptionAction = 'subscribe' | 'unsubscribe'
 
-// Notification types for in-app notifications
 export interface NotificationItem {
   id: string
   user_id: string

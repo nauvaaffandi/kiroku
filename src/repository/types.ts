@@ -1,5 +1,3 @@
-// Storage-specific types (kept separate from domain types in src/types/**)
-
 export type StorageDirectory =
 	'DATA' | 'DOCUMENTS' | 'CACHE' | 'LIBRARY' | 'EXTERNAL'
 

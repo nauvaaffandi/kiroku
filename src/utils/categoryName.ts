@@ -235,7 +235,6 @@ export function useCategoryName() {
   const translate = (category: Category | null | undefined): string => {
     if (!category) return ''
 
-    // 1. Check if category.id matches a standard category id
     if (category.id) {
       const key = `standardCategories.${category.id}`
       const translated = t(key)
@@ -244,7 +243,6 @@ export function useCategoryName() {
       }
     }
 
-    // 2. Check path or name fallback
     if (category.path) {
       return translateName(category.path)
     }

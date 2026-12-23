@@ -256,7 +256,6 @@ const handleSubmit = async () => {
     console.error('[AccountNewView] fetch existing accounts failed', err)
   }
 
-  // Validate duplicate name
   if (checkNameExists(formData.value.name)) {
     nameError.value = t('accounts.errorNameExists')
     logger.warn('[AccountNewView] duplicate name blocked', { name: formData.value.name })
@@ -298,7 +297,6 @@ const handleSubmit = async () => {
 
     logger.info('[AccountNewView] account created', { id })
 
-    // Step 5: trigger local notification if balance touches min/max threshold
     const balanceNum = Number(formData.value.balance)
     const notificationId = Date.now()
     if (minimumBalance !== null && balanceNum <= minimumBalance) {

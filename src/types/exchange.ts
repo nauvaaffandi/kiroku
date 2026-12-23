@@ -1,4 +1,3 @@
-// Exchange Types
 export interface RateState {
 	rate: number | null
 	loading: boolean

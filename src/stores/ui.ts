@@ -53,10 +53,7 @@ export const useUIStore = defineStore('ui', () => {
   const warning = (message: string) => showToast('warning', message)
   const info = (message: string) => showToast('info', message)
 
-  // Initialize theme on store creation
   applyTheme(theme.value)
-
-  /* ---------------- Pending Return (agnostic back-after-add) ---------------- */
 
   const setPendingReturn = (url?: string) => {
     const route = router.currentRoute.value

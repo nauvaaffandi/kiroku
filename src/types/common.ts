@@ -1,4 +1,3 @@
-// API Response Wrappers
 export interface ApiResponse<T> {
   data: T
   error?: string
@@ -11,7 +10,6 @@ export interface PaginatedResponse<T> {
   limit: number
 }
 
-// Common Types
 export type SortOrder = 'ASC' | 'DESC'
 
 export interface PaginationParams {
@@ -33,6 +31,5 @@ export interface SelectOption {
   disabled?: boolean
 }
 
-// Re-export for convenience
 export type { SortOrder as SortOrderType }
 export type { PaginationParams as PaginationParamsType }

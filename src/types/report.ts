@@ -1,4 +1,3 @@
-// Report Types
 export interface SpendingGroup {
   category_id: string | null
   category_name: string | null

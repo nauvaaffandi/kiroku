@@ -1,4 +1,3 @@
-// UI Types
 export type ToastType = 'success' | 'error' | 'info' | 'warning'
 
 export interface Toast {

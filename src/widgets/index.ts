@@ -1,4 +1,3 @@
-// Widgets barrel export — Level 3 pure composite widgets, location-agnostic
 export * from './account'
 export * from './filter'
 export * from './statistics'

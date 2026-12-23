@@ -1,4 +1,3 @@
-// Template Types
 export interface Template {
   id: string
   name: string

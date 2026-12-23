@@ -97,7 +97,6 @@ export function useSettingsData() {
         }
       }
 
-      // Clear in-memory cache
       for (const kind of ENTITY_KINDS) {
         cacheRegistry.clear(kind)
         logger.info('[SettingsData] cache cleared', { kind })

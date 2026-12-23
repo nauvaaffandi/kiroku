@@ -8,8 +8,7 @@
 </template>
 
 <script setup lang="ts">
-// AppIcon - Kiroku (記録) brand logo
-// Uses raster logo from public/legacy_512.png
+
 </script>
 
 <style scoped>
@@ -19,7 +18,6 @@
   @apply inline-block h-full w-full shrink-0 w-[1em] h-[1em];
 }
 
-/* Size variants via class */
 .app-icon--sm {
   @apply w-[1rem] h-[1rem];
 }

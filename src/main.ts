@@ -104,7 +104,6 @@ async function bootstrap(): Promise<void> {
     return
   }
 
-  // --- Repository startup (setiap panggilan try/catch sendiri) ---
   try {
     await seedFn()
   } catch (e) {
@@ -129,7 +128,6 @@ async function bootstrap(): Promise<void> {
     logger.fatal('[Repository] checkAndProcessNewMonth failed:', e)
   }
 
-  // --- System bars (native only) ---
   if (Capacitor.isNativePlatform()) {
     try {
       await SystemBars.setStyle({
@@ -146,7 +144,6 @@ async function bootstrap(): Promise<void> {
     }
   }
 
-  // --- App setup ---
   try {
     const app = createApp(AppDefault)
     app.use(piniaInstance)

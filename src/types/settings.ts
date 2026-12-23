@@ -1,4 +1,3 @@
-// Settings Types
 export type Theme = 'light' | 'dark' | 'system'
 export type Language = 'en' | 'id' | 'ja'
 export type DateFormat = 'YYYY-MM-DD' | 'DD/MM/YYYY' | 'MM/DD/YYYY'

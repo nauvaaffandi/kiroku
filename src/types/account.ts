@@ -1,4 +1,3 @@
-// Account Types
 export type AccountType = 'general' | 'cash' | 'checking-account' | 'credit-card' | 'saving-account' | 'bonus' | 'insurance' | 'investment' | 'loan' | 'mortgage' | 'account-with-overdraft'
 
 export type BalanceDisplayOption = 'available balance' | 'actual balance' | 'credit balance'

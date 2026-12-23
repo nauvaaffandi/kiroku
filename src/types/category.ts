@@ -1,4 +1,3 @@
-// Category Types
 export interface CategoryFilters {
   q: string
   archived: string

@@ -1,4 +1,3 @@
-// Transaction Types
 import type { SortOrder, PaginationParams } from './common'
 
 export type TransactionType = 'income' | 'expense' | 'transfer'
