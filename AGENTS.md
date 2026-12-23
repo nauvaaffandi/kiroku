@@ -16,6 +16,8 @@ Read this file fully before changing anything. For any UI work, also read [DESIG
 8. **YAGNI first, then domain-agnostic reuse.** Keep code modular, at most 400 lines per file; split files over 500 lines into small reusable functions/files used elsewhere. Locale data files in `src/locales/language/*.ts` are exempt from this limit. Extract logic or UI into shared layers only after it is duplicated in **2+ consumers** or spans multiple domains. No abstractions for single use, no “for later” configuration.
 9. **Git workflow (wajib).** Commit hanya dilakukan jika user secara eksplisit meminta commit dalam task saat ini. AI dilarang meminta izin commit, AI tidak boleh mengajukan atau menyarankan commit. Izin commit hanya berlaku untuk task saat ini dan tidak berlaku ke task berikutnya — commit tidak boleh dibahas di task selanjutnya. Dilarang menggunakan `git add -A`; gunakan `git add <file>` spesifik per file yang dikerjakan. Dilarang `git push` dengan alasan apapun. Jika working tree mengandung banyak topik, pecah commit per topik (satu commit = satu topik/fitur). Dalam setiap laporan, dilarang menyebutkan commit yang belum dilakukan.
 
+10. **Dilarang AI menyebutkan version control.** AI dilarang sepenuhnya menyebutkan kata "git", "commit", "push", "pull", "branch", "merge", "working tree", "working tree not committed", atau istilah version control lainnya dalam laporan atau respons apa pun. Hanya user yang boleh mengetik kata-kata berbau version control. AI hanya mengeksekusi request user dan melaporkan hasil request tersebut saja, tanpa membahas apapun tentang version control.
+
 ## 2. Project snapshot
 
 | Part       | Stack                                                                                     |
