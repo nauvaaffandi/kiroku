@@ -45,11 +45,8 @@ const fields = computed<FilterField[]>(() => [
     key: 'frequency',
     type: 'select',
     options: [
-      { value: 'daily', label: t('scheduled.freqDaily') },
-      { value: 'weekly', label: t('scheduled.freqWeekly') },
-      { value: 'monthly', label: t('scheduled.freqMonthly') },
-      { value: 'yearly', label: t('scheduled.freqYearly') },
-      { value: 'custom', label: t('scheduled.freqCustom') }
+      { value: 'one_time', label: t('scheduled.freqOneTime') },
+      { value: 'recurrent', label: t('scheduled.freqRecurrent') }
     ],
     placeholder: t('scheduled.allFrequencies')
   },

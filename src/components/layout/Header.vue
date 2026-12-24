@@ -77,6 +77,8 @@ const PAGE_TITLES: Record<string, string> = {
   Categories: 'nav.categories',
   SubCategories: 'nav.subCategories',
   Scheduled: 'nav.scheduled',
+  ScheduledNew: 'scheduled.formTitleCreate',
+  ScheduledEdit: 'scheduled.formTitleEdit',
   Reports: 'nav.reports',
   Settings: 'nav.settings',
   About: 'nav.about',

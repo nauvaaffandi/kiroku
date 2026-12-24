@@ -29,11 +29,11 @@ import { useI18n } from '@/locales'
 import { EmptyState } from '@/components/ui'
 import CalendarIcon from '@/components/icons/CalendarIcon.vue'
 import ScheduledCard from './ScheduledCard.vue'
-import type { ScheduledTransaction } from '@/types'
+import type { ScheduledPayment } from '@/types'
 
 withDefaults(
   defineProps<{
-    scheduled?: ScheduledTransaction[] | null
+    scheduled?: ScheduledPayment[] | null
   }>(),
   {
     scheduled: () => []
@@ -43,8 +43,8 @@ withDefaults(
 const { t } = useI18n()
 
 defineEmits<{
-  edit: [scheduled: ScheduledTransaction]
-  toggle: [scheduled: ScheduledTransaction]
+  edit: [scheduled: ScheduledPayment]
+  toggle: [scheduled: ScheduledPayment]
   delete: [id: string]
   create: []
 }>()

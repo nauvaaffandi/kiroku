@@ -80,6 +80,18 @@ export const routes = [
     meta: { title: t('scheduled.title') }
   },
   {
+    path: '/scheduled/new',
+    name: 'ScheduledNew',
+    component: () => import('@/views/scheduled/NewScheduledView.vue'),
+    meta: { title: t('scheduled.formTitleCreate') }
+  },
+  {
+    path: '/scheduled/:id/edit',
+    name: 'ScheduledEdit',
+    component: () => import('@/views/scheduled/EditScheduledView.vue'),
+    meta: { title: t('scheduled.formTitleEdit') }
+  },
+  {
     path: '/reports',
     name: 'Reports',
     component: () => import('@/views/reports/ReportsView.vue'),

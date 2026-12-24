@@ -22,6 +22,7 @@ async function bootstrap(): Promise<void> {
   let cleanupObj: any
   let manifestManagerObj: any
   let checkAndProcessNewMonthFn: any
+  let processDueScheduledPaymentsFn: any
 
   try {
     ;({ createApp } = await import('vue'))
@@ -95,6 +96,15 @@ async function bootstrap(): Promise<void> {
 
   try {
     ;({
+      useScheduledPayment: processDueScheduledPaymentsFn
+    } = await import('@/composables/useScheduledPayment'))
+  } catch (e) {
+    logger.fatal('[Import] @/composables/useScheduledPayment failed:', e)
+    return
+  }
+
+  try {
+    ;({
       Capacitor,
       SystemBars,
       SystemBarsStyle,
@@ -126,6 +136,13 @@ async function bootstrap(): Promise<void> {
     await checkAndProcessNewMonthFn()
   } catch (e) {
     logger.fatal('[Repository] checkAndProcessNewMonth failed:', e)
+  }
+
+  try {
+    const { processDueScheduledPayments } = processDueScheduledPaymentsFn()
+    await processDueScheduledPayments()
+  } catch (e) {
+    logger.fatal('[ScheduledPayment] processDueScheduledPayments failed:', e)
   }
 
   if (Capacitor.isNativePlatform()) {

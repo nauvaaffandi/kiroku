@@ -3,7 +3,7 @@
     <div class="scheduled-header">
       <div class="scheduled-info">
         <h3 class="scheduled-name">{{ scheduled.name }}</h3>
-        <p class="scheduled-description">{{ scheduled.description }}</p>
+        <p class="scheduled-description">{{ scheduled.payee_payer || scheduled.note }}</p>
       </div>
       <div class="scheduled-badges">
         <span class="scheduled-type-badge" :class="scheduled.type">{{ scheduled.type }}</span>
@@ -24,6 +24,10 @@
         <span class="detail-label">{{ t('scheduled.labelNextRun') }}</span>
         <span class="detail-value">{{ formatDate(scheduled.next_run) }}</span>
       </div>
+      <div class="detail-item" v-if="scheduled.notification !== 'none'">
+        <span class="detail-label">{{ t('scheduled.labelNotification') }}</span>
+        <span class="detail-value">{{ formatNotification(scheduled.notification) }}</span>
+      </div>
     </div>
     <div class="scheduled-actions">
       <BaseButton variant="secondary" size="sm" @click="$emit('edit', scheduled)">
@@ -43,15 +47,15 @@
 import { BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
 import { useAmount, useDateFormat } from '@/composables'
-import type { ScheduledTransaction } from '@/types'
+import type { ScheduledPayment, NotificationTiming } from '@/types'
 
 defineProps<{
-  scheduled: ScheduledTransaction
+  scheduled: ScheduledPayment
 }>()
 
 defineEmits<{
-  edit: [scheduled: ScheduledTransaction]
-  toggle: [scheduled: ScheduledTransaction]
+  edit: [scheduled: ScheduledPayment]
+  toggle: [scheduled: ScheduledPayment]
   delete: [id: string]
 }>()
 
@@ -65,18 +69,31 @@ const formatCurrency = (num: number) => {
 
 const formatFrequency = (freq: string) => {
   const map: Record<string, string> = {
+    one_time: t('scheduled.frequencyOneTime'),
+    recurrent: t('scheduled.frequencyRecurrent'),
     daily: t('scheduled.frequencyDaily'),
     weekly: t('scheduled.frequencyWeekly'),
     monthly: t('scheduled.frequencyMonthly'),
-    yearly: t('scheduled.frequencyYearly'),
-    custom: t('scheduled.frequencyCustom')
+    yearly: t('scheduled.frequencyYearly')
   }
   return map[freq] || freq
+}
+
+const formatNotification = (timing: NotificationTiming) => {
+  const map: Record<NotificationTiming, string> = {
+    none: t('scheduled.notificationNone'),
+    on_due_date: t('scheduled.notificationOnDueDate'),
+    one_day_before: t('scheduled.notificationOneDayBefore'),
+    three_days_before: t('scheduled.notificationThreeDaysBefore'),
+    week_before: t('scheduled.notificationWeekBefore')
+  }
+  return map[timing] || timing
 }
 </script>
 
 <style scoped>
 @reference "tailwindcss";
+
 .scheduled-card {
   @apply p-5 flex flex-col gap-4 border border-[var(--border-primary)] bg-[var(--bg-card)] rounded-[var(--radius-lg)];
 }
