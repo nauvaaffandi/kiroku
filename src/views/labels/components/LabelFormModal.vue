@@ -7,7 +7,7 @@
   >
     <form @submit.prevent="handleSubmit" class="label-form">
       <div class="form-group">
-        <label class="form-label">{{ t('labels.name') }} *</label>
+        <label class="form-label">{{ t('labels.name') }}</label>
         <BaseInput
           v-model="formData.name"
           type="text"
@@ -20,21 +20,7 @@
           <label class="form-label">{{ t('labels.color') }}</label>
           <div class="color-picker-wrap">
             <ColorPicker v-model="formData.color" />
-            <BaseInput
-              v-model="formData.color"
-              type="text"
-              placeholder="#6366f1"
-            />
           </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">{{ t('labels.icon') }}</label>
-          <BaseInput
-            v-model="formData.icon"
-            type="text"
-            placeholder="🏷️"
-            maxlength="4"
-          />
         </div>
       </div>
       <div class="form-group">
@@ -84,7 +70,6 @@ const { isOpen, formData } = useFormModal(
   () => ({
     name: props.label?.name ?? '',
     color: props.label?.color ?? '#6366f1',
-    icon: props.label?.icon ?? '',
     description: props.label?.description ?? ''
   }),
   emit

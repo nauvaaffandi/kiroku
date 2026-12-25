@@ -2,7 +2,6 @@
   <div class="label-card">
     <div class="label-info">
       <span class="color-dot" :style="{ backgroundColor: label.color }"></span>
-      <span class="label-icon" v-if="label.icon">{{ label.icon }}</span>
       <div class="label-details">
         <span class="label-name">{{ label.name }}</span>
         <span class="label-desc" v-if="label.description">{{ label.description }}</span>
@@ -53,10 +52,6 @@ defineEmits<{
 
 .color-dot {
   @apply w-4 h-4 rounded-full shrink-0;
-}
-
-.label-icon {
-  @apply text-lg;
 }
 
 .label-details {
