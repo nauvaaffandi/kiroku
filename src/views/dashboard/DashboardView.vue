@@ -1,6 +1,7 @@
 <template>
   <div class="dashboard-page">
     <main class="dashboard-main">
+      <CurrencyAmountWidget />
       <SummaryWidget />
       <AccountsListWidget
         @view-accounts="router.push('/accounts')"
@@ -16,6 +17,7 @@
 import { useRouter } from 'vue-router'
 import RecentTransactionsWidget from '@/widgets/transaction/RecentTransactionsWidget.vue'
 import SummaryWidget from '@/widgets/summary/SummaryWidget.vue'
+import CurrencyAmountWidget from '@/widgets/summary/CurrencyAmountWidget.vue'
 import AccountsListWidget from '@/widgets/account/AccountsListWidget.vue'
 import SpendingTrendChartsWidget from '@/widgets/statistics/SpendingTrendChartsWidget.vue'
 

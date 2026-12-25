@@ -96,6 +96,8 @@ export default {
     spendingByCategory: 'Pengeluaran per Kategori',
     monthlyTrend: 'Tren Bulanan',
     noTransactions: 'Belum ada transaksi',
+    amountPerCurrency: 'Jumlah per Mata Uang',
+    amountPerCurrencyTotal: 'Total (mata uang dasar)'
   },
   transactions: {
     title: 'Transaksi',

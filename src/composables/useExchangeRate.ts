@@ -21,9 +21,32 @@ const state = ref<RateState>({
   lastFetched: null
 })
 
-function isStale(): boolean {
-  if (!state.value.lastFetched) return true
-  return Date.now() - state.value.lastFetched > CACHE_TTL_MS
+// Cache untuk rate from-currency -> USD (tiap currency tersimpan tersendiri)
+const usdRateCache = ref<Record<string, { rate: number | null; lastFetched: number | null }>>({})
+
+function isStale(lastFetched: number | null): boolean {
+  if (!lastFetched) return true
+  return Date.now() - lastFetched > CACHE_TTL_MS
+}
+
+async function fetchRateToUsd(from: string): Promise<number> {
+  if (from === 'USD') return 1
+  const cached = usdRateCache.value[from]
+  if (cached && cached.rate !== null && !isStale(cached.lastFetched)) {
+    return cached.rate
+  }
+  try {
+    const res = await fetch(`${FRANKFURTER_BASE}?from=${from}&to=USD`)
+    if (!res.ok) throw new Error(`Frankfurter API ${res.status}`)
+    const data = await res.json()
+    const usdRate = data.rates?.USD
+    if (typeof usdRate !== 'number') throw new Error('USD rate not found')
+    usdRateCache.value[from] = { rate: usdRate, lastFetched: Date.now() }
+    return usdRate
+  } catch (e: any) {
+    logger.warn('Failed to fetch exchange rate:', e)
+    return 1 // fallback 1:1 agar tidak crash UI
+  }
 }
 
 export function useExchangeRate() {
@@ -36,23 +59,10 @@ export function useExchangeRate() {
 
   async function fetchRate(): Promise<number> {
     const base = baseCurrency.value
-    if (base === 'USD') {
-      state.value.rate = 1
-      state.value.lastFetched = Date.now()
-      return 1
-    }
-    if (!isStale() && state.value.rate !== null) {
-      return state.value.rate
-    }
-
     state.value.loading = true
     state.value.error = null
     try {
-      const res = await fetch(`${FRANKFURTER_BASE}?from=${base}&to=USD`)
-      if (!res.ok) throw new Error(`Frankfurter API ${res.status}`)
-      const data = await res.json()
-      const usdRate = data.rates?.USD
-      if (typeof usdRate !== 'number') throw new Error('USD rate not found')
+      const usdRate = await fetchRateToUsd(base)
       state.value.rate = usdRate
       state.value.lastFetched = Date.now()
       return usdRate
@@ -60,7 +70,8 @@ export function useExchangeRate() {
       const msg = e instanceof Error ? e.message : 'Unknown error'
       state.value.error = msg
       logger.warn('Failed to fetch exchange rate:', e)
-      return 1 // fallback 1:1 agar tidak crash UI
+      state.value.rate = 1
+      return 1
     } finally {
       state.value.loading = false
     }
@@ -70,5 +81,19 @@ export function useExchangeRate() {
     return amount * (state.value.rate || 1)
   }
 
-  return { rate, loading, error, fetchRate, toUsd }
+  /**
+   * Konversi amount dalam currency tertentu ke base currency.
+   * amount_in_base = amount * (rate_currency_to_USD / rate_base_to_USD)
+   */
+  async function convertToBase(amount: number, currency: string): Promise<number> {
+    const base = baseCurrency.value
+    if (currency === base) return amount
+    const [rateCurrencyToUsd, rateBaseToUsd] = await Promise.all([
+      fetchRateToUsd(currency),
+      fetchRateToUsd(base)
+    ])
+    return amount * (rateCurrencyToUsd / rateBaseToUsd)
+  }
+
+  return { rate, loading, error, fetchRate, toUsd, convertToBase }
 }

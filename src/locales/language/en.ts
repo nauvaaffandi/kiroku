@@ -96,6 +96,8 @@ export default {
     spendingByCategory: 'Spending by Category',
     monthlyTrend: 'Monthly Trend',
     noTransactions: 'No transactions yet',
+    amountPerCurrency: 'Amount per Currency',
+    amountPerCurrencyTotal: 'Total (base currency)'
   },
   transactions: {
     title: 'Transactions',

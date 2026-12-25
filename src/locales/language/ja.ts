@@ -96,6 +96,8 @@ export default {
     spendingByCategory: 'カテゴリ別支出',
     monthlyTrend: '月次トレンド',
     noTransactions: '取引がありません',
+    amountPerCurrency: '通貨別金額',
+    amountPerCurrencyTotal: '合計（基本通貨）'
   },
   transactions: {
     title: '取引履歴',
