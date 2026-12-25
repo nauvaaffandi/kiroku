@@ -194,7 +194,6 @@ const handleDelete = (id: string) => {
   showDeleteConfirm.value = true
 }
 const goCreate = () => {
-  uiStore.setPendingReturn()
   router.push('/transactions/new')
 }
 const openScanReceipt = () => { router.push('/transactions/scan') }

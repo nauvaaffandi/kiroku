@@ -15,8 +15,6 @@ export const useUIStore = defineStore('ui', () => {
   )
   let toastId = 0
 
-  const router = useRouter()
-
   // pendingReturn: janji kembali setelah add sukses. Hanya di-set secara eksplisit
   // oleh pemanggil sebelum pindah ke URL terdaftar (mis. /currencies).
   const pendingReturn = ref<{ url: string; source: string } | null>(null)
@@ -56,6 +54,7 @@ export const useUIStore = defineStore('ui', () => {
   applyTheme(theme.value)
 
   const setPendingReturn = (url?: string) => {
+    const router = useRouter()
     const route = router.currentRoute.value
     pendingReturn.value = {
       url: url ?? route.fullPath,
@@ -72,6 +71,7 @@ export const useUIStore = defineStore('ui', () => {
   }
 
   const goBackOrStay = () => {
+    const router = useRouter()
     const p = consumePendingReturn()
     if (p?.url) {
       return router.push(p.url)
@@ -87,6 +87,7 @@ export const useUIStore = defineStore('ui', () => {
   // Device back (hardware back di Android). Hanya aktif pada route terdaftar.
   const initDeviceBack = () => {
     const handleBack = () => {
+      const router = useRouter()
       const route = router.currentRoute.value
       if (!isRegistered(route.path)) return
       const p = consumePendingReturn()

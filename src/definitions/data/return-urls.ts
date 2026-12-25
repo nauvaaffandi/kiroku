@@ -1,7 +1,5 @@
 export default [
   '/currencies',
   '/labels',
-  '/categories',
-  '/transactions',
-  '/transactions/new'
+  '/categories'
 ] as const satisfies readonly string[]
