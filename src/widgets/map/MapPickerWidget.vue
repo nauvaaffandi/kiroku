@@ -108,8 +108,7 @@ nextTick(() => initMap())
 @reference "tailwindcss";
 
 .map-picker-widget {
-  @apply rounded-[14px] border p-4 bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)];
-  max-w-md;
+  @apply rounded-[14px] border p-4 bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)] max-w-md;
 }
 .map-picker-header {
   @apply mb-3;

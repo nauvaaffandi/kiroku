@@ -141,8 +141,7 @@ const calculatorResultClass = computed(() => ({
 @reference "tailwindcss";
 
 .calculator-widget {
-  @apply rounded-[14px] border p-4 mb-6 bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)];
-  max-w-md;
+  @apply rounded-[14px] border p-4 mb-6 bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)] max-w-md;
 }
 .calculator-header {
   @apply flex items-center justify-between mb-3;
