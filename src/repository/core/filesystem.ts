@@ -54,7 +54,7 @@ export class FilesystemAdapter {
     try {
       const result = await Filesystem.readdir({ path: fullPath(path), directory: this.directory });
       return (result.files ?? []).map((f) => ({
-        path: `${fullPath(path)}/${f.name}`,
+        path: `${path}/${f.name}`,
         uri: f.uri ?? '',
         name: f.name,
         type: f.type === 'file' ? 'file' : 'directory',
