@@ -20,6 +20,7 @@
         :toAccountOptions="toAccountOptions"
         :categoryOptions="categoryOptions"
         :statusOptions="statusOptions"
+        :labelOptions="labels"
         :isSubmitting="submitting"
         :submit-label="t('receipt.confirmSave')"
         :cancel-label="t('receipt.discardScan')"
@@ -38,7 +39,8 @@ import {
   transactionRepository,
   accountRepository,
   categoryRepository,
-  currencyRepository
+  currencyRepository,
+  labelRepository
 } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { PageHeader } from '@/components/ui'
@@ -46,7 +48,8 @@ import type {
   ReceiptJobEvent,
   AINormalizationResult,
   Category,
-  Account
+  Account,
+  Label
 } from '@/types'
 import { useI18n } from '@/locales'
 import TransactionForm from './components/TransactionForm.vue'
@@ -61,6 +64,7 @@ const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
+const lblRepo = useRepositoryProxy(labelRepository, 'label')
 const { t } = useI18n()
 
 const KV_LAST_TXN_DATE = 'wallet_reminder:last_txn_date'
@@ -76,6 +80,7 @@ const submitting = ref(false)
 const categories = ref<Category[]>([])
 const accounts = ref<Account[]>([])
 const currencies = ref<string[]>([])
+const labels = ref<Label[]>([])
 
 let pollTimer: ReturnType<typeof setInterval> | null = null
 
@@ -301,14 +306,16 @@ const goBack = () => {
 
 onMounted(async () => {
   try {
-    const [cats, accts, picked] = await Promise.all([
+    const [cats, accts, picked, lbls] = await Promise.all([
       catRepo.findAll(),
       acctRepo.findAll(),
-      currencyRepo.findPicked()
+      currencyRepo.findPicked(),
+      lblRepo.findAll()
     ])
     categories.value = cats
     accounts.value = accts
     currencies.value = picked.map((c) => c.code)
+    labels.value = lbls
   } catch (e) {
     // ignore
   }

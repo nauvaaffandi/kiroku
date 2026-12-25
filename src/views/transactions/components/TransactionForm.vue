@@ -86,10 +86,7 @@
       </FormField>
 
       <FormField :label="t('transactions.labelLabels')">
-        <BaseInput
-          v-model="localForm.labels"
-          :placeholder="t('transactions.placeholderLabels')"
-        />
+        <LabelPicker v-model="labelsArray" :options="props.labelOptions" />
       </FormField>
 
       <FormField :label="t('common.note')">
@@ -152,6 +149,8 @@
 import { computed, watch } from 'vue'
 import { useI18n } from '@/locales'
 import { BaseButton, BaseInput, BaseSelect, FormField } from '@/components/ui'
+import { LabelPicker } from '@/widgets'
+import type { Label } from '@/types'
 
 interface Option {
   value: string
@@ -184,6 +183,7 @@ const props = defineProps<{
   toAccountOptions: Option[]
   categoryOptions: Option[]
   statusOptions: Option[]
+  labelOptions: Label[]
   isSubmitting: boolean
   submitLabel?: string
   cancelLabel?: string
@@ -205,6 +205,17 @@ const localForm = computed<TransactionFormData>({
 
 const submitLabel = computed(() => props.submitLabel ?? t('common.save'))
 const cancelLabel = computed(() => props.cancelLabel ?? t('common.cancel'))
+
+const labelsArray = computed<string[]>({
+  get: () => {
+    const raw = localForm.value.labels
+    if (!raw) return []
+    return raw.split(',').map((s) => s.trim()).filter(Boolean)
+  },
+  set: (val) => {
+    emit('update:modelValue', { ...localForm.value, labels: val.join(', ') })
+  }
+})
 
 watch(() => localForm.value.type, (newType) => {
   if (newType === 'transfer' && !localForm.value.to_account_id && props.toAccountOptions.length > 0) {

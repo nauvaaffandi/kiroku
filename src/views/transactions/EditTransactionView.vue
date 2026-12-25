@@ -10,6 +10,7 @@
       :toAccountOptions="toAccountOptions"
       :categoryOptions="categoryOptions"
       :statusOptions="statusOptions"
+      :labelOptions="labels"
       :isSubmitting="isSubmitting"
       @submit="handleSubmit"
       @cancel="goBack"
@@ -24,7 +25,8 @@ import {
   transactionRepository,
   accountRepository,
   categoryRepository,
-  currencyRepository
+  currencyRepository,
+  labelRepository
 } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
@@ -32,7 +34,8 @@ import { useSettingsStore } from '@/stores/settings'
 import type {
   Transaction,
   Account,
-  Category
+  Category,
+  Label
 } from '@/types'
 import { PageHeader } from '@/components/ui'
 import { useLogger } from '@/composables'
@@ -48,6 +51,7 @@ const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
+const lblRepo = useRepositoryProxy(labelRepository, 'label')
 const { t } = useI18n()
 const settingsStore = useSettingsStore()
 const router = useRouter()
@@ -57,6 +61,7 @@ const transaction = ref<Transaction | null>(null)
 const accounts = ref<Account[]>([])
 const categories = ref<Category[]>([])
 const currencies = ref<string[]>([])
+const labels = ref<Label[]>([])
 const isSubmitting = ref(false)
 
 const form = ref<TransactionFormData>({
@@ -149,6 +154,7 @@ const loadReferenceData = async () => {
   accounts.value = (await acctRepo.findAll()).filter((a) => !a.archived)
   categories.value = await catRepo.findAll()
   currencies.value = (await currencyRepo.findPicked()).map((c) => c.code)
+  labels.value = await lblRepo.findAll()
 }
 
 const handleSubmit = async (formData: TransactionFormData) => {
