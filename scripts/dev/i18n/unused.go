@@ -307,6 +307,13 @@ func readQuotedBacktick(s string, i int) int {
 }
 
 func main() {
+	for _, arg := range os.Args[1:] {
+		if arg == "-help" {
+			printI18nUnusedHelp()
+			os.Exit(0)
+		}
+	}
+
 	root, err := os.Getwd()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to get working directory: %v\n", err)
@@ -386,4 +393,19 @@ func main() {
 		fmt.Fprintln(w, k)
 	}
 	w.Flush()
+}
+
+func printI18nUnusedHelp() {
+	fmt.Println("I18N-UNUSED — cari kunci i18n yang didefinisikan tetapi tidak digunakan.")
+	fmt.Println("")
+	fmt.Println("Usage:")
+	fmt.Println("  go run scripts/dev/i18n/unused.go [-help]")
+	fmt.Println("")
+	fmt.Println("Flag:")
+	fmt.Println("  -help   Tampilkan bantuan ini dan keluar.")
+	fmt.Println("")
+	fmt.Println("Deskripsi:")
+	fmt.Println("  Membaca kunci yang didefinisikan di src/locales/language/en.ts, lalu")
+	fmt.Println("  memindai semua berkas .ts/.vue/.js di src/ untuk menemukan pemakaian")
+	fmt.Println("  t('kunci'). Kunci yang tidak pernah digunakan dicetak ke stdout.")
 }

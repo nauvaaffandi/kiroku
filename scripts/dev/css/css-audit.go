@@ -39,6 +39,13 @@ type finding struct {
 }
 
 func main() {
+	for _, arg := range os.Args[1:] {
+		if arg == "-help" {
+			printCssAuditHelp()
+			os.Exit(0)
+		}
+	}
+
 	fail := len(os.Args) > 1 && os.Args[1] == "--fail"
 
 	root, err := os.Getwd()
@@ -123,6 +130,23 @@ func main() {
 	if fail {
 		os.Exit(1)
 	}
+}
+
+func printCssAuditHelp() {
+	fmt.Println("CSS-AUDIT — deteksi properti CSS mentah di blok <style> berkas .vue.")
+	fmt.Println("")
+	fmt.Println("Usage:")
+	fmt.Println("  go run scripts/dev/css/css-audit.go [--fail] [-help]")
+	fmt.Println("")
+	fmt.Println("Flag:")
+	fmt.Println("  --fail  Keluar dengan kode 1 jika ditemukan properti CSS mentah.")
+	fmt.Println("  -help   Tampilkan bantuan ini dan keluar.")
+	fmt.Println("")
+	fmt.Println("Deskripsi:")
+	fmt.Println("  Menelusuri semua berkas .vue di src/ dan mencari deklarasi properti CSS")
+	fmt.Println("  mentah (bukan @apply) yang seharusnya ditulis dengan @apply sesuai")
+	fmt.Println("  gaya proyek. Pengecualian: @apply, @reference, @keyframes/@media/@supports,")
+	fmt.Println("  clip-path, dan env(...).")
 }
 
 func plural(n int) string {

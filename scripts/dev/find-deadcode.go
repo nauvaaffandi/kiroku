@@ -471,6 +471,13 @@ func loadPkgDeps(pkgPath string) {
 }
 
 func main() {
+	for _, arg := range os.Args[1:] {
+		if arg == "-help" {
+			printDeadcodeHelp()
+			os.Exit(0)
+		}
+	}
+
 	root, err := os.Getwd()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to get working directory: %v\n", err)
@@ -584,4 +591,25 @@ func main() {
 
 	fmt.Fprintln(w, "Note: this is a heuristic. Verify before deleting — some files (e.g. route views,")
 	fmt.Fprintln(w, "composables called indirectly) may be referenced outside static imports.")
+}
+
+func printDeadcodeHelp() {
+	fmt.Println("FIND-DEADCODE — scan src/ untuk file yang tidak pernah diimpor (dead code).")
+	fmt.Println("")
+	fmt.Println("Usage:")
+	fmt.Println("  go run scripts/dev/find-deadcode.go [-help]")
+	fmt.Println("")
+	fmt.Println("Flag:")
+	fmt.Println("  -help   Tampilkan bantuan ini dan keluar.")
+	fmt.Println("")
+	fmt.Println("Deskripsi:")
+	fmt.Println("  Melindungi semua file di src/ (kecuali *.d.ts), lalu menandai file yang")
+	fmt.Println("  terjangkau melalui impor statis/dinamis dari titik entri src/main.ts dan")
+	fmt.Println("  src/router/index.ts. File yang tidak terjangkau dan bukan barrel")
+	fmt.Println("  (index.ts/index.vue/index.js/index.mjs) dilaporkan sebagai dead code.")
+	fmt.Println("")
+	fmt.Println("Hasil:")
+	fmt.Println("  Daftar file dead code (relatif ke root repo), plus daftar impor specifier")
+	fmt.Println("  yang tidak dapat di-resolusi. Ini adalah heuristik — verifikasi sebelum")
+	fmt.Println("  menghapus.")
 }

@@ -23,6 +23,13 @@ var (
 )
 
 func main() {
+	for _, arg := range os.Args[1:] {
+		if arg == "-help" {
+			printReleaseHelp()
+			os.Exit(0)
+		}
+	}
+
 	if len(os.Args) < 2 {
 		fmt.Fprintln(os.Stderr, "Usage: go run scripts/ci/release.go vMAJOR.MINOR.PATCH")
 		os.Exit(1)
@@ -112,6 +119,25 @@ func main() {
 	runGit("push", "origin", "main", tag)
 
 	fmt.Printf("Release %s complete. Commit and tag pushed to origin.\n", tag)
+}
+
+func printReleaseHelp() {
+	fmt.Println("RELEASE — proses rilis CI: bump versi, commit, tag, dan push ke origin.")
+	fmt.Println("")
+	fmt.Println("Usage:")
+	fmt.Println("  go run scripts/ci/release.go vMAJOR.MINOR.PATCH [-help]")
+	fmt.Println("")
+	fmt.Println("Argumen:")
+	fmt.Println("  vMAJOR.MINOR.PATCH  Tag rilis, misal v1.0.7 (wajib, kecuali -help).")
+	fmt.Println("")
+	fmt.Println("Flag:")
+	fmt.Println("  -help   Tampilkan bantuan ini dan keluar.")
+	fmt.Println("")
+	fmt.Println("Deskripsi:")
+	fmt.Println("  Memperbarui versi di package.json dan android/app/build.gradle,")
+	fmt.Println("  lalu commit, buat tag annotated, dan push branch main serta tag ke")
+	fmt.Println("  origin. Validasi: branch main, working tree clean, sinkronisasi")
+	fmt.Println("  origin/main, dan tag belum ada secara lokal maupun di origin.")
 }
 
 func fatal(format string, args ...any) {

@@ -211,6 +211,13 @@ func scanUsageKeys(path string) ([]usage, error) {
 }
 
 func main() {
+	for _, arg := range os.Args[1:] {
+		if arg == "-help" {
+			printI18nMissingHelp()
+			os.Exit(0)
+		}
+	}
+
 	root, err := os.Getwd()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to get working directory: %v\n", err)
@@ -286,4 +293,19 @@ func main() {
 		fmt.Fprintf(w, "%s in %s line:%d\n", m.key, m.file, m.line)
 	}
 	w.Flush()
+}
+
+func printI18nMissingHelp() {
+	fmt.Println("I18N-MISSING — cari kunci i18n yang digunakan tetapi belum didefinisikan.")
+	fmt.Println("")
+	fmt.Println("Usage:")
+	fmt.Println("  go run scripts/dev/i18n/missing.go [-help]")
+	fmt.Println("")
+	fmt.Println("Flag:")
+	fmt.Println("  -help   Tampilkan bantuan ini dan keluar.")
+	fmt.Println("")
+	fmt.Println("Deskripsi:")
+	fmt.Println("  Memindai pemakaian t('kunci') di seluruh src/ dan membandingkannya dengan")
+	fmt.Println("  kunci yang didefinisikan di src/locales/language/en.ts. Kunci yang")
+	fmt.Println("  digunakan tetapi belum didefinisikan dicetak dengan berkas dan barisnya.")
 }

@@ -103,6 +103,13 @@ func extractHexColors(content string) []string {
 }
 
 func main() {
+    for _, arg := range os.Args[1:] {
+        if arg == "-help" {
+            printTailwindcssExtractDocsHelp()
+            os.Exit(0)
+        }
+    }
+
     root, err := os.Getwd()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Failed to get working directory: %v\n", err)
@@ -234,6 +241,22 @@ Use this reference to identify utility syntax, understand its equivalent CSS dec
     fmt.Printf("Color files processed: %d\n", colorFileCount)
     fmt.Printf("Rows extracted: %d\n", lineCount)
     fmt.Printf("Output: %s\n", outputFile)
+}
+
+func printTailwindcssExtractDocsHelp() {
+    fmt.Println("TAILWINDCSS-EXTRACT-DOCS — ekstrak referensi utilitas Tailwind CSS dari .working/tailwindcss/ ke .docs/tailwindcss.md.")
+    fmt.Println("")
+    fmt.Println("Usage:")
+    fmt.Println("  go run scripts/dev/tailwindcss-extract-docs.go [-help]")
+    fmt.Println("")
+    fmt.Println("Flag:")
+    fmt.Println("  -help   Tampilkan bantuan ini dan keluar.")
+    fmt.Println("")
+    fmt.Println("Deskripsi:")
+    fmt.Println("  Membaca berkas .mdx di .working/tailwindcss/ yang berisi <ApiTable>,")
+    fmt.Println("  lalu mengekstrak baris utilitas beserta deklarasi CSS setara. Berkas")
+    fmt.Println("  color.tsx diekstrak untuk palet warna. Hasil ditulis ke")
+    fmt.Println("  .docs/tailwindcss.md.")
 }
 
 

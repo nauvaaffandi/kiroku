@@ -67,6 +67,11 @@ async function sendTelegram(token, chatId, text, runUrl) {
 }
 
 async function main() {
+  if (process.argv.includes("-help")) {
+    printBuildSuccessNotifyHelp();
+    process.exit(0);
+  }
+
   const args = parseArgs(process.argv);
 
   const token = args.token || process.env.TELEGRAM_BOT_TOKEN || '';
@@ -128,3 +133,29 @@ main().catch((err) => {
   console.log('[ci-notify] fatal:', err.message);
   process.exit(1);
 });
+
+function printBuildSuccessNotifyHelp() {
+  console.log("CI-NOTIFY — kirim notifikasi status build CI ke Telegram.");
+  console.log("");
+  console.log("Usage:");
+  console.log("  node scripts/ci/build-success-notify.js [--token=TOKEN] [--chatId=ID] [--status=success] [...] [-help]");
+  console.log("");
+  console.log("Argumen (boleh juga lewat environment variable):");
+  console.log("  --token     TELEGRAM_BOT_TOKEN");
+  console.log("  --chatId    TELEGRAM_CHAT_ID");
+  console.log("  --workflow  WORKFLOW (default: CI)");
+  console.log("  --job       JOB (default: ci)");
+  console.log("  --status    JOB_STATUS (default: success)");
+  console.log("  --runId     GITHUB_RUN_ID (default: -)");
+  console.log("  --runUrl    GITHUB_RUN_URL (default: -)");
+  console.log("  --branch    GITHUB_REF_NAME (default: -)");
+  console.log("  --repo      GITHUB_REPOSITORY (default: -)");
+  console.log("");
+  console.log("Flag:");
+  console.log("  -help   Tampilkan bantuan ini dan keluar.");
+  console.log("");
+  console.log("Deskripsi:");
+  console.log("  Membangun pesan notifikasi CI berformat teks dan mengirimkannya ke");
+  console.log("  Telegram melalui Bot API (sendMessage). Token di-maskir dalam log.");
+  console.log("  Keluar dengan kode 1 jika token/chatId kosong atau pengiriman gagal.");
+}

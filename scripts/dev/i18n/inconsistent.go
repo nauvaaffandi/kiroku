@@ -140,6 +140,13 @@ type locale struct {
 }
 
 func main() {
+	for _, arg := range os.Args[1:] {
+		if arg == "-help" {
+			printI18nInconsistentHelp()
+			os.Exit(0)
+		}
+	}
+
 	root, err := os.Getwd()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to get working directory: %v\n", err)
@@ -234,6 +241,22 @@ func main() {
 	}
 	fmt.Fprintf(w, "all locales are consistent (same keys defined).\n")
 	w.Flush()
+}
+
+func printI18nInconsistentHelp() {
+	fmt.Println("I18N-INCONSISTENT — cek konsistensi kunci i18n antar berkas locale.")
+	fmt.Println("")
+	fmt.Println("Usage:")
+	fmt.Println("  go run scripts/dev/i18n/inconsistent.go [-help]")
+	fmt.Println("")
+	fmt.Println("Flag:")
+	fmt.Println("  -help   Tampilkan bantuan ini dan keluar.")
+	fmt.Println("")
+	fmt.Println("Deskripsi:")
+	fmt.Println("  Membandingkan kunci yang didefinisikan di semua berkas locale di")
+	fmt.Println("  src/locales/language/ (en.ts, ja.ts, id.ts). Melaporkan kunci yang")
+	fmt.Println("  hilang di salah satu locale dan keluar dengan kode 1 jika ada")
+	fmt.Println("  ketidakkonsistenan.")
 }
 
 func plural(n int) string {

@@ -141,6 +141,13 @@ func isExcluded(rel string) bool {
 }
 
 func main() {
+	for _, arg := range os.Args[1:] {
+		if arg == "-help" {
+			printLargeFilesHelp()
+			os.Exit(0)
+		}
+	}
+
 	flag.IntVar(&maxLines, "max-lines", 400, "minimum line count to report (files exceeding this are printed)")
 	flag.Parse()
 
@@ -229,4 +236,22 @@ func main() {
 	for _, r := range over {
 		fmt.Fprintf(w, "%s\t%d\n", r.path, r.lines)
 	}
+}
+
+func printLargeFilesHelp() {
+	fmt.Println("LARGE-FILES — cari berkas di src/ yang melebihi batas jumlah baris.")
+	fmt.Println("")
+	fmt.Println("Usage:")
+	fmt.Println("  go run scripts/dev/large-files.go [-max-lines N] [-help]")
+	fmt.Println("")
+	fmt.Println("Flag:")
+	fmt.Println("  -max-lines N  Ambang batas jumlah baris; default 400. Berkas yang")
+	fmt.Println("                melebihi dicetak.")
+	fmt.Println("  -help       Tampilkan bantuan ini dan keluar.")
+	fmt.Println("")
+	fmt.Println("Deskripsi:")
+	fmt.Println("  Menelusuri src/ secara rekursif (kecuali node_modules, .git, data,")
+	fmt.Println("  .vite, dist, dan berkas biner/eksponen), menghitung jumlah baris")
+	fmt.Println("  setiap berkas, lalu mencetak berkas yang melebihi ambang batas,")
+	fmt.Println("  diurutkan menurun menurut jumlah baris. Format keluaran: <path>\\t<lines>.")
 }
