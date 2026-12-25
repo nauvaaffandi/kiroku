@@ -150,6 +150,12 @@ func parseDefinedKeys(path string) (map[string]bool, error) {
 			}
 			continue
 		}
+		if ch == '{' {
+			depth++
+			i++
+			pathStack = append(pathStack, "")
+			continue
+		}
 		key, ni := readKey(content, i)
 		if key == "" {
 			i++
