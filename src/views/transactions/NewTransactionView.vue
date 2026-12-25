@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { useUIStore } from '@/stores/ui'
 import {
   transactionRepository,
@@ -47,6 +48,7 @@ const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
 const { t } = useI18n()
 const settingsStore = useSettingsStore()
 const uiStore = useUIStore()
+const route = useRoute()
 
 const accounts = ref<Account[]>([])
 const categories = ref<Category[]>([])
@@ -113,6 +115,31 @@ const loadReferenceData = async () => {
   currencies.value = picked.map((c) => c.code)
 }
 
+const applyQueryParams = () => {
+  const q = route.query
+  const queryForm: Partial<TransactionFormData> = {}
+
+  if (q.type) queryForm.type = q.type as TransactionFormData['type']
+  if (q.date) queryForm.date_time = `${q.date}T00:00`
+  if (q.date_time) queryForm.date_time = q.date_time as string
+  if (q.amount) queryForm.amount = q.amount as string
+  if (q.currency) queryForm.currency = q.currency as string
+  if (q.from_account_id) queryForm.from_account_id = q.from_account_id as string
+  if (q.to_account_id) queryForm.to_account_id = q.to_account_id as string
+  if (q.category_id) queryForm.category_id = q.category_id as string
+  if (q.payment_type) queryForm.payment_type = q.payment_type as string
+  if (q.payee_payer) queryForm.payee_payer = q.payee_payer as string
+  if (q.labels) queryForm.labels = q.labels as string
+  if (q.note) queryForm.note = q.note as string
+  if (q.place_name) queryForm.place_name = q.place_name as string
+  if (q.warranty_until) queryForm.warranty_until = q.warranty_until as string
+  if (q.status) queryForm.status = q.status as TransactionFormData['status']
+
+  if (Object.keys(queryForm).length > 0) {
+    form.value = { ...form.value, ...queryForm }
+  }
+}
+
 const handleSubmit = async (formData: TransactionFormData) => {
   isSubmitting.value = true
   try {
@@ -151,6 +178,7 @@ const handleSubmit = async (formData: TransactionFormData) => {
 
 onMounted(async () => {
   await loadReferenceData()
+  applyQueryParams()
 })
 </script>
 
