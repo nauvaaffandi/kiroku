@@ -4,6 +4,7 @@ export interface Label {
   color: string
   icon?: string
   description?: string
+  autoAssign?: boolean
   sort_order: number
   created_at: string
   updated_at: string
@@ -14,6 +15,7 @@ export interface CreateLabelRequest {
   color?: string
   icon?: string
   description?: string
+  autoAssign?: boolean
   sort_order?: number
 }
 
@@ -22,5 +24,6 @@ export interface UpdateLabelRequest {
   color?: string
   icon?: string
   description?: string
+  autoAssign?: boolean
   sort_order?: number
 }

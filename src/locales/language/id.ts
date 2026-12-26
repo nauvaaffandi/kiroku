@@ -603,6 +603,7 @@ export default {
     icon: 'Ikon',
     description: 'Deskripsi',
     save: 'Simpan Label',
+    autoAssign: 'Otomatis assign ke transaksi',
     deleteConfirm: 'Hapus label "{{name}}"? Ini akan menghapusnya dari transaksi terkait.',
     empty: 'Belum ada label',
   },

@@ -33,6 +33,7 @@ import {
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
+import { mergeAutoAssignLabels } from '@/utils'
 import type { Account, Category, Label } from '@/types'
 import { PageHeader } from '@/components/ui'
 import { useLogger } from '@/composables'
@@ -191,6 +192,7 @@ const handleSubmit = async (formData: TransactionFormData) => {
 onMounted(async () => {
   await loadReferenceData()
   applyQueryParams()
+  form.value = { ...form.value, labels: mergeAutoAssignLabels(form.value.labels, labels.value) }
 })
 </script>
 

@@ -45,6 +45,7 @@ import {
 } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { PageHeader } from '@/components/ui'
+import { autoAssignLabelNames } from '@/utils'
 import type {
   ReceiptJobEvent,
   AINormalizationResult,
@@ -323,6 +324,16 @@ onMounted(async () => {
     accounts.value = accts
     currencies.value = picked.map((c) => c.code)
     labels.value = lbls
+    if (!draft.value) {
+      const names = autoAssignLabelNames(labels.value)
+      draft.value = {
+        type: 'expense',
+        date_time: '',
+        amount: 0,
+        currency: '',
+        labels: names.join(', ')
+      } as AINormalizationResult
+    }
   } catch (e) {
     // ignore
   }

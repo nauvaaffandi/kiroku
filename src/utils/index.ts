@@ -1,5 +1,6 @@
 export * from './amountDisplay'
 export * from './arrayFilter'
+export * from './autoAssign'
 export * from './arraySort'
 export * from './categoryName'
 export * from './export'

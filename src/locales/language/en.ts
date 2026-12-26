@@ -761,6 +761,7 @@ budgets: {
     icon: 'Icon',
     description: 'Description',
     save: 'Save Label',
+    autoAssign: 'Auto-assign to transaction',
     deleteConfirm: 'Delete label "{{name}}"? This removes it from linked transactions.',
     empty: 'No labels yet',
   },

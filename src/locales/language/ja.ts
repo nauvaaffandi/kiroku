@@ -603,6 +603,7 @@ budgets: {
     icon: 'アイコン',
     description: '説明',
     save: 'ラベルを保存',
+    autoAssign: '取引へ自動割り当て',
     deleteConfirm: 'ラベル "{{name}}" を削除しますか？紐付けられた取引から削除されます。',
     empty: 'ラベルがありません',
   },

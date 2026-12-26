@@ -31,6 +31,7 @@ import {
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
+import { mergeAutoAssignLabels } from '@/utils'
 import type {
   Transaction,
   Account,
@@ -148,6 +149,7 @@ const loadTransaction = async () => {
     warranty_until: tx.warranty_until ?? '',
     status: tx.status
   }
+  form.value = { ...form.value, labels: mergeAutoAssignLabels(form.value.labels, labels.value) }
 }
 
 const loadReferenceData = async () => {
