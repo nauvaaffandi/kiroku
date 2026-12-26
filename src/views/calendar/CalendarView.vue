@@ -32,6 +32,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import dayjs from 'dayjs'
 import { accountRepository, transactionRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import CalendarHeaderWidget from '@/views/calendar/components/CalendarHeaderWidget.vue'
@@ -60,12 +61,12 @@ const calendarDays = computed(() => {
   const lastDayOfMonth = new Date(y, m, 0)
 
   const days: DisplayDay[] = []
-  const todayStr = new Date().toISOString().split('T')[0]
+  const todayStr = dayjs().format('YYYY-MM-DD')
 
   const firstWeekday = firstDayOfMonth.getDay()
   for (let i = firstWeekday - 1; i >= 0; i--) {
     const d = new Date(y, m - 1, -i)
-    const dateStr = d.toISOString().split('T')[0]
+    const dateStr = dayjs(d).format('YYYY-MM-DD')
     const backendDay = calendarData.value.get(dateStr)
     days.push({
       date: dateStr,
@@ -80,7 +81,7 @@ const calendarDays = computed(() => {
 
   for (let i = 1; i <= lastDayOfMonth.getDate(); i++) {
     const d = new Date(y, m - 1, i)
-    const dateStr = d.toISOString().split('T')[0]
+    const dateStr = dayjs(d).format('YYYY-MM-DD')
     const backendDay = calendarData.value.get(dateStr)
     days.push({
       date: dateStr,
@@ -96,7 +97,7 @@ const calendarDays = computed(() => {
   const remainingCells = 42 - days.length
   for (let i = 1; i <= remainingCells; i++) {
     const d = new Date(y, m, i)
-    const dateStr = d.toISOString().split('T')[0]
+    const dateStr = dayjs(d).format('YYYY-MM-DD')
     const backendDay = calendarData.value.get(dateStr)
     days.push({
       date: dateStr,
