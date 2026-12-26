@@ -120,13 +120,14 @@ const handleFormSubmit = async (data: Partial<Category>) => {
   logger.info('[SubCategoriesView] saving category', { id: editingCategory.value?.id, data })
   if (editingCategory.value) {
     const current = await catRepo.findById(editingCategory.value.id)
-    if (current) await catRepo.update(editingCategory.value.id, { ...current, ...data } as Category)
+    if (current) await catRepo.update(editingCategory.value.id, { ...current, ...data, userEdited: true, isDefault: false } as Category)
   } else if (parentCategory.value) {
     const id = crypto.randomUUID()
     const node: Category = {
       id, parent_id: parentCategory.value.id, parent_name: null, name: data.name ?? '',
       icon: data.icon ?? '', color: data.color ?? '', sort_order: data.sort_order ?? 0,
-      depth: 0, path: '', children: [], archived: false, ...data
+      depth: 0, path: '', children: [], archived: false, isDefault: false, userEdited: true,
+      ...data
     } as Category
     await catRepo.create(node)
   }

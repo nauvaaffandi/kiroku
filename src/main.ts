@@ -19,6 +19,7 @@ async function bootstrap(): Promise<void> {
   let SystemBars: any
   let SystemBarsStyle: any
   let seedFn: any
+  let syncCategoriesFn: any
   let cleanupObj: any
   let manifestManagerObj: any
   let checkAndProcessNewMonthFn: any
@@ -104,6 +105,13 @@ async function bootstrap(): Promise<void> {
   }
 
   try {
+    ;({ syncDefaultCategories: syncCategoriesFn } = await import('@/bootstrap'))
+  } catch (e) {
+    logger.fatal('[Import] @/bootstrap failed:', e)
+    return
+  }
+
+  try {
     ;({
       Capacitor,
       SystemBars,
@@ -118,6 +126,12 @@ async function bootstrap(): Promise<void> {
     await seedFn()
   } catch (e) {
     logger.fatal('[Repository] seed failed:', e)
+  }
+
+  try {
+    await syncCategoriesFn()
+  } catch (e) {
+    logger.fatal('[CategorySync] sync failed:', e)
   }
 
   try {

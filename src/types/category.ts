@@ -18,6 +18,8 @@ export interface Category {
   path: string
   children: Category[]
   archived: boolean
+  isDefault: boolean
+  userEdited: boolean
 }
 
 export interface CategoryTree extends Category {}
@@ -29,6 +31,8 @@ export interface CreateCategoryRequest {
   color?: string
   kind?: string | null
   sort_order?: number
+  isDefault?: boolean
+  userEdited?: boolean
 }
 
 export interface UpdateCategoryRequest {
@@ -38,4 +42,6 @@ export interface UpdateCategoryRequest {
   color?: string
   kind?: string | null
   sort_order?: number
+  isDefault?: boolean
+  userEdited?: boolean
 }

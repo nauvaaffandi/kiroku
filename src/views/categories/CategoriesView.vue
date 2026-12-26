@@ -133,7 +133,8 @@ const handleFormSubmit = async (data: Partial<Category>) => {
   const node: Category = {
     id, parent_id: data.parent_id ?? null, parent_name: null, name: data.name ?? '',
     icon: data.icon ?? '', color: data.color ?? '', sort_order: data.sort_order ?? 0,
-    depth: 0, path: '', children: [], archived: false, ...data
+    depth: 0, path: '', children: [], archived: false, isDefault: false, userEdited: true,
+    ...data
   } as Category
   await catRepo.create(node)
 
