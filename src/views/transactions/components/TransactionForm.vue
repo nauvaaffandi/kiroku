@@ -86,7 +86,7 @@
       </FormField>
 
       <FormField :label="t('transactions.labelLabels')">
-        <LabelPicker v-model="labelsArray" :options="props.labelOptions" />
+        <LabelPicker v-model="labelsArray" :options="props.labelOptions" @add-label="emit('add-label')" />
       </FormField>
 
       <FormField :label="t('common.note')">
@@ -194,6 +194,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: TransactionFormData]
   submit: [value: TransactionFormData]
   cancel: []
+  'add-label': []
 }>()
 
 const { t } = useI18n()

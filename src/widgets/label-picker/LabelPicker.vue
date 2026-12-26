@@ -1,7 +1,10 @@
 <template>
   <div class="label-picker" role="listbox" aria-multiselectable="true" :aria-label="t('transactions.labelLabels')">
     <div v-if="options.length === 0" class="empty">
-      {{ t('labels.empty') }}
+      <p>{{ t('labels.empty') }}</p>
+      <button class="add-label-btn" @click="$emit('add-label')" type="button">
+        {{ t('labels.addLabel') }}
+      </button>
     </div>
     <div v-else class="chip-grid">
       <button
@@ -36,6 +39,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:modelValue': [value: string[]]
+  'add-label': []
 }>()
 
 const { t } = useI18n()
@@ -62,6 +66,10 @@ const toggle = (name: string) => {
 
 .empty {
   @apply text-center py-4 text-sm text-[var(--text-muted)] dark:text-[var(--text-muted)];
+}
+
+.add-label-btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md border border-[var(--border-primary)] text-[var(--text-primary)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] transition-colors duration-150 min-h-[44px] dark:border-[var(--border-primary)] dark:text-[var(--text-primary)] dark:bg-[var(--bg-card)] dark:hover:bg-[var(--bg-hover)];
 }
 
 .chip-grid {

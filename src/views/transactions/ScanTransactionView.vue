@@ -26,6 +26,7 @@
         :cancel-label="t('receipt.discardScan')"
         @submit="handleScanSubmit"
         @cancel="resetScan"
+        @add-label="handleAddLabel"
       />
     </div>
   </div>
@@ -33,7 +34,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useUIStore } from '@/stores/ui'
 import {
   transactionRepository,
@@ -59,6 +60,7 @@ import ReceiptProcessingCard from './components/ReceiptProcessingCard.vue'
 import { Preferences } from '@capacitor/preferences'
 
 const router = useRouter()
+const route = useRoute()
 const uiStore = useUIStore()
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
@@ -298,6 +300,11 @@ const resetScan = () => {
   events.value = []
   draft.value = null
   step.value = 'upload'
+}
+
+const handleAddLabel = () => {
+  uiStore.setPendingReturn(route.fullPath)
+  router.push('/labels')
 }
 
 const goBack = () => {

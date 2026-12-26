@@ -14,13 +14,14 @@
       :isSubmitting="isSubmitting"
       @submit="handleSubmit"
       @cancel="goBack"
+      @add-label="handleAddLabel"
     />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useUIStore } from '@/stores/ui'
 import {
   transactionRepository,
@@ -52,6 +53,7 @@ const { t } = useI18n()
 const settingsStore = useSettingsStore()
 const uiStore = useUIStore()
 const route = useRoute()
+const router = useRouter()
 
 const accounts = ref<Account[]>([])
 const categories = ref<Category[]>([])
@@ -110,6 +112,11 @@ const categoryOptions = computed(() =>
 
 const goBack = async () => {
   await uiStore.goBackOrStay()
+}
+
+const handleAddLabel = () => {
+  uiStore.setPendingReturn(route.fullPath)
+  router.push('/labels')
 }
 
 const loadReferenceData = async () => {
