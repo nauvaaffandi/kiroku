@@ -17,14 +17,21 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">{{ t('transactions.labelDateTime') }} *</label>
+          <label class="form-label">{{ t('transactions.labelDate') }} *</label>
           <BaseInput
-            v-model="form.date_time"
-            type="datetime-local"
+            v-model="form.date"
+            type="date"
             required
           />
         </div>
-
+        <div class="form-group">
+          <label class="form-label">{{ t('transactions.labelTime') }} *</label>
+          <BaseInput
+            v-model="form.time"
+            type="time"
+            required
+          />
+        </div>
         <div class="form-group">
           <label class="form-label">{{ t('common.amount') }} *</label>
           <BaseInput
@@ -160,6 +167,7 @@ import { BaseModal, BaseInput, BaseSelect, BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
 import { currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
+import { composeDateTime, splitDateTime } from '@/utils'
 import type { Transaction, Category, Account, TransactionType, TransactionStatus } from '@/types'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -200,7 +208,8 @@ const isEditing = computed(() => !!props.transaction)
 
 interface FormData {
   type: TransactionType
-  date_time: string
+  date: string
+  time: string
   amount: string
   currency: string
   from_account_id: string
@@ -215,22 +224,26 @@ interface FormData {
   status: TransactionStatus
 }
 
-const defaultForm = (): FormData => ({
-  type: 'expense',
-  date_time: new Date().toISOString().slice(0, 16),
-  amount: '0',
-  currency: defaultCurrency.value,
-  from_account_id: '',
-  to_account_id: '',
-  category_id: '',
-  payment_type: '',
-  payee_payer: '',
-  labels: '',
-  note: '',
-  place_name: '',
-  warranty_until: '',
-  status: 'cleared'
-})
+const defaultForm = (): FormData => {
+  const now = new Date().toISOString()
+  return {
+    type: 'expense',
+    date: now.slice(0, 10),
+    time: now.slice(11, 16),
+    amount: '0',
+    currency: defaultCurrency.value,
+    from_account_id: '',
+    to_account_id: '',
+    category_id: '',
+    payment_type: '',
+    payee_payer: '',
+    labels: '',
+    note: '',
+    place_name: '',
+    warranty_until: '',
+    status: 'cleared'
+  }
+}
 
 const form = ref<FormData>(defaultForm())
 
@@ -266,9 +279,11 @@ const categoryOptions = computed(() => {
 watch(() => props.modelValue, (val) => {
   isOpen.value = val
   if (val && props.transaction) {
+    const { date, time } = splitDateTime(props.transaction.date_time)
     form.value = {
       type: props.transaction.type,
-      date_time: props.transaction.date_time,
+      date: date,
+      time: time,
       amount: String(props.transaction.amount),
       currency: props.transaction.currency,
       from_account_id: props.transaction.from_account_id || '',
@@ -285,7 +300,9 @@ watch(() => props.modelValue, (val) => {
   } else if (val) {
     form.value = defaultForm()
     if (props.initialDateTime) {
-      form.value.date_time = props.initialDateTime
+      const { date, time } = splitDateTime(props.initialDateTime)
+      form.value.date = date
+      form.value.time = time
     }
   }
 })
@@ -306,6 +323,7 @@ watch(() => form.value.type, (newType) => {
 const handleSubmit = () => {
   emit('submit', {
     ...form.value,
+    date_time: composeDateTime(form.value.date, form.value.time),
     amount: Number(form.value.amount),
     from_account_id: form.value.from_account_id || null,
     to_account_id: form.value.to_account_id || null,

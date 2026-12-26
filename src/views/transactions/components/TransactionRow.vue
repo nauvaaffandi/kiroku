@@ -1,7 +1,7 @@
 <template>
   <tr :class="['transaction-row', `type-${transaction.type}`, transaction.status]">
     <td class="cell-date">
-      <time>{{ formatDate(transaction.date_time) }}</time>
+      <time>{{ formatDate(transaction.date_time) }} {{ formatTime(transaction.date_time) }}</time>
     </td>
     <td class="cell-type">
       <span :class="['type-badge', typeBadgeClass(transaction.type)]">{{ typeLabel(transaction.type) }}</span>
@@ -67,7 +67,7 @@ const catRepo = useRepositoryProxy(categoryRepository, 'category')
 const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const { format } = useAmount()
 const { translate } = useCategoryName()
-const { formatDate } = useDateFormat()
+const { formatDate, formatTime } = useDateFormat()
 
 const { t } = useI18n()
 

@@ -9,5 +9,7 @@ export function useDateFormat() {
     return dayjs(dateStr).format(fmt)
   }
 
-  return { formatDate }
+  const formatTime = (dateStr: string) => dayjs(dateStr).format('HH:mm')
+
+  return { formatDate, formatTime }
 }

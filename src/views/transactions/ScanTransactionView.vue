@@ -45,7 +45,7 @@ import {
 } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { PageHeader } from '@/components/ui'
-import { autoAssignLabelNames } from '@/utils'
+import { autoAssignLabelNames, composeDateTime, splitDateTime } from '@/utils'
 import type {
   ReceiptJobEvent,
   AINormalizationResult,
@@ -92,9 +92,11 @@ const reviewForm = computed<TransactionFormData>({
     if (!draft.value) {
       return emptyForm()
     }
+    const { date, time } = splitDateTime(draft.value.date_time)
     return {
       type: draft.value.type as TransactionFormData['type'],
-      date_time: draft.value.date_time,
+      date: date,
+      time: time,
       amount: String(draft.value.amount ?? 0),
       currency: draft.value.currency,
       from_account_id: draft.value.from_account_id ?? '',
@@ -113,7 +115,7 @@ const reviewForm = computed<TransactionFormData>({
     draft.value = {
       ...draft.value,
       type: val.type,
-      date_time: val.date_time,
+      date_time: composeDateTime(val.date, val.time),
       amount: Number(val.amount),
       currency: val.currency,
       from_account_id: val.from_account_id || null,
@@ -165,7 +167,8 @@ const categoryOptions = computed(() =>
 function emptyForm(): TransactionFormData {
   return {
     type: 'expense',
-    date_time: '',
+    date: '',
+    time: '',
     amount: '0',
     currency: '',
     from_account_id: '',
@@ -265,7 +268,7 @@ const handleScanSubmit = async (formData: TransactionFormData) => {
   try {
     await txRepo.create({
       type: formData.type,
-      date_time: formData.date_time,
+      date_time: composeDateTime(formData.date, formData.time),
       amount: Number(formData.amount),
       currency: formData.currency,
       from_account_id: formData.from_account_id || null,

@@ -55,7 +55,7 @@
           @click="goToEdit(tx.id)"
         >
           <div class="tx-main">
-            <p class="tx-date">{{ formatDate(tx.date_time) }}</p>
+            <p class="tx-date">{{ formatDate(tx.date_time) }} {{ formatTime(tx.date_time) }}</p>
             <p class="tx-note">{{ tx.note || tx.payee_payer || t('transactions.noTransactions') }}</p>
           </div>
           <p class="tx-amount">{{ formatSignedAmount(tx) }}</p>
@@ -88,7 +88,7 @@ const acctRepo = useRepositoryProxy(accountRepository, 'account')
 const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const { t } = useI18n()
 const { format } = useAmount()
-const { formatDate } = useDateFormat()
+const { formatDate, formatTime } = useDateFormat()
 
 const router = useRouter()
 const route = useRoute()

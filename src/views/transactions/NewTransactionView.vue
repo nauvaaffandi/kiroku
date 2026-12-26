@@ -33,7 +33,7 @@ import {
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
-import { mergeAutoAssignLabels } from '@/utils'
+import { mergeAutoAssignLabels, composeDateTime } from '@/utils'
 import type { Account, Category, Label } from '@/types'
 import { PageHeader } from '@/components/ui'
 import { useLogger } from '@/composables'
@@ -62,9 +62,11 @@ const currencies = ref<string[]>([])
 const labels = ref<Label[]>([])
 const isSubmitting = ref(false)
 
+const now = new Date().toISOString()
 const form = ref<TransactionFormData>({
   type: 'expense',
-  date_time: '',
+  date: now.slice(0, 10),
+  time: now.slice(11, 16),
   amount: '0',
   currency: settingsStore.baseCurrency,
   from_account_id: '',
@@ -133,8 +135,8 @@ const applyQueryParams = () => {
   const queryForm: Partial<TransactionFormData> = {}
 
   if (q.type) queryForm.type = q.type as TransactionFormData['type']
-  if (q.date) queryForm.date_time = `${q.date}T00:00`
-  if (q.date_time) queryForm.date_time = q.date_time as string
+  if (q.date) queryForm.date = q.date as string
+  if (q.time) queryForm.time = q.time as string
   if (q.amount) queryForm.amount = q.amount as string
   if (q.currency) queryForm.currency = q.currency as string
   if (q.from_account_id) queryForm.from_account_id = q.from_account_id as string
@@ -159,7 +161,7 @@ const handleSubmit = async (formData: TransactionFormData) => {
     logger.info('[NewTransactionView] creating transaction', { data: formData })
     await txRepo.create({
       type: formData.type,
-      date_time: formData.date_time,
+      date_time: composeDateTime(formData.date, formData.time),
       amount: Number(formData.amount),
       currency: formData.currency,
       from_account_id: formData.from_account_id || null,

@@ -20,13 +20,23 @@
       </FormField>
 
       <div class="form-row">
-        <FormField :label="t('transactions.labelDateTime')" :required="true">
+        <FormField :label="t('transactions.labelDate')" :required="true">
           <BaseInput
-            v-model="localForm.date_time"
-            type="datetime-local"
+            v-model="localForm.date"
+            type="date"
             required
           />
         </FormField>
+        <FormField :label="t('transactions.labelTime')" :required="true">
+          <BaseInput
+            v-model="localForm.time"
+            type="time"
+            required
+          />
+        </FormField>
+      </div>
+
+      <div class="form-row">
         <FormField :label="t('common.amount')" :required="true">
           <BaseInput
             v-model="localForm.amount"
@@ -37,9 +47,6 @@
             :placeholder="t('transactions.placeholderAmount')"
           />
         </FormField>
-      </div>
-
-      <div class="form-row">
         <FormField :label="t('common.currency')" :required="true">
           <BaseSelect
             v-model="localForm.currency"
@@ -47,18 +54,19 @@
             required
           />
         </FormField>
-        <FormField
-          :label="t('common.account')"
-          :required="true"
-          v-if="localForm.type !== 'transfer'"
-        >
-          <BaseSelect
-            v-model="localForm.from_account_id"
-            :options="props.accountOptions"
-            required
-          />
-        </FormField>
       </div>
+
+      <FormField
+        :label="t('common.account')"
+        :required="true"
+        v-if="localForm.type !== 'transfer'"
+      >
+        <BaseSelect
+          v-model="localForm.from_account_id"
+          :options="props.accountOptions"
+          required
+        />
+      </FormField>
 
       <div class="form-row" v-if="localForm.type === 'transfer'">
         <FormField :label="t('common.fromAccount')" :required="true">
@@ -176,7 +184,8 @@ interface Option {
 
 export interface TransactionFormData {
   type: 'income' | 'expense' | 'transfer'
-  date_time: string
+  date: string
+  time: string
   amount: string
   currency: string
   from_account_id: string

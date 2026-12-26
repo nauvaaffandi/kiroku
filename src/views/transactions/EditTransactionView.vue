@@ -31,7 +31,7 @@ import {
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
-import { mergeAutoAssignLabels } from '@/utils'
+import { mergeAutoAssignLabels, composeDateTime, splitDateTime } from '@/utils'
 import type {
   Transaction,
   Account,
@@ -67,7 +67,8 @@ const isSubmitting = ref(false)
 
 const form = ref<TransactionFormData>({
   type: 'expense',
-  date_time: '',
+  date: '',
+  time: '',
   amount: '0',
   currency: settingsStore.baseCurrency,
   from_account_id: '',
@@ -133,9 +134,11 @@ const loadTransaction = async () => {
     return
   }
   transaction.value = tx
+  const { date, time } = splitDateTime(tx.date_time)
   form.value = {
     type: tx.type,
-    date_time: tx.date_time,
+    date: date,
+    time: time,
     amount: String(tx.amount),
     currency: tx.currency,
     from_account_id: tx.from_account_id ?? '',
@@ -167,8 +170,10 @@ const handleSubmit = async (formData: TransactionFormData) => {
       id: transaction.value.id,
       data: formData
     })
+    const { date, time, ...payload } = formData
     await txRepo.update(transaction.value.id, {
-      ...formData,
+      ...payload,
+      date_time: composeDateTime(date, time),
       amount: Number(formData.amount),
       from_account_id: formData.from_account_id || null,
       to_account_id: formData.to_account_id || null,
