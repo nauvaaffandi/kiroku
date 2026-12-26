@@ -2,11 +2,21 @@
   <form @submit.prevent="emit('submit', localForm)" class="transaction-form">
     <div class="form-card">
       <FormField :label="t('transactions.labelType')" :required="true">
-        <BaseSelect
-          v-model="localForm.type"
-          :options="props.typeOptions"
-          required
-        />
+        <div class="type-group">
+          <button
+            v-for="(opt, index) in props.typeOptions"
+            :key="opt.value"
+            type="button"
+            :class="[
+              'type-btn',
+              { 'type-active': props.modelValue.type === opt.value },
+              { 'border-r-0': index === props.typeOptions.length - 1 }
+            ]"
+            @click="setType(opt.value)"
+          >
+            {{ opt.label }}
+          </button>
+        </div>
       </FormField>
 
       <div class="form-row">
@@ -218,6 +228,10 @@ const labelsArray = computed<string[]>({
   }
 })
 
+function setType(value: string) {
+  emit('update:modelValue', { ...props.modelValue, type: value as TransactionFormData['type'] })
+}
+
 watch(() => localForm.value.type, (newType) => {
   if (newType === 'transfer' && !localForm.value.to_account_id && props.toAccountOptions.length > 0) {
     emit('update:modelValue', {
@@ -241,6 +255,18 @@ watch(() => localForm.value.type, (newType) => {
 
 .form-row {
   @apply grid grid-cols-2 gap-4;
+}
+
+.type-group {
+  @apply flex overflow-hidden border border-[var(--border-primary)] rounded-sm bg-[var(--bg-card)] dark:border-[var(--border-primary)] dark:bg-[var(--bg-card)];
+}
+
+.type-btn {
+  @apply flex-1 py-2 text-xs font-medium text-center text-[var(--text-primary)] border-r border-r-[var(--border-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-120 dark:text-[var(--text-primary)] dark:border-r-[var(--border-primary)] dark:hover:bg-[var(--bg-hover)];
+}
+
+.type-btn.type-active {
+  @apply bg-[var(--accent)] text-white border-r-[var(--accent)] dark:bg-[var(--accent)] dark:text-white dark:border-r-[var(--accent)];
 }
 
 .form-textarea {
