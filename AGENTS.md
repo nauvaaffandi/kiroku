@@ -279,7 +279,9 @@ Examples:
 
 ## 9. Perintah Tunggal dan Larangan Pembicaraan Commit
 
-1. **Gabungkan perintah verifikasi menjadi satu.** Saat menjalankan proses verifikasi (contoh `bun run build`, pemeriksaan tipe TypeScript, `bun run i18n:missing`, dan `bun run i18n:inconsistent`), susun dalam satu perintah tunggal, jangan dipisah per baris. Contoh: `bun run build && bun run i18n:missing && bun run i18n:inconsistent`.
+1. **Gabungkan perintah verifikasi dan tes menjadi satu perintah (kecuali version control).** Saat menjalankan proses verifikasi (contoh `bun run build`, pemeriksaan tipe TypeScript, `bun run i18n:missing`, dan `bun run i18n:inconsistent`) atau banyak tes sekaligus (contoh `run find:*`, `i18n:*`, `css:*`), susun dalam satu perintah tunggal dengan `&&`, jangan dipisah per baris. Contoh: `bun run build && bun run i18n:missing && bun run i18n:inconsistent`.
+
+Operasi version control (`git add`, `git commit`, `git push`) harus dijalankan dalam perintah terpisah, jangan digabungkan dengan verifikasi atau tes.
 
 2. **Gabungkan operasi tambah dan simpan dalam satu perintah.** Jika dilakukan, operasi penambahan dan penyimpanan perubahan dilakukan dalam satu perintah tunggal, tidak dipisah.
 
