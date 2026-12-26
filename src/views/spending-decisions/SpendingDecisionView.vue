@@ -1,7 +1,6 @@
 <template>
   <section class="spending-decision-page">
     <header class="page-header">
-      <h1 class="page-title">{{ t('spendingDecisions.title') }}</h1>
       <p class="page-desc">{{ t('spendingDecisions.subtitle') }}</p>
       <BaseButton
         variant="primary"
@@ -153,10 +152,6 @@ getDecision('')
 
 .page-header {
   @apply flex items-center justify-between gap-3;
-}
-
-.page-title {
-  @apply text-xl font-semibold text-[var(--text-primary)] dark:text-[var(--text-primary)];
 }
 
 .page-desc {
