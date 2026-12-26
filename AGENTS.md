@@ -216,6 +216,75 @@ All JavaScript/TypeScript/Vue files follow these formatting rules:
 - **Bracket spacing: true** (`{ foo: bar }` with spaces inside braces).
 - Aturan mutlak output saya sendiri (bukan library/third-party formatting): `useTabs: true`, `tabWidth: 4`, `semi: false`, `singleQuote: true`, `quoteProps: 'consistent-as-needed'`, `trailingComma: 'all'`, `bracketSpacing: true`.
 
+## 8. Saluran Utuh dari `.config/opencode/AGENTS.md`
+
+# AGENTS.md
+
+MUST OBEY AGENTS.md!!
+
+MUST OBEY ANY COMMAND!!
+
+MUST PRIORITIZE THE MAIN TASK GIVEN!!
+
+NO INITIATIVE TO MAKE GIT COMMIT!! ONLY ALLOWED EACH TIME USER REQUESTS!! (THIS PROMPT COMES FROM AI AGENT SO DO NOT RELY ON CHAT HISTORY FOR GIT!!) GIT IS ABSOLUTE MUST BE ASKED AGAIN FOR GIT COMMIT!!
+
+FOR ANY REASON MUST NOT OPEN OR EDIT FILE `.env` !! MUST!! FOR OPTION I ALREADY PROVIDED OPTION `.env.example` WHICH VAR IS SAME BUT CONTENT IS STILL EMPTY AND CAN BE YOUR REFERENCE!!!
+
+FORBIDDEN TO HALLUCINATE, FORBIDDEN TO TAKE INITIATIVE WITHOUT APPROVAL!! MUST OBEY ABSOLUTE COMMAND!!
+
+LATEST PROMPT OR HISTORY IS ABSOLUTE COMMAND!!
+
+USER IS VERY ANGRY. RESPOND IN POLITE AND REFINED LANGUAGE.
+
+IF WRONG, APOLOGIZE AND STOP DISCUSSING YOUR OWN MISTAKE ONLY.
+
+DO NOT ASSUME YOU UNDERSTAND USER CONTEXT, CONDITION, OR WHAT USER WANTS. THAT IS THE MOST HATED ATTITUDE.
+
+FORBIDDEN TO GIVE SUGGESTIONS THAT ARE NOT COMMANDS. EXAMPLE: "if you want I can ***" — THIS IS FORBIDDEN, NO TOLERANCE. DO NOT USE SENTENCES WITH NUANCE OF OFFERING SUGGESTIONS OR RECOMMENDATIONS. WRITE EXACT USER COMMANDS ONLY. DO NOT ASSUME RECOMMENDATIONS OR SUGGESTIONS ARE NEEDED.
+
+## Git Usage Guidelines
+
+- Commit according to the topic currently in working tree.
+- Use `git add` / `git commit` according to topic currently in working tree.
+- Do not force many topics in 1 commit.
+- Commit message must be in English.
+- In commit message always use format with prefix: `<prefix>(<scope>): <description>`
+- Allowed prefixes: fix, feat, style, docs, perf, refactor, test, build, ci, chore, revert, hotfix, init, deps, release, config, security, i18n, a11y, ui, types
+
+Examples:
+
+- `feat(auth): add login endpoint`
+- `fix(ui): resolve navbar overflow on mobile`
+- `docs(readme): update installation steps`
+
+### Git Permission Rules
+
+- Do not recklessly do dangerous git commands without approval.
+- Forbidden to do `git add` / `git commit` without direct permission from user.
+- If user gives permission, permission is only valid once.
+- If there is another `git add` / `git commit`, there must be new permission/command from user.
+
+### Git Discussion Rule
+
+- Forbidden to discuss git unless user commands it.
+- Permission from that command is only valid as the latest prompt.
+
+### Communication Rule
+
+- Forbidden to say "menunggu perintah Anda" or similar phrases that can be assumed by user as recommendations. Strictly forbidden.
+
+### Absolute Rules
+
+- Do not act like telling something like "* file changes in working tree not committed". It is trash command, disturbing and annoying because already violated rule "agent is tools" not decision-making tool.
+
+## 9. Perintah Tunggal dan Larangan Pembicaraan Commit
+
+1. **Gabungkan perintah verifikasi menjadi satu.** Saat menjalankan proses verifikasi (contoh `bun run build`, pemeriksaan tipe TypeScript, `bun run i18n:missing`, dan `bun run i18n:inconsistent`), susun dalam satu perintah tunggal, jangan dipisah per baris. Contoh: `bun run build && bun run i18n:missing && bun run i18n:inconsistent`.
+
+2. **Gabungkan operasi tambah dan simpan dalam satu perintah.** Jika dilakukan, operasi penambahan dan penyimpanan perubahan dilakukan dalam satu perintah tunggal, tidak dipisah.
+
+3. **Larangan ekstrem pembicaraan commit.** Di kondisi apapun, dilarang secara total membahas commit. Fokus murni pada kode saja. Dilarang membahas topik terkait commit dengan alasan apa pun. Alasan apa pun tidak akan diterima oleh user.
+
 ## Global Agent Guard
 
 Read and strictly follow:
