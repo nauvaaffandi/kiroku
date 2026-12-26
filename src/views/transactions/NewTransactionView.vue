@@ -34,6 +34,7 @@ import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useSettingsStore } from '@/stores/settings'
 import { mergeAutoAssignLabels, composeDateTime } from '@/utils'
+import { useDefaultAccount } from '@/composables/useDefaultAccount'
 import type { Account, Category, Label } from '@/types'
 import { PageHeader } from '@/components/ui'
 import { useLogger } from '@/composables'
@@ -55,6 +56,8 @@ const settingsStore = useSettingsStore()
 const uiStore = useUIStore()
 const route = useRoute()
 const router = useRouter()
+
+const defaultAccount = useDefaultAccount()
 
 const accounts = ref<Account[]>([])
 const categories = ref<Category[]>([])
@@ -194,6 +197,18 @@ const handleSubmit = async (formData: TransactionFormData) => {
 onMounted(async () => {
   await loadReferenceData()
   applyQueryParams()
+  const def = await defaultAccount.load()
+  const accountIds = new Set(accounts.value.map((a) => a.id))
+  const type = form.value.type
+  const pick = (id: string) => id && accountIds.has(id) ? id : ''
+  if (type === 'transfer') {
+    if (!form.value.from_account_id) form.value.from_account_id = pick(def.transferFrom)
+    if (!form.value.to_account_id) form.value.to_account_id = pick(def.transferTo)
+  } else {
+    if (!form.value.from_account_id) {
+      form.value.from_account_id = pick(type === 'expense' ? def.expense : def.income)
+    }
+  }
   form.value = { ...form.value, labels: mergeAutoAssignLabels(form.value.labels, labels.value) }
 })
 </script>

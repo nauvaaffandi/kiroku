@@ -167,6 +167,7 @@ import { BaseModal, BaseInput, BaseSelect, BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
 import { currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
+import { useDefaultAccount } from '@/composables/useDefaultAccount'
 import { composeDateTime, splitDateTime } from '@/utils'
 import type { Transaction, Category, Account, TransactionType, TransactionStatus } from '@/types'
 import { useSettingsStore } from '@/stores/settings'
@@ -205,6 +206,7 @@ const defaultCurrency = computed(() => settingsStore.baseCurrency)
 
 const isOpen = ref(props.modelValue)
 const isEditing = computed(() => !!props.transaction)
+const defaultAccount = useDefaultAccount()
 
 interface FormData {
   type: TransactionType
@@ -276,7 +278,7 @@ const categoryOptions = computed(() => {
     .map(c => ({ value: c.id, label: c.path || c.name }))
 })
 
-watch(() => props.modelValue, (val) => {
+watch(() => props.modelValue, async (val) => {
   isOpen.value = val
   if (val && props.transaction) {
     const { date, time } = splitDateTime(props.transaction.date_time)
@@ -303,6 +305,17 @@ watch(() => props.modelValue, (val) => {
       const { date, time } = splitDateTime(props.initialDateTime)
       form.value.date = date
       form.value.time = time
+    }
+    const def = await defaultAccount.load()
+    const accountIds = new Set((props.accounts || []).map((a) => a.id))
+    const pick = (id: string) => id && accountIds.has(id) ? id : ''
+    if (form.value.type === 'transfer') {
+      if (!form.value.from_account_id) form.value.from_account_id = pick(def.transferFrom)
+      if (!form.value.to_account_id) form.value.to_account_id = pick(def.transferTo)
+    } else {
+      if (!form.value.from_account_id) {
+        form.value.from_account_id = pick(form.value.type === 'expense' ? def.expense : def.income)
+      }
     }
   }
 })
