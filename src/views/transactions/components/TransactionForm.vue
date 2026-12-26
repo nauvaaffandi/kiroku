@@ -47,7 +47,11 @@
             required
           />
         </FormField>
-        <FormField :label="t('common.account')" :required="true">
+        <FormField
+          :label="t('common.account')"
+          :required="true"
+          v-if="localForm.type !== 'transfer'"
+        >
           <BaseSelect
             v-model="localForm.from_account_id"
             :options="props.accountOptions"
