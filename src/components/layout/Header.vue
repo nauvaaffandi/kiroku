@@ -68,6 +68,7 @@ onMounted(async () => {
 const PAGE_TITLES: Record<string, string> = {
   Dashboard: 'nav.dashboard',
   Transactions: 'nav.transactions',
+  SpendingDecisions: 'nav.spendingDecisions',
   ScanReceipt: 'nav.scanReceipt',
   TransactionEdit: 'transactions.editTransaction',
   Budgets: 'nav.budgets',
