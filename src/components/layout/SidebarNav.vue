@@ -9,8 +9,8 @@
               <router-link
                 :to="item.path"
                 :class="['nav-link', { active: isActive(item.path) }]"
-                :title="item.label"
-                :aria-label="item.label"
+                :title="getNavbarTitle(item.path)"
+                :aria-label="getNavbarTitle(item.path)"
                 @click="closeMobileSidebar"
               >
                 <component :is="item.icon" class="nav-icon" :style="{ color: item.color }" />
@@ -20,8 +20,8 @@
               <button
                 @click="toggleGroup"
                 :class="['nav-link nav-group-toggle', { active: isGroupOpen }]"
-                :title="item.label"
-                :aria-label="item.label"
+                :title="getNavbarTitle(item.path)"
+                :aria-label="getNavbarTitle(item.path)"
                 :aria-expanded="isGroupOpen"
               >
                 <component :is="item.icon" class="nav-icon nav-icon-statistics" :style="{ color: item.color }" />
@@ -36,8 +36,8 @@
                     <router-link
                       :to="sub.path"
                       :class="['sub-nav-link', { active: route.path === sub.path }]"
-                      :title="sub.label"
-                      :aria-label="sub.label"
+                      :title="getNavbarTitle(sub.path)"
+                      :aria-label="getNavbarTitle(sub.path)"
                       @click="closeMobileSidebar"
                     >
                       <component :is="sub.icon" class="sub-nav-icon" :style="{ color: sub.color }" />
@@ -64,7 +64,7 @@
                 @click="closeMobileSidebar"
               >
                 <component :is="item.icon" class="nav-icon" :style="{ color: item.color }" />
-                <span>{{ item.label }}</span>
+                <span>{{ getNavbarTitle(item.path) }}</span>
               </router-link>
             </li>
             <li v-else :key="`s${sIdx}i${iIdx}group`">
@@ -74,7 +74,7 @@
                 :aria-expanded="isGroupOpen"
               >
                 <component :is="item.icon" class="nav-icon nav-icon-statistics" :style="{ color: item.color }" />
-                <span class="nav-label">{{ item.label }}</span>
+                <span class="nav-label">{{ getNavbarTitle(item.path) }}</span>
                 <ChevronDownIcon
                   class="nav-expand-icon"
                   :class="{ 'rotate-180': isGroupOpen }"
@@ -93,7 +93,7 @@
                       @click="closeMobileSidebar"
                     >
                       <component :is="sub.icon" class="sub-nav-icon" :style="{ color: sub.color }" />
-                      <span>{{ sub.label }}</span>
+                      <span>{{ getNavbarTitle(sub.path) }}</span>
                     </router-link>
                   </li>
                 </ul>
@@ -113,7 +113,7 @@
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useUIStore } from '@/stores/ui'
-import { useI18n } from '@/locales'
+import { routes } from '@/router/routes'
 import StatisticsIcon from '@/components/icons/StatisticsIcon.vue'
 import DashboardIcon from '@/components/icons/DashboardIcon.vue'
 import TransactionsIcon from '@/components/icons/TransactionsIcon.vue'
@@ -133,47 +133,56 @@ import { isDev } from '@/utils/env'
 const props = defineProps<{ collapsed?: boolean }>()
 
 const uiStore = useUIStore()
-const { t } = useI18n()
 const route = useRoute()
 const isMobile = computed(() => window.innerWidth < 768)
 
+const navbarTitleByPath = new Map<string, string>()
+const collectNavbarTitles = (arr: any[]) => {
+  for (const r of arr) {
+    if (r.meta?.navbarTitle) navbarTitleByPath.set(r.path, r.meta.navbarTitle)
+    if (r.children) collectNavbarTitles(r.children)
+  }
+}
+collectNavbarTitles(routes)
+
+const getNavbarTitle = (path: string) => navbarTitleByPath.get(path) ?? ''
+
 const navSections: any[][] = [
   [
-    { path: '/', label: t('nav.dashboard'), icon: DashboardIcon, color: '#3b82f6' },
-    { path: '/accounts', label: t('nav.accounts'), icon: AccountsIcon, color: '#06b6d4' },
-    { path: '/transactions', label: t('nav.transactions'), icon: TransactionsIcon, color: '#10b981' },
-    { path: '/spending-decisions', label: t('nav.spendingDecisions'), icon: Clock, color: '#f59e0b' },
+    { path: '/', icon: DashboardIcon, color: '#3b82f6' },
+    { path: '/accounts', icon: AccountsIcon, color: '#06b6d4' },
+    { path: '/transactions', icon: TransactionsIcon, color: '#10b981' },
+    { path: '/spending-decisions', icon: Clock, color: '#f59e0b' },
     {
-      path: '/statistics/balance',
-      label: t('nav.statistics'),
+      path: '/statistics',
       icon: StatisticsIcon,
       color: '#6366f1',
       sub: [
-        { path: '/statistics/balance', label: t('nav.statisticsBalance'), icon: Wallet, color: '#6366f1' },
-        { path: '/statistics/outlook', label: t('nav.statisticsOutlook'), icon: Binoculars, color: '#8b5cf6' },
-        { path: '/statistics/cashflow', label: t('nav.statisticsCashflow'), icon: TrendingUpDown, color: '#ec4899' },
-        { path: '/statistics/spending', label: t('nav.statisticsSpending'), icon: TrendingDown, color: '#f43f5e' }
+        { path: '/statistics/balance', icon: Wallet, color: '#6366f1' },
+        { path: '/statistics/outlook', icon: Binoculars, color: '#8b5cf6' },
+        { path: '/statistics/cashflow', icon: TrendingUpDown, color: '#ec4899' },
+        { path: '/statistics/spending', icon: TrendingDown, color: '#f43f5e' }
       ]
     }
   ],
   [
-    { path: '/calendar', label: t('nav.calendar'), icon: CalendarIcon, color: '#f59e0b' },
-    { path: '/budgets', label: t('nav.budgets'), icon: BudgetIcon, color: '#14b8a6' },
-    { path: '/goals', label: t('nav.goals'), icon: GoalsIcon, color: '#eab308' }
+    { path: '/calendar', icon: CalendarIcon, color: '#f59e0b' },
+    { path: '/budgets', icon: BudgetIcon, color: '#14b8a6' },
+    { path: '/goals', icon: GoalsIcon, color: '#eab308' }
   ],
   [
-    { path: '/scheduled', label: t('nav.scheduled'), icon: ScheduledIcon, color: '#0ea5e9' },
-    { path: '/reports', label: t('nav.reports'), icon: ReportsIcon, color: '#a855f7' }
+    { path: '/scheduled', icon: ScheduledIcon, color: '#0ea5e9' },
+    { path: '/reports', icon: ReportsIcon, color: '#a855f7' }
   ],
   [
-    { path: '/categories', label: t('nav.categories'), icon: CategoriesIcon, color: '#84cc16' },
-    { path: '/labels', label: t('nav.labels'), icon: LabelsIcon, color: '#6366f1' },
-    { path: '/currencies', label: t('nav.currencies'), icon: CurrencyIcon, color: '#f59e0b' }
+    { path: '/categories', icon: CategoriesIcon, color: '#84cc16' },
+    { path: '/labels', icon: LabelsIcon, color: '#6366f1' },
+    { path: '/currencies', icon: CurrencyIcon, color: '#f59e0b' }
   ],
-  ...(isDev() ? [[{ path: '/storage', label: t('nav.storage'), icon: Archive, color: '#84cc16' }]] : []),
+  ...(isDev() ? [[{ path: '/storage', icon: Archive, color: '#84cc16' }]] : []),
   [
-    { path: '/helps', label: t('nav.helps'), icon: HelpCircle, color: '#6b7280' },
-    { path: '/settings', label: t('nav.settings'), icon: Settings, color: '#6366f1' }
+    { path: '/helps', icon: HelpCircle, color: '#6b7280' },
+    { path: '/settings', icon: Settings, color: '#6366f1' }
   ]
 ]
 
