@@ -133,6 +133,7 @@ Use Tailwind's built-in `dark:` variant for dark-mode styling. Apply it directly
   - `src/composables/` — reusable composables + `index.ts` barrel.
   - `src/types/` — TypeScript types + `index.ts`.
   - `src/utils/` — utility functions used across features.
+  - `src/bootstrap/` — one-time boot scripts that run once when `main.ts` loads (seed, cleanup, manifest manager, new-month check, scheduled payment, etc). One shot at app boot, not every render. No reload drama.
   - `src/locales/` — `language/` folder with `en.ts`, `ja.ts`, `id.ts` + `index.ts` barrel (custom Pinia-based i18n store, `useI18n()`).
 
 ### Strict UI Component Hierarchy (4-Tier Rule)
