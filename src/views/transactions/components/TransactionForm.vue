@@ -85,21 +85,6 @@
         />
       </FormField>
 
-      <FormField :label="t('common.paymentType')">
-        <BaseSelect
-          v-model="localForm.payment_type"
-          :options="paymentTypeOptions"
-          :placeholder="t('transactions.placeholderPaymentType')"
-        />
-      </FormField>
-
-      <FormField :label="t('transactions.labelPayeePayer')">
-        <BaseInput
-          v-model="localForm.payee_payer"
-          :placeholder="t('transactions.placeholderPayeePayer')"
-        />
-      </FormField>
-
       <FormField :label="t('transactions.labelLabels')">
         <LabelPicker v-model="labelsArray" :options="props.labelOptions" @add-label="emit('add-label')" />
       </FormField>
@@ -113,10 +98,18 @@
         />
       </FormField>
 
-      <FormField :label="t('transactions.labelPlace')">
+      <FormField :label="t('common.paymentType')">
+        <BaseSelect
+          v-model="localForm.payment_type"
+          :options="paymentTypeOptions"
+          :placeholder="t('transactions.placeholderPaymentType')"
+        />
+      </FormField>
+
+      <FormField :label="t('transactions.labelPayeePayer')">
         <BaseInput
-          v-model="localForm.place_name"
-          :placeholder="t('common.locationName')"
+          v-model="localForm.payee_payer"
+          :placeholder="t('transactions.placeholderPayeePayer')"
         />
       </FormField>
 
@@ -136,6 +129,13 @@
           />
         </FormField>
       </div>
+
+      <FormField :label="t('transactions.labelPlace')">
+        <BaseInput
+          v-model="localForm.place_name"
+          :placeholder="t('common.locationName')"
+        />
+      </FormField>
     </div>
 
     <div class="form-actions">
