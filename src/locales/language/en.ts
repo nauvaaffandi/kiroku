@@ -560,6 +560,11 @@ budgets: {
     pushDisabled: 'Push disabled',
     pushUnsupported: 'Push notifications not supported',
   },
+  splash: {
+    notifTitle: 'Unread Notifications',
+    notifEmpty: 'No notifications yet',
+    hint: 'Loading Kiroku...',
+  },
   auth: {
   },
   about: {

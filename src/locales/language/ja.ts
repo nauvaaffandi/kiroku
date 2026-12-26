@@ -563,6 +563,11 @@ budgets: {
     pushDisabled: 'プッシュ通知は無効です',
     pushUnsupported: 'このブラウザーはプッシュ通知に対応していません',
   },
+  splash: {
+    notifTitle: '未読の通知',
+    notifEmpty: '通知はありません',
+    hint: 'Kirokuを読み込み中...',
+  },
   about: {
     title: 'アプリについて',
     appVersion: 'アプリバージョン {{version}}',

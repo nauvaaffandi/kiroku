@@ -563,6 +563,11 @@ export default {
     pushDisabled: 'Notifikasi push nonaktif',
     pushUnsupported: 'Browser tidak mendukung notifikasi push',
   },
+  splash: {
+    notifTitle: 'Notifikasi Belum Dibaca',
+    notifEmpty: 'Belum ada notifikasi',
+    hint: 'Memuat Kiroku...',
+  },
   about: {
     title: 'Tentang',
     appVersion: 'Versi Aplikasi {{version}}',

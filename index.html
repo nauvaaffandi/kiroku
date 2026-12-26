@@ -7,9 +7,91 @@
     <meta name="theme-color" content="#2b67ad" />
     <title>Kiroku - Personal Finance Tracker</title>
     <link rel="manifest" href="/manifest.webmanifest" />
+    <style>
+      #splash {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100dvh;
+        padding: 1.5rem 1rem;
+        background: var(--bg-card);
+        color: var(--text-primary);
+      }
+      .splash-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        object-fit: cover;
+      }
+      .splash-brand {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        color: var(--accent);
+      }
+      .splash-notif {
+        margin-top: 1.5rem;
+        width: 100%;
+        max-width: 340px;
+      }
+      .splash-notif-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin: 0 0 0.5rem;
+        color: var(--text-secondary);
+      }
+      .splash-notif-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid var(--border-primary);
+        border-radius: 8px;
+        background: var(--bg-secondary);
+      }
+      .splash-notif-item {
+        padding: 0.875rem 1rem;
+        border-bottom: 1px solid var(--border-primary);
+      }
+      .splash-notif-item:last-child {
+        border-bottom: none;
+      }
+      .splash-notif-item-title {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--text-primary);
+      }
+      .splash-notif-item-body {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+      }
+      .splash-notif-empty {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        text-align: center;
+        padding: 1.5rem;
+        margin: 0;
+      }
+      .splash-hint {
+        margin-top: 1rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="splash">
+      <img class="splash-icon" src="/icon.png" alt="Kiroku" />
+      <h1 class="splash-brand">Kiroku</h1>
+      <div class="splash-notif">
+        <h2 class="splash-notif-title" id="splash-notif-title"></h2>
+        <ul class="splash-notif-list" id="splash-notif-list"></ul>
+        <p class="splash-notif-empty" id="splash-notif-empty" hidden></p>
+      </div>
+      <p class="splash-hint" id="splash-hint"></p>
+    </div>
+    <div id="app" style="display: none"></div>
     <!-- [TRACE] Temporary debug breadcrumb — only active when VITE_DEV=true -->
     <script>
       if (import.meta.env.VITE_DEV === 'true') {
@@ -22,6 +104,51 @@
         });
       }
     </script>
+    <script type="module">
+      import { t } from '@/locales'
+      import { notificationRepository } from '@/repository'
+
+      const titleEl = document.getElementById('splash-notif-title')
+      const listEl = document.getElementById('splash-notif-list')
+      const emptyEl = document.getElementById('splash-notif-empty')
+      const hintEl = document.getElementById('splash-hint')
+      const appEl = document.getElementById('app')
+      const splashEl = document.getElementById('splash')
+
+      titleEl.textContent = t('splash.notifTitle')
+      hintEl.textContent = t('splash.hint')
+
+      // Baca notifikasi HANYA untuk tampilan splash. TANDA TIDAK di-set sebagai read
+      // (tidak memanggil markAsRead / update read_at), jadi tidak dianggap dibaca.
+      notificationRepository.findAll()
+        .then((rows) => {
+          const unread = rows.filter((n) => !n.deleted_at && !n.read_at).slice(0, 5)
+          if (unread.length === 0) {
+            emptyEl.hidden = false
+            return
+          }
+          unread.forEach((n) => {
+            const li = document.createElement('li')
+            li.className = 'splash-notif-item'
+            const tEl = document.createElement('div')
+            tEl.className = 'splash-notif-item-title'
+            tEl.textContent = n.title
+            const bEl = document.createElement('div')
+            bEl.className = 'splash-notif-item-body'
+            bEl.textContent = n.body || ''
+            li.appendChild(tEl)
+            li.appendChild(bEl)
+            listEl.appendChild(li)
+          })
+        })
+        .catch(() => { emptyEl.hidden = false })
+
+      setTimeout(() => {
+        splashEl.style.display = 'none'
+        appEl.style.display = ''
+      }, 2200)
+    </script>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
