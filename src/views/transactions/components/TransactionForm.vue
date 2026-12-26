@@ -86,8 +86,9 @@
       </FormField>
 
       <FormField :label="t('common.paymentType')">
-        <BaseInput
+        <BaseSelect
           v-model="localForm.payment_type"
+          :options="paymentTypeOptions"
           :placeholder="t('transactions.placeholderPaymentType')"
         />
       </FormField>
@@ -164,6 +165,7 @@ import { computed, watch } from 'vue'
 import { useI18n } from '@/locales'
 import { BaseButton, BaseInput, BaseSelect, FormField } from '@/components/ui'
 import { LabelPicker } from '@/widgets'
+import { PAYMENT_TYPES } from '@/definitions/data/payment-types'
 import type { Label } from '@/types'
 
 interface Option {
@@ -220,6 +222,10 @@ const localForm = computed<TransactionFormData>({
 
 const submitLabel = computed(() => props.submitLabel ?? t('common.save'))
 const cancelLabel = computed(() => props.cancelLabel ?? t('common.cancel'))
+
+const paymentTypeOptions = computed(() =>
+  PAYMENT_TYPES.map((p) => ({ value: p.value, label: p.label }))
+)
 
 const labelsArray = computed<string[]>({
   get: () => {

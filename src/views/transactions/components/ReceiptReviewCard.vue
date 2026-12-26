@@ -55,13 +55,12 @@
 
         <div class="form-group">
           <label>{{ t('common.paymentType') }}</label>
-          <select v-model="draft.payment_type" class="form-input">
-            <option value="cash">{{ t('common.cash') }}</option>
-            <option value="card">{{ t('common.card') }}</option>
-            <option value="qr">{{ t('common.qrCode') }}</option>
-            <option value="bank">{{ t('common.bankTransfer') }}</option>
-            <option value="other">{{ t('common.other') }}</option>
-          </select>
+          <BaseSelect
+            :model-value="draft.payment_type ?? ''"
+            @update:model-value="(v) => (draft.payment_type = v)"
+            :options="paymentTypeOptions"
+            :placeholder="t('transactions.placeholderPaymentType')"
+          />
         </div>
 
         <div class="form-group full-width">
@@ -80,7 +79,8 @@
 
 <script setup lang="ts">
 import { useI18n } from '@/locales'
-import { BaseButton } from '@/components/ui'
+import { BaseButton, BaseSelect } from '@/components/ui'
+import { PAYMENT_TYPES } from '@/definitions/data/payment-types'
 import type { AINormalizationResult, Category, Account } from '@/types'
 
 defineProps<{
@@ -93,6 +93,8 @@ defineProps<{
 defineEmits(['confirm', 'reset'])
 
 const { t } = useI18n()
+
+const paymentTypeOptions = PAYMENT_TYPES.map((p) => ({ value: p.value, label: p.label }))
 </script>
 
 <style scoped>
