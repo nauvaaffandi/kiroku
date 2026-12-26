@@ -54,11 +54,9 @@ export const useUIStore = defineStore('ui', () => {
   applyTheme(theme.value)
 
   const setPendingReturn = (url?: string) => {
-    const router = useRouter()
-    const route = router.currentRoute.value
     pendingReturn.value = {
-      url: url ?? route.fullPath,
-      source: String(route.name ?? route.fullPath)
+      url: url ?? '',
+      source: url ?? ''
     }
   }
 
