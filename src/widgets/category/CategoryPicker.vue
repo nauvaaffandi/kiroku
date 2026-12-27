@@ -341,17 +341,8 @@ const onEdit = () => {
 @reference "tailwindcss";
 
 .picker {
-  @apply flex flex-col bg-[var(--bg-card)] dark:bg-[var(--bg-card)] text-[var(--text-primary)] dark:text-[var(--text-primary)] opacity-0 overflow-hidden;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100dvh;
-  z-index: 500;
-  outline: none;
-  box-sizing: border-box;
+  @apply fixed top-0 left-0 w-screen h-[100dvh] z-[500] outline-none box-border flex flex-col bg-[var(--bg-card)] dark:bg-[var(--bg-card)] text-[var(--text-primary)] dark:text-[var(--text-primary)] opacity-0 overflow-hidden animate-[pickerScaleIn_240ms_cubic-bezier(0.2,0,0,1)_forwards];
   padding: max(1rem, env(safe-area-inset-top)) 0 max(1rem, env(safe-area-inset-bottom)) 0;
-  animation: pickerScaleIn 240ms cubic-bezier(0.2, 0, 0, 1) forwards;
 }
 
 @keyframes pickerScaleIn {
@@ -367,9 +358,7 @@ const onEdit = () => {
 
 @media (prefers-reduced-motion: reduce) {
   .picker {
-    animation: none;
-    opacity: 1;
-    transform: scale(1);
+    @apply animate-none opacity-100 scale-100;
   }
 }
 
