@@ -10,19 +10,91 @@
       >
         <ChevronLeft :size="20" stroke-width="1.75" aria-hidden="true" />
       </button>
-      <div class="nav-title">{{ t('common.selectCategory') }}</div>
-      <button
-        type="button"
-        class="nav-btn"
-        @click="onEdit"
-        :aria-label="t('common.edit')"
-      >
-        <Pencil :size="20" stroke-width="1.75" aria-hidden="true" />
-      </button>
+      <div class="flex-1 flex items-center justify-center">
+        <div v-if="isSearching" class="search-wrap flex-1 max-w-[220px] items-center">
+          <input
+            ref="searchInputRef"
+            v-model="searchQuery"
+            type="text"
+            class="search-input flex-1"
+            :placeholder="t('common.search')"
+            :aria-label="t('common.search')"
+          />
+        </div>
+        <div v-else class="nav-title">{{ t('common.selectCategory') }}</div>
+      </div>
+      <div v-if="!isSearching" class="nav-actions flex items-center gap-2">
+        <button
+          type="button"
+          class="nav-btn"
+          @click="startSearch"
+          :aria-label="t('common.search')"
+        >
+          <Search :size="20" stroke-width="1.75" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          class="nav-btn"
+          @click="onEdit"
+          :aria-label="t('common.edit')"
+        >
+          <Pencil :size="20" stroke-width="1.75" aria-hidden="true" />
+        </button>
+      </div>
     </nav>
 
     <div class="content">
-      <section class="section section-parents" :class="{ '-translate-x-full': slideDir === 'left' }">
+      <section class="section section-search" v-if="hasQuery && filtered.length > 0">
+        <header class="section-head">
+          <h2 class="section-title p-2">{{ t('common.search') }}</h2>
+        </header>
+        <div class="list">
+          <button
+            v-for="cat in filtered"
+            :key="cat.id"
+            class="row"
+            type="button"
+            @click="selectCategory(cat)"
+            :aria-label="translate(cat)"
+          >
+            <div
+              class="row-icon"
+              :style="{ backgroundColor: cat.color || 'var(--accent)' }"
+            >
+              <component
+                v-if="cat.icon"
+                :is="resolveIcon(cat.icon)"
+                :size="18"
+                stroke-width="1.75"
+                stroke="white"
+                class="text-white"
+                aria-hidden="true"
+              />
+              <Tag v-else :size="18" stroke-width="1.75" stroke="white" class="text-white" aria-hidden="true" />
+            </div>
+            <div class="row-body flex-1 min-w-0">
+              <span class="row-name">{{ translate(cat) }}</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="section section-search" v-if="hasQuery && filtered.length === 0">
+        <header class="section-head">
+          <h2 class="section-title p-2">{{ t('common.search') }}</h2>
+        </header>
+        <div class="list">
+          <div class="empty">
+            <p>{{ t('categories.noCategories') }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        v-if="!hasQuery"
+        class="section section-parents"
+        :class="{ '-translate-x-full': slideDir === 'left' }"
+      >
         <header class="section-head">
           <h2 class="section-title p-2">{{ t('categories.allCategories') }}</h2>
         </header>
@@ -61,7 +133,11 @@
         </div>
       </section>
 
-      <section class="section section-subs" :class="{ 'translate-x-0': slideDir === 'left', 'translate-x-full': slideDir === 'right' }">
+      <section
+        v-if="!hasQuery"
+        class="section section-subs"
+        :class="{ 'translate-x-0': slideDir === 'left', 'translate-x-full': slideDir === 'right' }"
+      >
         <!-- Section: general (parent itu sendiri, selectable) -->
         <header v-if="selectedParent" class="section-head">
           <h2 class="section-title p-2">{{ t('categories.general') }}</h2>
@@ -138,14 +214,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, withDefaults, onMounted, ref } from 'vue'
+import { computed, nextTick, withDefaults, onMounted, ref } from 'vue'
 import { categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useLogger } from '@/composables/useLogger'
 import { useCategoryName } from '@/utils/categoryName'
 import type { Category } from '@/types'
-import { ChevronLeft, Pencil, Tag } from '@lucide/vue'
+import { ChevronLeft, Pencil, Search, Tag } from '@lucide/vue'
 import { CATEGORY_ICONS } from './category-icons'
 
 interface Props {
@@ -171,6 +247,19 @@ const { translate } = useCategoryName()
 const categories = ref<Category[]>([])
 const selectedParent = ref<Category | null>(null)
 const slideDir = ref<'left' | 'right'>('right')
+const searchQuery = ref('')
+const searchInputRef = ref<HTMLInputElement | null>(null)
+const isSearching = ref(false)
+
+const hasQuery = computed(() => searchQuery.value.trim().length > 0)
+
+const filtered = computed(() => {
+  if (!hasQuery.value) return []
+  const q = searchQuery.value.trim().toLowerCase()
+  return categories.value.filter(
+    (c) => !c.archived && c.name.toLowerCase().includes(q)
+  )
+})
 
 onMounted(async () => {
   const provided = props.categories ?? []
@@ -222,7 +311,20 @@ const selectCategory = (category: Category) => {
   emit('update:modelValue', category.id)
 }
 
+const startSearch = () => {
+  isSearching.value = true
+  searchQuery.value = ''
+  nextTick(() => {
+    searchInputRef.value?.focus()
+  })
+}
+
 const onBack = () => {
+  if (isSearching.value) {
+    isSearching.value = false
+    searchQuery.value = ''
+    return
+  }
   if (selectedParent.value) {
     clearSelection()
   } else {
@@ -285,6 +387,22 @@ const onEdit = () => {
 
 .nav-title {
   @apply text-[16px] font-semibold leading-snug text-[var(--text-primary)] dark:text-[var(--text-primary)];
+}
+
+.nav-actions {
+  @apply flex items-center gap-2;
+}
+
+.search-wrap {
+  @apply flex items-center gap-2;
+}
+
+.search-icon {
+  @apply flex-shrink-0 text-white dark:text-white;
+}
+
+.search-input {
+  @apply flex-1 bg-transparent border-0 outline-none text-base text-[var(--text-primary)] dark:text-[var(--text-primary)] placeholder-[var(--text-secondary)] dark:placeholder-[var(--text-secondary)];
 }
 
 .section {
