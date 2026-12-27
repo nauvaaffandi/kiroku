@@ -86,12 +86,24 @@
       </div>
 
       <FormField :label="t('common.category')">
-        <BaseSelect
-          v-model="localForm.category_id"
-          :options="props.categoryOptions"
-          :placeholder="t('transactions.placeholderCategoryOptional')"
-        />
+        <button
+          type="button"
+          class="category-picker-trigger"
+          @click="showCategoryPicker = true"
+          :aria-label="t('common.category')"
+        >
+          <span class="category-value">{{ selectedCategoryName || t('transactions.placeholderCategoryOptional') }}</span>
+        </button>
       </FormField>
+
+      <CategoryPicker
+        v-if="showCategoryPicker"
+        :model-value="localForm.category_id"
+        :categories="props.categories"
+        @update:model-value="onCategoryPicked"
+        @close="showCategoryPicker = false"
+        @edit="onEditCategory"
+      />
 
       <FormField :label="t('transactions.labelLabels')">
         <LabelPicker v-model="labelsArray" :options="props.labelOptions" @add-label="emit('add-label')" />
@@ -169,12 +181,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, watch, ref } from 'vue'
 import { useI18n } from '@/locales'
 import { BaseButton, BaseInput, BaseSelect, FormField } from '@/components/ui'
-import { LabelPicker } from '@/widgets'
+import { LabelPicker, CategoryPicker } from '@/widgets'
+import { useCategoryName } from '@/utils/categoryName'
 import { PAYMENT_TYPES } from '@/definitions/data/payment-types'
-import type { Label } from '@/types'
+import type { Label, Category } from '@/types'
 
 interface Option {
   value: string
@@ -206,7 +219,7 @@ const props = defineProps<{
   currencyOptions: Option[]
   accountOptions: Option[]
   toAccountOptions: Option[]
-  categoryOptions: Option[]
+  categories: Category[]
   statusOptions: Option[]
   labelOptions: Label[]
   isSubmitting: boolean
@@ -223,6 +236,24 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { translate } = useCategoryName()
+
+const showCategoryPicker = ref(false)
+
+const selectedCategoryName = computed(() => {
+  if (!localForm.value.category_id) return ''
+  const cat = (props.categories || []).find((c) => c.id === localForm.value.category_id)
+  return cat ? translate(cat) : ''
+})
+
+function onCategoryPicked(id: string) {
+  emit('update:modelValue', { ...localForm.value, category_id: id })
+  showCategoryPicker.value = false
+}
+
+function onEditCategory() {
+  showCategoryPicker.value = false
+}
 
 const localForm = computed<TransactionFormData>({
   get: () => props.modelValue,
@@ -310,5 +341,13 @@ watch(() => localForm.value.type, (newType) => {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+.category-picker-trigger {
+  @apply flex items-center justify-between w-full min-h-[44px] px-3 py-2 rounded-[var(--radius)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] text-sm hover:bg-[var(--bg-hover)] transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[var(--radius)] focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)] dark:border-[var(--border-primary)] dark:bg-[var(--bg-card)] dark:text-[var(--text-primary)] dark:hover:bg-[var(--bg-hover)] dark:focus-visible:ring-[var(--accent)];
+}
+
+.category-value {
+  @apply text-[var(--text-secondary)] dark:text-[var(--text-secondary)];
 }
 </style>

@@ -40,13 +40,24 @@
 
         <div class="form-group">
           <label>{{ t('common.category') }}</label>
-          <select v-model="draft.category_id" class="form-input">
-            <option value="">{{ t('common.selectCategory') }}</option>
-            <option v-for="cat in categories" :key="cat.id" :value="cat.id">
-              {{ cat.name }}
-            </option>
-          </select>
+          <button
+            type="button"
+            class="category-picker-trigger"
+            @click="showCategoryPicker = true"
+            :aria-label="t('common.category')"
+          >
+            <span class="category-value">{{ t('common.selectCategory') }}</span>
+          </button>
         </div>
+
+        <CategoryPicker
+          v-if="showCategoryPicker"
+          :model-value="draft.category_id ?? ''"
+          :categories="categories"
+          @update:model-value="draft.category_id = $event"
+          @close="showCategoryPicker = false"
+          @edit="showCategoryPicker = false"
+        />
 
         <div class="form-group">
           <label>{{ t('receipt.payeeMerchant') }}</label>
@@ -78,21 +89,27 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useI18n } from '@/locales'
 import { BaseButton, BaseSelect } from '@/components/ui'
 import { PAYMENT_TYPES } from '@/definitions/data/payment-types'
+import { CategoryPicker } from '@/widgets'
 import type { AINormalizationResult, Category, Account } from '@/types'
 
-defineProps<{
+interface Props {
   draft: AINormalizationResult
   accounts: Account[]
   categories: Category[]
   submitting: boolean
-}>()
+}
+
+defineProps<Props>()
 
 defineEmits(['confirm', 'reset'])
 
 const { t } = useI18n()
+
+const showCategoryPicker = ref(false)
 
 const paymentTypeOptions = PAYMENT_TYPES.map((p) => ({ value: p.value, label: p.label }))
 </script>
@@ -129,5 +146,13 @@ const paymentTypeOptions = PAYMENT_TYPES.map((p) => ({ value: p.value, label: p.
 
 .modal-actions {
   @apply flex justify-end gap-3 mt-4;
+}
+
+.category-picker-trigger {
+  @apply flex items-center justify-between w-full min-h-[44px] px-3 py-2 rounded-[var(--radius)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] text-sm hover:bg-[var(--bg-hover)] transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[var(--radius)] focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)] dark:border-[var(--border-primary)] dark:bg-[var(--bg-card)] dark:text-[var(--text-primary)] dark:hover:bg-[var(--bg-hover)] dark:focus-visible:ring-[var(--accent)];
+}
+
+.category-value {
+  @apply text-[var(--text-secondary)] dark:text-[var(--text-secondary)];
 }
 </style>

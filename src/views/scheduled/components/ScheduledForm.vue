@@ -101,12 +101,24 @@
       </div>
       <div class="form-group" v-else>
         <label class="form-label">{{ t('common.category') }}</label>
-        <BaseSelect
-          v-model="formData.category_id"
-          :options="categoryOptions"
-          :placeholder="t('scheduled.placeholderCategory')"
-        />
+        <button
+          type="button"
+          class="category-picker-trigger"
+          @click="showCategoryPicker = true"
+          :aria-label="t('common.category')"
+        >
+          <span class="category-value">{{ selectedCategoryName || t('scheduled.placeholderCategory') }}</span>
+        </button>
       </div>
+
+      <CategoryPicker
+        v-if="showCategoryPicker"
+        :model-value="formData.category_id"
+        :categories="props.categories"
+        @update:model-value="onCategoryPicked"
+        @close="showCategoryPicker = false"
+        @edit="onEditCategory"
+      />
     </div>
 
     <div class="form-group">
@@ -172,7 +184,8 @@ import { BaseModal, BaseInput, BaseSelect, BaseButton } from '@/components/ui'
 import { useI18n } from '@/locales'
 import type { ScheduledPayment, RecurrencyConfig, Account, Category } from '@/types'
 import { RecurrencyWidget } from './index'
-
+import { CategoryPicker } from '@/widgets'
+import { useCategoryName } from '@/utils/categoryName'
 interface Props {
   modelValue?: ScheduledPayment | null
   accounts?: Account[]
@@ -194,9 +207,26 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { translate } = useCategoryName()
 
 const accounts = computed(() => props.accounts ?? [])
 const categories = computed(() => props.categories ?? [])
+const showCategoryPicker = ref(false)
+
+const selectedCategoryName = computed(() => {
+  if (!formData.value.category_id) return ''
+  const cat = categories.value.find((c) => c.id === formData.value.category_id)
+  return cat ? translate(cat) : ''
+})
+
+function onCategoryPicked(id: string) {
+  formData.value.category_id = id
+  showCategoryPicker.value = false
+}
+
+function onEditCategory() {
+  showCategoryPicker.value = false
+}
 
 interface FormData {
   name: string
@@ -282,9 +312,13 @@ const accountOptions = computed(() =>
   accounts.value.map((a) => ({ value: a.id, label: a.name }))
 )
 
-const categoryOptions = computed(() =>
-  categories.value.map((c) => ({ value: c.id, label: c.name }))
-)
+
+
+
+
+
+
+
 
 const submitLabel = computed(() => props.submitLabel || t('common.save'))
 
@@ -355,5 +389,13 @@ const handleSubmit = () => {
 
 .recurrency-badge {
   @apply px-2 py-1 rounded border border-[var(--border-primary)] bg-[var(--bg-hover)] text-[var(--text-muted)] text-xs;
+}
+
+.category-picker-trigger {
+  @apply flex items-center justify-between w-full min-h-[44px] px-3 py-2 rounded-[var(--radius)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] text-sm hover:bg-[var(--bg-hover)] transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[var(--radius)] focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)] dark:border-[var(--border-primary)] dark:bg-[var(--bg-card)] dark:text-[var(--text-primary)] dark:hover:bg-[var(--bg-hover)] dark:focus-visible:ring-[var(--accent)];
+}
+
+.category-value {
+  @apply text-[var(--text-secondary)] dark:text-[var(--text-secondary)];
 }
 </style>

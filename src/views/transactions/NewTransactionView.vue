@@ -8,7 +8,7 @@
       :currencyOptions="currencyOptions"
       :accountOptions="accountOptions"
       :toAccountOptions="toAccountOptions"
-      :categoryOptions="categoryOptions"
+      :categories="categories"
       :statusOptions="statusOptions"
       :labelOptions="labels"
       :isSubmitting="isSubmitting"
@@ -109,12 +109,6 @@ const toAccountOptions = computed(() => {
     .filter((a) => a.id !== fromId)
     .map((a) => ({ value: a.id, label: a.name }))
 })
-
-const categoryOptions = computed(() =>
-  categories.value
-    .filter((c) => !c.children || c.children.length === 0)
-    .map((c) => ({ value: c.id, label: c.path || c.name }))
-)
 
 const goBack = async () => {
   await uiStore.goBackOrStay()

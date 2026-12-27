@@ -82,12 +82,24 @@
 
         <div class="form-group">
           <label class="form-label">{{ t('common.category') }}</label>
-          <BaseSelect
-            v-model="form.category_id"
-            :options="categoryOptions"
-            placeholder="Select category (optional)"
-          />
+          <button
+            type="button"
+            class="category-picker-trigger"
+            @click="showCategoryPicker = true"
+            :aria-label="t('common.category')"
+          >
+            <span class="category-value">{{ selectedCategoryName || t('transactions.placeholderCategoryOptional') }}</span>
+          </button>
         </div>
+
+        <CategoryPicker
+          v-if="showCategoryPicker"
+          :model-value="form.category_id"
+          :categories="props.categories"
+          @update:model-value="onCategoryPicked"
+          @close="showCategoryPicker = false"
+          @edit="onEditCategory"
+        />
 
         <div class="form-group">
           <label class="form-label">{{ t('common.paymentType') }}</label>
@@ -169,6 +181,8 @@ import { currencyRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useDefaultAccount } from '@/composables/useDefaultAccount'
 import { composeDateTime, splitDateTime } from '@/utils'
+import { useCategoryName } from '@/utils/categoryName'
+import { CategoryPicker } from '@/widgets'
 import type { Transaction, Category, Account, TransactionType, TransactionStatus } from '@/types'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -187,6 +201,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { translate } = useCategoryName()
 
 const settingsStore = useSettingsStore()
 const currencyRepo = useRepositoryProxy(currencyRepository, 'currency')
@@ -207,6 +222,22 @@ const defaultCurrency = computed(() => settingsStore.baseCurrency)
 const isOpen = ref(props.modelValue)
 const isEditing = computed(() => !!props.transaction)
 const defaultAccount = useDefaultAccount()
+const showCategoryPicker = ref(false)
+
+const selectedCategoryName = computed(() => {
+  if (!form.value.category_id) return ''
+  const cat = (props.categories || []).find((c) => c.id === form.value.category_id)
+  return cat ? translate(cat) : ''
+})
+
+function onCategoryPicked(id: string) {
+  form.value.category_id = id
+  showCategoryPicker.value = false
+}
+
+function onEditCategory() {
+  showCategoryPicker.value = false
+}
 
 interface FormData {
   type: TransactionType
@@ -270,12 +301,6 @@ const toAccountOptions = computed(() => {
   return (props.accounts || [])
     .filter(a => a.id !== fromId)
     .map(a => ({ value: a.id, label: a.name }))
-})
-
-const categoryOptions = computed(() => {
-  return (props.categories || [])
-    .filter(c => !c.children || c.children.length === 0)
-    .map(c => ({ value: c.id, label: c.path || c.name }))
 })
 
 watch(() => props.modelValue, async (val) => {
@@ -371,5 +396,13 @@ const handleSubmit = () => {
 
 .modal-actions {
   @apply flex justify-end gap-3 mt-4;
+}
+
+.category-picker-trigger {
+  @apply flex items-center justify-between w-full min-h-[44px] px-3 py-2 rounded-[var(--radius)] border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] text-sm hover:bg-[var(--bg-hover)] transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded-[var(--radius)] focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)] dark:border-[var(--border-primary)] dark:bg-[var(--bg-card)] dark:text-[var(--text-primary)] dark:hover:bg-[var(--bg-hover)] dark:focus-visible:ring-[var(--accent)];
+}
+
+.category-value {
+  @apply text-[var(--text-secondary)] dark:text-[var(--text-secondary)];
 }
 </style>
