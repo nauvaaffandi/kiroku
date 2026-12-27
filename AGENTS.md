@@ -99,6 +99,7 @@ Varian Tailwind mendukung arbitrary-value langsung: `hover:bg-[var(--*)]`, `focu
 - Project `@theme` tokens (`bg-primary`, `text-danger`, etc.) are **not** available. Use explicit CSS variable arbitrary-value syntax: `bg-[var(--bg-card)]`, `text-[var(--text-primary)]`, `border-[var(--border-primary)]`, `rounded-[var(--radius)]`.
 - The custom `dark` variant from `main.css` is **not** available. Use Tailwind's built-in `dark:` variant directly in `@apply` for dark-mode styling.
 - Stock utilities are available, including the stock palette (`zinc-*`, `emerald-*`, etc.). Prefer explicit semantic CSS variable utilities such as `bg-[var(--bg-card)]` and `text-[var(--text-primary)]` over palette classes for color.
+- **Stock utilities for layout, positioning, sizing, and visual states (`fixed`, `top-0`, `left-0`, `w-screen`, `h-[100dvh]`, `z-[500]`, `outline-none`, `box-border`, `opacity-100`, `scale-100`, `animate-none`, dst.) juga tersedia via `@apply`. Gunakan `@apply` untuk properti ini, jangan tulis raw CSS.**
 
 ### Dark mode
 
