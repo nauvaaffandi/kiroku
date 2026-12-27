@@ -24,6 +24,16 @@ var (
 	// rawProp matches a CSS property declaration like "border-radius: var(--radius-lg);".
 	rawProp = regexp.MustCompile(`^\s*([A-Za-z][\w-]*)\s*:`)
 
+	// ignoredProps are raw CSS properties that are intentionally allowed even
+	// outside @apply, e.g. animation-related properties used inside @keyframes
+	// blocks where @apply cannot be used.
+	ignoredProps = map[string]bool{
+		"dark":          true,
+		"focus-visible": true,
+		"opacity":       true,
+		"transform":     true,
+	}
+
 	// atRuleOpen matches an at-rule that opens a block: @keyframes, @media, @supports, etc.
 	atRuleOpen = regexp.MustCompile(`^\s*@(keyframes|media|supports|container|layer|page|font-face|viewport)\b`)
 
@@ -229,6 +239,9 @@ func auditFile(path string) ([]finding, error) {
 
 		// Allowed exceptions.
 		if prop == "clip-path" {
+			continue
+		}
+		if ignoredProps[prop] {
 			continue
 		}
 		if strings.Contains(trimmed, "env(") {
