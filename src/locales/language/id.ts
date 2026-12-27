@@ -236,6 +236,9 @@ export default {
     addChild: 'Subkategori',
     parentCategory: 'Kategori Induk',
     subcategoriesTitle: 'Subkategori {{name}}',
+    allCategories: 'Semua Kategori',
+    general: 'Umum',
+    subCategories: 'Sub Kategori',
   },
   standardCategories: {
     cat_food: 'Makanan',

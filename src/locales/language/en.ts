@@ -236,6 +236,9 @@ export default {
     addChild: 'Add Child',
     parentCategory: 'Parent category',
     subcategoriesTitle: 'Subcategories of {{name}}',
+    allCategories: 'All Categories',
+    general: 'General',
+    subCategories: 'Sub Categories',
   },
   standardCategories: {
     cat_food: 'Food',

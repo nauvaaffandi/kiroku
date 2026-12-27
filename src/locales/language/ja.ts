@@ -236,6 +236,9 @@ export default {
     addChild: '子カテゴリを追加',
     parentCategory: '親カテゴリ',
     subcategoriesTitle: '子カテゴリの {{name}}',
+    allCategories: 'すべてのカテゴリ',
+    general: '一般',
+    subCategories: '子カテゴリ',
   },
   standardCategories: {
     cat_food: '食費',
