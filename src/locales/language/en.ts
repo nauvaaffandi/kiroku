@@ -237,6 +237,8 @@ export default {
     parentCategory: 'Parent category',
     subcategoriesTitle: 'Subcategories of {{name}}',
     allCategories: 'All Categories',
+    mostFrequent: 'Most Frequent',
+    slide: 'Slide',
     general: 'General',
     subCategories: 'Sub Categories',
   },

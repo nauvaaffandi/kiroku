@@ -237,6 +237,8 @@ export default {
     parentCategory: 'Kategori Induk',
     subcategoriesTitle: 'Subkategori {{name}}',
     allCategories: 'Semua Kategori',
+    mostFrequent: 'Paling Sering Digunakan',
+    slide: 'Geser',
     general: 'Umum',
     subCategories: 'Sub Kategori',
   },

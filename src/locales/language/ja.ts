@@ -237,6 +237,8 @@ export default {
     parentCategory: '親カテゴリ',
     subcategoriesTitle: '子カテゴリの {{name}}',
     allCategories: 'すべてのカテゴリ',
+    mostFrequent: 'よく使うカテゴリ',
+    slide: 'スライド',
     general: '一般',
     subCategories: '子カテゴリ',
   },
