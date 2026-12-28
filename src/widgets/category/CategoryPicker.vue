@@ -44,7 +44,64 @@
     </nav>
 
     <div class="content">
-      <section class="section section-search" v-if="hasQuery && filtered.length > 0">
+      <!-- Most frequent categories strip (horizontal swipe, 4 per slide) -->
+      <section
+        v-if="!hasQuery && mostFrequent.length > 0"
+        class="section-mf"
+      >
+        <header class="section-head">
+          <h2 class="section-title p-2">{{ t('categories.mostFrequent') }}</h2>
+          <div v-if="mfSlides.length > 1" class="mf-dots">
+            <button
+              v-for="(_, slideIndex) in mfSlides.length"
+              :key="slideIndex"
+              class="mf-dot"
+              :class="{ 'mf-dot-active': mfCurrent === slideIndex }"
+              @click="mfCurrent = slideIndex"
+              :aria-label="`${t('categories.slide')} ${slideIndex + 1}`"
+            ></button>
+          </div>
+        </header>
+        <div ref="mfTrackRef" class="mf-track" :style="mfTrackStyle">
+          <div
+            v-for="(slide, i) in mfSlides"
+            :key="i"
+            class="mf-slide"
+            :style="{ width: mfSlideWidth }"
+          >
+            <button
+              v-for="cat in slide"
+              :key="cat.id"
+              class="row"
+              type="button"
+              @click="selectCategory(cat)"
+              :aria-label="translate(cat)"
+            >
+              <div
+                class="row-icon"
+                :style="{ backgroundColor: cat.color || 'var(--accent)' }"
+              >
+                <component
+                  v-if="cat.icon"
+                  :is="resolveIcon(cat.icon)"
+                  :size="18"
+                  stroke-width="1.75"
+                  stroke="white"
+                  class="text-white"
+                  aria-hidden="true"
+                />
+                <Tag v-else :size="18" stroke-width="1.75" stroke="white" class="text-white" aria-hidden="true" />
+              </div>
+              <div class="row-body flex-1 min-w-0">
+                <span class="row-name truncate">{{ translate(cat) }}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="slide-container">
+        <section class="section section-search" v-if="hasQuery && filtered.length > 0">
         <header class="section-head">
           <h2 class="section-title p-2">{{ t('common.search') }}</h2>
         </header>
@@ -208,6 +265,7 @@
           </div>
         </div>
       </section>
+      </div>
     </div>
   </div>
 </Teleport>
@@ -215,13 +273,15 @@
 
 <script setup lang="ts">
 import { computed, nextTick, withDefaults, onMounted, ref } from 'vue'
-import { categoryRepository } from '@/repository'
+import { categoryRepository, transactionRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import { useLogger } from '@/composables/useLogger'
 import { useCategoryName } from '@/utils/categoryName'
 import type { Category } from '@/types'
+import type { Transaction } from '@/types/transaction'
 import { ChevronLeft, Pencil, Search, Tag } from '@lucide/vue'
+import { useSwipe } from '@vueuse/core'
 import { CATEGORY_ICONS } from './category-icons'
 
 interface Props {
@@ -241,15 +301,30 @@ const emit = defineEmits<{
 
 const logger = useLogger()
 const catRepo = useRepositoryProxy(categoryRepository, 'category')
+const txRepo = useRepositoryProxy(transactionRepository, 'transaction')
 const { t } = useI18n()
 const { translate } = useCategoryName()
 
 const categories = ref<Category[]>([])
+const transactions = ref<Transaction[]>([])
 const selectedParent = ref<Category | null>(null)
 const slideDir = ref<'left' | 'right'>('right')
 const searchQuery = ref('')
 const searchInputRef = ref<HTMLInputElement | null>(null)
 const isSearching = ref(false)
+const mfCurrent = ref(0)
+const mfTrackRef = ref<HTMLElement | null>(null)
+
+const MF_PER_SLIDE = 4
+
+useSwipe(mfTrackRef, {
+  onSwipeEnd: (_e, direction) => {
+    const n = mfSlides.value.length
+    if (n <= 1) return
+    if (direction === 'left' && mfCurrent.value < n - 1) mfCurrent.value += 1
+    else if (direction === 'right' && mfCurrent.value > 0) mfCurrent.value -= 1
+  },
+})
 
 const hasQuery = computed(() => searchQuery.value.trim().length > 0)
 
@@ -273,6 +348,15 @@ onMounted(async () => {
     categories.value = rows.filter((c) => !c.archived)
     logger.info('[CategoryPicker] categories loaded', { count: categories.value.length })
   }
+
+  try {
+    const rows = await txRepo.findAll()
+    logger.debug('[CategoryPicker] transactions fetched', { count: rows.length })
+    transactions.value = rows.filter((t) => !(t as unknown as { deleted?: boolean }).deleted && !!t.category_id)
+    logger.info('[CategoryPicker] transactions loaded', { count: transactions.value.length })
+  } catch (error) {
+    logger.error('[CategoryPicker] failed to fetch transactions', error)
+  }
 })
 
 const parents = computed(() => categories.value.filter((c) => c.parent_id === null))
@@ -282,10 +366,43 @@ const subs = computed(() => {
   return categories.value.filter((c) => c.parent_id === selectedParent.value!.id)
 })
 
+const mostFrequent = computed(() => {
+  const counts = new Map<string, number>()
+  for (const t of transactions.value) {
+    if (!t.category_id) continue
+    counts.set(t.category_id, (counts.get(t.category_id) ?? 0) + 1)
+  }
+  const ordered = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id)
+  return categories.value.filter((c) => ordered.includes(c.id)).sort((a, b) => ordered.indexOf(a.id) - ordered.indexOf(b.id))
+})
+
+const mfSlides = computed(() => chunk(mostFrequent.value, MF_PER_SLIDE))
+
+const mfTrackStyle = computed(() => {
+  const n = mfSlides.value.length
+  if (n === 0) return {}
+  return {
+    width: `${n * 100}%`,
+    transform: `translateX(-${(mfCurrent.value * 100) / n}%)`,
+  }
+})
+
+const mfSlideWidth = computed(() => {
+  const n = mfSlides.value.length
+  if (n === 0) return '100%'
+  return `${100 / n}%`
+})
+
 const parentChildCount = (id: string) => categories.value.filter((c) => c.parent_id === id).length
 
 const resolveIcon = (name: string) => {
   return CATEGORY_ICONS[name] ?? Tag
+}
+
+const chunk = <T,>(array: T[], size: number): T[][] => {
+  const out: T[][] = []
+  for (let i = 0; i < array.length; i += size) out.push(array.slice(i, i + size))
+  return out
 }
 
 const hasChildren = (id: string) => parentChildCount(id) > 0
@@ -363,7 +480,35 @@ const onEdit = () => {
 }
 
 .content {
+  @apply flex-1 relative overflow-hidden flex flex-col;
+}
+
+.slide-container {
   @apply flex-1 relative overflow-hidden;
+}
+
+.section-mf {
+  @apply flex-shrink-0 bg-[var(--bg-card)] dark:bg-[var(--bg-card)] border-b border-[var(--border-primary)] dark:border-[var(--border-primary)];
+}
+
+.mf-dots {
+  @apply flex items-center gap-1.5;
+}
+
+.mf-dot {
+  @apply w-2 h-2 rounded-full bg-[var(--text-secondary)] dark:bg-[var(--text-secondary)] opacity-50 dark:opacity-50 transition-colors;
+}
+
+.mf-dot.mf-dot-active {
+  @apply bg-[var(--accent)] dark:bg-[var(--accent)] opacity-100 dark:opacity-100;
+}
+
+.mf-track {
+  @apply flex transition-transform duration-300 ease-out;
+}
+
+.mf-slide {
+  @apply flex flex-col gap-2 p-3;
 }
 
 .navbar {
