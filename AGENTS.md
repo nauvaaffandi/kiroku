@@ -296,3 +296,37 @@ Read and strictly follow:
 
 These global restrictions supplement project-specific instructions.
 Project instructions may be stricter but must never weaken these restrictions.
+
+## 11. Absolute Task Isolation & Authorization
+
+1. Every user message that introduces a new task creates a
+   completely independent authorization scope.
+
+2. Authorization is strictly limited to the exact task in
+   which it was explicitly granted.
+
+3. Authorization from previous tasks MUST NEVER be inherited,
+   remembered, inferred, or reused.
+
+4. Completing a task does not grant authorization for any
+   additional operation.
+
+5. A new task immediately invalidates every authorization
+   granted in previous tasks.
+
+6. Only an explicit instruction in the CURRENT user message
+   can grant authorization for a restricted operation.
+
+7. References to previous instructions, previous tasks,
+   previous approvals, or previous agent actions do not
+   constitute authorization.
+
+8. When the current task does not explicitly authorize a
+   restricted operation, the operation is forbidden.
+
+9. Never initiate, suggest, request approval for, or attempt
+   a restricted operation without current-task authorization.
+
+10. When a task is complete, report only the work performed
+    and its verification results. Do not initiate additional
+    operations.
