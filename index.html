@@ -16,6 +16,12 @@
         padding: 1.5rem 1rem;
         background: var(--bg-card);
         color: var(--text-primary);
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      #splash.splash--center {
+        justify-content: center;
       }
       .splash-icon {
         width: 72px;
@@ -107,26 +113,51 @@
     <script type="module">
       import { t } from '@/locales'
       import { notificationRepository } from '@/repository'
+      import { nextTick } from 'vue'
 
       const titleEl = document.getElementById('splash-notif-title')
+      const notifEl = document.getElementById('splash-notif')
       const listEl = document.getElementById('splash-notif-list')
-      const emptyEl = document.getElementById('splash-notif-empty')
       const hintEl = document.getElementById('splash-hint')
       const appEl = document.getElementById('app')
       const splashEl = document.getElementById('splash')
 
-      titleEl.textContent = t('splash.notifTitle')
       hintEl.textContent = t('splash.hint')
 
-      // Baca notifikasi HANYA untuk tampilan splash. TANDA TIDAK di-set sebagai read
-      // (tidak memanggil markAsRead / update read_at), jadi tidak dianggap dibaca.
+      notifEl.hidden = true
+
+      let appShown = false
+
+      const showApp = async () => {
+        if (appShown) return
+        appShown = true
+        await nextTick()
+        splashEl.style.display = 'none'
+        appEl.style.display = ''
+      }
+
+      const observer = new MutationObserver((mutations, obs) => {
+        if (appEl.children.length) {
+          obs.disconnect()
+          showApp()
+        }
+      })
+      observer.observe(appEl, { childList: true })
+
+      setTimeout(() => {
+        if (!appShown) showApp()
+      }, 2200)
+
       notificationRepository.findAll()
         .then((rows) => {
           const unread = rows.filter((n) => !n.deleted_at && !n.read_at).slice(0, 5)
           if (unread.length === 0) {
-            emptyEl.hidden = false
+            splashEl.classList.add('splash--center')
+            notifEl.hidden = true
             return
           }
+          notifEl.hidden = false
+          titleEl.textContent = t('splash.notifTitle')
           unread.forEach((n) => {
             const li = document.createElement('li')
             li.className = 'splash-notif-item'
@@ -141,12 +172,7 @@
             listEl.appendChild(li)
           })
         })
-        .catch(() => { emptyEl.hidden = false })
-
-      setTimeout(() => {
-        splashEl.style.display = 'none'
-        appEl.style.display = ''
-      }, 2200)
+        .catch(() => { notifEl.hidden = true })
     </script>
 
     <script type="module" src="/src/main.ts"></script>
