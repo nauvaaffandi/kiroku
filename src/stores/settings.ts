@@ -170,12 +170,12 @@ export const useSettingsStore = defineStore('settings', () => {
     const zip = new JSZip()
     const payload: Record<string, unknown[]> = {}
 
-    for (const [kind, repo] of Object.entries(BACKUP_REPOS)) {
-      logger.debug(`[Backup] Fetching data for kind: ${kind}`)
+    for (const [nature, repo] of Object.entries(BACKUP_REPOS)) {
+      logger.debug(`[Backup] Fetching data for nature: ${nature}`)
       const items = await repo.findAll()
-      logger.debug(`[Backup] Retrieved ${items.length} records for kind: ${kind}`)
-      payload[kind] = items
-      zip.file(`${kind}.json`, JSON.stringify(items, null, 2))
+      logger.debug(`[Backup] Retrieved ${items.length} records for nature: ${nature}`)
+      payload[nature] = items
+      zip.file(`${nature}.json`, JSON.stringify(items, null, 2))
     }
 
     const manifest = {

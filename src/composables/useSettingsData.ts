@@ -2,14 +2,14 @@ import { useSettingsStore } from '@/stores/settings'
 import { useUIStore } from '@/stores/ui'
 import { useI18n } from '@/locales'
 import { filesystem } from '@/repository/core/filesystem'
-import type { EntityKind } from '@/repository/types'
+import type { EntityNature } from '@/repository/types'
 import { cacheRegistry } from '@/repository/core/cache'
 import { useDialog } from '@/composables/useDialog'
 import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 
-const ENTITY_KINDS: EntityKind[] = [
+const ENTITY_NATURES: EntityNature[] = [
   'account',
   'category',
   'currency',
@@ -81,8 +81,8 @@ export function useSettingsData() {
     if (result?.cancelled || result?.value?.trim() !== 'DELETE') return
 
     try {
-      for (const kind of ENTITY_KINDS) {
-        const dir = `data/${kind}`
+      for (const nature of ENTITY_NATURES) {
+        const dir = `data/${nature}`
         logger.info('[SettingsData] clearing entity dir', { dir })
         try {
           const entries = await filesystem.readDir(dir)
@@ -97,9 +97,9 @@ export function useSettingsData() {
         }
       }
 
-      for (const kind of ENTITY_KINDS) {
-        cacheRegistry.clear(kind)
-        logger.info('[SettingsData] cache cleared', { kind })
+      for (const nature of ENTITY_NATURES) {
+        cacheRegistry.clear(nature)
+        logger.info('[SettingsData] cache cleared', { nature })
       }
 
       uiStore.success(t('settings.dataCleared'))
