@@ -43,7 +43,7 @@ export interface RepositoryConfig {
 	maxWriteRetries: number
 }
 
-export type EntityKind =
+export type EntityNature =
 	| 'account'
 	| 'category'
 	| 'currency'

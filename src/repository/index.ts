@@ -10,8 +10,8 @@ export { manifestManager, type Manifest } from './core/manifest';
 export { journal } from './core/journal';
 
 export { BaseRepository } from './crud/base';
-import type { EntityKind, FileEntry, Filter, RepositoryConfig, WriteOperation } from './types';
-export type { EntityKind, FileEntry, Filter, RepositoryConfig, WriteOperation };
+import type { EntityNature, FileEntry, Filter, RepositoryConfig, WriteOperation } from './types';
+export type { EntityNature, FileEntry, Filter, RepositoryConfig, WriteOperation };
 
 export { accountRepository, type AccountRepository } from './entities/account.repository';
 export { currencyRepository, type CurrencyRepository } from './entities/currency.repository';

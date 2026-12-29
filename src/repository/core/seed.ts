@@ -1,4 +1,4 @@
-import type { EntityKind } from '../types'
+import type { EntityNature } from '../types'
 import { filesystem } from './filesystem'
 import { currencyRepository } from '../entities/currency.repository'
 import { useLogger } from '@/composables/useLogger'
@@ -20,10 +20,10 @@ const ENTITY_DIRS = {
 	goal: true,
 	setting: true,
 	spending_decision: true,
-} satisfies Record<EntityKind, true>
+} satisfies Record<EntityNature, true>
 
 export async function seed(): Promise<void> {
-	const dirs = Object.keys(ENTITY_DIRS).map((kind) => `${BASE_PATH}/${kind}`)
+	const dirs = Object.keys(ENTITY_DIRS).map((nature) => `${BASE_PATH}/${nature}`)
 	logger.debug('[Seed] start', { dirs })
 
 	let created = 0

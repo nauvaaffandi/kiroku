@@ -3,29 +3,29 @@ import { useLogger } from '@/composables/useLogger'
 
 const logger = useLogger()
 
-function log(action: string, kind: string, key: string, detail?: unknown) {
-  logger.debug(`[MemoryCache] ${action} kind=${kind} key=${key}`, detail ?? '');
+function log(action: string, nature: string, key: string, detail?: unknown) {
+  logger.debug(`[MemoryCache] ${action} nature=${nature} key=${key}`, detail ?? '');
 }
 
 export class MemoryCache<T> {
   private readonly map = new Map<string, CacheEntry<T>>();
   private readonly maxEntries: number;
-  private readonly kind: string;
+  private readonly nature: string;
 
-  constructor(kind: string, maxEntries = 500) {
-    this.kind = kind;
+  constructor(nature: string, maxEntries = 500) {
+    this.nature = nature;
     this.maxEntries = maxEntries;
   }
 
   get(key: string): T | null {
     const entry = this.map.get(key);
     if (!entry) {
-      log('miss', this.kind, key);
+      log('miss', this.nature, key);
       return null;
     }
     this.map.delete(key);
     this.map.set(key, { ...entry, accessCount: entry.accessCount + 1 });
-    log('hit', this.kind, key, { accessCount: entry.accessCount + 1 });
+    log('hit', this.nature, key, { accessCount: entry.accessCount + 1 });
     return entry.data;
   }
 
@@ -33,12 +33,12 @@ export class MemoryCache<T> {
     if (this.map.size >= this.maxEntries && !this.map.has(key)) {
       const firstKey = this.map.keys().next().value;
       if (firstKey !== undefined) {
-        log('evict', this.kind, firstKey);
+        log('evict', this.nature, firstKey);
         this.map.delete(firstKey);
       }
     }
     this.map.set(key, { data, timestamp: Date.now(), accessCount: 1 });
-    log('set', this.kind, key);
+    log('set', this.nature, key);
   }
 
   has(key: string): boolean {
@@ -48,11 +48,11 @@ export class MemoryCache<T> {
   delete(key: string): void {
     const existed = this.map.has(key);
     this.map.delete(key);
-    log('delete', this.kind, key, { existed });
+    log('delete', this.nature, key, { existed });
   }
 
   clear(): void {
-    log('clear', this.kind, 'all', { count: this.map.size });
+    log('clear', this.nature, 'all', { count: this.map.size });
     this.map.clear();
   }
 
@@ -66,12 +66,12 @@ export class MemoryCache<T> {
 }
 
 export interface CacheRegistry {
-  get<T>(kind: string, key: string): T | null;
-  set<T>(kind: string, key: string, data: T): void;
-  has(kind: string, key: string): boolean;
-  delete(kind: string, key: string): void;
-  clear(kind?: string): void;
-  size(kind: string): number;
+  get<T>(nature: string, key: string): T | null;
+  set<T>(nature: string, key: string, data: T): void;
+  has(nature: string, key: string): boolean;
+  delete(nature: string, key: string): void;
+  clear(nature?: string): void;
+  size(nature: string): number;
 }
 
 export class CacheRegistryImpl implements CacheRegistry {
@@ -82,34 +82,34 @@ export class CacheRegistryImpl implements CacheRegistry {
     this.defaultMaxEntries = defaultMaxEntries;
   }
 
-  private getCache(kind: string): MemoryCache<unknown> {
-    let cache = this.caches.get(kind);
+  private getCache(nature: string): MemoryCache<unknown> {
+    let cache = this.caches.get(nature);
     if (!cache) {
-      cache = new MemoryCache<unknown>(kind, this.defaultMaxEntries);
-      this.caches.set(kind, cache);
+      cache = new MemoryCache<unknown>(nature, this.defaultMaxEntries);
+      this.caches.set(nature, cache);
     }
     return cache;
   }
 
-  get<T>(kind: string, key: string): T | null {
-    return this.getCache(kind).get(key) as T | null;
+  get<T>(nature: string, key: string): T | null {
+    return this.getCache(nature).get(key) as T | null;
   }
 
-  set<T>(kind: string, key: string, data: T): void {
-    this.getCache(kind).set(key, data);
+  set<T>(nature: string, key: string, data: T): void {
+    this.getCache(nature).set(key, data);
   }
 
-  has(kind: string, key: string): boolean {
-    return this.getCache(kind).has(key);
+  has(nature: string, key: string): boolean {
+    return this.getCache(nature).has(key);
   }
 
-  delete(kind: string, key: string): void {
-    this.getCache(kind).delete(key);
+  delete(nature: string, key: string): void {
+    this.getCache(nature).delete(key);
   }
 
-  clear(kind?: string): void {
-    if (kind) {
-      this.getCache(kind).clear();
+  clear(nature?: string): void {
+    if (nature) {
+      this.getCache(nature).clear();
     } else {
       for (const cache of this.caches.values()) {
         cache.clear();
@@ -117,8 +117,8 @@ export class CacheRegistryImpl implements CacheRegistry {
     }
   }
 
-  size(kind: string): number {
-    return this.getCache(kind).size();
+  size(nature: string): number {
+    return this.getCache(nature).size();
   }
 }
 

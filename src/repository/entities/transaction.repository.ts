@@ -1,5 +1,5 @@
 import { BaseRepository } from '../crud/base'
-import type { EntityKind } from '../types'
+import type { EntityNature } from '../types'
 import { filesystem } from '../core/filesystem'
 import { cacheRegistry } from '../core/cache'
 import { withFileLock } from '../core/file-lock'
@@ -55,19 +55,19 @@ export class TransactionRepository extends BaseRepository<Transaction> {
   })
 
   constructor() {
-    super('transaction' as EntityKind)
+    super('transaction' as EntityNature)
     this.pathResolver = (id: string, entity?: Transaction) => {
       if (entity?.date_time) {
         const d = new Date(entity.date_time)
-        return `${this.config.basePath}/${this.kind}/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}.json`
+        return `${this.config.basePath}/${this.nature}/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}.json`
       }
-      return `${this.config.basePath}/${this.kind}/${id}.json`
+      return `${this.config.basePath}/${this.nature}/${id}.json`
     }
   }
 
   private async buildIndex(): Promise<void> {
     if (this.indexBuilt) return
-    const dir = `${this.config.basePath}/${this.kind}`
+    const dir = `${this.config.basePath}/${this.nature}`
     try {
       const years = await filesystem.readDir(dir)
       for (const y of years) {
@@ -137,7 +137,7 @@ export class TransactionRepository extends BaseRepository<Transaction> {
 
   private async scanMatching(filters: TransactionFindOptions, cb: (t: Transaction) => void): Promise<number> {
     const { dateFrom, dateTo, ...restFilters } = filters ?? {}
-    const dir = `${this.config.basePath}/${this.kind}`
+    const dir = `${this.config.basePath}/${this.nature}`
     let years: { type: string; path: string; name: string }[]
     try { years = await filesystem.readDir(dir) } catch { return 0 }
     const fromYear = dateFrom ? new Date(dateFrom).getFullYear() : null
