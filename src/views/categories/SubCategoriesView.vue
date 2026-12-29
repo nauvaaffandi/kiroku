@@ -174,7 +174,7 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 }
 
 .sub-categories-list {
-  @apply space-y-2;
+  @apply space-y-1;
 }
 
 .empty-state {
