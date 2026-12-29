@@ -396,7 +396,7 @@ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
 
 ### Rules
 
-- **Weights: 400, 500, 600 only.** No 700, 800 or `font-black`. Hierarchy comes from size, weight and color together.
+- **Weights: 400, 500, 600 only.** No 700 or `font-black`. Hierarchy comes from size, weight and color together.
 - **Tabular numerals for every number** that can change or align: amounts, dates, percentages, counters. Use `font-variant-numeric: tabular-nums` (Tailwind: `tabular-nums`).
 - **Right-align amounts** and keep the currency symbol attached to the number. Format with `Intl.NumberFormat` and the user's number format. JPY has no decimals.
 - **Minus is a real minus sign** (−, U+2212), not a hyphen.
@@ -583,7 +583,7 @@ Animate only `opacity`, `transform` and color. No bounce, spring, parallax or ho
 - **No three-column feature-card grids**, no "bento" layouts, no cards inside cards, no card per list item.
 - **No oversized radii** (`rounded-2xl`, `rounded-3xl`) and no pill-shaped everything. Radius is 6, 10 or 14px.
 - **No shadow on resting cards**, no hover lift, no scale-on-hover, no bouncy or spring animation, no count-up number animation.
-- **No heavy type:** no `font-bold` or `font-black` blocks, no ALL CAPS micro labels with wide tracking, no gradient text.
+- No ALL CAPS micro labels with wide tracking, no gradient text.
 - **No second brand color.** No default indigo, violet or teal "because it looks modern".
 - **No red-for-every-expense.** Red is for errors and overspend, not for routine spending.
 - **No color-only meaning.** Always pair with a sign, icon or text.
