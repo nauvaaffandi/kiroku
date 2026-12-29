@@ -37,7 +37,7 @@ interface CategorySpending {
   name: string
   parent_id: string
   color: string
-  kind: string
+  nature: string
   amount: number
   count: number
   percentage: number

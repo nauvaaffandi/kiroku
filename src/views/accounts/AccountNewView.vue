@@ -304,7 +304,7 @@ const handleSubmit = async () => {
         id: notificationId,
         title: t('accounts.balanceAlertTitle', { name: formData.value.name }),
         body: t('accounts.balanceAlertBody', { type: t('accounts.labelMinimumBalance'), value: String(minimumBalance) }),
-        data: { accountId: id, kind: 'minimum-balance', threshold: minimumBalance }
+        data: { accountId: id, nature: 'minimum-balance', threshold: minimumBalance }
       })
     }
     if (maximumBalance !== null && balanceNum >= maximumBalance) {
@@ -312,7 +312,7 @@ const handleSubmit = async () => {
         id: notificationId + 1,
         title: t('accounts.balanceAlertTitle', { name: formData.value.name }),
         body: t('accounts.balanceAlertBody', { type: t('accounts.labelMaximumBalance'), value: String(maximumBalance) }),
-        data: { accountId: id, kind: 'maximum-balance', threshold: maximumBalance }
+        data: { accountId: id, nature: 'maximum-balance', threshold: maximumBalance }
       })
     }
 

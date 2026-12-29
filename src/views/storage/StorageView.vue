@@ -41,13 +41,13 @@
 
     <div v-else class="storage-grid">
       <div
-        v-for="entry in orderedKinds"
-        :key="entry.kind"
+        v-for="entry in orderedNatures"
+        :key="entry.nature"
         class="storage-card"
       >
         <div class="storage-card-header">
-          <h2 class="storage-kind">{{ entry.kind }}</h2>
-          <span class="storage-kind-count">{{ entry.files.length }}</span>
+          <h2 class="storage-nature">{{ entry.nature }}</h2>
+          <span class="storage-nature-count">{{ entry.files.length }}</span>
         </div>
         <ul class="storage-file-list">
           <li v-for="file in entry.files" :key="file.path" class="storage-file-item">
@@ -71,7 +71,7 @@ import { useI18n } from '@/locales'
 import { BaseButton } from '@/components/ui'
 import StorageSpinnerIcon from '@/components/icons/StorageSpinnerIcon.vue'
 
-type EntityKind =
+type EntityNature =
   | 'account'
   | 'category'
   | 'currency'
@@ -90,7 +90,7 @@ interface StoredFile {
   error?: string
 }
 
-const ENTITY_KINDS: EntityKind[] = [
+const ENTITY_NATURES: EntityNature[] = [
   'account',
   'category',
   'currency',
@@ -109,10 +109,10 @@ const { t } = useI18n()
 const isLoading = ref(false)
 const loadError = ref<string | null>(null)
 const storageData = ref<Record<string, StoredFile[]>>({})
-const orderedKinds = computed(() =>
-  ENTITY_KINDS
+const orderedNatures = computed(() =>
+  ENTITY_NATURES
     .filter((k) => (storageData.value[k]?.length ?? 0) > 0)
-    .map((k) => ({ kind: k, files: storageData.value[k]! }))
+    .map((k) => ({ nature: k, files: storageData.value[k]! }))
 )
 const totalFiles = computed(() => Object.values(storageData.value).reduce((sum, files) => sum + files.length, 0))
 
@@ -130,8 +130,8 @@ const formatContent = (content: unknown): string => {
   }
 }
 
-const readRegularKind = async (kind: string): Promise<StoredFile[]> => {
-  const dir = `data/${kind}`
+const readRegularNature = async (nature: string): Promise<StoredFile[]> => {
+  const dir = `data/${nature}`
   let entries: { name: string; path: string; type: string }[]
   try {
     entries = await filesystem.readDir(dir)
@@ -152,7 +152,7 @@ const readRegularKind = async (kind: string): Promise<StoredFile[]> => {
   return files
 }
 
-const readTransactionKind = async (): Promise<StoredFile[]> => {
+const readTransactionNature = async (): Promise<StoredFile[]> => {
   const base = 'data/transaction'
   const files: StoredFile[] = []
   let years: { name: string; path: string; type: string }[]
@@ -205,11 +205,11 @@ const loadAll = async () => {
   storageData.value = {}
 
   try {
-    for (const kind of ENTITY_KINDS) {
-      if (kind === 'transaction') {
-        storageData.value[kind] = await readTransactionKind()
+    for (const nature of ENTITY_NATURES) {
+      if (nature === 'transaction') {
+        storageData.value[nature] = await readTransactionNature()
       } else {
-        storageData.value[kind] = await readRegularKind(kind)
+        storageData.value[nature] = await readRegularNature(nature)
       }
     }
   } catch (err: any) {
@@ -311,11 +311,11 @@ onMounted(() => {
   @apply flex items-center justify-between px-4 py-3 border-b border-[var(--border-primary)];
 }
 
-.storage-kind {
+.storage-nature {
   @apply text-sm font-semibold text-[var(--text-primary)];
 }
 
-.storage-kind-count {
+.storage-nature-count {
   @apply px-2 py-0.5 rounded text-[0.75rem] font-medium bg-[var(--bg-hover)] text-[var(--text-secondary)];
 }
 

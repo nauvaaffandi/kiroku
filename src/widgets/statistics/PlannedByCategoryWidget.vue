@@ -23,7 +23,7 @@ interface PlannedCategory {
   id: string
   name: string
   color: string
-  kind: string
+  nature: string
   planned_income: number
   planned_expense: number
   net: number
