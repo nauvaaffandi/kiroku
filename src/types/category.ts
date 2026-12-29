@@ -12,7 +12,7 @@ export interface Category {
   name: string
   icon: string
   color: string
-  kind?: string | null
+  nature?: string | null
   sort_order: number
   depth: number
   path: string
@@ -29,7 +29,7 @@ export interface CreateCategoryRequest {
   name: string
   icon?: string
   color?: string
-  kind?: string | null
+  nature?: string | null
   sort_order?: number
   isDefault?: boolean
   userEdited?: boolean
@@ -40,7 +40,7 @@ export interface UpdateCategoryRequest {
   name?: string
   icon?: string
   color?: string
-  kind?: string | null
+  nature?: string | null
   sort_order?: number
   isDefault?: boolean
   userEdited?: boolean

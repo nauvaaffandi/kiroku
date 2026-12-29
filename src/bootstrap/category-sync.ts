@@ -28,7 +28,7 @@ function toRepoInput(def: DefaultCategory, parentId: string | null): Omit<Catego
     parent_name: def.parentName ?? null,
     icon: def.icon,
     color: def.color,
-    kind: def.nature,
+    nature: def.nature,
     sort_order: 0,
     depth: def.parentName ? 1 : 0,
     path: def.name,
@@ -109,7 +109,7 @@ export async function syncDefaultCategories(): Promise<CategorySyncResult> {
         const needsUpdate =
           existing.icon !== def.icon ||
           existing.color !== def.color ||
-          existing.kind !== def.nature ||
+          existing.nature !== def.nature ||
           existing.archived !== !def.show
 
         if (needsUpdate) {
@@ -117,7 +117,7 @@ export async function syncDefaultCategories(): Promise<CategorySyncResult> {
             await categoryRepository.update(existing.id, {
               icon: def.icon,
               color: def.color,
-              kind: def.nature,
+              nature: def.nature,
               archived: !def.show,
               isDefault: true,
             })
