@@ -23,10 +23,11 @@
         <h2>{{ t('categories.parentCategory') }}</h2>
       </header>
 
-      <CategoryParentRow
+      <CategoryRow
         v-for="parent in parents"
         :key="parent.id"
         :category="parent"
+        mode="parent"
         @select="() => goToSub(parent.name)"
       />
 
@@ -53,7 +54,7 @@ import { categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Category, CategoryFilters as CategoryFiltersType } from '@/types'
-import { CategoryParentRow, CategoryFormModal, CategoryFilters } from '@/views/categories/components'
+import { CategoryRow, CategoryFormModal, CategoryFilters } from '@/views/categories/components'
 import { BaseButton } from '@/components/ui'
 import { Plus } from '@lucide/vue'
 import { useLogger } from '@/composables'

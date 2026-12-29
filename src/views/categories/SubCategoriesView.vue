@@ -23,10 +23,11 @@
     </section>
 
     <div class="sub-categories-list">
-      <CategoryChildRow
+      <CategoryRow
         v-for="sub in subs"
         :key="sub.id"
         :category="sub"
+        mode="child"
         @edit="handleEdit"
         @delete="handleDelete"
       />
@@ -57,7 +58,7 @@ import { categoryRepository } from '@/repository'
 import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Category } from '@/types'
-import { CategoryChildRow, CategoryFormModal } from '@/views/categories/components'
+import { CategoryRow, CategoryFormModal } from '@/views/categories/components'
 import { BaseButton } from '@/components/ui'
 import { ChevronLeft, Plus, Pencil, Trash2 } from '@lucide/vue'
 import { useLogger } from '@/composables'
