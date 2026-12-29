@@ -16,7 +16,13 @@ Read this file fully before changing anything. For any UI work, also read [DESIG
 8. **YAGNI first, then domain-agnostic reuse.** Keep code modular, at most 400 lines per file; split files over 500 lines into small reusable functions/files used elsewhere. Locale data files in `src/locales/language/*.ts` are exempt from this limit. Extract logic or UI into shared layers only after it is duplicated in **2+ consumers** or spans multiple domains. No abstractions for single use, no “for later” configuration.
 9. **Git workflow (wajib).** Commit hanya dilakukan jika user secara eksplisit meminta commit dalam task saat ini. AI dilarang meminta izin commit, AI tidak boleh mengajukan atau menyarankan commit. Izin commit hanya berlaku untuk task saat ini dan tidak berlaku ke task berikutnya — commit tidak boleh dibahas di task selanjutnya. Dilarang menggunakan `git add -A`; gunakan `git add <file>` spesifik per file yang dikerjakan. Dilarang `git push` dengan alasan apapun. Jika working tree mengandung banyak topik, pecah commit per topik (satu commit = satu topik/fitur). Dalam setiap laporan, dilarang menyebutkan commit yang belum dilakukan.
 
-10. **Dilarang AI menyebutkan version control.** AI dilarang sepenuhnya menyebutkan kata "git", "commit", "push", "pull", "branch", "merge", "working tree", "working tree not committed", atau istilah version control lainnya dalam laporan atau respons apa pun. Hanya user yang boleh mengetik kata-kata berbau version control. AI hanya mengeksekusi request user dan melaporkan hasil request tersebut saja, tanpa membahas apapun tentang version control.
+10. **AI is prohibited from mentioning version control.** AI is strictly prohibited from mentioning the words "git", "commit", "push", "pull", "branch", "merge", "working tree", "working tree not committed", or any version control terminology in any report or response. Only the user may type version control-related words. AI only executes user requests and reports the results only, without discussing anything about version control.
+
+11. **Be a lazy coder/model; avoid unnecessary comments.** Never over-add comments that only restate or explain what the code plainly does. Use comments only when genuinely necessary, such as JSDoc, non-obvious logic, or intentional workarounds. Prefer clear, self-documenting code over explanation comments.
+
+12. **Only do what the user/prompt instructs; nothing else.** Execute exactly what the prompt or user commands and do not perform any other action outside the instruction. This is a mandatory rule regardless of model, reason, or situation.
+
+13. **No self-validation / no claiming done.** You are forbidden to say "selesai", "done", "correct", or claim validation is complete. Only the user may validate and decide. This is strictly prohibited regardless of model, reason, or situation.
 
 ## 2. Project snapshot
 
