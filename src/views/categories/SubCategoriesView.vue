@@ -27,10 +27,19 @@
         v-for="sub in subs"
         :key="sub.id"
         :category="sub"
-        mode="child"
-        @edit="handleEdit"
-        @delete="handleDelete"
-      />
+        size="sm"
+      >
+        <template #actions>
+          <CrudActions
+            :record="sub"
+            :record-id="sub.id"
+            :edit-label="t('categories.edit')"
+            :delete-label="t('categories.delete')"
+            @edit="handleEdit"
+            @delete="handleDelete"
+          />
+        </template>
+      </CategoryRow>
 
       <div v-if="subs.length === 0" class="empty-state">
         <p>{{ t('categories.noCategories') }}</p>
@@ -59,7 +68,7 @@ import { useRepositoryProxy } from '@/composables/useRepositoryProxy'
 import { useI18n } from '@/locales'
 import type { Category } from '@/types'
 import { CategoryRow, CategoryFormModal } from '@/views/categories/components'
-import { BaseButton } from '@/components/ui'
+import { BaseButton, CrudActions } from '@/components/ui'
 import { ChevronLeft, Plus, Pencil, Trash2 } from '@lucide/vue'
 import { useLogger } from '@/composables'
 

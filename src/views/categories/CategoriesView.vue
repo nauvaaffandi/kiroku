@@ -23,13 +23,16 @@
         <h2>{{ t('categories.parentCategory') }}</h2>
       </header>
 
-      <CategoryRow
+      <button
         v-for="parent in parents"
         :key="parent.id"
-        :category="parent"
-        mode="parent"
-        @select="() => goToSub(parent.name)"
-      />
+        class="category-parent-button"
+        @click="() => goToSub(parent.name)"
+        :aria-label="t('categories.parentCategory')"
+        type="button"
+      >
+        <CategoryRow :category="parent" size="lg" />
+      </button>
 
       <div v-if="parents.length === 0" class="empty-state">
         <p>{{ t('categories.noCategories') }}</p>
@@ -175,6 +178,10 @@ const handleFormSubmit = async (data: Partial<Category>) => {
 
 .section-header h2 {
   @apply text-[16px] font-semibold m-0 text-[var(--text-primary)];
+}
+
+.category-parent-button {
+  @apply block w-full bg-transparent border-0 cursor-pointer outline-none p-0 m-0 text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)];
 }
 
 .empty-state {
