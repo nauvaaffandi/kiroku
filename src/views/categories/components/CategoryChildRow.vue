@@ -83,11 +83,7 @@ const resolveIcon = (name: string) => {
 }
 
 .child-main {
-  @apply flex items-center justify-between gap-6 min-h-[44px] w-full text-left bg-transparent border border-[var(--border-primary)] cursor-pointer outline-none px-3 py-2 text-[var(--text-primary)] dark:text-[var(--text-primary)] dark:bg-zinc-800 hover:bg-[var(--bg-hover)] dark:hover:bg-[var(--bg-hover)] dark:border-[var(--border-primary)] row-radius focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)];
-}
-
-.row-radius {
-  @apply rounded-lg;
+  @apply flex items-center justify-between gap-6 min-h-[44px] w-full text-left bg-transparent border border-[var(--border-primary)] rounded-lg cursor-pointer outline-none px-3 py-2 text-[var(--text-primary)] dark:text-[var(--text-primary)] dark:bg-zinc-800 hover:bg-[var(--bg-hover)] dark:hover:bg-[var(--bg-hover)] dark:border-[var(--border-primary)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] focus-visible:ring-[var(--accent)];
 }
 
 .child-lead {
