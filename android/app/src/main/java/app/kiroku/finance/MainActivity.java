@@ -23,8 +23,11 @@ import io.capawesome.capacitorjs.plugins.appicon.AppIconPlugin;
 import io.ionic.backgroundrunner.plugin.BackgroundRunnerPlugin;
 
 public class MainActivity extends BridgeActivity {
+  private SplashScreen splashScreen;
+
   @Override
   public void onCreate(Bundle savedInstanceState) {
+    splashScreen = SplashScreen.install(this);
     super.onCreate(savedInstanceState);
     EdgeToEdge.enable(this);
 
@@ -59,7 +62,7 @@ public class MainActivity extends BridgeActivity {
     this.bridge.getWebView().setWebViewClient(new WebViewClient() {
       @Override
       public void onPageFinished(WebView view, String url) {
-        SplashScreen.remove();
+        splashScreen.remove();
       }
     });
   }
