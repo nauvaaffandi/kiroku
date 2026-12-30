@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: live-update-publish-${{ github.ref }}
-  cancel-in-progress: true
+  group: kiroku-build
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -81,19 +81,19 @@ jobs:
           # Tulis manifest statis di updates/latest.json (baseUrl sudah termasuk /updates/)
           PUBLISHED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           cat > updates/latest.json <<JSON
-{
-  "bundleId": "${VERSION}",
-  "version": "${VERSION}",
-  "channel": "production",
-  "artifactType": "zip",
-  "downloadUrl": "bundles/${VERSION}.zip",
-  "checksum": "${CHECKSUM}",
-  "signature": "${SIGNATURE}",
-  "size": $(stat -c%s bundle.zip),
-  "publishedAt": "${PUBLISHED_AT}",
-  "customProperties": {}
-}
-JSON
+          {
+          "bundleId": "${VERSION}",
+          "version": "${VERSION}",
+          "channel": "production",
+          "artifactType": "zip",
+          "downloadUrl": "bundles/${VERSION}.zip",
+          "checksum": "${CHECKSUM}",
+          "signature": "${SIGNATURE}",
+          "size": $(stat -c%s bundle.zip),
+          "publishedAt": "${PUBLISHED_AT}",
+          "customProperties": {}
+          }
+          JSON
 
           git add updates/bundles/"${VERSION}.zip" updates/latest.json
           if git diff --cached --quiet; then

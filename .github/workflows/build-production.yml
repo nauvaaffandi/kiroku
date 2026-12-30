@@ -5,8 +5,8 @@ on:
     types: [published]
 
 concurrency:
-  group: android-build-prod-${{ github.ref }}
-  cancel-in-progress: true
+  group: kiroku-build
+  cancel-in-progress: false
 
 jobs:
   build:

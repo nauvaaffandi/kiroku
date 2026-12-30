@@ -6,8 +6,8 @@ on:
     branches: [main]
 
 concurrency:
-  group: android-build-dev-${{ github.ref }}
-  cancel-in-progress: true
+  group: kiroku-build
+  cancel-in-progress: false
 
 jobs:
   build:
