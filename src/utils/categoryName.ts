@@ -210,6 +210,11 @@ const NAME_TO_KEY: Record<string, string> = {
   'Lainnya': 'cat_other',
 }
 
+// category.id for seeded/default categories is a UUID, not a translation key.
+// Skipping id-based lookup for UUIDs avoids "Missing translation key" warnings;
+// translation falls through to path/name, which map through NAME_TO_KEY → cat_* keys.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 /**
  * Returns helper functions to localize standard category names across languages.
  */
@@ -235,7 +240,7 @@ export function useCategoryName() {
   const translate = (category: Category | null | undefined): string => {
     if (!category) return ''
 
-    if (category.id) {
+    if (category.id && !UUID_RE.test(category.id)) {
       const key = `standardCategories.${category.id}`
       const translated = t(key)
       if (translated !== key && translated !== '') {
