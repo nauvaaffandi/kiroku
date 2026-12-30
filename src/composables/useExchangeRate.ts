@@ -35,6 +35,11 @@ async function fetchRateToUsd(from: string): Promise<number> {
   if (cached && cached.rate !== null && !isStale(cached.lastFetched)) {
     return cached.rate
   }
+  // Offline-first: exchange rate is optional; skip fetch when clearly offline.
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    logger.debug('Exchange rate fetch skipped: offline', { from })
+    return 1
+  }
   try {
     const res = await fetch(`${FRANKFURTER_BASE}?from=${from}&to=USD`)
     if (!res.ok) throw new Error(`Frankfurter API ${res.status}`)
@@ -44,7 +49,7 @@ async function fetchRateToUsd(from: string): Promise<number> {
     usdRateCache.value[from] = { rate: usdRate, lastFetched: Date.now() }
     return usdRate
   } catch (e: any) {
-    logger.warn('Failed to fetch exchange rate:', e)
+    logger.debug('Failed to fetch exchange rate:', e)
     return 1 // fallback 1:1 agar tidak crash UI
   }
 }
