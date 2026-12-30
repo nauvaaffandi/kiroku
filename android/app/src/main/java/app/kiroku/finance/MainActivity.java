@@ -3,11 +3,14 @@ package app.kiroku.finance;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import androidx.activity.EdgeToEdge;
 import android.view.View;
 import android.view.Window;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 import com.capacitorjs.plugins.camera.CameraPlugin;
 import com.capacitorjs.plugins.clipboard.ClipboardPlugin;
@@ -51,5 +54,13 @@ public class MainActivity extends BridgeActivity {
     this.registerPlugin(DialogPlugin.class);
     this.registerPlugin(AppIconPlugin.class);
     this.registerPlugin(BackgroundRunnerPlugin.class);
+
+    // Hilangkan splash screen native ketika konten web selesai dimuat
+    this.bridge.getWebView().setWebViewClient(new WebViewClient() {
+      @Override
+      public void onPageFinished(WebView view, String url) {
+        SplashScreen.remove();
+      }
+    });
   }
 }
