@@ -10,7 +10,6 @@ import android.view.View;
 import android.view.Window;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
-import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 import com.capacitorjs.plugins.camera.CameraPlugin;
 import com.capacitorjs.plugins.clipboard.ClipboardPlugin;
@@ -25,7 +24,6 @@ import io.ionic.backgroundrunner.plugin.BackgroundRunnerPlugin;
 public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
-    androidx.core.splashscreen.SplashScreen.install();
     super.onCreate(savedInstanceState);
     EdgeToEdge.enable(this);
 
