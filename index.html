@@ -131,9 +131,13 @@
       const showApp = async () => {
         if (appShown) return
         appShown = true
-        await nextTick()
-        splashEl.style.display = 'none'
-        appEl.style.display = ''
+        try {
+          await nextTick()
+        } catch (e) {
+          // ignore: Vue may not be ready yet
+        }
+        if (splashEl) splashEl.style.display = 'none'
+        if (appEl) appEl.style.display = ''
       }
 
       const observer = new MutationObserver((mutations, obs) => {
@@ -154,25 +158,29 @@
           if (unread.length === 0) {
             splashEl.classList.add('splash--center')
             notifEl.hidden = true
-            return
+          } else {
+            notifEl.hidden = false
+            titleEl.textContent = t('splash.notifTitle')
+            unread.forEach((n) => {
+              const li = document.createElement('li')
+              li.className = 'splash-notif-item'
+              const tEl = document.createElement('div')
+              tEl.className = 'splash-notif-item-title'
+              tEl.textContent = n.title
+              const bEl = document.createElement('div')
+              bEl.className = 'splash-notif-item-body'
+              bEl.textContent = n.body || ''
+              li.appendChild(tEl)
+              li.appendChild(bEl)
+              listEl.appendChild(li)
+            })
           }
-          notifEl.hidden = false
-          titleEl.textContent = t('splash.notifTitle')
-          unread.forEach((n) => {
-            const li = document.createElement('li')
-            li.className = 'splash-notif-item'
-            const tEl = document.createElement('div')
-            tEl.className = 'splash-notif-item-title'
-            tEl.textContent = n.title
-            const bEl = document.createElement('div')
-            bEl.className = 'splash-notif-item-body'
-            bEl.textContent = n.body || ''
-            li.appendChild(tEl)
-            li.appendChild(bEl)
-            listEl.appendChild(li)
-          })
+          showApp()
         })
-        .catch(() => { notifEl.hidden = true })
+        .catch(() => {
+          notifEl.hidden = true
+          showApp()
+        })
     </script>
 
     <script type="module" src="/src/main.ts"></script>
